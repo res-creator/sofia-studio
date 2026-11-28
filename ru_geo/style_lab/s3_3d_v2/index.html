@@ -349,7 +349,8 @@ function setCamera(t) {
   let pos, tgt, fov, up = new THREE.Vector3(0, 1, 0);
   if (t < T.xfer[0]) { pos = A.pos(t); tgt = A.tgt(t); fov = A.fov(t)[0]; }
   else if (t < T.xfer[1]) {
-    const fr = frameAt(sheetK); pos = wpos(fr, LOCAL.pos); tgt = wpos(fr, LOCAL.tgt); fov = 30;
+    const fr = frameAt(sheetK), b = Math.sin(Math.PI * sheetK);   // glued to the sheet, but backing off mid-way so the room swings past behind it
+    pos = wpos(fr, [LOCAL.pos[0] + 4 * b, LOCAL.pos[1] - 5 * b, LOCAL.pos[2] + 20 * b]); tgt = wpos(fr, [LOCAL.tgt[0], LOCAL.tgt[1] - 2 * b, 0]); fov = 30 + 4 * b;
     up.set(0, 1, 0).applyQuaternion(fr.q);
   } else { pos = Cr.pos(t); tgt = Cr.tgt(t); fov = Cr.fov(t)[0]; if (t < 14.2) up.set(0, 0, -1).lerp(new THREE.Vector3(0, 1, 0), ss(seg(t, 13.0, 14.0))).normalize(); }
   camera.position.set(...pos); camera.fov = fov; camera.updateProjectionMatrix();

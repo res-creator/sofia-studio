@@ -469,8 +469,8 @@ function pinnedTag(key, lines, x, y, t0, t, R, scale = 1, rot = 0) {
   E.draw(spriteMesh(T.pin, x, y + tg.hcm * scale * .5 - .25, ZM + .25 + drop * 1.3, 0, .7), { tex: T.pin, per: 5, off: R, shadow: { zs: ZM, a: .35 } });
 }
 function labels3(t, R) {
-  pinnedTag('g3', [{ s: 'ГРЕНЛАНДИЯ', f: FONTS.U7(44), h: 52 }], G0[0] - 6.2, G0[1] - .2, S.tags3, t, R, .55, .03);
-  pinnedTag('a3', [{ s: 'АФРИКА', f: FONTS.U7(44), h: 52 }], A0[0] + 5.6, A0[1] + 1.2, S.tags3 + .15, t, R, .55, -.03);
+  if (t < S.lift[0]) pinnedTag('g3', [{ s: 'ГРЕНЛАНДИЯ', f: FONTS.U7(44), h: 52 }], G0[0] - 6.2, G0[1] - .2, S.tags3, t, R, .55, .03);
+  if (t < 23.1) pinnedTag('a3', [{ s: 'АФРИКА', f: FONTS.U7(44), h: 52 }], A0[0] + 5.6, A0[1] + 1.2, S.tags3 + .15, t, R, .55, -.03);
   if (t < S.cutGo) pinnedTag('c3', [{ s: 'на карте —', f: FONTS.M5(30), h: 36 }, { s: 'одного размера', f: FONTS.M5(30), h: 36 }], MID[0] + 6.5, MID[1] + 3.2, S.tags3 + .45, t, R, .55, .02);
 }
 function scalpelState(t) {

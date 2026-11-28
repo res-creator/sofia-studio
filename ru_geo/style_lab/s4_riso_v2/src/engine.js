@@ -176,7 +176,7 @@ function project(p) { // world -> screen px (for checks)
 }
 function begin(seed, pool = [5, 0, 0.16]) {
   gl.viewport(0, 0, 1920, 1080); gl.disable(gl.SCISSOR_TEST);
-  gl.clearColor(0.2, 0.2, 0.2, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.clearColor(0.11, 0.22, 0.24, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.uniform1f(U.uSeed, seed); gl.uniform3fv(U.uPool, pool);
 }
 function bindMesh(m) {
