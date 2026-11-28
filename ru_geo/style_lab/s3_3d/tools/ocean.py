@@ -47,7 +47,7 @@ for lat in range(-60, 76, 15):
     _, y = merc(0, lat); gx += np.exp(-((ys[:, None] - y) / .022) ** 2) * (1.6 if lat == 0 else 1)
 gx = np.clip(gx, 0, 1.4) * (~land)
 bump = .5 + .28 * ridge - .3 * gx + grain * .006
-Image.fromarray((np.clip(bump, 0, 1) * 65535).astype(np.uint16)).save(os.path.join(D, 'data/ocean_bump.png'))
+Image.fromarray((np.clip(bump, 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(D, 'data/ocean_bump.png'), optimize=True)   # 8-bit: WebGL decodes PNGs to 8 bits anyway
 # colour: deep clay teal, a lighter shelf near the coast, grooves a touch darker, low-frequency mottling
 deep = np.array([0x3d, 0x5f, 0x6a], np.float32); shelf = np.array([0x5a, 0x80, 0x88], np.float32)
 k = np.exp(-d / .45)[..., None]

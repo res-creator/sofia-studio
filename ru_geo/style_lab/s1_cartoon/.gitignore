@@ -3,3 +3,7 @@ out/frames/
 node_modules/
 raw/
 stills/
+*.mp4
+stills/
+stills_final/
+data/*.png

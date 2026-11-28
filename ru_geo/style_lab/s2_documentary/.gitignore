@@ -8,3 +8,7 @@ render.pid
 render.log
 *.tmp.mp4
 s2_documentary.mp4
+*.mp4
+stills/
+stills_final/
+data/*.png

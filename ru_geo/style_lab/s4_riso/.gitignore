@@ -3,3 +3,7 @@ out/frames/
 node_modules/
 raw/
 s4_riso.mp4
+*.mp4
+stills/
+stills_final/
+data/*.png

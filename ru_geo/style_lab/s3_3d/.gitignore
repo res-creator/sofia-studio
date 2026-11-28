@@ -4,3 +4,7 @@ node_modules/
 raw/
 
 out/
+*.mp4
+stills/
+stills_final/
+data/*.png
