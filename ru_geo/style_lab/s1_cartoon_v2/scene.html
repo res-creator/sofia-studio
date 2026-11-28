@@ -1,0 +1,651 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Unb;font-weight:700;src:url(lib/unbounded.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unb;font-weight:700;src:url(lib/unbounded-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Gol;font-weight:600;src:url(lib/golos.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Gol;font-weight:600;src:url(lib/golos-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+html,body{margin:0;background:#0f2230;overflow:hidden}
+canvas{display:block}
+</style>
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="lib/world.js"></script>
+<script src="lib/pack.js"></script>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+const W = 1920, H = 1080, cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const PI = Math.PI, rad = d => d * PI / 180, deg = r => r * 180 / PI;
+// ================= palette (from round 1, deepened) =================
+const C = {
+  night: '#0f2230', night2: '#0a1822', wall: '#1d3442', wall2: '#173040', wood: '#3b2b25', wood2: '#2c201c',
+  ocean: '#2c6175', oceanDeep: '#22505f', shelf: '#4d8f98',
+  land: '#d9c9a8', landDim: '#9fb0a6', ice: '#e8f5f2', iceShade: '#8fc4cc',
+  terra: '#e06a3f', cream: '#fff3e2', pith: '#f1e2c6', brass: '#b8924f', brass2: '#7d6033', ink: '#132a3a', lamp: '#ffcf8a'
+};
+const AFR_BANDS = [[38, '#efbb73'], [22, '#efbb73'], [13, '#d9a95c'], [6, '#a3ac62'], [-4, '#9faa5f'], [-12, '#d79c57'], [-22, '#df8752'], [-40, '#df8752']];
+// ================= easing =================
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const eio5 = t => t < .5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2;
+const esine = t => .5 - .5 * Math.cos(PI * t);
+const eout = t => 1 - Math.pow(1 - t, 3);
+const ein = t => t * t;
+const back = (t, s = 1.9) => { t = clamp(t); return 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2); };
+const wob = (t, f = 2.4, d = 6) => t <= 0 ? 0 : Math.exp(-d * t) * Math.sin(2 * PI * f * t);
+const hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+const mixc = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], t))).join(',')})`; };
+const rgba = (h, a) => { const A = hex(h); return `rgba(${A[0]},${A[1]},${A[2]},${a})`; };
+function afrColor(lat) { for (let i = 0; i < AFR_BANDS.length - 1; i++) { const [a, ca] = AFR_BANDS[i], [b, cb] = AFR_BANDS[i + 1]; if (lat <= a && lat >= b) return mixc(ca, cb, (a - lat) / (a - b)); } return AFR_BANDS[0][1]; }
+const MY = lat => Math.log(Math.tan(PI / 4 + rad(clamp(lat, -84, 84)) / 2));
+const wrap = d => ((d + 540) % 360) - 180;
+
+// ================= data =================
+const AFR_IDS = new Set(['012','024','204','072','854','108','120','140','148','180','178','262','818','226','232','231','266','270','288','324','624','384','404','426','430','434','450','454','466','478','504','508','516','562','566','646','686','694','706','710','728','729','748','834','768','788','800','732','894','716','132','174','678','480','690']);
+const WG = WORLD.objects.countries.geometries;
+const isAfr = g => AFR_IDS.has(g.id) || g.properties.name === 'Somaliland' || g.properties.name === 'W. Sahara';
+const isGrl = g => g.id === '304';
+const AFRICA = topojson.merge(WORLD, WG.filter(isAfr));
+const GRL = topojson.merge(WORLD, WG.filter(isGrl));
+const REST = topojson.merge(WORLD, WG.filter(g => !isAfr(g) && !isGrl(g)));
+const GC = d3.geoCentroid(GRL), AC = d3.geoCentroid(AFRICA);
+const COPIES = window.PACKED; const TGT = [COPIES[0].lon, COPIES[0].lat];
+
+// ================= cells (12 gores x 12 bands), land clipped per cell in lon/lat =================
+function densify(ring, step = 1.5) {
+  const out = [];
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i], b = ring[(i + 1) % ring.length]; out.push(a);
+    const d = Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]));
+    if (i < ring.length - 1 && d > step && d < 200) { const n = Math.ceil(d / step); for (let k = 1; k < n; k++) out.push([lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)]); }
+  }
+  return out;
+}
+function clipRings(geom, lon0, lon1, lat0, lat1) {
+  const pr = d3.geoEquirectangular().scale(180 / PI).translate([0, 0]).precision(0).clipExtent([[lon0, -lat1], [lon1, -lat0]]);
+  const rings = []; let cur = null;
+  const cx = { moveTo(x, y) { cur = [[x, -y]]; rings.push(cur); }, lineTo(x, y) { cur.push([x, -y]); }, closePath() {}, arc() {}, rect() {} };
+  d3.geoPath(pr, cx)(geom);
+  return rings.filter(r => r.length > 2).map(r => densify(r));
+}
+const CELLS = [];
+for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) {
+  const lc = -165 + 30 * i, l0 = lc - 15, l1 = lc + 15, a0 = -90 + 15 * j, a1 = a0 + 15;
+  const bd = [];
+  for (let x = l0; x <= l1 + 1e-9; x += 2.5) bd.push([x, a0]);
+  for (let y = a0; y <= a1 + 1e-9; y += 2.5) bd.push([l1, y]);
+  for (let x = l1; x >= l0 - 1e-9; x -= 2.5) bd.push([x, a1]);
+  for (let y = a1; y >= a0 - 1e-9; y -= 2.5) bd.push([l0, y]);
+  CELLS.push({ i, j, lc, l0, l1, a0, a1, bd, rest: clipRings(REST, l0, l1, a0, a1), afr: clipRings(AFRICA, l0, l1, a0, a1), grl: clipRings(GRL, l0, l1, a0, a1) });
+}
+// Greenland outline rings (for the extruded ice island and the moving piece)
+const GRL_RINGS = GRL.coordinates.map(p => p[0]).filter(r => d3.geoArea({ type: 'Polygon', coordinates: [r] }) > 2e-6 || true);
+const GRL_MAIN = GRL.coordinates.reduce((a, b) => (d3.geoArea({ type: 'Polygon', coordinates: b }) > d3.geoArea({ type: 'Polygon', coordinates: a }) ? b : a))[0];
+
+// ================= the surface mapping: sphere <-> peeled gores <-> Mercator sheet =================
+// state: lon0 (centre meridian), k[i] curvature per gore (1 sphere -> 0 flat gores), m (gores -> Mercator), q (direct sphere->Mercator lerp)
+let ST = { lon0: -20, k: 1, m: 0, q: 0, stagger: 0, crop: 0 };
+let GK = new Array(12).fill(1), GA = new Array(12).fill(0);
+function prepState() {
+  for (let i = 0; i < 12; i++) {
+    const lc = -165 + 30 * i; GA[i] = rad(wrap(lc - ST.lon0));
+    const d = Math.abs(GA[i]) / PI;                         // front gores flatten first
+    GK[i] = ST.stagger ? clamp(ST.k + (d - 0.5) * ST.stagger, 0, 1) : ST.k;
+  }
+}
+function bent(i, dl, ph, k) {   // dl, ph radians; gore-local bending
+  k = Math.max(k, 1e-4); const r = 1 / k, s = GA[i], th = s * k;
+  const st = Math.sin(th), ct = Math.cos(th);
+  const Ce = [r * st, 0, 1 - r * (1 - ct)], n = [st, 0, ct], tt = [ct, 0, -st];
+  const ps = ph * k, rm = 1 - r * (1 - Math.cos(ps)), am = r * Math.sin(ps);
+  const cp = Math.cos(ph), rp = cp / k, w = k * dl;
+  const side = rp * Math.sin(w), sn = -rp * (1 - Math.cos(w));
+  const nn = rm - 1 + sn;
+  return [Ce[0] + n[0] * nn + tt[0] * side, am, Ce[2] + n[2] * nn + tt[2] * side];
+}
+function flat(i, dl, ph, lat) {
+  const s = GA[i];
+  const u = lerp(s + dl * Math.cos(ph), s + dl, ST.m), v = lerp(ph, MY(lat), ST.m);
+  return [u, v, 1];
+}
+function surf(i, lon, lat) {   // lon,lat deg within gore i
+  const dl = rad(lon - (-165 + 30 * i)), ph = rad(lat);
+  let p;
+  if (ST.q > 0) {
+    const a = bent(i, dl, ph, 1); const u = rad(wrap(lon - ST.lon0)), v = MY(lat);
+    p = [lerp(a[0], u, ST.q), lerp(a[1], v, ST.q), lerp(a[2], 1, ST.q)];
+  } else if (GK[i] > 0 || ST.m === 0) p = GK[i] > 0.0001 ? bent(i, dl, ph, GK[i]) : flat(i, dl, ph, lat);
+  else p = flat(i, dl, ph, lat);
+  return p;
+}
+// plain sphere (rotated by lon0) with radius r
+function sph(lon, lat, r = 1) { const l = rad(lon - ST.lon0), p = rad(lat); return [r * Math.cos(p) * Math.sin(l), r * Math.sin(p), r * Math.cos(p) * Math.cos(l)]; }
+function planeP(lon, lat, z = 1) { return [rad(wrap(lon - ST.lon0)), MY(lat), z]; }
+
+// ================= camera =================
+let CAM = { E: [0, 0, 6], T: [0, 0, 0], U: [0, 1, 0], f: 1400, px: W / 2, py: H / 2 };
+let CB = null;
+function camBasis() {
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], nrm = a => { const l = Math.hypot(...a); return a.map(x => x / l); };
+  const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const fw = nrm(sub(CAM.T, CAM.E)); const rt = nrm(cr(fw, CAM.U)); const up = cr(rt, fw);
+  CB = { fw, rt, up };
+}
+function scr(p) {
+  const d = [p[0] - CAM.E[0], p[1] - CAM.E[1], p[2] - CAM.E[2]];
+  const x = d[0] * CB.rt[0] + d[1] * CB.rt[1] + d[2] * CB.rt[2], y = d[0] * CB.up[0] + d[1] * CB.up[1] + d[2] * CB.up[2], z = d[0] * CB.fw[0] + d[1] * CB.fw[1] + d[2] * CB.fw[2];
+  const zz = Math.max(z, 0.02);
+  return [CAM.px + CAM.f * x / zz, CAM.py - CAM.f * y / zz, z];
+}
+const LIGHT = (() => { const l = [-0.55, 0.6, 0.75]; const n = Math.hypot(...l); return l.map(x => x / n); })();
+
+// ================= textures =================
+function noiseCanvas(n, scale, contrast, seed = 1234567) {
+  const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d');
+  const id = x.createImageData(n, n); let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const oct = scale.map(f => { const g = []; for (let i = 0; i < f * f; i++) g.push(rnd()); return [f, g]; });
+  for (let y = 0; y < n; y++) for (let xx = 0; xx < n; xx++) {
+    let v = 0, ws = 0;
+    oct.forEach(([f, g], k) => {
+      const u = xx / n * f, w = y / n * f, i0 = Math.floor(u), j0 = Math.floor(w), fu = u - i0, fw = w - j0;
+      const sm = t => t * t * (3 - 2 * t), at = (i, j) => g[((j % f) * f + (i % f))];
+      const a = lerp(at(i0, j0), at(i0 + 1, j0), sm(fu)), b = lerp(at(i0, j0 + 1), at(i0 + 1, j0 + 1), sm(fu));
+      const amp = 1 / (k + 1); v += lerp(a, b, sm(fw)) * amp; ws += amp;
+    });
+    v = clamp(0.5 + (v / ws - 0.5) * contrast); const o = (y * n + xx) * 4; id.data[o] = id.data[o + 1] = id.data[o + 2] = v * 255; id.data[o + 3] = 255;
+  }
+  x.putImageData(id, 0, 0); return c;
+}
+const PAINT = ctx.createPattern(noiseCanvas(256, [6, 24, 96], 1.7), 'repeat');
+const GRAIN = [1, 2, 3, 4].map(k => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const id = x.createImageData(256, 256); let s = 999 * k + 7; for (let i = 0; i < 65536; i++) { s = (s * 16807) % 2147483647; const v = 128 + ((s / 2147483647) - .5) * 90; id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = v; id.data[i * 4 + 3] = 255; } x.putImageData(id, 0, 0); return ctx.createPattern(c, 'repeat'); });
+const WOOD = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 512; const x = c.getContext('2d'); let s = 31; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 260; i++) { const y = r() * 512; x.strokeStyle = `rgba(255,230,200,${0.015 + r() * 0.03})`; x.lineWidth = 0.6 + r() * 1.6; x.beginPath(); x.moveTo(0, y); for (let X = 0; X <= 512; X += 32) x.lineTo(X, y + Math.sin(X / 70 + i) * 3); x.stroke(); }
+  return ctx.createPattern(c, 'repeat'); })();
+function paintOver(path, alpha, mode = 'multiply', sc = 1, ox = 0, oy = 0) {
+  ctx.save(); if (path) ctx.clip(path); ctx.globalAlpha = alpha; ctx.globalCompositeOperation = mode;
+  PAINT.setTransform(new DOMMatrix().translateSelf(ox, oy).scaleSelf(sc)); ctx.fillStyle = PAINT; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+
+// ================= globe / map renderer =================
+const ringPath = (P, ring, f) => { for (let n = 0; n < ring.length; n++) { const s = f(ring[n]); if (n) P.lineTo(s[0], s[1]); else P.moveTo(s[0], s[1]); } P.closePath(); };
+function drawSurface(o = {}) {
+  prepState();
+  const items = [];
+  for (const c of CELLS) {
+    const f = ll => { const p = surf(c.i, ll[0], ll[1]); return scr(p); };
+    const cen = surf(c.i, c.lc, (c.a0 + c.a1) / 2), sc = scr(cen);
+    if (o.cull && sc[2] > o.cull) continue;
+    // facing + normal from three points
+    const p0 = surf(c.i, c.l0 + 1, c.a0 + 1), p1 = surf(c.i, c.l1 - 1, c.a0 + 1), p2 = surf(c.i, c.l0 + 1, c.a1 - 1);
+    const u = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]], v = [p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]];
+    let nn = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const nl = Math.hypot(...nn) || 1; nn = nn.map(x => x / nl);
+    const toCam = [CAM.E[0] - cen[0], CAM.E[1] - cen[1], CAM.E[2] - cen[2]];
+    const facing = nn[0] * toCam[0] + nn[1] * toCam[1] + nn[2] * toCam[2] > 0;
+    items.push({ c, f, z: sc[2], facing, nn });
+  }
+  items.sort((a, b) => b.z - a.z);
+  const lw = o.lw ?? 1.1;
+  for (const it of items) {
+    const { c, f, facing, nn } = it;
+    const P = new Path2D(); ringPath(P, c.bd, f);
+    if (!facing) {   // inside of the peel
+      ctx.fillStyle = C.pith; ctx.fill(P); ctx.fillStyle = 'rgba(160,110,60,.25)'; ctx.fill(P);
+      ctx.strokeStyle = 'rgba(120,80,40,.35)'; ctx.lineWidth = 1; ctx.stroke(P); continue;
+    }
+    ctx.fillStyle = o.ocean || C.ocean; ctx.fill(P); ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1; ctx.stroke(P);
+    // land
+    const dim = o.dim || 0;
+    if (c.rest.length) { const L = new Path2D(); c.rest.forEach(r => ringPath(L, r, f)); ctx.fillStyle = mixc(C.land, C.landDim, dim); ctx.fill(L, 'evenodd'); ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1; ctx.stroke(L); }
+    if (c.afr.length) { const L = new Path2D(); c.afr.forEach(r => ringPath(L, r, f)); if (o.afrPlain) ctx.fillStyle = mixc(C.land, C.landDim, dim); else { const pa = f([c.lc, c.a1]), pb = f([c.lc, c.a0]); const g = ctx.createLinearGradient(pa[0], pa[1], pb[0], pb[1]); g.addColorStop(0, afrColor(c.a1)); g.addColorStop(1, afrColor(c.a0)); ctx.fillStyle = g; } ctx.fill(L, 'evenodd'); ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1; ctx.stroke(L); }
+    if (c.grl.length && !o.hideGrl) { const L = new Path2D(); c.grl.forEach(r => ringPath(L, r, f)); ctx.fillStyle = C.ice; ctx.fill(L, 'evenodd'); ctx.strokeStyle = C.ice; ctx.lineWidth = 1; ctx.stroke(L); }
+    // light
+    const ndl = nn[0] * LIGHT[0] + nn[1] * LIGHT[1] + nn[2] * LIGHT[2];
+    const shade = clamp(0.62 - ndl * 0.75, 0, 0.75) * (o.shadeAmt ?? 1);
+    if (shade > 0.01) { ctx.fillStyle = `rgba(6,20,30,${shade})`; ctx.fill(P); }
+    const hi = clamp(ndl - 0.75, 0, 0.25) * (o.shadeAmt ?? 1);
+    if (hi > 0.01) { ctx.fillStyle = `rgba(255,225,170,${hi * .8})`; ctx.fill(P); }
+    if (o.fog) { const fa = o.fog(it.z); if (fa > 0.01) { ctx.fillStyle = rgba(o.fogColor || '#2a4a5a', fa); ctx.fill(P); } }
+    // graticule (cell edges)
+    if (o.grat !== 0) { ctx.strokeStyle = `rgba(225,240,232,${(o.grat ?? .16)})`; ctx.lineWidth = lw; ctx.stroke(P); }
+  }
+}
+function globeShade(cx, cy, r, a = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * PI); ctx.clip(); ctx.globalAlpha = a;
+  const g = ctx.createRadialGradient(cx - r * .38, cy - r * .42, r * .05, cx - r * .1, cy - r * .1, r * 1.25);
+  g.addColorStop(0, 'rgba(255,225,170,.16)'); g.addColorStop(.45, 'rgba(0,0,0,0)'); g.addColorStop(.8, 'rgba(6,20,30,.35)'); g.addColorStop(1, 'rgba(6,20,30,.7)');
+  ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r); ctx.restore();
+}
+function globeLimb(cx, cy, r) {   // soft atmosphere ring + terminator darkening drawn in screen space for the sphere
+  const g = ctx.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r * 1.02);
+  g.addColorStop(0, 'rgba(255,230,190,.10)'); g.addColorStop(.7, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(5,15,25,.35)');
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * PI); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r + 1, 0, 2 * PI); ctx.strokeStyle = 'rgba(160,215,215,.35)'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+}
+
+// ================= labels =================
+function pill(text, x, y, k, o = {}) {
+  if (k <= 0.001) return;
+  const fs = o.size || 34; ctx.save();
+  ctx.font = `${o.weight || 700} ${fs}px ${o.font || 'Unb'}`;
+  const tw = ctx.measureText(text).width, pw = tw + fs * (o.dot ? 1.9 : 1.1), ph = fs * 1.75;
+  ctx.translate(x, y); ctx.scale(k, k); ctx.rotate(o.rot || 0); ctx.globalAlpha = clamp(k * 2) * (o.alpha ?? 1);
+  if (!o.noBg) { ctx.fillStyle = 'rgba(4,14,22,.32)'; ctx.beginPath(); ctx.roundRect(-pw / 2 + 4, -ph / 2 + 6, pw, ph, ph / 2); ctx.fill();
+    ctx.fillStyle = o.bg || C.cream; ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, ph / 2); ctx.fill(); }
+  if (o.dot) { ctx.fillStyle = o.dot; ctx.beginPath(); ctx.arc(-pw / 2 + ph * .5, 0, fs * .26, 0, 2 * PI); ctx.fill(); }
+  ctx.fillStyle = o.fg || C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, (o.dot ? fs * .4 : 0), fs * .04); ctx.restore();
+}
+
+// ================= backgrounds =================
+function studyBackdrop(t, glow = 1) {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W * .78, H * .12, 50, W * .6, H * .4, 1300);
+  g.addColorStop(0, `rgba(255,190,120,${.16 * glow})`); g.addColorStop(.45, `rgba(60,90,100,${.10 * glow})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // drifting dust motes in the lamp light (depth)
+  let s = 5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 40; i++) {
+    const x = (r() * W + t * (8 + r() * 14)) % W, y = (r() * H + Math.sin(t * .5 + i) * 20 - t * 4 * r() + H) % H, a = r();
+    ctx.fillStyle = `rgba(255,220,170,${(.05 + .08 * a) * glow})`; ctx.beginPath(); ctx.arc(x, y, 1 + a * 2.2, 0, 2 * PI); ctx.fill();
+  }
+}
+function finish(t) {
+  paintOver(null, .09, 'multiply', 2.2); paintOver(null, .06, 'soft-light', 0.9);
+  const vg = ctx.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1200); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(3,10,16,.55)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = .07; ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = GRAIN[Math.floor(t * 12) % 4]; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+
+// ================= SHOT 1: the navigator's cabin =================
+// a printed Mercator map for the wall (pre-rendered once)
+let WALLMAP = null;
+function makeWallMap() {
+  const w = 900, h = 610, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = '#e9dcc0'; x.fillRect(0, 0, w, h);
+  const m = 34, y0 = MY(-60), y1 = MY(84), s = (h - 2 * m) / (y1 - y0);
+  const pr = d3.geoMercator().scale(s).translate([w / 2, m + y1 * s]).clipExtent([[m, m], [w - m, h - m]]);
+  const gp = d3.geoPath(pr, x);
+  x.fillStyle = '#8fb1b0'; x.fillRect(m, m, w - 2 * m, h - 2 * m);
+  x.strokeStyle = 'rgba(40,70,80,.25)'; x.lineWidth = 1; x.beginPath(); gp(d3.geoGraticule().step([30, 30]).extentMajor([[-180, -60], [180, 84]])()); x.stroke();
+  x.fillStyle = '#e3cfa6'; x.beginPath(); gp(REST); x.fill();
+  x.fillStyle = '#dc9a5e'; x.beginPath(); gp(AFRICA); x.fill();
+  x.fillStyle = '#f6fbfa'; x.beginPath(); gp(GRL); x.fill();
+  x.strokeStyle = 'rgba(60,50,40,.55)'; x.lineWidth = .8; x.beginPath(); gp(REST); gp(AFRICA); gp(GRL); x.stroke();
+  x.strokeStyle = '#5b4a3a'; x.lineWidth = 2; x.strokeRect(m, m, w - 2 * m, h - 2 * m); x.lineWidth = 1; x.strokeRect(m - 7, m - 7, w - 2 * m + 14, h - 2 * m + 14);
+  // ageing
+  x.globalCompositeOperation = 'multiply'; x.globalAlpha = .25; x.fillStyle = x.createPattern(noiseCanvas(256, [3, 11, 41], 2.2, 99), 'repeat'); x.fillRect(0, 0, w, h);
+  return c;
+}
+function shot1(t) {
+  // camera: slow push from the cabin towards the globe; layers move with parallax
+  const p = eio(seg(t, 0, 5.2));
+  const zoom = lerp(1.0, 1.0, 0) ;
+  const F = [lerp(960, 905, p), lerp(560, 560, p)];
+  const zl = k => lerp(1, k, ein(p));
+  const L = (depth) => { const z = lerp(1, 1 + 1.35 * depth, eio5(seg(t, 0.2, 5.6))); return { z, tx: W / 2 - F[0] * z, ty: H / 2 - F[1] * z }; };
+  // wall
+  const lw = L(0.55); ctx.save(); ctx.translate(lw.tx, lw.ty); ctx.scale(lw.z, lw.z);
+  ctx.fillStyle = C.wall; ctx.fillRect(-200, -200, W + 400, H + 400);
+  for (let x = -200; x < W + 200; x += 118) { ctx.fillStyle = (x / 118) % 2 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.015)'; ctx.fillRect(x, -200, 118, H + 400); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(x, -200, 3, H + 400); }
+  ctx.fillStyle = WOOD; ctx.globalAlpha = .7; ctx.fillRect(-200, -200, W + 400, H + 400); ctx.globalAlpha = 1;
+  // porthole
+  const PX = 330, PY = 360, PR = 190;
+  ctx.save(); ctx.beginPath(); ctx.arc(PX, PY, PR, 0, 2 * PI); ctx.clip();
+  const sk = ctx.createLinearGradient(0, PY - PR, 0, PY + PR); sk.addColorStop(0, '#0b1a2a'); sk.addColorStop(.55, '#1d4152'); sk.addColorStop(.56, '#173847'); sk.addColorStop(1, '#0d2230');
+  ctx.fillStyle = sk; ctx.fillRect(PX - PR, PY - PR, PR * 2, PR * 2);
+  let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 40; i++) { const sx = PX - PR + r() * PR * 2, sy = PY - PR + r() * PR * 1.0, a = .3 + .5 * Math.abs(Math.sin(t * 1.3 + i)); ctx.fillStyle = `rgba(255,245,225,${a * .6})`; ctx.fillRect(sx, sy, 2, 2); }
+  ctx.fillStyle = '#f6ead2'; ctx.beginPath(); ctx.arc(PX + 70, PY - 85, 34, 0, 2 * PI); ctx.fill();
+  ctx.fillStyle = '#e3d5bb'; ctx.beginPath(); ctx.arc(PX + 80, PY - 80, 30, 0, 2 * PI); ctx.fill();
+  // moon path + waves (three bands, parallax drift)
+  for (let b = 0; b < 4; b++) {
+    const yy = PY + 12 + b * 38, sp = 12 + b * 10;
+    ctx.strokeStyle = `rgba(200,230,225,${.10 + b * .05})`; ctx.lineWidth = 2 + b;
+    for (let x = -60; x < PR * 2 + 60; x += 46 + b * 8) { const X = PX - PR + ((x + t * sp) % (PR * 2 + 120)) - 60; ctx.beginPath(); ctx.moveTo(X, yy); ctx.quadraticCurveTo(X + 12, yy - 6 - b, X + 24 + b * 3, yy); ctx.stroke(); }
+  }
+  ctx.fillStyle = 'rgba(255,240,200,.18)'; ctx.fillRect(PX + 55, PY + 2, 34, PR);
+  // glass reflection
+  const gl = ctx.createLinearGradient(PX - PR, PY - PR, PX + PR, PY + PR); gl.addColorStop(0, 'rgba(255,255,255,.10)'); gl.addColorStop(.35, 'rgba(255,255,255,0)'); ctx.fillStyle = gl; ctx.fillRect(PX - PR, PY - PR, PR * 2, PR * 2);
+  ctx.restore();
+  ctx.lineWidth = 34; ctx.strokeStyle = C.brass2; ctx.beginPath(); ctx.arc(PX, PY, PR + 17, 0, 2 * PI); ctx.stroke();
+  ctx.lineWidth = 22; ctx.strokeStyle = C.brass; ctx.beginPath(); ctx.arc(PX - 2, PY - 3, PR + 15, 0, 2 * PI); ctx.stroke();
+  for (let a = 0; a < 8; a++) { const ang = a * PI / 4 + .2; ctx.fillStyle = '#e2c27e'; ctx.beginPath(); ctx.arc(PX + Math.cos(ang) * (PR + 16), PY + Math.sin(ang) * (PR + 16), 5, 0, 2 * PI); ctx.fill(); }
+  // pinned Mercator map
+  ctx.save(); ctx.translate(1290, 385); ctx.rotate(rad(-1.6));
+  ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.filter = 'blur(14px)'; ctx.fillRect(-450 + 14, -305 + 22, 900, 610); ctx.filter = 'none';
+  ctx.drawImage(WALLMAP, -450, -305);
+  [[-430, -285], [430, -285], [-430, 285], [430, 285]].forEach(([x, y]) => { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.arc(x + 3, y + 5, 9, 0, 2 * PI); ctx.fill(); ctx.fillStyle = C.terra; ctx.beginPath(); ctx.arc(x, y, 9, 0, 2 * PI); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.arc(x - 3, y - 3, 3, 0, 2 * PI); ctx.fill(); });
+  // note card
+  ctx.save(); ctx.translate(250, 250); ctx.rotate(rad(4)); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(-120 + 6, -42 + 8, 240, 84);
+  ctx.fillStyle = C.cream; ctx.fillRect(-120, -42, 240, 84); ctx.fillStyle = C.ink; ctx.font = '700 26px Unb'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Меркатор', 0, -10);
+  ctx.font = '600 22px Gol'; ctx.fillStyle = '#6b5a48'; ctx.fillText('1569 · для моряков', 0, 22);
+  ctx.fillStyle = C.terra; ctx.beginPath(); ctx.arc(0, -42, 8, 0, 2 * PI); ctx.fill(); ctx.restore();
+  ctx.restore();
+  // lamp light pool on the wall
+  const lg = ctx.createRadialGradient(1500, 80, 30, 1300, 300, 1000); lg.addColorStop(0, 'rgba(255,200,130,.32)'); lg.addColorStop(.5, 'rgba(255,170,100,.08)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = lg; ctx.fillRect(-200, -200, W + 400, H + 400);
+  ctx.restore();
+  // desk (closer layer)
+  const ld = L(0.85); ctx.save(); ctx.translate(ld.tx, ld.ty); ctx.scale(ld.z, ld.z);
+  const dg = ctx.createLinearGradient(0, 800, 0, H + 200); dg.addColorStop(0, '#4a3529'); dg.addColorStop(1, '#22170f');
+  ctx.fillStyle = dg; ctx.fillRect(-300, 820, W + 600, 600); ctx.fillStyle = WOOD; ctx.globalAlpha = .9; ctx.fillRect(-300, 820, W + 600, 600); ctx.globalAlpha = 1;
+  ctx.fillStyle = 'rgba(255,210,150,.10)'; ctx.fillRect(-300, 820, W + 600, 6);
+  const dl = ctx.createRadialGradient(1050, 880, 20, 1050, 900, 700); dl.addColorStop(0, 'rgba(255,200,130,.25)'); dl.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = dl; ctx.fillRect(-300, 820, W + 600, 600);
+  // brass dividers on the desk
+  ctx.save(); ctx.translate(1420, 930); ctx.rotate(rad(-12)); ctx.strokeStyle = C.brass; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, -60); ctx.lineTo(-70, 40); ctx.moveTo(0, -60); ctx.lineTo(60, 45); ctx.stroke(); ctx.fillStyle = '#e2c27e'; ctx.beginPath(); ctx.arc(0, -60, 10, 0, 2 * PI); ctx.fill(); ctx.restore();
+  // globe stand shadow and base
+  ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.ellipse(905, 905, 210, 34, 0, 0, 2 * PI); ctx.fill();
+  ctx.fillStyle = C.brass2; ctx.beginPath(); ctx.ellipse(905, 880, 130, 26, 0, 0, 2 * PI); ctx.fill();
+  ctx.fillStyle = C.brass; ctx.beginPath(); ctx.ellipse(905, 872, 120, 22, 0, 0, 2 * PI); ctx.fill();
+  ctx.fillStyle = C.brass2; ctx.fillRect(895, 780, 20, 92);
+  ctx.restore();
+  return { L: ld };
+}
+function globeOnStandRing(ld, cx, cy, r, front) {   // meridian ring of the stand, back half / front half
+  ctx.save(); ctx.lineWidth = 12 * ld.z; ctx.strokeStyle = front ? C.brass : C.brass2;
+  ctx.beginPath(); ctx.ellipse(cx, cy, r * 1.09, r * 1.09, rad(18), front ? -PI * .5 : PI * .5, front ? PI * .5 : PI * 1.5); ctx.stroke(); ctx.restore();
+}
+
+// ================= timeline =================
+const T = 31.0;
+// globe camera for orbit views: elevation el (deg), distance D, screen radius control via f
+function orbitCam(el, D, f, px = W / 2, py = H / 2, ty = 0) {
+  const e = rad(el); CAM = { E: [0, D * Math.sin(e) + ty, D * Math.cos(e)], T: [0, ty, 0], U: [0, 1, 0], f, px, py }; camBasis();
+}
+function lerpCam(A, B, t) { CAM = { E: A.E.map((v, i) => lerp(v, B.E[i], t)), T: A.T.map((v, i) => lerp(v, B.T[i], t)), U: A.U.map((v, i) => lerp(v, B.U[i], t)), f: lerp(A.f, B.f, t), px: lerp(A.px, B.px, t), py: lerp(A.py, B.py, t) }; camBasis(); }
+const camOf = (E, Tg, U, f, px = W / 2, py = H / 2) => ({ E, T: Tg, U, f, px, py });
+
+// key cameras
+const D0 = 6;
+const radF = r => r * Math.sqrt(D0 * D0 - 1);         // focal length giving screen radius r for R=1 at distance D0
+function camOrbit(el, r, px, py) { const e = rad(el); return camOf([0, D0 * Math.sin(e), D0 * Math.cos(e)], [0, 0, 0], [0, 1, 0], radF(r), px, py); }
+const MAPC = camOf([0, 0.82, 1 + 6.0], [0, 0.82, 1], [0, 1, 0], 238 * 6);        // top-down on the Mercator sheet (z=1 plane)
+const LOWC = camOf([0.55, -3.3, 1.62], [-0.28, 1.25, 1.06], [0, 0, 1], 2500);    // low angle from south of Africa looking north
+
+function renderFrame(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
+  if (t < 5.6) return frameS1(t);
+  if (t < 12.3) return frameS2(t);
+  if (t < 18.9) return frameS3(t);
+  if (t < 24.2) return frameS4(t);
+  return frameS5(t);
+}
+// ---------- S1 0.0 – 5.6 ----------
+function frameS1(t) {
+  const { L } = shot1(t);
+  // globe position follows the desk layer
+  const gx = 905 * L.z + L.tx, gy = 610 * L.z + L.ty, gr = 165 * L.z;
+  ST = { lon0: -25 + t * 4, k: 1, m: 0, q: 0, stagger: 0 };
+  globeOnStandRing(L, gx, gy, gr, false);
+  CAM = camOrbit(28, gr, gx, gy); camBasis();
+  ctx.save(); ctx.beginPath(); ctx.arc(gx, gy, gr + 2, 0, 2 * PI); ctx.clip();
+  drawSurface({ cull: D0, grat: .12, lw: 1, shadeAmt: 0 });
+  ctx.restore();
+  globeShade(gx, gy, gr); globeLimb(gx, gy, gr);
+  // warm lamp rim on the globe
+  ctx.save(); ctx.beginPath(); ctx.arc(gx, gy, gr, 0, 2 * PI); ctx.clip(); const lg = ctx.createRadialGradient(gx + gr * .7, gy - gr * .8, 10, gx + gr * .5, gy - gr * .6, gr * 1.1); lg.addColorStop(0, 'rgba(255,200,130,.35)'); lg.addColorStop(1, 'rgba(255,200,130,0)'); ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H); ctx.restore();
+  globeOnStandRing(L, gx, gy, gr, true);
+  // the room darkens away as we arrive at the globe (match into shot 2's dark study)
+  const out = eio(seg(t, 4.3, 5.6));
+  if (out > 0) { ctx.save(); ctx.globalAlpha = out; studyBackdrop(t, 1); ctx.restore(); ctx.save(); ctx.beginPath(); ctx.arc(gx, gy, gr + 1, 0, 2 * PI); ctx.clip(); ctx.globalAlpha = out; drawGlobeOnly(t, gx, gy, gr); ctx.restore(); globeLimb(gx, gy, gr * 1.0); }
+  finish(t);
+}
+function drawGlobeOnly(t, gx, gy, gr) { CAM = camOrbit(28, gr, gx, gy); camBasis(); drawSurface({ cull: D0, grat: .12, lw: 1, shadeAmt: 0 }); globeShade(gx, gy, gr); }
+function s1Globe(t) { const L = (() => { const z = lerp(1, 1 + 1.35 * 0.85, eio5(seg(t, 0.2, 5.6))); const F = [lerp(960, 905, eio(seg(t, 0, 5.2))), 560]; return { z, tx: W / 2 - F[0] * z, ty: H / 2 - F[1] * z }; })(); return [905 * L.z + L.tx, 610 * L.z + L.ty, 165 * L.z]; }
+
+// ---------- S2 5.6 – 12.3 : peel the globe like an orange, stretch the gores into Mercator ----------
+function frameS2(t) {
+  studyBackdrop(t, 1);
+  const [gx0, gy0, gr0] = s1Globe(5.6);
+  const a = eio(seg(t, 5.6, 7.0));        // globe glides to centre, straightens its tilt
+  const gx = lerp(gx0, W / 2, a), gy = lerp(gy0, H / 2 + 10, a), gr = lerp(gr0, 300, a);
+  const el = lerp(28, 6, a);
+  const lon0 = lerp(-25 + 5.6 * 4, 0, eio(seg(t, 5.6, 7.2)));
+  const kq = eio(seg(t, 7.0, 9.3));       // peel: curvature 1 -> 0
+  const mq = eio5(seg(t, 9.6, 11.6));     // stretch: gores -> Mercator
+  ST = { lon0, k: 1 - kq, m: mq, q: 0, stagger: 0.9 * Math.sin(PI * kq) };
+  // camera: from orbit around the globe to the flat sheet (both look along -z)
+  const A = camOrbit(el, gr, gx, gy);
+  // sheet camera: whole Mercator (-pi..pi, -84..84 lat) fits; z=1 plane
+  const fitS = lerp(250, 238, mq);
+  const B = camOf([0, lerp(0, 0.82, eio(seg(t, 10.2, 12.0))), 1 + 6.0], [0, lerp(0, 0.82, eio(seg(t, 10.2, 12.0))), 1], [0, 1, 0], fitS * 6.0);
+  lerpCam(A, B, eio(seg(t, 7.0, 9.3)));
+  // seams appear just before the peel
+  const seam = eio(seg(t, 6.5, 7.1));
+  const crop = eio(seg(t, 11.2, 12.0));
+  if (crop > 0) {   // sheet paper behind
+    const y0 = lerp(MY(-84), MY(-60), crop), y1 = MY(84);
+    const q = [[-PI - .06, y0 - .06], [PI + .06, y0 - .06], [PI + .06, y1 + .06], [-PI - .06, y1 + .06]].map(([u, v]) => scr([u, v, 1.0]));
+    ctx.save(); ctx.globalAlpha = crop; ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.filter = 'blur(16px)'; ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p[0] + 10, p[1] + 20) : ctx.moveTo(p[0] + 10, p[1] + 20)); ctx.fill(); ctx.filter = 'none';
+    ctx.fillStyle = C.cream; ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.fill(); ctx.restore();
+    const qc = [[-PI, y0], [PI, y0], [PI, y1], [-PI, y1]].map(([u, v]) => scr([u, v, 1.0]));
+    ctx.save(); ctx.beginPath(); qc.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.clip();
+    drawSurface({ grat: .18, shadeAmt: 1 - mq * .8 }); ctx.restore();
+  } else {
+    if (kq < 0.02) { ctx.save(); ctx.beginPath(); ctx.arc(gx, gy, gr + 1, 0, 2 * PI); ctx.clip(); }
+    drawSurface({ cull: kq < 0.02 ? D0 : undefined, grat: lerp(.12, .2, seam), lw: lerp(1, 2.2, seam * (1 - kq)), shadeAmt: clamp(kq / .25) * (1 - mq * .8) });
+    if (kq < 0.02) { ctx.restore(); globeShade(gx, gy, gr); globeLimb(gx, gy, gr); }
+  }
+  // seams: bright cut lines along gore edges on the globe
+  if (seam > 0 && kq < 0.6) {
+    prepState(); ctx.save(); ctx.strokeStyle = `rgba(255,236,200,${.85 * seam * (1 - kq / .6)})`; ctx.lineWidth = 2.4; ctx.setLineDash([12, 7]); ctx.lineDashOffset = -t * 40;
+    for (let i = 0; i < 12; i++) { const P = new Path2D(); let first = true; for (let lat = -84; lat <= 84; lat += 3) { const p = surf(i, -165 + 30 * i - 15, lat); const s = scr(p); const pc = surf(i, -165 + 30 * i - 15 + .01, lat); if (p[2] < 0.05 && kq < .05) { first = true; continue; } if (first) { P.moveTo(s[0], s[1]); first = false; } else P.lineTo(s[0], s[1]); } ctx.stroke(P); }
+    ctx.restore();
+  }
+  // area-scale ticks along the right edge while the sheet stretches
+  const tk = seg(t, 10.0, 11.4);
+  if (tk > 0) {
+    [[0, '×1'], [45, '×2'], [60, '×4'], [75, '×15']].forEach(([lat, s], n) => {
+      const k = back(seg(t, 10.2 + n * .3, 10.6 + n * .3), 2) * (1 - eio(seg(t, 12.0, 12.3)));
+      const p = scr([PI + 0.12, lerp(rad(lat), MY(lat), mq), 1]);
+      ctx.save(); ctx.globalAlpha = clamp(k); ctx.strokeStyle = C.cream; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(p[0] - 22, p[1]); ctx.lineTo(p[0] - 6, p[1]); ctx.stroke(); ctx.restore();
+      pill(s, p[0] + 34, p[1], k, { font: 'Gol', weight: 600, size: 24, bg: n === 3 ? C.terra : C.cream, fg: n === 3 ? C.cream : C.ink });
+    });
+  }
+  // labels when the map is complete
+  const lk = back(seg(t, 11.5, 11.9), 2);
+  if (lk > 0) {
+    const g = scr(planeP(GC[0], GC[1] + 2)), af = scr(planeP(AC[0] - 3, AC[1] + 8));
+    pill('Гренландия', g[0], g[1], lk, { dot: C.iceShade, size: 26 }); pill('Африка', af[0], af[1], back(seg(t, 11.65, 12.05), 2), { dot: '#df8752', size: 26 });
+  }
+  finish(t);
+}
+
+// ---------- S3 12.3 – 18.9 : low angle across the sheet; Greenland towers on the horizon; then back up and re-wrap ----------
+function extrudeGreenland(h, alpha = 1) {
+  // ice island: walls + top, in sheet coordinates
+  const ring = GRL_MAIN.map(([lon, lat]) => planeP(lon, lat, 1));
+  const walls = [];
+  for (let i = 0; i < ring.length - 1; i++) {
+    const a = ring[i], b = ring[i + 1];
+    const q = [a, b, [b[0], b[1], 1 + h], [a[0], a[1], 1 + h]].map(scr);
+    const cross = (q[1][0] - q[0][0]) * (q[2][1] - q[0][1]) - (q[1][1] - q[0][1]) * (q[2][0] - q[0][0]);
+    const a2 = ring[Math.max(0, i - 12)], b2 = ring[Math.min(ring.length - 1, i + 13)];
+    const nx = b2[1] - a2[1], ny = -(b2[0] - a2[0]); const nl = Math.hypot(nx, ny) || 1;
+    const lit = clamp(.55 + .45 * ((nx / nl) * -0.8 + (ny / nl) * 0.6));
+    walls.push({ q, z: (q[0][2] + q[1][2]) / 2, lit });
+  }
+  walls.sort((x, y) => y.z - x.z);
+  ctx.save(); ctx.globalAlpha = alpha;
+  for (const w of walls) { ctx.beginPath(); w.q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); const lq = .45 + .2 * Math.round(w.lit * 3) / 3; const gq = ctx.createLinearGradient(0, w.q[0][1], 0, w.q[3][1]); gq.addColorStop(0, mixc('#2f6a7d', '#7fb4c0', lq)); gq.addColorStop(.25, mixc('#5c9db0', '#b8e0e3', lq)); gq.addColorStop(1, mixc('#a8d6dc', '#f1fbf9', lq)); ctx.fillStyle = gq; ctx.fill(); ctx.strokeStyle = gq; ctx.lineWidth = 1.2; ctx.stroke(); }
+  const top = new Path2D(); GRL_MAIN.forEach(([lon, lat], i) => { const s = scr(planeP(lon, lat, 1 + h)); i ? top.lineTo(s[0], s[1]) : top.moveTo(s[0], s[1]); }); top.closePath();
+  ctx.fillStyle = C.ice; ctx.fill(top);
+  // ice-dome contour lines on the top
+  for (const kk of [.75, .5, .28]) { const P = new Path2D(); GRL_MAIN.forEach(([lon, lat], i) => { if (i % 3) return; const L2 = lerp(-40.5, lon, kk), A2 = lerp(73.5, lat, kk); const s = scr(planeP(L2, A2, 1 + h)); i ? P.lineTo(s[0], s[1]) : P.moveTo(s[0], s[1]); }); P.closePath(); ctx.strokeStyle = 'rgba(120,180,195,.55)'; ctx.lineWidth = 1.5; ctx.stroke(P); }
+  paintOver(top, .10, 'multiply', 1.5);
+  ctx.restore();
+}
+const CLOUDS3 = [[0.75, 1.5, 1.5, .07], [-1.35, 1.0, 1.55, .09], [-0.85, -0.9, 1.3, .08], [1.55, 0.75, 1.42, .07], [-0.2, 3.1, 1.75, .13], [1.3, 2.4, 1.6, .1], [-0.6, -1.7, 1.42, .05]];
+function clouds3(t, alpha) {
+  if (alpha <= 0) return;
+  const list = CLOUDS3.map(([u, v, z, r], i) => ({ p: [u + t * 0.02, v, z], r, i })).map(c => ({ ...c, s: scr(c.p) })).filter(c => c.s[2] > 0.1).sort((a, b) => b.s[2] - a.s[2]);
+  for (const c of list) {
+    const R = CAM.f * c.r / c.s[2]; if (R < 4) continue;
+    const sh = scr([c.p[0] + .08, c.p[1] - .1, 1.0]);
+    ctx.save(); ctx.globalAlpha = alpha * .25; ctx.fillStyle = '#04161f'; ctx.filter = `blur(${R * .25}px)`; ctx.beginPath(); ctx.ellipse(sh[0], sh[1], R * 1.3, R * .45, 0, 0, 2 * PI); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalAlpha = alpha * .92;
+    const P = new Path2D(); [[-1.1, .1, .55], [-.45, -.25, .75], [.35, -.35, .85], [1.05, .05, .6]].forEach(([dx, dy, rr]) => { P.moveTo(c.s[0] + dx * R + rr * R, c.s[1] + dy * R); P.arc(c.s[0] + dx * R, c.s[1] + dy * R, rr * R, 0, 2 * PI); });
+    P.roundRect(c.s[0] - 1.6 * R, c.s[1] - .05 * R, 3.2 * R, .5 * R, .25 * R);
+    ctx.fillStyle = '#e8ddcc'; ctx.fill(P); ctx.clip(P); ctx.fillStyle = '#fffaf1'; ctx.translate(-R * .06, -R * .14); ctx.fill(P); ctx.restore();
+  }
+}
+function frameS3(t) {
+  studyBackdrop(t, 1);
+  ST = { lon0: 0, k: 0, m: 1, q: 0, stagger: 0 };
+  const down = eio(seg(t, 12.3, 14.2)), up = eio(seg(t, 16.6, 17.6));
+  const hG = 0.24 * back(seg(t, 13.3, 14.6), 1.3) * (1 - eio(seg(t, 16.6, 17.4)));
+  const drift = (t - 14) * 0.03;
+  const LC = camOf([LOWC.E[0] - drift * 1.2, LOWC.E[1] + drift * .4, LOWC.E[2]], [LOWC.T[0] - drift * .2, LOWC.T[1], LOWC.T[2]], LOWC.U, LOWC.f);
+  if (up <= 0) lerpCam(MAPC, LC, down); else lerpCam(LC, MAPC, up);
+  // re-wrap: gores back to the globe (rhyme of shot 2), camera returns to an orbit
+  const rw = eio(seg(t, 17.6, 18.9));
+  if (rw > 0) {
+    const mm = eio(seg(t, 17.6, 18.3)), kk = eio(seg(t, 18.1, 18.9));
+    ST = { lon0: lerp(0, -12, rw), k: kk, m: 1 - mm, q: 0, stagger: 0 };
+    lerpCam(MAPC, camOrbit(lerp(0, 26, kk), 330, W / 2, H / 2 + 40), eio(seg(t, 17.9, 18.9)));
+  }
+  const crop = 1 - eio(seg(t, 17.6, 18.0));
+  // sky haze behind the horizon in the low shot
+  const low = down * (1 - up);
+  if (low > 0) { const hz = ctx.createLinearGradient(0, 0, 0, H * .6); hz.addColorStop(0, `rgba(30,60,75,${.0})`); hz.addColorStop(1, `rgba(70,110,120,${.35 * low})`); ctx.fillStyle = hz; ctx.fillRect(0, 0, W, H); }
+  const y0 = MY(-60), y1 = MY(84);
+  if (crop > 0) {
+    const q = [[-PI - .06, y0 - .06], [PI + .06, y0 - .06], [PI + .06, y1 + .06], [-PI - .06, y1 + .06]].map(([u, v]) => scr([u, v, 0.999]));
+    ctx.save(); ctx.globalAlpha = crop; ctx.fillStyle = C.cream; ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.fill(); ctx.restore();
+    const qc = [[-PI, y0], [PI, y0], [PI, y1], [-PI, y1]].map(([u, v]) => scr([u, v, 1.0]));
+    ctx.save(); ctx.beginPath(); qc.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.clip();
+    drawSurface({ grat: .18, shadeAmt: .2, fog: z => clamp((z - 1.6) / 3.2) * .55 * low, fogColor: '#3c6672' });
+    ctx.restore();
+  } else { const kk2 = eio(seg(t, 18.1, 18.9)); drawSurface({ grat: .16, shadeAmt: clamp((1 - kk2) / .25), cull: kk2 > .98 ? D0 : undefined }); if (kk2 > .9) { globeShade(W / 2, H / 2 + 40, 330, (kk2 - .9) / .1); } }
+  if (hG > 0.002) extrudeGreenland(hG, 1);
+  clouds3(t, clamp((low - .6) / .4));
+  // labels in the low shot
+  const lk = back(seg(t, 14.2, 14.6), 2) * (1 - eio(seg(t, 16.4, 16.7)));
+  if (lk > 0) {
+    const g = scr(planeP(-41, 78, 1 + hG + .05)), af = scr(planeP(21, 10, 1.03));
+    pill('Гренландия', g[0], g[1] - 40, lk, { dot: C.iceShade, size: 30 }); pill('Африка', af[0], af[1], back(seg(t, 14.4, 14.8), 2) * (1 - eio(seg(t, 16.4, 16.7))), { dot: '#df8752', size: 30 });
+  }
+  if (rw > 0.9) { /* small globe limb when it closes */ }
+  finish(t);
+}
+
+// ---------- S4 18.9 – 24.2 : on the globe, the map-sized Greenland slides to the equator and shrinks to its true size ----------
+const AZ = d3.geoAzimuthalEquidistant().scale(1).translate([0, 0]);
+function mapSizedGreenland(c) {   // Greenland moved to centre c on the sphere, drawn at the size a Mercator map gives it there
+  AZ.rotate([-c[0], -c[1]]);
+  const R1 = d3.geoRotation([-GC[0], -GC[1]]), R2 = d3.geoRotation([-c[0], -c[1]]);
+  const my0 = MY(c[1]);
+  return GRL.coordinates.map(poly => poly[0]).filter((r, i) => r.length > 30 || i === 0).map(ring => ring.map(p => {
+    const q = R2.invert(R1(p)); const dx = rad(wrap(q[0] - c[0])), dy = MY(q[1]) - my0;
+    return AZ.invert([dx, -dy]);
+  }));
+}
+function frameS4(t) {
+  studyBackdrop(t, 1);
+  const lon0 = lerp(-12, 0, eio(seg(t, 18.9, 22.5)));
+  ST = { lon0, k: 1, m: 0, q: 0, stagger: 0 };
+  const gr = lerp(330, 400, eio(seg(t, 18.9, 20.2))), gx = W / 2, gy = H / 2 + 40;
+  const el = lerp(26, 40, eio(seg(t, 18.9, 20.0))) - 18 * eio(seg(t, 20.0, 23.5));
+  CAM = camOrbit(el, gr, gx, gy); camBasis();
+  ctx.save(); ctx.beginPath(); ctx.arc(gx, gy, gr + 1, 0, 2 * PI); ctx.clip();
+  drawSurface({ cull: D0, grat: .14, lw: 1, shadeAmt: 0 });
+  ctx.restore(); globeShade(gx, gy, gr); globeLimb(gx, gy, gr);
+  // the travelling piece
+  const appear = back(seg(t, 19.0, 19.5), 1.5);
+  const mv = eio(seg(t, 19.9, 22.9));
+  const c = d3.geoInterpolate(GC, TGT)(mv);
+  const lift = 0.10 * Math.sin(PI * seg(t, 19.6, 23.0)) ** .7 + 0.02 * (1 - seg(t, 22.9, 23.2));
+  const imp = t - 22.95; const sq = imp > 0 ? wob(imp, 2.2, 5) : 0;
+  if (appear > 0) {
+    const rings = mapSizedGreenland(c);
+    const to = (ll, r) => scr(sph(ll[0], ll[1], r));
+    // shadow on the globe
+    const sh = new Path2D(); rings.forEach(r => ringPath(sh, r, ll => { const s = to(ll, 1.0); return [s[0] + 14 * lift / .1, s[1] + 18 * lift / .1]; }));
+    ctx.save(); ctx.beginPath(); ctx.arc(gx, gy, gr, 0, 2 * PI); ctx.clip(); ctx.globalAlpha = .35 * clamp(appear); ctx.fillStyle = '#04141d'; ctx.filter = `blur(${4 + 60 * lift}px)`; ctx.fill(sh, 'evenodd'); ctx.restore();
+    const cs = to(c, 1 + lift);
+    const P = new Path2D(); rings.forEach(r => ringPath(P, r, ll => to(ll, 1 + lift)));
+    ctx.save(); ctx.translate(cs[0], cs[1]); ctx.scale(appear * (1 + .12 * sq), appear * (1 - .16 * sq)); ctx.translate(-cs[0], -cs[1]);
+    ctx.globalAlpha = clamp(appear) * .97; ctx.fillStyle = C.ice; ctx.fill(P, 'evenodd');
+    ctx.strokeStyle = 'rgba(40,100,120,.9)'; ctx.lineWidth = 2; ctx.stroke(P);
+    paintOver(P, .08, 'multiply', 1.2);
+    ctx.restore();
+    // its label shows the shrink
+    const lk = back(seg(t, 19.3, 19.7), 2) * (1 - eio(seg(t, 23.6, 24.0)));
+    pill('Гренландия', cs[0], Math.max(70, cs[1] - lerp(170, 80, mv)), lk, { dot: C.iceShade, size: 28 });
+  }
+  finish(t);
+}
+
+// ---------- S5 24.2 – 31.0 : top-down on Africa, 14 Greenlands drop in like tiles ----------
+function frameS5(t) {
+  studyBackdrop(t, 1);
+  const a = eio(seg(t, 24.2, 25.8));
+  const lon0 = lerp(0, 20, a);
+  ST = { lon0, k: 1, m: 0, q: eio(seg(t, 24.4, 25.8)), stagger: 0 };
+  // camera: from the globe orbit to top-down over Africa (on the z=1 plane once flattened)
+  const G = camOrbit(lerp(22, 6, a), 400, W / 2, H / 2 + 40);
+  const vC = 0.03;
+  const pull = eio(seg(t, 28.6, 31.0));
+  const TOP = camOf([0, vC, 1 + 4.0], [0, vC, 1], [0, 1, 0], lerp(590, 520, pull) * 4.0);
+  lerpCam(G, TOP, eio(seg(t, 24.4, 26.0)));
+  const flatq = ST.q;
+  if (flatq < 0.05) { ctx.save(); ctx.beginPath(); ctx.arc(W / 2, H / 2 + 40, 401, 0, 2 * PI); ctx.clip(); }
+  drawSurface({ cull: flatq < 0.3 ? D0 : undefined, grat: .14, shadeAmt: 0, dim: .0 });
+  if (flatq < 0.05) ctx.restore();
+  globeShade(W / 2, H / 2 + 40, 400, 1 - clamp(flatq / .4));
+  // the flown piece, now true size on Africa (holds position through the morph)
+  const to = ll => scr(lerp3(sph(ll[0], ll[1], 1.004), planeP(ll[0], ll[1], 1.004), flatq));
+  drawCopy(0, 1, to, 0, t);
+  // the other 13 drop in from above, centre outward
+  for (let i = 1; i < 14; i++) {
+    const t0 = 26.2 + (i - 1) * 0.16, d = seg(t, t0, t0 + .38);
+    if (d <= 0) continue;
+    const hgt = 0.9 * (1 - ein(d));
+    const imp = t - (t0 + .38);
+    drawCopy(i, 1, ll => scr(planeP(ll[0], ll[1], 1 + hgt)), hgt, t, imp > 0 ? wob(imp, 2.4, 6) : 0, ll => scr(planeP(ll[0], ll[1], 1)));
+  }
+  // counter
+  const n = 1 + clamp(Math.floor((t - 26.2) / 0.16 + 1 - 0.38 / .16 + 1), 0, 13);
+  const kN = back(seg(t, 25.9, 26.3), 2.2);
+  const bump = 1 + .14 * wob(t - 28.5, 1.6, 4.5);
+  if (kN > 0) pill('×' + (t > 26.2 + 12 * .16 + .38 ? 14 : n), W / 2 + 560, 300, kN * bump, { size: 72, bg: C.terra, fg: C.cream });
+  const kA = back(seg(t, 28.8, 29.3), 2), kG = back(seg(t, 29.0, 29.5), 2);
+  pill('Африка', W / 2 - 600, 480, kA, { dot: '#df8752', size: 38 });
+  pill('30,4 млн км²', W / 2 - 600, 556, back(seg(t, 29.2, 29.7), 2), { font: 'Gol', weight: 600, size: 30, bg: 'rgba(15,34,48,.88)', fg: C.cream });
+  pill('Гренландия', W / 2 + 560, 480, kG, { dot: C.iceShade, size: 38 });
+  pill('2,17 млн км²', W / 2 + 560, 556, back(seg(t, 29.4, 29.9), 2), { font: 'Gol', weight: 600, size: 30, bg: 'rgba(15,34,48,.88)', fg: C.cream });
+  // the lamp comes back for the closing image
+  const lampBack = eio(seg(t, 28.6, 31));
+  const lg = ctx.createRadialGradient(W * .7, H * .05, 30, W * .55, H * .4, 1200); lg.addColorStop(0, `rgba(255,200,130,${.16 * lampBack})`); lg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+  finish(t);
+}
+const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const COPYG = COPIES.map(c => { const R1 = d3.geoRotation([-GC[0], -GC[1]]), Rs = d3.geoRotation([0, 0, c.sp]), R2 = d3.geoRotation([-c.lon, -c.lat]); return GRL.coordinates.map(p => p[0]).filter((r, i) => r.length > 30 || i === 0).map(r => r.map(p => R2.invert(Rs(R1(p))))); });
+function drawCopy(i, k, to, hgt, t, sq = 0, toGround) {
+  const rings = COPYG[i];
+  if (toGround) {
+    const sh = new Path2D(); rings.forEach(r => ringPath(sh, r, toGround));
+    ctx.save(); ctx.globalAlpha = .35 * (1 - hgt / 1.2); ctx.fillStyle = '#04141d'; ctx.filter = `blur(${3 + hgt * 25}px)`; ctx.translate(6 + hgt * 30, 8 + hgt * 40); ctx.fill(sh, 'evenodd'); ctx.restore();
+  }
+  const P = new Path2D(); rings.forEach(r => ringPath(P, r, to));
+  const c = to([COPIES[i].lon, COPIES[i].lat]);
+  ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(1 + .10 * sq, 1 - .14 * sq); ctx.translate(-c[0], -c[1]);
+  ctx.fillStyle = i === 0 ? C.ice : (i % 2 ? '#d6eeee' : '#f2fbf9'); ctx.fill(P, 'evenodd');
+  ctx.strokeStyle = 'rgba(38,98,118,.9)'; ctx.lineWidth = 1.6; ctx.stroke(P);
+  paintOver(P, .08, 'multiply', 1.2);
+  ctx.restore();
+}
+
+// ================= init =================
+(async () => {
+  await document.fonts.load('700 40px Unb', 'Гренландия×14Меркатор'); await document.fonts.load('600 30px Gol', 'млн км²30,4 для моряков');
+  WALLMAP = makeWallMap();
+  window.renderFrame = renderFrame; window.READY = true;
+})();
+</script></body></html>

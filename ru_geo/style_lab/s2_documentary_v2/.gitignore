@@ -3,6 +3,8 @@ frames/
 out/
 raw/
 stills/
-stills_final/
+stills_dev/
 node_modules/
-data/*.png
+sound.wav
+render.pid
+render.log

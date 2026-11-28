@@ -1,0 +1,518 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Clay Atlas · Гренландия и Африка (v2)</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>
+@font-face{font-family:Man;src:url(fonts/Manrope-500-sub.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Man;src:url(fonts/Manrope-800-sub.woff2) format('woff2');font-weight:800}
+html,body{margin:0;background:#141d22;overflow:hidden}
+canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}
+</style></head>
+<body>
+<script type="module">
+// Style lab, round 2 · direction 3 «Clay Atlas»: a clay workshop. One continuous camera, five shots:
+//  1 globe on a turntable (macro → low hero)   2 a paper cylinder lowers round it, the coastlines are projected onto it
+//  (the print races away towards the poles), the cylinder unrolls into a wall map, tips down and becomes the clay board
+//  3 «distortion relief»: every landmass rises to (Mercator area ÷ true area)   4 Greenland lifted to the equator, shrinking
+//  truthfully (rigid rotation on the sphere + Mercator every frame), set down on Africa   5 top-down: Greenland steps aside,
+//  Africa is cut into 14 pieces of equal true area, each the size of Greenland, counted 1…14; pull back to the workshop.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { makePost } from '/core/three/post.js';
+import { clamp, lerp, seg, ss, eio, eo, back, mulberry } from '/core/lib.js';
+
+const Wd = 1920, Ht = 1080, Q = new URLSearchParams(location.search), SS = +(Q.get('ss') || 1);
+const DUR = 30;
+const C = { bg: '#141d22', table: '#302c27', bone: '#ece4d3', terra: '#b8553b', terra2: '#c86d47', ochre: '#d7a14e', ink: '#16232a', teal: '#3d5f6a' };
+const K = 36 / (2 * Math.PI), D2R = Math.PI / 180;
+const mercY = lat => Math.log(Math.tan(Math.PI / 4 + Math.max(-85, Math.min(85, lat)) * D2R / 2)) * K;
+const invMercY = y => (2 * Math.atan(Math.exp(y / K)) - Math.PI / 2) / D2R;
+const X0 = -18.6, X1 = 18.6, Y0 = -7.9, Y1 = 17.6;      // board extent in map units (tools/ocean.py)
+const HL = .34, BT = .04, TY = -1.0;                       // slab height, bevel, table top
+const GC = new THREE.Vector3(31, 8.2, -27), RG = K - .2;  // globe centre / radius (the paper cylinder has radius K)
+
+// ---------- timeline (s) ----------
+const T = { cylDown: [4.4, 6.2], proj: [6.6, 9.4], unroll: [9.6, 11.2], xfer: [11.4, 13.0], swap: 13.0,
+  rise: [13.1, 13.9], relief: [14.3, 15.6], settle: [17.4, 18.4],
+  tint: 18.0, lift: [19.0, 20.0], fly: [19.5, 23.1], land: [22.4, 23.45],
+  aside: [24.8, 25.9], cut: [26.0, 26.6], count: [26.7, 28.6], x14: 28.6, out: [28.4, 31.5] };
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(SS); renderer.setSize(Wd, Ht);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+document.body.appendChild(renderer.domElement);
+const ov = document.createElement('canvas'); ov.width = Wd; ov.height = Ht; document.body.appendChild(ov);
+const g = ov.getContext('2d');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(C.bg);
+scene.fog = new THREE.Fog(C.bg, 60, 150);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .5;
+const camera = new THREE.PerspectiveCamera(30, Wd / Ht, .3, 300);
+
+const key = new THREE.DirectionalLight('#fff0da', 2.6);
+key.position.set(-6, 24, -10); key.target.position.set(8, 0, -14);
+key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+Object.assign(key.shadow.camera, { left: -38, right: 38, top: 32, bottom: -32, near: 1, far: 90 });
+key.shadow.radius = 6; key.shadow.blurSamples = 16; key.shadow.bias = -.0004;
+scene.add(key, key.target);
+const rim = new THREE.DirectionalLight('#ffd9a8', .9); rim.position.set(40, 10, -44); scene.add(rim);   // the desk lamp's side
+const cool = new THREE.DirectionalLight('#b9d2f2', .55); cool.position.set(-30, 8, 20); scene.add(cool);
+const fill = new THREE.HemisphereLight('#f4ead8', '#20323a', .3); scene.add(fill);
+
+// ---------- textures / data ----------
+const tl = new THREE.TextureLoader();
+const loadTex = (u, srgb) => new Promise((r, e) => tl.load(u, t => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; r(t); }, undefined, e));
+const [oceanCol, oceanBump, globeCol, globeReg, globeDisp, mercPrint, geo, geo2] = await Promise.all([
+  loadTex('data/ocean_col.png', 1), loadTex('data/ocean_bump.png'), loadTex('data/globe_col.png', 1), loadTex('data/globe_reg.png'),
+  loadTex('data/globe_disp.png'), loadTex('data/merc_print.png', 1), fetch('data/geo.json').then(r => r.json()), fetch('data/geo2.json').then(r => r.json())]);
+function grainTexture() {
+  const N = 512, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), im = x.createImageData(N, N), R = mulberry(11);
+  const a = new Float32Array(N * N); for (let i = 0; i < a.length; i++) a[i] = R();
+  for (let p = 0; p < 2; p++) { const b = a.slice(); for (let y = 0; y < N; y++) for (let xx = 0; xx < N; xx++) { let s = 0; for (let k = -1; k <= 1; k++) s += b[((y + (p ? k : 0) + N) % N) * N + (xx + (p ? 0 : k) + N) % N]; a[y * N + xx] = s / 3; } }
+  for (let i = 0; i < a.length; i++) { const v = 128 + (a[i] - .5) * 160; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+  x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.5, 1.5); t.anisotropy = 8; return t;
+}
+const grain = grainTexture();
+const clay = (hex, o = {}) => new THREE.MeshPhysicalMaterial({ color: hex, roughness: .86, metalness: 0, sheen: .5, sheenRoughness: .75,
+  sheenColor: new THREE.Color('#fff3df'), bumpMap: grain, bumpScale: .35, ...o });
+const lin = h => new THREE.Color(h);   // THREE.Color converts sRGB hex to the linear working space
+
+// ---------- the workshop: table, desk lamp, pencil ----------
+const table = new THREE.Mesh(new RoundedBoxGeometry(150, 2, 110, 4, .6), clay(C.table, { bumpScale: .5, sheen: .15 }));
+table.position.set(8, TY - 1, -14); table.receiveShadow = true; scene.add(table);
+// back wall: a dark wall with the soft pool of the desk lamp's light (painted gradient, unlit)
+{
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
+  x.fillStyle = C.bg; x.fillRect(0, 0, 1024, 512);
+  const gr = x.createRadialGradient(790, 300, 10, 790, 300, 420); gr.addColorStop(0, 'rgba(74,68,58,.7)'); gr.addColorStop(.5, 'rgba(40,44,42,.45)'); gr.addColorStop(1, 'rgba(20,29,34,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 1024, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(240, 120), new THREE.MeshBasicMaterial({ map: t, fog: false }));
+  wall.position.set(10, 45, -80); scene.add(wall);
+}
+const lamp = new THREE.Group(); scene.add(lamp);
+{
+  const m = clay('#d9cfbd'), dark = clay('#24302f', { bumpMap: null });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.8, .9, 48), dark); base.position.y = TY + .45; lamp.add(base);
+  const arm1 = new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, 15, 20), m); arm1.position.set(-2.5, TY + 7.9, 0); arm1.rotation.z = .33; lamp.add(arm1);
+  const joint = new THREE.Mesh(new THREE.SphereGeometry(.7, 24, 16), dark); joint.position.set(-5, TY + 15, 0); lamp.add(joint);
+  const arm2 = new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, 12, 20), m); arm2.position.set(-.8, TY + 17.2, 0); arm2.rotation.z = -1.1; lamp.add(arm2);
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 4.2, 4.6, 40, 1, true), clay(C.terra, { side: THREE.DoubleSide }));
+  shade.position.set(4.2, TY + 17.0, 0); shade.rotation.z = .55; lamp.add(shade);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(1.5, 24, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff1d0').multiplyScalar(2.2) }));
+  bulb.position.set(5.3, TY + 15.4, 0); lamp.add(bulb);
+  lamp.traverse(o => { if (o.isMesh && o !== bulb) { o.castShadow = o.receiveShadow = true; } });
+  lamp.position.set(66, 0, -70); lamp.rotation.y = 2.4; lamp.scale.setScalar(1.5);
+}
+const pencil = new THREE.Group(); scene.add(pencil);
+{
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 12, 6), clay(C.ochre)); body.rotation.z = Math.PI / 2; pencil.add(body);
+  const wood = new THREE.Mesh(new THREE.ConeGeometry(.42, 1.6, 6), clay('#e8d3b0')); wood.rotation.z = -Math.PI / 2; wood.position.x = 6.8; pencil.add(wood);
+  const lead = new THREE.Mesh(new THREE.ConeGeometry(.12, .45, 12), clay('#25292a', { bumpMap: null })); lead.rotation.z = -Math.PI / 2; lead.position.x = 7.6; pencil.add(lead);
+  const end = new THREE.Mesh(new THREE.CylinderGeometry(.43, .43, .9, 6), clay(C.terra)); end.rotation.z = Math.PI / 2; end.position.x = -6.4; pencil.add(end);
+  pencil.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  pencil.position.set(22, TY + .42, 13); pencil.rotation.y = .5;
+}
+// a small stack of spare clay tiles next to the board (a maker's scraps)
+{
+  const R = mulberry(3);
+  for (let i = 0; i < 4; i++) {
+    const tile = new THREE.Mesh(new RoundedBoxGeometry(3.2, .34, 2.2, 3, .12), clay([C.bone, C.terra, C.ochre, C.bone][i]));
+    tile.position.set(-26 + R() * .4, TY + .17 + i * .35, 4 + R() * .4); tile.rotation.y = .3 + (R() - .5) * .35; tile.castShadow = tile.receiveShadow = true; scene.add(tile);
+  }
+}
+
+// ---------- globe on a turntable ----------
+const stand = new THREE.Group(); scene.add(stand);
+{
+  const dark = clay('#24302f', { bumpMap: null }), boneM = clay(C.bone);
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.9, .7, 64), dark); plate.position.y = TY + .35; stand.add(plate);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(4.4, .12, 10, 80), boneM); ring.rotation.x = Math.PI / 2; ring.position.y = TY + .72; stand.add(ring);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(.55, .9, GC.y - RG - TY - .6, 24), dark); stem.position.y = (TY + .7 + GC.y - RG) / 2 + .1; stand.add(stem);
+  const cup = new THREE.Mesh(new THREE.SphereGeometry(1.4, 32, 16, 0, Math.PI * 2, Math.PI * .55, Math.PI * .45), boneM); cup.position.y = GC.y - RG + 1.25; stand.add(cup);
+  stand.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  stand.position.set(GC.x, 0, GC.z);
+}
+const globeU = { uReg: { value: globeReg }, uTint: { value: 0 }, uBand: { value: 0 }, uBandA: { value: 0 }, uGlow: { value: 0 },
+  uTerra: { value: lin(C.terra) }, uOchre: { value: lin(C.ochre) }, uBandC: { value: lin('#ffe3b0') } };
+const globeMat = new THREE.MeshPhysicalMaterial({ map: globeCol, displacementMap: globeDisp, displacementScale: .17, bumpMap: globeDisp, bumpScale: 3,
+  roughness: .86, sheen: .2, sheenRoughness: .8, sheenColor: new THREE.Color('#fff3df') });
+globeMat.onBeforeCompile = sh => {
+  Object.assign(sh.uniforms, globeU);
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+    uniform sampler2D uReg; uniform float uTint, uBand, uBandA, uGlow; uniform vec3 uTerra, uOchre, uBandC;`)
+    .replace('#include <map_fragment>', `#include <map_fragment>
+    vec4 rg = texture2D(uReg, vMapUv);
+    diffuseColor.rgb = mix(diffuseColor.rgb, uTerra, rg.r * uTint); diffuseColor.rgb = mix(diffuseColor.rgb, uOchre, rg.g * uTint);
+    float glat = (vMapUv.y - .5) * 180.;`)
+    .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+    totalEmissiveRadiance += uBandC * uBandA * exp(-pow((abs(glat) - uBand) / 1.6, 2.)) * .9 + diffuseColor.rgb * uGlow;`);
+};
+const globe = new THREE.Mesh(new THREE.SphereGeometry(RG, 384, 192), globeMat);
+globe.position.copy(GC); globe.castShadow = globe.receiveShadow = true; scene.add(globe);
+
+// ---------- the paper cylinder / sheet (unrolls into a flat Mercator wall map) ----------
+const NU = 200, NV = 70;
+const sheetGeo = new THREE.BufferGeometry();
+{
+  const P = new Float32Array((NU + 1) * (NV + 1) * 3), UV = new Float32Array((NU + 1) * (NV + 1) * 2), I = [];
+  for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) {
+    const k = j * (NU + 1) + i, mx = -18 + 36 * i / NU, my = Y0 + (Y1 - Y0) * j / NV;
+    UV[k * 2] = (mx - X0) / (X1 - X0); UV[k * 2 + 1] = (my - Y0) / (Y1 - Y0);
+  }
+  for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a = j * (NU + 1) + i, b = a + 1, c = a + NU + 1, d = c + 1; I.push(a, b, c, b, d, c); }
+  sheetGeo.setAttribute('position', new THREE.BufferAttribute(P, 3)); sheetGeo.setAttribute('uv', new THREE.BufferAttribute(UV, 2)); sheetGeo.setIndex(I);
+}
+const sheetU = { uReveal: { value: 0 }, uBandA: { value: 0 }, uPaper: { value: lin('#46707a') }, uAlpha: { value: .7 }, uBandC: { value: lin('#ffe3b0') } };
+const sheetMat = new THREE.MeshPhysicalMaterial({ map: mercPrint, roughness: .9, sheen: .3, sheenRoughness: .8, sheenColor: new THREE.Color('#e6f2f2'),
+  side: THREE.DoubleSide, transparent: true, depthWrite: false });
+sheetMat.onBeforeCompile = sh => {
+  Object.assign(sh.uniforms, sheetU);
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+    uniform float uReveal, uBandA, uAlpha; uniform vec3 uPaper, uBandC;`)
+    .replace('#include <map_fragment>', `
+    vec4 pr = texture2D(map, vMapUv);
+    float my = ${Y0.toFixed(2)} + vMapUv.y * ${(Y1 - Y0).toFixed(2)}, mx = ${X0.toFixed(2)} + vMapUv.x * ${(X1 - X0).toFixed(2)};
+    float lat = degrees(2. * atan(exp(my / ${K.toFixed(5)})) - PI / 2.), lon = degrees(mx / ${K.toFixed(5)});
+    float fl = abs(fract(lat / 15. + .5) - .5) * 15. / max(fwidth(lat), 1e-4), fo = abs(fract(lon / 15. + .5) - .5) * 15. / max(fwidth(lon), 1e-4);
+    float gl = max(1. - smoothstep(.6, 1.6, fl), 1. - smoothstep(.6, 1.6, fo));
+    vec3 blank = uPaper * (1. - .22 * gl);
+    float rv = smoothstep(uReveal + .8, uReveal - .8, abs(lat));
+    diffuseColor.rgb *= mix(blank, pr.rgb, rv);
+    float band = uBandA * exp(-pow((abs(lat) - uReveal) / 1.4, 2.));
+    diffuseColor.a = mix(uAlpha, 1., max(rv * .7, step(.99, uAlpha)));`)
+    .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+    totalEmissiveRadiance += uBandC * band;`);
+};
+const sheet = new THREE.Mesh(sheetGeo, sheetMat); sheet.castShadow = false; sheet.receiveShadow = true; scene.add(sheet);
+const sheetFrame = new THREE.Group(); scene.add(sheetFrame); sheetFrame.add(sheet);   // sheet geometry is in this frame's local space
+// unroll u ∈ [0,1]: curvature radius K/(1−u); the front meridian (lon 0) stays put on the line x=0, z=0 of the local frame
+function shapeSheet(u, drop) {
+  const Rc = K / Math.max(1e-4, 1 - u), P = sheetGeo.attributes.position.array;
+  for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) {
+    const k = (j * (NU + 1) + i) * 3, s = -18 + 36 * i / NU, my = Y0 + (Y1 - Y0) * j / NV;
+    P[k] = Rc * Math.sin(s / Rc); P[k + 1] = my + drop; P[k + 2] = Rc * Math.cos(s / Rc) - Rc;
+  }
+  sheetGeo.attributes.position.needsUpdate = true; sheetGeo.computeVertexNormals(); sheetGeo.computeBoundingSphere();
+}
+// frames: vertical = tangent plane in front of the globe; board = lying on the board (local y = north → −z, local z → +y)
+const FV = { p: new THREE.Vector3(GC.x, GC.y, GC.z + K), q: new THREE.Quaternion() };
+const FB = { p: new THREE.Vector3(0, .004, 0), q: new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2) };
+const mtx = new THREE.Matrix4();
+function frameAt(k) {   // sheet frame k ∈ [0,1] from vertical to the board; the path arcs up so it never grazes the table
+  const p = FV.p.clone().lerp(FB.p, k); p.y += Math.sin(Math.PI * k) * 6;
+  const q = FV.q.clone().slerp(FB.q, k);
+  return { p, q, m: new THREE.Matrix4().compose(p, q, new THREE.Vector3(1, 1, 1)) };
+}
+
+// ---------- board (ocean) + land slabs (as round 1) ----------
+const boardG = new THREE.Group(); scene.add(boardG);
+const BW = X1 - X0, BH = Y1 - Y0, BCX = (X0 + X1) / 2, BCZ = -(Y0 + Y1) / 2;
+const board = new THREE.Mesh(new RoundedBoxGeometry(BW + .7, -TY, BH + .7, 4, .35), clay('#3a5a65', { bumpMap: null, sheen: .2 }));
+board.position.set(BCX, TY / 2, BCZ); board.receiveShadow = board.castShadow = true; boardG.add(board);
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), new THREE.MeshPhysicalMaterial({ map: oceanCol, bumpMap: oceanBump, bumpScale: 2.2,
+  roughness: .78, sheen: .25, sheenRoughness: .8, sheenColor: new THREE.Color('#d8ecf0') }));
+sea.rotation.x = -Math.PI / 2; sea.position.set(BCX, .001, BCZ); sea.receiveShadow = true; boardG.add(sea);
+const toXY = p => [p[0] * D2R * K, mercY(p[1])];
+function shapeOf(poly) {
+  const ring = r => r.slice(0, -1).map(p => new THREE.Vector2(...toXY(p)));
+  const s = new THREE.Shape(ring(poly[0])); for (const h of poly.slice(1)) s.holes.push(new THREE.Path(ring(h))); return s;
+}
+function slabGeo(polys, h = HL) {
+  const gs = polys.map(p => { const gg = new THREE.ExtrudeGeometry(shapeOf(p), { depth: h - 2 * BT, bevelEnabled: true, bevelThickness: BT, bevelSize: .035, bevelOffset: -.035, bevelSegments: 2, curveSegments: 1 });
+    gg.translate(0, 0, BT); gg.rotateX(-Math.PI / 2); return gg; });
+  const m = mergeGeometries(gs); gs.forEach(x => x.dispose()); return m;
+}
+const centroid = polys => { let ax = 0, ay = 0, aa = 0; for (const p of polys) { const P = p[0].map(toXY); for (let i = 0; i < P.length - 1; i++) { const c = P[i][0] * P[i + 1][1] - P[i + 1][0] * P[i][1]; aa += c; ax += (P[i][0] + P[i + 1][0]) * c; ay += (P[i][1] + P[i + 1][1]) * c; } } return [ax / (3 * aa), ay / (3 * aa)]; };
+const restMat = clay(C.bone);
+const slabs = [];
+const R0 = mulberry(5);
+const relH = f => .2 * f;                // relief height: 0.2 map units per ×1 of area inflation
+geo.rest.forEach((p, i) => {
+  const m = new THREE.Mesh(slabGeo([p]), restMat); m.castShadow = m.receiveShadow = true; boardG.add(m);
+  const [cx, cy] = centroid([p]);
+  slabs.push({ mesh: m, cx, delay: (cx + 18) / 36 * .55 + R0() * .08, h: relH(geo2.inflate.rest[i]) });
+});
+const afMat = clay(C.bone), grMat = clay(C.bone);
+const africa = new THREE.Mesh(slabGeo(geo.africa), afMat); africa.castShadow = africa.receiveShadow = true; boardG.add(africa);
+const [afx, afy] = centroid(geo.africa);
+slabs.push({ mesh: africa, cx: afx, delay: (afx + 18) / 36 * .55, h: relH(1.12) });
+// Greenland: real coastline as unit vectors; rotated rigidly on the sphere and re-projected every frame
+const grGeo = slabGeo(geo.greenland);
+const gpos = grGeo.attributes.position, NVG = gpos.count;
+const gUnit = new Float32Array(NVG * 3), gH = new Float32Array(NVG);
+for (let i = 0; i < NVG; i++) {
+  const lon = gpos.getX(i) / K / D2R, lat = invMercY(-gpos.getZ(i)), cl = Math.cos(lat * D2R);
+  gUnit[i * 3] = cl * Math.cos(lon * D2R); gUnit[i * 3 + 1] = cl * Math.sin(lon * D2R); gUnit[i * 3 + 2] = Math.sin(lat * D2R); gH[i] = gpos.getY(i);
+}
+const greenland = new THREE.Mesh(grGeo, grMat); greenland.castShadow = greenland.receiveShadow = true; boardG.add(greenland);
+const [grx, gry] = centroid(geo.greenland);
+const G0 = [grx / K / D2R, invMercY(gry)], G1 = [20.5, 1.5], G2 = [-25.0, 1.5];
+const grSlab = { mesh: greenland, cx: grx, delay: (grx + 18) / 36 * .55, h: relH(16.39), gr: true };
+slabs.push(grSlab);
+const qA = new THREE.Quaternion(), qB = new THREE.Quaternion(), qT = new THREE.Quaternion(), v3 = new THREE.Vector3();
+const ZAX = new THREE.Vector3(0, 0, 1), MAX = new THREE.Vector3(-Math.sin(G0[0] * D2R), Math.cos(G0[0] * D2R), 0);
+// centre goes south along Greenland's own meridian to latC, then east to lonC: two rotations of the sphere → true area
+function placeGreenland(latC, lonC, lift, tilt, hs) {
+  qA.setFromAxisAngle(MAX, -(latC - G0[1]) * D2R); qB.setFromAxisAngle(ZAX, (lonC - G0[0]) * D2R); qT.multiplyQuaternions(qB, qA);
+  const cx = lonC * D2R * K, cz = -mercY(latC), arr = gpos.array;
+  for (let i = 0; i < NVG; i++) {
+    v3.set(gUnit[i * 3], gUnit[i * 3 + 1], gUnit[i * 3 + 2]).applyQuaternion(qT);
+    arr[i * 3] = Math.atan2(v3.y, v3.x) * K - cx; arr[i * 3 + 1] = gH[i] * hs; arr[i * 3 + 2] = -mercY(Math.asin(clamp(v3.z, -1, 1)) / D2R) - cz;
+  }
+  gpos.needsUpdate = true; grGeo.computeVertexNormals(); grGeo.computeBoundingSphere();
+  greenland.position.set(cx, lift, cz); greenland.rotation.set(tilt[0], 0, tilt[1]);
+  return [cx, cz];
+}
+// footprint left behind + dashed outline
+const fpMat = new THREE.MeshStandardMaterial({ color: C.bone, roughness: .9, transparent: true, opacity: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+const fp = new THREE.Mesh(new THREE.ShapeGeometry(shapeOf([geo.greenlandOutline])), fpMat);
+fp.rotation.x = -Math.PI / 2; fp.position.y = .004; fp.receiveShadow = true; boardG.add(fp);
+function dashRibbon(ring, w, dash, gap) {
+  const P = [], I = [], r = ring.map(toXY); let acc = 0;
+  for (let i = 0; i < r.length - 1; i++) {
+    const [ax, ay] = r[i], [bx, by] = r[i + 1], L = Math.hypot(bx - ax, by - ay); if (L < 1e-6) continue;
+    const nx = -(by - ay) / L * w / 2, ny = (bx - ax) / L * w / 2; let s = 0;
+    while (s < L) {
+      const ph = acc % (dash + gap), on = ph < dash, len = Math.max(1e-4, Math.min(L - s, on ? dash - ph : dash + gap - ph));
+      if (on) { const t0 = s / L, t1 = (s + len) / L, x0 = ax + (bx - ax) * t0, y0 = ay + (by - ay) * t0, x1 = ax + (bx - ax) * t1, y1 = ay + (by - ay) * t1, b = P.length / 3;
+        P.push(x0 + nx, y0 + ny, 0, x0 - nx, y0 - ny, 0, x1 + nx, y1 + ny, 0, x1 - nx, y1 - ny, 0); I.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); }
+      s += len; acc += len;
+    }
+  }
+  const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); gg.setIndex(I);
+  gg.setAttribute('normal', new THREE.Float32BufferAttribute(P.map((_, i) => i % 3 === 2 ? 1 : 0), 3)); return gg;
+}
+const dashMat = new THREE.MeshBasicMaterial({ color: '#e9dfcb', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, fog: false });
+const dashes = new THREE.Mesh(dashRibbon(geo.greenlandOutline, .085, .3, .17), dashMat);
+dashes.rotation.x = -Math.PI / 2; dashes.position.y = .006; boardG.add(dashes);
+// Africa cut into 14 pieces of equal true area (tools/prep2.mjs)
+const cells = geo2.cells.map((polys, i) => {
+  const gg = slabGeo(polys); const [cx, cy] = centroid(polys); gg.translate(-cx, 0, cy);
+  const m = new THREE.Mesh(gg, clay(C.ochre)); m.position.set(cx, 0, -cy); m.castShadow = m.receiveShadow = true; m.visible = false; boardG.add(m);
+  return { mesh: m, cx, cz: -cy };
+});
+
+// ---------- post ----------
+const post = makePost(renderer, scene, camera, Wd, Ht, { ssaa: SS, ao: Q.get('ao') === '1', aoRadius: .6, aoScale: 1.6, aoAmt: .7 });
+post.bloom.strength = .12; post.bloom.threshold = 1.6; post.bloom.radius = .5;
+post.vig.uniforms.amt.value = .45; post.vig.uniforms.warm.value = .25; post.vig.uniforms.contrast.value = .12;
+
+// ---------- camera: Catmull-Rom through keys (zero speed at the ends of each run), glued to the sheet while it moves ----------
+function track(keys) {   // keys: [t, [x,y,z]] → t → [x,y,z]
+  return t => {
+    if (t <= keys[0][0]) return keys[0][1].slice(); const n = keys.length; if (t >= keys[n - 1][0]) return keys[n - 1][1].slice();
+    let i = 0; while (t > keys[i + 1][0]) i++;
+    const [t0, p0] = keys[i], [t1, p1] = keys[i + 1], h = t1 - t0, u = (t - t0) / h;
+    const tan = j => (j <= 0 || j >= n - 1) ? [0, 0, 0] : keys[j + 1][1].map((v, c) => (v - keys[j - 1][1][c]) / (keys[j + 1][0] - keys[j - 1][0]));
+    const m0 = tan(i), m1 = tan(i + 1), u2 = u * u, u3 = u2 * u;
+    return p0.map((v, c) => (2 * u3 - 3 * u2 + 1) * v + (u3 - 2 * u2 + u) * h * m0[c] + (-2 * u3 + 3 * u2) * p1[c] + (u3 - u2) * h * m1[c]);
+  };
+}
+const G = GC.toArray(), add = (a, b) => a.map((v, i) => v + b[i]);
+const LOCAL = { pos: [0, 4.7, 34.5], tgt: [0, 4.7, 0] };   // the camera relative to the flat sheet (fills the frame)
+const wpos = (fr, p) => new THREE.Vector3(...p).applyMatrix4(fr.m).toArray();
+const FV0 = frameAt(0), FB1 = frameAt(1);
+const AF = [1.1, 0, 0];
+// run A: the globe and the cylinder
+const A_ = 0;
+const A = {
+  pos: track([[0, add(G, [-1.6, -.6, 7.6])], [2.6, add(G, [-9, -5.2, 19])], [4.4, add(G, [-11, -2, 27])], [6.6, add(G, [-21, 10, 52])],
+    [9.2, add(G, [-11, 8, 54])], [11.2, wpos(FV0, LOCAL.pos)]]),
+  tgt: track([[0, add(G, [.2, .4, 5.4])], [2.6, add(G, [0, .8, 0])], [4.4, add(G, [0, 2.5, 0])], [6.6, add(G, [0, 5.5, 0])],
+    [9.2, add(G, [0, 5.0, 0])], [11.2, wpos(FV0, LOCAL.tgt)]]),
+  fov: track([[0, [36, 0, 0]], [2.6, [30, 0, 0]], [6.6, [32, 0, 0]], [11.2, [30, 0, 0]]]),
+};
+// run C: the board (after the sheet has landed)
+const v1cam = (tx, tz, dist, az, el, ty = 0) => {   // round-1 rig: target, distance, azimuth (0 = south, −90 = west), elevation
+  az *= D2R; el *= D2R; return [[tx + dist * Math.cos(el) * Math.sin(az), dist * Math.sin(el), tz + dist * Math.cos(el) * Math.cos(az)], [tx, ty, tz]]; };
+const Ck = [
+  [13.0, wpos(FB1, LOCAL.pos), wpos(FB1, LOCAL.tgt)],
+  [14.2, [-9, 3.6, 13.5], [-3, .8, -6]],
+  [15.6, [-6.5, 2.2, 9.5], [-3.5, 2.2, -9]],
+  [17.2, [2.5, 3.2, 9], [-2.5, 2.4, -9]],
+  [18.8, ...v1cam(-1.0, -6.0, 31, -26, 57)], [20.4, ...v1cam(-1.2, -7.4, 32, -30, 55, 1.0)],
+  [23.2, ...v1cam(1.4, -1.6, 21, -22, 50, .4)], [24.3, ...v1cam(1.3, -2.0, 22, -18, 49)],
+  [25.6, [0.6, 19.0, 1.4], [0.6, 0, -.2]], [28.4, [0.7, 19.4, 1.1], [0.7, 0, -.1]],
+  [31.5, [-17, 27, 33], [9, -2, -12]],
+];
+const Cr = { pos: track(Ck.map(k => [k[0], k[1]])), tgt: track(Ck.map(k => [k[0], k[2]])), fov: track([[13, [30, 0, 0]], [15.6, [36, 0, 0]], [18.8, [30, 0, 0]], [31.5, [32, 0, 0]]]) };
+const roll = track([[0, [-2, 0, 0]], [4.4, [1.5, 0, 0]], [9.0, [-1, 0, 0]], [11.2, [0, 0, 0]], [13.0, [0, 0, 0]], [15.6, [-2.5, 0, 0]], [18.8, [1.2, 0, 0]], [23.2, [-1.2, 0, 0]], [25.6, [0, 0, 0]], [28.4, [0, 0, 0]], [31.5, [-1.5, 0, 0]]]);
+let sheetK = 0;
+function setCamera(t) {
+  let pos, tgt, fov, up = new THREE.Vector3(0, 1, 0);
+  if (t < T.xfer[0]) { pos = A.pos(t); tgt = A.tgt(t); fov = A.fov(t)[0]; }
+  else if (t < T.xfer[1]) {
+    const fr = frameAt(sheetK); pos = wpos(fr, LOCAL.pos); tgt = wpos(fr, LOCAL.tgt); fov = 30;
+    up.set(0, 1, 0).applyQuaternion(fr.q);
+  } else { pos = Cr.pos(t); tgt = Cr.tgt(t); fov = Cr.fov(t)[0]; if (t < 14.2) up.set(0, 0, -1).lerp(new THREE.Vector3(0, 1, 0), ss(seg(t, 13.0, 14.0))).normalize(); }
+  camera.position.set(...pos); camera.fov = fov; camera.updateProjectionMatrix();
+  camera.up.copy(up); camera.lookAt(...tgt); camera.rotateZ(roll(t)[0] * D2R); camera.updateMatrixWorld();
+  return camera.position.distanceTo(new THREE.Vector3(...tgt));
+}
+const proj = (x, y, z) => { v3.set(x, y, z).project(camera); return [(v3.x + 1) / 2 * Wd, (1 - v3.y) / 2 * Ht, v3.z]; };
+
+// ---------- overlay type ----------
+const TX = [];
+function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function tag(ax, ay, dx, dy, sw, title, sub, a, subA = 1) {
+  if (a <= 0) return;
+  const k = eo(a), x = ax + dx, y = ay + dy - (1 - k) * 12;
+  g.save(); g.globalAlpha = clamp(a);
+  if (dx || dy) { g.strokeStyle = 'rgba(236,228,211,.9)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(ax, ay); g.lineTo(lerp(ax, x, k), lerp(ay, y, k)); g.stroke();
+    g.fillStyle = C.bone; g.beginPath(); g.arc(ax, ay, 4.5, 0, 7); g.fill(); g.strokeStyle = 'rgba(22,35,42,.6)'; g.lineWidth = 1.5; g.stroke(); }
+  g.font = '800 34px Man'; g.letterSpacing = '4px'; const tw = g.measureText(title).width;
+  g.font = '500 26px Man'; g.letterSpacing = '0.5px'; const sw2 = sub ? g.measureText(sub).width : 0;
+  const pw = Math.max(tw, sw2 * subA) + (sw ? 76 : 44), ph = sub ? lerp(64, 104, ss(subA)) : 64, px = clamp(x - pw / 2, 40, Wd - 40 - pw), py = y - ph, tx0 = px + (sw ? 52 : 22);
+  g.shadowColor = 'rgba(6,12,16,.35)'; g.shadowBlur = 18; g.shadowOffsetY = 6;
+  g.fillStyle = 'rgba(22,35,42,.9)'; rr(px, py, pw, ph, 10); g.fill(); g.shadowColor = 'transparent';
+  if (sw) { g.fillStyle = sw; rr(px + 20, py + 22, 20, 20, 4); g.fill(); }
+  g.fillStyle = C.bone; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  g.font = '800 34px Man'; g.letterSpacing = '4px'; g.fillText(title, tx0, py + 45);
+  TX.push({ text: title, x0: px, y0: py, x1: px + pw, y1: py + ph });
+  if (sub && subA > 0) { g.globalAlpha = clamp(a) * ss(subA) * .9; g.font = '500 26px Man'; g.letterSpacing = '0.5px'; g.fillText(sub, tx0, py + 86); TX.push({ text: sub, x0: tx0, y0: py + 62, x1: tx0 + sw2, y1: py + 92 }); }
+  g.restore();
+}
+function text(x, y, s, a, font, align = 'center', col = C.bone, shadow = .6) {
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = clamp(a); g.textAlign = align; g.font = font; g.letterSpacing = '1px';
+  g.shadowColor = `rgba(8,14,18,${shadow})`; g.shadowBlur = 12; g.shadowOffsetY = 2; g.fillStyle = col; g.fillText(s, x, y + (1 - eo(a)) * 8);
+  const w = g.measureText(s).width, x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; TX.push({ text: s, x0, y0: y - 30, x1: x0 + w, y1: y + 6 }); g.restore();
+}
+function caption(title, sub, a) {   // the film's quiet caption, top left, on a plate
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = clamp(a); const x = 96, y = 92 - (1 - eo(a)) * 10;
+  g.font = '800 34px Man'; g.letterSpacing = '3px'; const w1 = g.measureText(title).width; g.font = '500 27px Man'; g.letterSpacing = '0.5px'; const w2 = sub ? g.measureText(sub).width : 0;
+  const pw = Math.max(w1, w2) + 48, ph = sub ? 108 : 66;
+  g.shadowColor = 'rgba(6,12,16,.35)'; g.shadowBlur = 18; g.shadowOffsetY = 6; g.fillStyle = 'rgba(22,35,42,.88)'; rr(x, y, pw, ph, 10); g.fill(); g.shadowColor = 'transparent';
+  g.fillStyle = C.terra; g.fillRect(x, y + 14, 5, ph - 28);
+  g.fillStyle = C.bone; g.textAlign = 'left'; g.font = '800 34px Man'; g.letterSpacing = '3px'; g.fillText(title, x + 26, y + 46);
+  if (sub) { g.globalAlpha = clamp(a) * .9; g.font = '500 27px Man'; g.letterSpacing = '0.5px'; g.fillText(sub, x + 26, y + 88); }
+  TX.push({ text: title, x0: x, y0: y, x1: x + pw, y1: y + ph }); g.restore();
+}
+
+// ---------- the frame ----------
+const COL = { bone: new THREE.Color(C.bone), terra: new THREE.Color(C.terra), terra2: new THREE.Color(C.terra2), ochre: new THREE.Color(C.ochre) };
+function frame(t) {
+  TX.length = 0;
+  // ---- globe: turns on the turntable, slows to a stop with lon 0 facing the camera when the cylinder lands; turns again at the end
+  const stopT = T.cylDown[1];
+  const spin = t < stopT ? -1.15 * Math.pow(1 - t / stopT, 2) : (t > 27 ? .06 * Math.pow(t - 27, 1.6) : 0);
+  globe.rotation.y = -Math.PI / 2 + spin;
+  globeU.uTint.value = ss(seg(t, 5.6, 6.6));
+  const rev = 84 * Math.pow(ss(seg(t, T.proj[0], T.proj[1])), 1.0);
+  globeU.uBand.value = rev; globeU.uBandA.value = ss(seg(t, T.proj[0] - .2, T.proj[0] + .3)) * (1 - ss(seg(t, T.proj[1] - .2, T.proj[1] + .4)));
+  globeU.uGlow.value = .12 * globeU.uBandA.value;
+  // ---- the sheet: lowers (as a cylinder), print revealed equator → poles, unrolls, travels to the board
+  const down = eio(seg(t, ...T.cylDown));
+  const unroll = eio(seg(t, ...T.unroll));
+  sheetK = eio(seg(t, ...T.xfer));
+  sheet.visible = t > T.cylDown[0] - .1 && t < T.swap;
+  if (sheet.visible) {
+    shapeSheet(Math.min(unroll, .9999), (1 - down) * 34);
+    const fr = frameAt(sheetK); sheetFrame.position.copy(fr.p); sheetFrame.quaternion.copy(fr.q);
+    sheetU.uReveal.value = rev; sheetU.uBandA.value = globeU.uBandA.value * .9;
+    sheetU.uAlpha.value = lerp(.72, 1, ss(seg(t, T.unroll[0], T.unroll[1] - .3)));
+    sheetMat.depthWrite = sheetU.uAlpha.value > .99; sheetMat.transparent = sheetU.uAlpha.value <= .99;
+  }
+  // ---- the board appears where the sheet lands (identical from above), then the slabs grow out of it
+  boardG.visible = t >= T.swap;
+  const base = .05 + .95 * ss(seg(t, ...T.rise));
+  const relief = t < T.settle[0] ? 1 : 1 - eio(seg(t, ...T.settle));
+  for (const s of slabs) {
+    const r = back(seg(t, T.relief[0] + s.delay, T.relief[0] + s.delay + 1.0), 1.1) * relief;
+    s.scale = base * lerp(1, s.h / HL, r);
+    if (!s.gr) s.mesh.scale.y = s.scale;
+  }
+  // colours
+  const tint = ss(seg(t, T.tint, T.tint + .8));
+  grMat.color.copy(COL.bone).lerp(COL.terra, Math.max(tint, ss(seg(t, T.relief[0] + .3, T.relief[0] + 1.0))));
+  afMat.color.copy(COL.bone).lerp(COL.ochre, Math.max(tint, ss(seg(t, T.relief[0] + .3, T.relief[0] + 1.0))));
+  // Greenland: lift, fly to the equator (true size), land on Africa; then step aside into the Atlantic
+  const up = back(seg(t, ...T.lift), 1.2), dn = eio(seg(t, ...T.land));
+  const sF = eio(seg(t, ...T.fly)), sA = eio(seg(t, ...T.aside));
+  const hop = Math.sin(Math.PI * seg(t, ...T.aside)) * .9;
+  const land = HL + .003, bounce = t > T.land[1] && t < T.aside[0] ? Math.exp(-(t - T.land[1]) * 7) * Math.sin((t - T.land[1]) * 22) * .05 : 0;
+  const onAf = dn * (1 - ss(seg(t, T.aside[0], T.aside[0] + .25)));
+  const lift = 1.9 * up * (1 - dn) + land * onAf + hop + bounce;
+  const tilt = [-.09 * Math.sin(Math.PI * seg(t, T.lift[0], T.land[1])), .06 * Math.sin(Math.PI * seg(t, T.lift[0] + .3, T.land[1]))];
+  const latC = lerp(G0[1], G1[1], sF), lonC = lerp(lerp(G0[0], G1[0], sF), G2[0], sA);
+  const [gcx, gcz] = placeGreenland(latC, lonC, lift, tilt, grSlab.scale);
+  fpMat.opacity = .16 * ss(seg(t, T.lift[0] + .2, T.lift[0] + 1.2)); dashMat.opacity = .85 * ss(seg(t, T.lift[0] + .6, T.lift[0] + 1.6));
+  // Africa → 14 equal pieces, counted
+  const cut = t >= T.cut[0];
+  africa.visible = !cut; cells.forEach(c => c.mesh.visible = cut);
+  const gap = 1 - .045 * eio(seg(t, ...T.cut)), dc = (T.count[1] - T.count[0]) / 14;
+  cells.forEach((c, i) => {
+    const k = seg(t, T.count[0] + i * dc, T.count[0] + i * dc + .35);
+    c.mesh.scale.set(gap, 1 + .35 * back(k, 2) * (1 - ss(seg(t, T.x14, T.x14 + .8))) , gap);
+    c.mesh.material.color.copy(COL.ochre).lerp(i % 2 ? COL.terra2 : COL.terra, ss(k));
+  });
+
+  const d = setCamera(t);
+  post.dof.focus = t < 4.4 ? lerp(2.4, d * .9, ss(seg(t, 0, 2.6))) : d; post.dof.maxCoc = 12;
+  post.dof.aper = t < 2.6 ? lerp(90, 260, seg(t, 0, 2.6)) : t < T.swap ? lerp(260, 160, ss(seg(t, 5, 7))) : t < 18.8 ? lerp(420, 220, ss(seg(t, 17.2, 18.8))) : t < 25 ? 300 : lerp(120, 420, ss(seg(t, 28.6, 31)));
+  post.composer.render();
+
+  // ---------- overlay ----------
+  g.clearRect(0, 0, Wd, Ht);
+  caption('1569 · ГЕРАРД МЕРКАТОР', 'карта для мореплавателей', ss(seg(t, 1.4, 2.2)) * (1 - ss(seg(t, 4.6, 5.2))));
+  // shot 2: the parallels on the cylinder, labelled on its right edge, as the print reaches them
+  if (t > T.proj[0] && t < T.unroll[0] + .3) {
+    const a0 = 1 - ss(seg(t, T.unroll[0] - .2, T.unroll[0] + .3));
+    for (const L of [0, 30, 60, 75]) {
+      const p = new THREE.Vector3(Math.sin(.95) * K, mercY(L), Math.cos(.95) * K).add(new THREE.Vector3(GC.x, GC.y, GC.z));
+      const [x, y] = proj(p.x, p.y, p.z);
+      text(x + 18, y + 10, L ? L + '°' : '0°', ss(seg(rev, L - 2, L + 6)) * a0, '800 30px Man', 'left');
+    }
+  }
+  // shot 3: the distortion relief
+  const ra = ss(seg(t, T.relief[0] + .5, T.relief[0] + 1.3)) * (1 - ss(seg(t, T.settle[0] - .2, T.settle[0] + .3)));
+  caption('ВЫСОТА = РАЗДУВАНИЕ', 'во сколько раз карта увеличивает площадь', ra);
+  if (ra > 0) {
+    const [gx2, gy2] = proj(grx, HL * grSlab.scale, -gry);
+    tag(gx2, gy2, 0, -70, C.terra, 'ГРЕНЛАНДИЯ', 'на карте ×16', ra);
+    const [ax2, ay2] = proj(2 * D2R * K, HL * africa.scale.y, -mercY(8));
+    tag(ax2, ay2, 140, -40, C.ochre, 'АФРИКА', 'на карте ×1,1', ra);
+  }
+  // shot 4: Greenland and Africa
+  const s4 = ss(seg(t, T.tint + .3, T.tint + 1.0));
+  const [gx, gy] = proj(gcx, lift + HL, gcz);
+  const g4 = s4 * (1 - ss(seg(t, T.aside[0] - .4, T.aside[0])));
+  tag(gx, gy, 0, -lerp(120, 150, sF), C.terra, 'ГРЕНЛАНДИЯ', null, g4);
+  const am = ss(seg(t, 21.8, 23.0)), [ax, ay] = proj(lerp(8, -4, am) * D2R * K, HL, -mercY(lerp(20, 12, am)));
+  tag(ax, ay, -lerp(0, 250, am), -lerp(110, 20, am), C.ochre, 'АФРИКА', null, s4 * (1 - ss(seg(t, T.aside[0] - .4, T.aside[0]))));
+  const [fx, fy] = proj(grx, 0, -gry);
+  text(fx, fy + 10, 'на карте', ss(seg(t, T.lift[0] + 1.4, T.lift[0] + 2.2)) * (1 - ss(seg(t, 24.0, 24.6))), '500 30px Man');
+  // shot 5: Greenland as the unit, Africa counted in Greenlands
+  const g5 = ss(seg(t, T.aside[1] - .2, T.aside[1] + .5)) * (1 - ss(seg(t, 29.6, 30.4)));
+  tag(gx, gy - 6, 0, -130, C.terra, 'ГРЕНЛАНДИЯ', '2,17 млн км²', g5, 1);
+  cells.forEach((c, i) => {
+    const k = seg(t, T.count[0] + i * dc, T.count[0] + i * dc + .3);
+    const [x, y] = proj(c.cx, HL * 1.3, c.cz);
+    text(x, y + 11, String(i + 1), ss(k) * (1 - ss(seg(t, T.x14 + .2, T.x14 + 1.0))), '800 32px Man', 'center', C.bone, .7);
+  });
+  const xa = seg(t, T.x14, T.x14 + .8);
+  const [ax5, ay5] = proj(15 * D2R * K, HL, -mercY(-20));
+  tag(ax5, ay5, -230, 60, C.ochre, 'АФРИКА', '30,4 млн км²', ss(xa) * (1 - ss(seg(t, 29.6, 30.4))), 1);
+  if (xa > 0) {
+    g.save(); g.globalAlpha = ss(xa); g.textAlign = 'right'; g.font = '800 170px Man'; g.letterSpacing = '0px';
+    g.shadowColor = 'rgba(8,14,18,.5)'; g.shadowBlur = 24; g.shadowOffsetY = 5; g.fillStyle = C.bone;
+    const sc = lerp(.9, 1, eo(xa)); g.translate(1800, 250); g.scale(sc, sc); g.fillText('×14', 0, 0); g.restore();
+    TX.push({ text: '×14', x0: 1480, y0: 120, x1: 1800, y1: 250 });
+    text(1800, 310, 'Африка больше Гренландии', ss(seg(t, T.x14 + .4, T.x14 + 1.2)), '500 32px Man', 'right');
+  }
+}
+window.render = t => frame(t);
+window.TEXTS = t => { window.render(t); return TX.map(o => ({ ...o })); };
+await document.fonts.load('800 38px Man'); await document.fonts.load('500 27px Man');
+window.render(0);
+window.READY = true;
+</script>
+</body></html>

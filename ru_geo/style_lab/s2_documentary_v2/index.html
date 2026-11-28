@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Гренландия и Африка — документальный фильм</title>
+<style>
+@font-face{font-family:Serif;src:url(fonts/serif-500.woff2);font-weight:500}
+@font-face{font-family:Serif;src:url(fonts/serif-600.woff2);font-weight:600}
+@font-face{font-family:Serif;src:url(fonts/serif-500i.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:Mono;src:url(fonts/mono-400.woff2);font-weight:400}
+@font-face{font-family:Mono;src:url(fonts/mono-300.woff2);font-weight:300}
+html,body{margin:0;background:#0f1215;overflow:hidden}
+canvas{display:block}
+</style></head><body>
+<canvas id="gl" width="1920" height="1080"></canvas>
+<script>
+// «Мысленный эксперимент» style lab, round 2, direction 2: artistic documentary. window.render(t) draws time t (s), frame-exact.
+const W = 1920, H = 1080, DUR = 32.6, PI = Math.PI;
+const PARCH = [233, 222, 197], OCHRE = [205, 152, 82], SLATE = [126, 150, 150], INKC = [40, 30, 22];
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a))})`;
+// ---------- easing
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const sine = x => .5 - .5 * Math.cos(PI * x);
+const cubic = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const quint = x => x < .5 ? 16 * x ** 5 : 1 - Math.pow(-2 * x + 2, 5) / 2;
+const outC = x => 1 - Math.pow(1 - x, 3);
+const outQ = x => 1 - Math.pow(1 - x, 5);
+const smooth = (t, a, b) => sine(lin(t, a, b));
+const lerp = (a, b, k) => a + (b - a) * k;
+// ---------- geo
+const R2D = 180 / PI, D2R = PI / 180;
+const mercY = lat => Math.log(Math.tan(PI / 4 + clamp(lat, -85.05, 85.05) * D2R / 2));
+const gd = y => (2 * Math.atan(Math.exp(y)) - PI / 2) * R2D;
+const vec = (lon, lat) => [Math.cos(lat * D2R) * Math.cos(lon * D2R), Math.cos(lat * D2R) * Math.sin(lon * D2R), Math.sin(lat * D2R)];
+function rodrigues(k, th) { const [x, y, z] = k, c = Math.cos(th), s = Math.sin(th), C = 1 - c;
+  return [c + x * x * C, x * y * C - z * s, x * z * C + y * s, y * x * C + z * s, c + y * y * C, y * z * C - x * s, z * x * C - y * s, z * y * C + x * s, c + z * z * C]; }
+const mul3 = (A, B) => { const R = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) R.push(A[i * 3] * B[j] + A[i * 3 + 1] * B[3 + j] + A[i * 3 + 2] * B[6 + j]); return R; };
+const app3 = (M, v) => [M[0] * v[0] + M[1] * v[1] + M[2] * v[2], M[3] * v[0] + M[4] * v[1] + M[5] * v[2], M[6] * v[0] + M[7] * v[1] + M[8] * v[2]];
+const tr3 = M => [M[0], M[3], M[6], M[1], M[4], M[7], M[2], M[5], M[8]];
+const RY3 = a => [Math.cos(a), 0, Math.sin(a), 0, 1, 0, -Math.sin(a), 0, Math.cos(a)];
+const RX3 = a => [1, 0, 0, 0, Math.cos(a), -Math.sin(a), 0, Math.sin(a), Math.cos(a)];
+// ---------- vectors / matrices (4x4 column-major)
+const add = (a, b) => a.map((v, i) => v + b[i]), sub = (a, b) => a.map((v, i) => v - b[i]), scl = (a, k) => a.map(v => v * k);
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => scl(a, 1 / Math.hypot(...a));
+const vlerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+function persp(fov, asp, n, f) { const t = 1 / Math.tan(fov / 2); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; }
+function m4(a, b) { const r = new Array(16).fill(0); for (let c = 0; c < 4; c++) for (let rI = 0; rI < 4; rI++) for (let k = 0; k < 4; k++) r[c * 4 + rI] += a[k * 4 + rI] * b[c * 4 + k]; return r; }
+const T4 = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
+const RX = a => [1, 0, 0, 0, 0, Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1];
+const RZ = a => [Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+const FOV = 30 * D2R;
+// a camera is {eye, tgt, up, fov}; the map-mode keys of round 1 (x, y, d, pitch, yaw over the plane z = 0) convert to it
+function mapToLook(c) {
+  const ca = Math.cos(c.yaw), sa = Math.sin(c.yaw), cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
+  // inverse of T(0,0,-d)·Rx(-p)·Rz(-yaw)·T(-x,-y,0): eye = (x,y,0) + Rz(yaw)·Rx(p)·(0,0,d)
+  const off = [0, -c.d * sp, c.d * cp], up0 = [0, cp, sp];
+  const rz = v => [ca * v[0] - sa * v[1], sa * v[0] + ca * v[1], v[2]];
+  return { eye: add([c.x, c.y, 0], rz(off)), tgt: [c.x, c.y, 0], up: rz(up0), fov: FOV };
+}
+function lookMats(c) {
+  const f = norm(sub(c.tgt, c.eye)), s = norm(cross(f, c.up)), u = cross(s, f), e = c.eye;
+  const view = [s[0], u[0], -f[0], 0, s[1], u[1], -f[1], 0, s[2], u[2], -f[2], 0, -dot(s, e), -dot(u, e), dot(f, e), 1];
+  const d = Math.hypot(...sub(c.tgt, c.eye));
+  const proj = persp(c.fov || FOV, W / H, Math.max(.004, d * .02), d * 60);
+  return { view, proj, mvp: m4(proj, view), d, eye: e, focus: c.focus || d };
+}
+function camMix(a, b, k) { return { eye: vlerp(a.eye, b.eye, k), tgt: vlerp(a.tgt, b.tgt, k), up: norm(vlerp(a.up, b.up, k)), fov: lerp(a.fov || FOV, b.fov || FOV, k), focus: lerp(a.focus || Math.hypot(...sub(a.tgt, a.eye)), b.focus || Math.hypot(...sub(b.tgt, b.eye)), k) }; }
+function project3(M, p) {
+  const m = M.mvp, [x, y, z] = p, X = m[0] * x + m[4] * y + m[8] * z + m[12], Y = m[1] * x + m[5] * y + m[9] * z + m[13], Wc = m[3] * x + m[7] * y + m[11] * z + m[15];
+  return [(X / Wc * .5 + .5) * W, (.5 - Y / Wc * .5) * H, Wc];
+}
+const project = (M, x, y, z = 0) => project3(M, [x, y, z]);
+
+// ======================= TIMELINE =======================
+const S0 = -15 * D2R;                 // the meridian that faces the camera on the globe, and the line the cylinder unrolls from
+const GC = [S0, 0, -1];               // globe (and lamp) centre; the paper cylinder, radius 1, stands around it
+const CUT1 = 6.0;                     // match cut: Atlas's engraved globe → the Earth
+const TV = 14.0;                      // round-1 choreography of shots 4-5 runs at t - TV
+// desk: the 1569 sheet and the 1595 Atlas title page on a dark table, lit by a low lamp
+const SH1 = { c: [0, 0], w: 1.0, h: 2575 / 1920, rot: -4 * D2R, z: .0015 };
+const SH2 = { c: [.86, -.30], w: .62, h: .62 * 3223 / 1920, rot: 7 * D2R, z: .003 };
+const sheetPt = (S, u, v) => { // image uv (v down) → world
+  const lx = (u - .5) * S.w, ly = (.5 - v) * S.h, c = Math.cos(S.rot), s = Math.sin(S.rot);
+  return [S.c[0] + c * lx - s * ly, S.c[1] + s * lx + c * ly, S.z];
+};
+const RHUMB = [[.035, .86], [.43, .43]];     // the navigator's straight line on the 1569 sheet (image uv)
+const ATLAS_GLOBE = { u: .530, v: .550, r: .0625 };   // the terrestrial globe at Atlas's feet, measured on the scan
+const LAMP = [-1.6, 1.05, .42];
+function deskCam(t) {
+  // macro: the camera rides just behind the pen as it draws, then lifts and glides to Atlas's globe
+  const k = cubic(lin(t, .5, 2.9));
+  const tip = sheetPt(SH1, lerp(RHUMB[0][0], RHUMB[1][0], k), lerp(RHUMB[0][1], RHUMB[1][1], k));
+  const a = { eye: add(tip, [-.13 + .03 * t / 2.9, -.21, .19]), tgt: add(tip, [.03, .03, 0]), up: [0, 0, 1], fov: 34 * D2R };
+  const g = sheetPt(SH2, ATLAS_GLOBE.u, ATLAS_GLOBE.v), gr = ATLAS_GLOBE.r * SH2.w;
+  const dist = gr * 540 / 200 / Math.tan(FOV / 2);           // the engraved globe ends at 200 px radius, centre of frame
+  const b = { eye: [g[0], g[1], g[2] + dist], tgt: g, up: [-Math.sin(SH2.rot), Math.cos(SH2.rot), 0], fov: FOV };
+  const lc = sheetPt(SH1, .25, .63);                                        // the whole line, its meridians and angles
+  const mid = { eye: add(lc, [-.06, -.42, .50]), tgt: add(lc, [0, .02, 0]), up: [0, 0, 1], fov: FOV };
+  let c = camMix(a, mid, cubic(lin(t, 2.5, 3.7)));
+  c = camMix(c, b, cubic(lin(t, 4.2, 6.0)));
+  c.focus = Math.hypot(...sub(c.tgt, c.eye));
+  return c;
+}
+// shot 2/3 cameras around the globe
+function orbitCam(dist, az, el, tgt = GC, fov = FOV) {
+  const e = add(tgt, [dist * Math.cos(el) * Math.sin(az), dist * Math.sin(el), dist * Math.cos(el) * Math.cos(az)]);
+  return { eye: e, tgt, up: [0, 1, 0], fov };
+}
+const EARTH_D0 = 1 / Math.sin(Math.atan(200 / 540 * Math.tan(FOV / 2)));   // Earth radius 200 px at the cut
+// round-1 map choreography (x, y, d, pitch, yaw over the flat map)
+const KEYS = {
+  W1: { x: -.20, y: 1.08, d: 6.75, pitch: .06, yaw: 0 },
+  G: { x: -.56, y: 1.97, d: 4.25, pitch: .17, yaw: -.035 },
+  G2: { x: -.55, y: 1.93, d: 4.05, pitch: .18, yaw: -.045 },
+  AF: { x: .60, y: .04, d: 3.4, pitch: .10, yaw: .02 },
+  AF2: { x: .62, y: .05, d: 3.18, pitch: .14, yaw: .03 },
+};
+function mix(s, k, e) { const o = {}; for (const n of ['x', 'y', 'pitch', 'yaw']) o[n] = lerp(s[n], k[n], e); o.d = Math.exp(lerp(Math.log(s.d), Math.log(k.d), e)); return o; }
+let GEO, C0, TGT = [22.0, 1.0];
+function mapCamV1(tv) {
+  let s = KEYS.W1;
+  s = mix(s, KEYS.G, cubic(lin(tv, 5.6, 8.0)));
+  s = mix(s, KEYS.G2, smooth(tv, 7.6, 8.8));
+  const e = cubic(lin(tv, 8.0, 11.6)), w = smooth(tv, 7.9, 8.5) * (1 - smooth(tv, 11.0, 11.9));
+  if (w > 0) {
+    const q = rotPt(glRot(travel(tv - .22)), C0[0], C0[1]);
+    const g0 = [-.56 - C0[0] * D2R, 1.97 - mercY(C0[1])], a0 = [.60 - TGT[0] * D2R, .04 - mercY(TGT[1])];
+    const f = { x: q[0] + lerp(g0[0], a0[0], e), y: q[1] + lerp(g0[1], a0[1], e), d: Math.exp(lerp(Math.log(KEYS.G2.d), Math.log(KEYS.AF.d), e)) * Math.exp(.30 * Math.sin(PI * e) ** 2),
+                pitch: lerp(KEYS.G2.pitch, KEYS.AF.pitch, e), yaw: lerp(KEYS.G2.yaw, KEYS.AF.yaw, e) };
+    s = mix(s, f, w);
+  }
+  s = mix(s, KEYS.AF, smooth(tv, 10.9, 11.9));
+  s = mix(s, KEYS.AF2, outC(lin(tv, 11.2, 14.0)));
+  return s;
+}
+// closing: an orbital globe waits behind the sheet; the camera passes through the burnt paper towards it
+const GC2 = [.70, .40, -6.2];
+function camAt(t) {
+  if (t < CUT1) return deskCam(t);
+  // shot 2: orbit, then pull back to the lamp-and-cylinder medium shot, then front-on for the unrolled map
+  const o0 = orbitCam(EARTH_D0, 0, 0), o1 = orbitCam(4.2, .16, .14, add(GC, [-.95, -.05, 0]));
+  let c = camMix(o0, o1, cubic(lin(t, CUT1 + .05, 9.4)));
+  const med = orbitCam(11.6, .42, .16, [S0, .25, -1]);
+  c = camMix(c, med, cubic(lin(t, 8.9, 12.0)));
+  const up = orbitCam(7.6, .22, .30, [S0 - .2, 1.15, -.6]);                // up the cylinder to the stretched north
+  c = camMix(c, up, cubic(lin(t, 12.6, 15.6)));
+  const flat = mapToLook(KEYS.W1);
+  c = camMix(c, flat, cubic(lin(t, 15.5, 18.4)));
+  if (t > 18.0) c = camMix(c, mapToLook(mapCamV1(t - TV)), smooth(t, 18.0, 19.0));
+  if (t > 28.0) {
+    const far = { eye: [GC2[0] - .15, GC2[1] - .25, GC2[2] + 5.4], tgt: [GC2[0] + .05, GC2[1] - .02, GC2[2]], up: [0, 1, 0], fov: FOV };
+    c = camMix(c, far, cubic(lin(t, 28.4, 32.4)));
+  }
+  return c;
+}
+// ---------- the journey of Greenland (round 1): rotate on the sphere, then Mercator
+function glRot(a) {
+  const [lon0, lat0] = C0, dLon = (TGT[0] - lon0) * D2R;
+  const yA = lerp(mercY(lat0), mercY(TGT[1]), cubic(clamp(a * 1.04))), latA = gd(yA);
+  const aLon = cubic(clamp(a * 1.1 - .1));
+  const k = [-Math.sin(lon0 * D2R), Math.cos(lon0 * D2R), 0];
+  return mul3(rodrigues([0, 0, 1], dLon * aLon), rodrigues(k, (lat0 - latA) * D2R));
+}
+const travel = tv => lin(tv, 8.0, 11.2);
+const liftAt = tv => outC(lin(tv, 7.55, 8.2)) * (1 - quint(lin(tv, 10.7, 11.55)));
+function rotPt(M, lon, lat) { const v = app3(M, vec(lon, lat)); return [Math.atan2(v[1], v[0]), mercY(Math.asin(clamp(v[2], -1, 1)) * R2D)]; }
+// ---------- scene parameters
+const P = t => ({
+  desk: t < CUT1,
+  flash: Math.exp(-Math.abs(t - CUT1) * 14),                         // a breath of light on the match cut
+  spin: (1 - cubic(lin(t, CUT1, 10.6))) * 34 * D2R,                     // the Earth turns until the Atlantic faces us
+  glass: cubic(lin(t, 9.2, 10.8)) * (1 - smooth(t, 16.2, 17.2)),
+  lamp: smooth(t, 9.6, 10.8) * (1 - smooth(t, 16.0, 17.4)),
+  circles: smooth(t, 10.6, 11.4),
+  wrap: cubic(lin(t, 10.5, 12.3)),
+  k: 1 - cubic(lin(t, 15.6, 18.2)),                                     // cylinder curvature: 1 = rolled, 0 = flat map
+  sat: smooth(t, 16.6, 18.4),                                            // paper → satellite map
+  showGlobe: t >= CUT1 && t < 17.4,
+  sheet: t > 10.4,
+  burn: lin(t, 28.3, 30.6),
+  globe2: t > 28.2,
+});
+
+// ======================= GL =======================
+const cv = document.getElementById('gl');
+const gl = cv.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: false });
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) + '\n' + src.split('\n').slice(0, 6).join('\n')); return s; }
+function prog(vs, fs) { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name.replace('[0]', '')] = gl.getUniformLocation(p, a.name); } return { p, u }; }
+const COMMON = `
+const float PI = 3.14159265;
+vec3 toLin(vec3 c){return pow(c,vec3(2.2));}
+vec3 grade(vec3 s){            // satellite colour -> the film's palette (ink sea, sepia land, cream ice)
+  vec3 c = toLin(s);
+  float l = dot(c, vec3(.2126,.7152,.0722));
+  float water = smoothstep(.004,.03, c.b - c.r) * (1. - smoothstep(.10,.22,l));
+  vec3 sea = mix(vec3(.0045,.0068,.0090), vec3(.020,.032,.038), smoothstep(.0,.05,l));
+  float tl = pow(clamp(l*1.15,0.,1.), .8);
+  vec3 sep = mix(vec3(.016,.013,.010), vec3(.30,.235,.15), smoothstep(0.,.35,tl));
+  sep = mix(sep, vec3(.47,.42,.33), smoothstep(.30,1.15,tl));
+  vec3 land = mix(sep, c/(1.+c*1.4)*vec3(1.0,.95,.84), .3);
+  return mix(land, sea, water);
+}
+float blurAmt(float depth, float focus, float dof, float edge){
+  vec2 sc = gl_FragCoord.xy/vec2(1920.,1080.) - .5; sc.x *= 1.777;
+  return dof*abs(depth-focus)/focus*9. + edge*smoothstep(.35,1.0,length(sc));
+}
+float autoLod(vec2 uv, vec2 ts){ vec2 dx = dFdx(uv*ts), dy = dFdy(uv*ts); return max(.5*log2(max(dot(dx,dx), dot(dy,dy))), 0.); }
+// great-circle rings (equal circles on the sphere): returns ring stroke and fill for 4 circles
+uniform vec4 uCircLat; uniform float uCircLon, uCircR;
+vec2 circles(float lon, float lat, float px){
+  vec3 p = vec3(cos(lat)*cos(lon), cos(lat)*sin(lon), sin(lat)); float st = 0., fi = 0.;
+  for (int i = 0; i < 4; i++) { float cl = uCircLat[i];
+    vec3 q = vec3(cos(cl)*cos(uCircLon), cos(cl)*sin(uCircLon), sin(cl));
+    float d = acos(clamp(dot(p,q), -1., 1.)) - uCircR;
+    st = max(st, 1. - smoothstep(px*.6, px*1.6, abs(d))); fi = max(fi, step(d, 0.)); }
+  return vec2(st, fi);
+}`;
+// ---- desk sheets (table, 1569 sheet, 1595 page) with raking-light relief and DOF
+const VS_SHEET = `#version 300 es
+in vec2 aP; uniform mat4 uMVP, uView; uniform vec2 uC, uS; uniform float uRot, uZ, uFloor; out vec2 vUV; out vec3 vW; out float vDepth;
+void main(){ vUV = aP; vec2 l = (aP - .5)*uS*vec2(1.,-1.); float c = cos(uRot), s = sin(uRot);
+  vec2 q = uC + vec2(c*l.x - s*l.y, s*l.x + c*l.y);
+  vec3 w = uFloor > .5 ? vec3(q.x, uZ, q.y) : vec3(q, uZ); vW = w; vDepth = -(uView*vec4(w,1.)).z; gl_Position = uMVP*vec4(w,1.); }`;
+const FS_SHEET = `#version 300 es
+precision highp float; in vec2 vUV; in vec3 vW; in float vDepth; out vec4 o;
+uniform sampler2D uTex, uPaper; uniform vec2 uTS, uTile; uniform float uRot, uFocus, uDof, uEdge, uRelief, uShadow, uInk, uFlick, uKind, uFloor, uAtt;
+uniform vec3 uLamp; uniform vec4 uRh;
+${COMMON}
+float lum(vec2 uv, float lod){ return dot(textureLod(uTex, uv, lod).rgb, vec3(.3,.59,.11)); }
+void main(){
+  vec2 uv = vUV*uTile;
+  if (uShadow > 0.) {  // soft shadow of a sheet on the table
+    vec2 e = min(vUV, 1.-vUV); float a = smoothstep(0., .06, min(e.x, e.y*1.3));
+    o = vec4(0.,0.,0., a*uShadow); return; }
+  float lod = autoLod(uv, uTS) + blurAmt(vDepth, uFocus, uDof, uEdge);
+  vec3 c = toLin(textureLod(uTex, uv, lod).rgb);
+  // relief: paper cockling + the ink of the engraving stands slightly proud of the sheet
+  vec2 px = 1.5/uTS*uTile; float l0 = lum(uv, lod);
+  float hx = lum(uv + vec2(px.x,0.), lod) - lum(uv - vec2(px.x,0.), lod), hy = lum(uv + vec2(0.,px.y), lod) - lum(uv - vec2(0.,px.y), lod);
+  vec2 pq = vUV*uTile*vec2(.35,.45);
+  float pc = textureLod(uPaper, pq, 6.).r, pcx = textureLod(uPaper, pq+vec2(.01,0.), 6.).r, pcy = textureLod(uPaper, pq+vec2(0.,.01), 6.).r;
+  float cs = cos(uRot), sn = sin(uRot);
+  vec2 g = vec2(-hx, hy)*uRelief*.9 + vec2(pcx-pc, -(pcy-pc))*uRelief*3.;
+  g = vec2(cs*g.x - sn*g.y, sn*g.x + cs*g.y);
+  vec3 N = normalize(vec3(-g, 1.)); if (uFloor > .5) N = N.xzy;
+  vec3 Ld = uLamp - vW; float dist = length(Ld); Ld /= dist;
+  float diff = max(dot(N, Ld), 0.);
+  float att = uFloor > .5 ? uAtt/(1. + dist*dist*.18) : 1.7/(1. + dist*dist*.32);
+  vec3 lampC = vec3(1., .74, .46)*uFlick;
+  vec3 col;
+  if (uKind < .5) col = c*vec3(.85,.80,.74);                            // table
+  else {
+    float L = dot(c, vec3(.2126,.7152,.0722));                           // print: sepia, ink stays dark
+    vec3 sep = mix(vec3(.012,.010,.009), vec3(.62,.53,.38), smoothstep(.02,.6,L));
+    col = mix(sep, c*vec3(.95,.86,.70), uKind > 1.5 ? .32 : .12);
+  }
+  // the navigator's ink line (1569 sheet only): drawn up to uInk along the segment
+  if (uKind > .5 && uKind < 1.5 && uInk > 0.) {
+    vec2 a = uRh.xy, b = uRh.zw, ab = b - a; vec2 q = vec2(vUV.x, 1.-vUV.y);
+    float h = clamp(dot(q-a, ab)/dot(ab,ab), 0., uInk); float d = length(q - a - ab*h);
+    float w = .0016 + .0005*(texture(uPaper, q*3.).r - .5);
+    float ink = 1. - smoothstep(w*.6, w*1.4 + fwidth(d)*1.5, d);
+    float wet = smoothstep(uInk - .05, uInk, h) * step(dot(q-a,ab)/dot(ab,ab), uInk + .002);
+    col = mix(col, vec3(.020,.012,.007) + wet*vec3(.05,.035,.02), ink*.94);
+  }
+  vec3 lit = col*(diff*att*lampC*1.25 + vec3(.018,.020,.024)*(1. - uFloor)) + vec3(.006,.008,.010)*uFloor;
+  lit += col*pow(max(dot(reflect(-Ld, N), vec3(0.,0.,1.)), 0.), 24.)*.08*lampC;   // faint sheen of the paper
+  o = vec4(lit, 1.);
+}`;
+// ---- globe (Earth / glass) on a lat-lon sphere mesh
+const VS_GLOBE = `#version 300 es
+in vec2 aLL; uniform mat4 uMVP, uView; uniform vec3 uC; uniform float uR; out vec3 vN; out vec3 vW; out float vDepth;
+void main(){ vec3 n = vec3(cos(aLL.y)*sin(aLL.x), sin(aLL.y), cos(aLL.y)*cos(aLL.x)); vN = n; vec3 w = uC + uR*n; vW = w;
+  vDepth = -(uView*vec4(w,1.)).z; gl_Position = uMVP*vec4(w,1.); }`;
+const FS_GLOBE = `#version 300 es
+precision highp float; in vec3 vN; in vec3 vW; in float vDepth; out vec4 o;
+uniform sampler2D uEarth, uLand; uniform mat3 uRotM; uniform float uLon0, uGlass, uCirc, uSide, uFocus, uDof, uAlpha, uLampOn;
+uniform vec3 uEye, uSun;
+${COMMON}
+void main(){
+  vec3 n = normalize(vN); vec3 V = normalize(uEye - vW);
+  float facing = dot(n, V); if (facing*uSide < 0.) discard;
+  vec3 nl = uRotM*n; float lat = asin(clamp(nl.y,-1.,1.)), lon = uLon0 + atan(nl.x, nl.z);
+  vec2 uv = vec2(fract((lon + PI)/(2.*PI)), (PI*.5 - lat)/PI);
+  float lod = autoLod(uv, vec2(3840.,1920.)) + blurAmt(vDepth, uFocus, uDof, .9);
+  vec3 e = toLin(textureLod(uEarth, uv, lod).rgb);
+  float L = dot(e, vec3(.2126,.7152,.0722));
+  vec3 sep = mix(vec3(.010,.012,.016), vec3(.50,.42,.30), smoothstep(.0,.45,L));
+  vec3 base = mix(sep, e, .18);                                          // the real colours, held back toward sepia
+  float sun = dot(n, uSun);
+  float day = smoothstep(-.12, .35, sun);
+  vec3 earth = base*(day*1.25 + .015);
+  float rim = pow(1. - max(facing, 0.), 3.);
+  earth += vec3(.30,.40,.46)*rim*smoothstep(-.3,.6,sun)*.55;               // thin, cold atmosphere on the lit limb
+  // glass: oceans clear, land painted amber, a lamp inside
+  float land = textureLod(uLand, uv, 1.).r;
+  vec2 cr = circles(lon, lat, fwidth(lat)*1.2 + .0015);
+  vec3 lampTint = vec3(1., .70, .40);
+  vec3 glassC = mix(vec3(.010,.012,.014), vec3(.30,.19,.08)*(.35 + .9*uLampOn), land);
+  float glassA = mix(.10 + .55*rim, .78, land);
+  glassC += vec3(.55,.55,.52)*rim*.35*(1.-land);
+  glassC = mix(glassC, vec3(.80,.55,.25)*(.6 + uLampOn), cr.x*uCirc);
+  glassA = max(glassA, cr.x*uCirc*.95);
+  glassC = mix(glassC, glassC + vec3(.25,.14,.05)*uLampOn, cr.y*uCirc*.5);
+  vec3 col = mix(earth, glassC, uGlass); float a = mix(1., glassA, uGlass);
+  if (uSide < 0.) { col *= .55; }
+  o = vec4(col, a*uAlpha);
+}`;
+// ---- the lamp: a soft additive sprite at the globe centre
+const VS_LAMP = `#version 300 es
+in vec2 aP; uniform mat4 uMVP; uniform vec3 uC, uRt, uUp; uniform float uS; out vec2 vQ;
+void main(){ vQ = aP*2.-1.; vec3 w = uC + (uRt*vQ.x + uUp*vQ.y)*uS; gl_Position = uMVP*vec4(w,1.); }`;
+const FS_LAMP = `#version 300 es
+precision highp float; in vec2 vQ; out vec4 o; uniform float uI;
+void main(){ float r = length(vQ); float g = exp(-r*r*18.)*1.6 + exp(-r*r*3.5)*.25; o = vec4(vec3(1.,.72,.42)*g*uI, 1.); }`;
+// ---- the paper sheet: a cylinder around the lamp that unrolls into the satellite Mercator map
+const VS_CYL = `#version 300 es
+in vec2 aP; uniform mat4 uMVP, uView; uniform float uK, uS0, uGCz; out vec2 vS; out vec3 vW; out vec3 vN; out float vDepth;
+void main(){ float s = mix(uS0 - PI, uS0 + PI, aP.x), y = mix(-2.95, 2.95, aP.y); vS = vec2(s, y);
+  float a = s - uS0; vec3 w; vec3 n;
+  if (uK < 1e-4) { w = vec3(s, y, 0.); n = vec3(0.,0.,1.); }
+  else { w = vec3(uS0 + sin(uK*a)/uK, y, -(1. - cos(uK*a))/uK); n = vec3(sin(uK*a), 0., cos(uK*a)); }
+  vW = w; vN = n; vDepth = -(uView*vec4(w,1.)).z; gl_Position = uMVP*vec4(w,1.); }`;
+const FS_CYL = `#version 300 es
+precision highp float; in vec2 vS; in vec3 vW; in vec3 vN; in float vDepth; out vec4 o;
+uniform sampler2D uSat, uLand, uMask, uAfm, uPaper; uniform vec4 uMR, uAR;
+uniform float uS0, uWrap, uSat01, uSide, uLampOn, uCirc, uHole, uSpot, uFocus, uDof, uEdge, uBurn, uK;
+uniform vec3 uEye; uniform vec2 uLightPos;
+${COMMON}
+float hash(vec2 p){ p = fract(p*vec2(443.897,441.423)); p += dot(p, p.yx+19.19); return fract((p.x+p.y)*p.x); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+float fbm(vec2 p){ return vn(p)*.55 + vn(p*2.1)*.27 + vn(p*4.3)*.13 + vn(p*8.7)*.05; }
+void main(){
+  vec3 V = normalize(uEye - vW); float facing = dot(normalize(vN), V);
+  if (facing*uSide < 0.) discard;
+  float a = vS.x - uS0;
+  // the sheet wraps in from the back: visible where |a| >= PI*(1-wrap)
+  float aa = a < 0. ? a + 2.*PI : a;                 // 0..2PI from the front line, east-about
+  float edge = (2.*PI - aa) - 2.*PI*(1. - uWrap);   // the roll starts at the back seam and sweeps west-about round the globe
+  edge = uWrap >= .999 ? 1. : edge;
+  if (edge < 0.) discard;
+  float lat = 2.*atan(exp(vS.y)) - PI*.5, lon = vS.x;
+  vec2 ll = vec2(lon, lat)*57.29578;
+  // ---- lamp projection on paper (each point of the sheet receives the light that passed its own point on the glass)
+  vec2 luv = vec2(fract((lon + PI)/(2.*PI)), (PI*.5 - lat)/PI);
+  float land = textureLod(uLand, luv, 1.5).r;
+  float fall = mix(1., pow(1. + vS.y*vS.y, -1.5), .55);
+  vec3 paper = vec3(.62,.54,.40)*(.82 + .36*texture(uPaper, vS*vec2(.18,.22)).r);
+  vec2 cr = circles(lon, lat, fwidth(lat)*1.4 + .002);
+  float lampI = uLampOn*fall;
+  vec3 projC = paper*(.07 + 1.35*lampI) * mix(1., .16, land);
+  projC = mix(projC, vec3(.06,.035,.015), cr.x*uCirc*.85);
+  projC = mix(projC, projC*vec3(1.05,.78,.50), cr.y*uCirc*.6);
+  if (uSide < 0.) projC = paper*(.10 + 1.9*lampI)*mix(1., .2, land);   // inside of the paper, lit directly
+  // ---- satellite Mercator map (round 1)
+  vec2 uv = vec2((vS.x + PI)/(2.*PI), (PI - vS.y)/(2.*PI));
+  vec2 au = vec2((ll.x-uAR.x)/(uAR.y-uAR.x), (uAR.w-ll.y)/(uAR.w-uAR.z));
+  float am = (au.x>0. && au.x<1. && au.y>0. && au.y<1.) ? texture(uAfm, au).r : 0.;
+  float blur = blurAmt(vDepth, uFocus, uDof, uEdge) + uSpot*(1.-am)*2.2;
+  vec3 m = grade(textureLod(uSat, uv, autoLod(uv, vec2(4096.)) + blur).rgb);
+  vec2 mu = vec2((ll.x-uMR.x)/(uMR.y-uMR.x), (uMR.w-ll.y)/(uMR.w-uMR.z));
+  float gm = (mu.x>0. && mu.x<1. && mu.y>0. && mu.y<1.) ? textureLod(uMask, mu, 1.).r : 0.;
+  m = mix(m, m*.05 + vec3(.005,.006,.007), gm*uHole);
+  float cl = dot(m, vec3(.2126,.7152,.0722));
+  m = mix(m, mix(vec3(cl)*vec3(.58,.62,.66)*.26, m*1.05, am), uSpot);
+  vec2 sc = gl_FragCoord.xy/vec2(1920.,1080.) - .5; sc.x *= 1.777;
+  float lg = exp(-dot(sc-uLightPos, sc-uLightPos)*1.6);
+  m *= mix(.66, 1.08, lg*.85 + .09);
+  // the paper "develops" into the photograph from the equator outwards
+  float dev = smoothstep(0., .25, uSat01*1.5 - abs(vS.y)*.32);
+  vec3 col = mix(projC, m, dev);
+  // paper edge while wrapping: a fine darker deckle
+  col *= mix(.55, 1., smoothstep(0., .02, edge));
+  // ---- burn (closing): the sheet chars and opens from a point near Africa
+  float alpha = .97;
+  if (uBurn > 0.) {
+    // the burn sweeps from the east edge of the frame westwards; Africa goes last
+    float n = fbm(vS*vec2(2.4,2.8))*.9 + (2.4 - vS.x)*.30 + abs(vS.y - .05)*.12;
+    float th = uBurn*1.75;
+    float fw = fwidth(n);
+    if (n < th - .012) discard;
+    float band = 1. - smoothstep(0., .07, n - th);
+    col = mix(col, vec3(.03,.018,.010), smoothstep(0., 1., band)*.92);
+    float ember = 1. - smoothstep(0., .004 + fw*1.2, abs(n - th + .006));
+    col += vec3(.9,.38,.10)*ember*.32;
+  }
+  o = vec4(col, alpha);
+}`;
+// ---- the lifted Greenland (round 1)
+const VS_GL = `#version 300 es
+in vec2 aLL; uniform mat4 uMVP; uniform mat3 uRot; uniform float uLift; uniform vec2 uOff; out vec2 vLL;
+void main(){ vLL = aLL; vec2 r = radians(aLL);
+  vec3 v = uRot*vec3(cos(r.y)*cos(r.x), cos(r.y)*sin(r.x), sin(r.y));
+  float lat = asin(clamp(v.z,-1.,1.)), lon = atan(v.y, v.x);
+  vec2 p = vec2(lon, log(tan(.78539816 + clamp(lat,-1.4844,1.4844)*.5))) + uOff;
+  gl_Position = uMVP*vec4(p, uLift, 1.); }`;
+const FS_GL = `#version 300 es
+precision highp float; in vec2 vLL; out vec4 o;
+uniform sampler2D uSat, uMask; uniform vec4 uMR; uniform float uAlpha, uShadow, uMaskLod;
+${COMMON}
+void main(){
+  vec2 mu = vec2((vLL.x-uMR.x)/(uMR.y-uMR.x), (uMR.w-vLL.y)/(uMR.w-uMR.z));
+  float m = textureLod(uMask, mu, uMaskLod).r;
+  if (uShadow > 0.) { o = vec4(vec3(0.), m*uShadow*uAlpha); return; }
+  float y = log(tan(.78539816 + radians(vLL.y)*.5));
+  vec2 uv = vec2((radians(vLL.x)+PI)/(2.*PI), (PI - y)/(2.*PI));
+  vec3 c = grade(texture(uSat, uv).rgb); c = c*vec3(1.10,1.02,.86) + vec3(.014,.009,.003);
+  o = vec4(c, m*uAlpha); }`;
+const VS_FS = `#version 300 es
+in vec2 aP; out vec2 vU; void main(){ vU = aP; gl_Position = vec4(aP*2.-1., 0., 1.); }`;
+const FS_POST = `#version 300 es
+precision highp float; in vec2 vU; out vec4 o;
+uniform sampler2D uScene, uOver, uPaper; uniform float uFrame, uFade, uFlash, uVig;
+float hash(vec2 p){ p = fract(p*vec2(443.897,441.423)); p += dot(p, p.yx+19.19); return fract((p.x+p.y)*p.x); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+void main(){
+  vec3 c = texture(uScene, vU).rgb;
+  c += vec3(1.,.8,.6)*uFlash*.10*exp(-dot(vU-.5,vU-.5)*6.);
+  vec4 ov = texture(uOver, vec2(vU.x, 1.-vU.y));
+  c = mix(c, pow(ov.rgb/max(ov.a,1e-4), vec3(2.2)), ov.a);
+  float pa = texture(uPaper, vU).r; c *= 1. + (pa - .5)*.18;
+  vec2 q = vU - .5; q.x *= 1.25;
+  c *= mix(1., uVig, smoothstep(.18, .78, dot(q,q)*2.2));
+  c = pow(max(c, 0.), vec3(1./2.2));
+  vec2 px = vU*vec2(1920.,1080.); vec2 jo = vec2(hash(vec2(uFrame,1.))*512., hash(vec2(uFrame,2.))*512.);
+  float g = (vn(px/1.6 + jo) - .5)*1.4 + (vn(px/3.2 - jo) - .5)*.8;
+  float lum = dot(c, vec3(.299,.587,.114)); c += g*.040*(1. - lum*.55);
+  c = c*.97 + vec3(.012,.010,.008); c = c/(1. + max(c - .92, 0.)*1.5);
+  o = vec4(c*uFade, 1.);
+}`;
+const PR = {};
+function tex(img, { mip = true, wrapS = gl.CLAMP_TO_EDGE, wrapT = gl.CLAMP_TO_EDGE } = {}) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  if (mip) gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrapS); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrapT);
+  return t;
+}
+function fbo() {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, W, H, 0, gl.RGBA, gl.HALF_FLOAT, null);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  const rb = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, W, H);
+  const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+  return { f, t };
+}
+const loadImg = s => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('img ' + s)); i.src = s; });
+function grid(nx, ny, f) { const v = [], idx = []; for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) v.push(...f(i / nx, j / ny));
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; idx.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); }
+  const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+  const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(idx), gl.STATIC_DRAW);
+  return { vb, ib, n: idx.length }; }
+let quad, MESH = {}, TX = {}, FB, over, octx;
+async function init() {
+  gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_color_buffer_half_float');
+  const names = ['sat.jpg', 'plate.jpg', 'atlas.jpg', 'paper.png', 'gl_mask.png', 'af_mask.png', 'earth.jpg', 'land.png', 'wood.jpg'];
+  const imgs = await Promise.all(names.map(n => loadImg('assets/' + n)));
+  GEO = await fetch('assets/geo.json').then(r => r.json()); C0 = GEO.gl_centroid;
+  await Promise.all(['500 40px Serif', '600 40px Serif', 'italic 500 40px Serif', '400 20px Mono', '300 20px Mono'].map(f => document.fonts.load(f, 'АБВ абв 0°')));
+  const I = Object.fromEntries(names.map((n, i) => [n.split('.')[0], imgs[i]]));
+  TX.sat = tex(I.sat, { wrapS: gl.REPEAT }); TX.plate = tex(I.plate); TX.atlas = tex(I.atlas); TX.paper = tex(I.paper, { wrapS: gl.REPEAT, wrapT: gl.REPEAT });
+  TX.mask = tex(I.gl_mask); TX.afm = tex(I.af_mask, { mip: false }); TX.earth = tex(I.earth, { wrapS: gl.REPEAT }); TX.land = tex(I.land, { wrapS: gl.REPEAT });
+  TX.wood = tex(I.wood, { wrapS: gl.REPEAT, wrapT: gl.REPEAT });
+  PR.sheet = prog(VS_SHEET, FS_SHEET); PR.globe = prog(VS_GLOBE, FS_GLOBE); PR.lamp = prog(VS_LAMP, FS_LAMP);
+  PR.cyl = prog(VS_CYL.replace('void main', 'const float PI = 3.14159265;\nvoid main'), FS_CYL); PR.gl = prog(VS_GL, FS_GL); PR.post = prog(VS_FS, FS_POST);
+  quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+  MESH.globe = grid(192, 96, (u, v) => [(u - .5) * 2 * PI, (v - .5) * PI]);
+  MESH.cyl = grid(360, 220, (u, v) => [u, v]);
+  const [L0, L1, P0, P1] = GEO.mask; MESH.gl = grid(260, 100, (u, v) => [L0 + (L1 - L0) * u, P0 + (P1 - P0) * v]);
+  FB = fbo();
+  over = document.createElement('canvas'); over.width = W; over.height = H; octx = over.getContext('2d');
+  TX.over = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, TX.over);
+  for (const [k, vv] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, vv);
+  window.READY = true;
+}
+function bindQuad(p) { const l = gl.getAttribLocation(p.p, 'aP'); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); }
+function bindMesh(p, m, name) { const l = gl.getAttribLocation(p.p, name); gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); }
+function useTex(p, name, t, unit) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(p.u[name], unit); }
+const u1 = (p, n, v) => { if (p.u[n]) gl.uniform1f(p.u[n], v); };
+const CIRC_LAT = [0, 30, 60, 75], CIRC_LON = -30, CIRC_R = 5.5;
+function setCircles(p) { gl.uniform4f(p.u.uCircLat, ...CIRC_LAT.map(v => v * D2R)); u1(p, 'uCircLon', CIRC_LON * D2R); u1(p, 'uCircR', CIRC_R * D2R); }
+const flick = t => .92 + .05 * Math.sin(t * 11.3) + .03 * Math.sin(t * 23.7 + 1.3) + .02 * Math.sin(t * 5.1 + .4);
+
+function drawDesk(t, M) {
+  const p = PR.sheet; gl.useProgram(p.p); bindQuad(p); u1(p, 'uFloor', 0);
+  gl.uniformMatrix4fv(p.u.uMVP, false, M.mvp); gl.uniformMatrix4fv(p.u.uView, false, M.view);
+  gl.uniform3f(p.u.uLamp, ...LAMP); u1(p, 'uFlick', flick(t)); u1(p, 'uFocus', M.focus); u1(p, 'uDof', 1.25); u1(p, 'uEdge', 1.6);
+  useTex(p, 'uPaper', TX.paper, 1);
+  gl.uniform4f(p.u.uRh, RHUMB[0][0], 1 - RHUMB[0][1], RHUMB[1][0], 1 - RHUMB[1][1]);
+  const one = (S, tx, ts, kind, tile = [1, 1], relief = 1, shadow = 0) => {
+    gl.uniform2f(p.u.uC, S.c[0] + (shadow ? .018 : 0), S.c[1] - (shadow ? .028 : 0)); gl.uniform2f(p.u.uS, S.w * (shadow ? 1.03 : 1), S.h * (shadow ? 1.03 : 1));
+    u1(p, 'uRot', S.rot); u1(p, 'uZ', shadow ? .0005 : S.z); useTex(p, 'uTex', tx, 0); gl.uniform2f(p.u.uTS, ...ts); gl.uniform2f(p.u.uTile, ...tile);
+    u1(p, 'uKind', kind); u1(p, 'uRelief', relief); u1(p, 'uShadow', shadow); u1(p, 'uInk', kind === 1 ? cubic(lin(t, .5, 2.9)) : 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+  one({ c: [0, 0], w: 24, h: 16, rot: .05, z: 0 }, TX.wood, [2048, 1024], 0, [8.8, 12], .4);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  one(SH1, TX.plate, [1920, 2575], 1, [1, 1], 1, .55); one(SH2, TX.atlas, [1920, 3223], 2, [1, 1], 1, .6);
+  gl.disable(gl.BLEND);
+  one(SH1, TX.plate, [1920, 2575], 1); one(SH2, TX.atlas, [1920, 3223], 2);
+}
+function drawFloor(t, M, I) {   // the lantern stands on the navigator's desk, lit only by its own lamp through the paper
+  const p = PR.sheet; gl.useProgram(p.p); bindQuad(p);
+  gl.uniformMatrix4fv(p.u.uMVP, false, M.mvp); gl.uniformMatrix4fv(p.u.uView, false, M.view);
+  gl.uniform3f(p.u.uLamp, GC[0], -1.2, GC[2]); u1(p, 'uFlick', flick(t)); u1(p, 'uFocus', M.focus); u1(p, 'uDof', .5); u1(p, 'uEdge', 1.4);
+  useTex(p, 'uPaper', TX.paper, 1); useTex(p, 'uTex', TX.wood, 0); gl.uniform2f(p.u.uTS, 2048, 1024); gl.uniform2f(p.u.uTile, 32, 42);
+  gl.uniform2f(p.u.uC, GC[0], GC[2]); gl.uniform2f(p.u.uS, 160, 160); u1(p, 'uRot', .05); u1(p, 'uZ', -2.955); u1(p, 'uFloor', 1); u1(p, 'uAtt', 7 * I);
+  u1(p, 'uKind', 0); u1(p, 'uRelief', .4); u1(p, 'uShadow', 0); u1(p, 'uInk', 0);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); u1(p, 'uFloor', 0);
+}
+function drawGlobe(t, M, { c = GC, r = 1, rot, lon0 = S0, glass = 0, circ = 0, lamp = 0, alpha = 1, side = 1, dof = .35 }) {
+  const p = PR.globe; gl.useProgram(p.p); bindMesh(p, MESH.globe, 'aLL');
+  gl.uniformMatrix4fv(p.u.uMVP, false, M.mvp); gl.uniformMatrix4fv(p.u.uView, false, M.view);
+  gl.uniform3f(p.u.uC, ...c); u1(p, 'uR', r); gl.uniformMatrix3fv(p.u.uRotM, false, tr3(rot)); u1(p, 'uLon0', lon0);
+  u1(p, 'uGlass', glass); u1(p, 'uCirc', circ); u1(p, 'uLampOn', lamp); u1(p, 'uAlpha', alpha); u1(p, 'uSide', side);
+  u1(p, 'uFocus', M.focus); u1(p, 'uDof', dof); gl.uniform3f(p.u.uEye, ...M.eye); gl.uniform3f(p.u.uSun, ...norm([-.62, .38, .68]));
+  setCircles(p); useTex(p, 'uEarth', TX.earth, 0); useTex(p, 'uLand', TX.land, 1);
+  gl.drawElements(gl.TRIANGLES, MESH.globe.n, gl.UNSIGNED_INT, 0);
+}
+function drawLamp(M, I) {
+  const p = PR.lamp; gl.useProgram(p.p); bindQuad(p);
+  const f = norm(sub(GC, M.eye)), rt = norm(cross(f, [0, 1, 0])), up = cross(rt, f);
+  gl.uniformMatrix4fv(p.u.uMVP, false, M.mvp); gl.uniform3f(p.u.uC, ...GC); gl.uniform3f(p.u.uRt, ...rt); gl.uniform3f(p.u.uUp, ...up); u1(p, 'uS', .9); u1(p, 'uI', I);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+}
+function drawSheet(t, M, S, side) {
+  const p = PR.cyl; gl.useProgram(p.p); bindMesh(p, MESH.cyl, 'aP');
+  gl.uniformMatrix4fv(p.u.uMVP, false, M.mvp); gl.uniformMatrix4fv(p.u.uView, false, M.view);
+  u1(p, 'uK', S.k); u1(p, 'uS0', S0); u1(p, 'uWrap', S.wrap); u1(p, 'uSat01', S.sat); u1(p, 'uSide', side); u1(p, 'uLampOn', S.lamp * flick(t * .7) + .0);
+  u1(p, 'uCirc', S.circles * (1 - S.sat)); u1(p, 'uFocus', M.focus); u1(p, 'uDof', .55); u1(p, 'uEdge', 1.6); u1(p, 'uBurn', S.burn);
+  const tv = t - TV; u1(p, 'uHole', smooth(tv, 7.6, 8.4)); u1(p, 'uSpot', smooth(tv, 10.9, 12.2));
+  gl.uniform4f(p.u.uMR, ...GEO.mask); gl.uniform4f(p.u.uAR, ...GEO.af_mask); gl.uniform3f(p.u.uEye, ...M.eye);
+  gl.uniform2f(p.u.uLightPos, -.25 + .35 * sine(lin(t, 14, DUR)), .12 - .1 * sine(lin(t, 14, DUR)));
+  setCircles(p); useTex(p, 'uSat', TX.sat, 0); useTex(p, 'uLand', TX.land, 1); useTex(p, 'uMask', TX.mask, 2); useTex(p, 'uAfm', TX.afm, 3); useTex(p, 'uPaper', TX.paper, 4);
+  gl.drawElements(gl.TRIANGLES, MESH.cyl.n, gl.UNSIGNED_INT, 0);
+}
+function drawGreenland(t, M) {
+  const tv = t - TV; if (tv <= 7.55 || tv > 15) return;
+  const lift = liftAt(tv), R = glRot(travel(tv));
+  const p = PR.gl; gl.useProgram(p.p); bindMesh(p, MESH.gl, 'aLL');
+  gl.uniformMatrix4fv(p.u.uMVP, false, M.mvp); gl.uniformMatrix3fv(p.u.uRot, false, tr3(R)); gl.uniform4f(p.u.uMR, ...GEO.mask);
+  useTex(p, 'uSat', TX.sat, 0); useTex(p, 'uMask', TX.mask, 1);
+  const burnA = 1 - smooth(t, 28.6, 29.6);
+  u1(p, 'uAlpha', burnA); u1(p, 'uShadow', .55 * lift); u1(p, 'uMaskLod', 4.5); u1(p, 'uLift', 0); gl.uniform2f(p.u.uOff, .018 * lift, -.03 * lift);
+  if (lift > .01) gl.drawElements(gl.TRIANGLES, MESH.gl.n, gl.UNSIGNED_INT, 0);
+  u1(p, 'uShadow', 0); u1(p, 'uMaskLod', 0); u1(p, 'uLift', lift * .045 + .002); gl.uniform2f(p.u.uOff, 0, 0);
+  gl.drawElements(gl.TRIANGLES, MESH.gl.n, gl.UNSIGNED_INT, 0);
+}
+const globe2Rot = t => mul3(RX3(-30 * D2R), RY3((8 - 10 * lin(t, 28, DUR)) * D2R));
+
+// ======================= OVERLAY =======================
+function polyline(ctx, pts, frac = 1, closed = false) {
+  if (frac <= 0 || pts.length < 2) return;
+  const P = closed ? pts.concat([pts[0]]) : pts; let L = 0; const seg = [];
+  for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); seg.push(d); L += d; }
+  let rem = L * frac; ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]);
+  for (let i = 1; i < P.length && rem > 0; i++) {
+    if (P[i].hide || P[i - 1].hide) { ctx.moveTo(P[i][0], P[i][1]); rem -= seg[i - 1]; continue; }
+    if (seg[i - 1] <= rem) { ctx.lineTo(P[i][0], P[i][1]); rem -= seg[i - 1]; }
+    else { const k = rem / seg[i - 1]; ctx.lineTo(P[i - 1][0] + (P[i][0] - P[i - 1][0]) * k, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * k); rem = 0; }
+  }
+  ctx.stroke();
+}
+function splitWrap(pts) { const out = [[]]; for (let i = 0; i < pts.length; i++) { if (i && Math.abs(pts[i][0] - pts[i - 1][0]) > W * .5) out.push([]); out[out.length - 1].push(pts[i]); } return out; }
+function text(ctx, s, x, y, { font, color, a = 1, track = 0, align = 'left' }) {
+  if (a <= 0) return;
+  ctx.font = font; ctx.fillStyle = rgba(color, a); ctx.textBaseline = 'alphabetic';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = track + 'px';
+  ctx.textAlign = align; ctx.fillText(s, x, y); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+}
+const fmtLat = l => l === 0 ? '0°' : Math.abs(l) + '°';
+// a point (lon, lat) on a globe (centre c, radius r, local→world rotation from rot) → screen, hidden on the far side
+function globePt(M, lon, lat, { c = GC, r = 1, rot, lon0 = S0 }) {
+  const a = (lon * D2R - lon0), ph = lat * D2R, nl = [Math.cos(ph) * Math.sin(a), Math.sin(ph), Math.cos(ph) * Math.cos(a)];
+  const n = app3(tr3(rot), nl), w = add(c, scl(n, r)), q = project3(M, w);
+  q.hide = dot(n, sub(M.eye, w)) < 0; return q;
+}
+// a sheet point (s = lon rad, y = mercator) → world, for curvature k
+function sheetW(s, y, k, z = 0) {
+  const a = s - S0; if (k < 1e-4) return [s, y, z];
+  return [S0 + Math.sin(k * a) / k * (1 + z), y, -(1 - Math.cos(k * a)) / k + Math.cos(k * a) * z];
+}
+function drawOverlay(t, M, S) {
+  const c = octx; c.clearRect(0, 0, W, H); c.lineCap = 'round'; c.lineJoin = 'round';
+  // ---------------- shot 1: the desk
+  if (t < CUT1) {
+    const a = smooth(t, .7, 1.5) * (1 - smooth(t, 2.6, 3.1));
+    text(c, 'Герард Меркатор, 1569', 128, 852, { font: 'italic 500 52px Serif', color: PARCH, a: a * .95 });
+    text(c, 'КАРТА ДЛЯ МОРЕПЛАВАТЕЛЕЙ', 130, 896, { font: '400 17px Mono', color: PARCH, a: a * .8, track: 2.6 });
+    c.strokeStyle = rgba(PARCH, .5 * a); c.lineWidth = 1; c.beginPath(); c.moveTo(130, 780); c.lineTo(130 + 300 * outC(lin(t, .9, 2.0)), 780); c.stroke();
+    // meridians in hairline and the same angle at every crossing: a straight line = a constant compass course
+    const ma = smooth(t, 3.0, 3.6) * (1 - smooth(t, 4.5, 5.0));
+    if (ma > 0) {
+      const [A, B] = RHUMB, dir = [B[0] - A[0], B[1] - A[1]];
+      for (const [i, u] of [.12, .22, .32].entries()) {
+        const f = outC(lin(t, 3.0 + i * .15, 3.6 + i * .15));
+        const k = (u - A[0]) / dir[0], v = A[1] + dir[1] * k;
+        const p0 = project3(M, sheetPt(SH1, u, v - .16 * f)), p1 = project3(M, sheetPt(SH1, u, v + .16 * f));
+        c.strokeStyle = rgba(PARCH, .55 * ma); c.lineWidth = 1; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
+        // the angle between the meridian (north) and the course
+        const ctr = project3(M, sheetPt(SH1, u, v)), rr = .035;
+        const pts = []; const aN = Math.atan2(-1, 0), aC = Math.atan2(dir[1], dir[0]);
+        for (let j = 0; j <= 16; j++) { const th = lerp(aN, aC, j / 16); pts.push(project3(M, sheetPt(SH1, u + rr * Math.cos(th) * .75, v + rr * Math.sin(th)))); }
+        c.strokeStyle = rgba(OCHRE, .95 * ma * f); c.lineWidth = 1.4; polyline(c, pts, outC(lin(t, 3.3 + i * .15, 3.8 + i * .15)));
+        const lp = project3(M, sheetPt(SH1, u + .018, v - .05));
+        text(c, 'α', lp[0], lp[1], { font: 'italic 500 34px Serif', color: OCHRE, a: ma * smooth(t, 3.5 + i * .15, 3.9 + i * .15) });
+      }
+      const lp = project3(M, sheetPt(SH1, .345, .50));
+      text(c, 'КУРС НЕ МЕНЯЕТСЯ', lp[0], lp[1], { font: '400 17px Mono', color: PARCH, a: ma * smooth(t, 3.6, 4.0) * .95, track: 2.6 });
+    }
+    return;
+  }
+  // ---------------- shot 2: orbit, the engraved globe's grid becomes the real one
+  const rot = RY3(-S.spin);
+  if (t < 10.6) {
+    const ga = smooth(t, 6.3, 7.3) * (1 - smooth(t, 9.4, 10.2));
+    if (ga > 0) {
+      for (let la = -60; la <= 60; la += 30) { const pts = []; for (let lo = -180; lo <= 180; lo += 4) pts.push(globePt(M, lo, la, { rot }));
+        c.strokeStyle = rgba(la ? SLATE : PARCH, (la ? .45 : .7) * ga); c.lineWidth = la ? .9 : 1.2; polyline(c, pts, outQ(lin(t, 6.3, 7.6))); }
+      for (let lo = -180; lo < 180; lo += 30) { const pts = []; for (let la = -84; la <= 84; la += 4) pts.push(globePt(M, lo, la, { rot }));
+        c.strokeStyle = rgba(SLATE, .4 * ga); c.lineWidth = .9; polyline(c, pts, outQ(lin(t, 6.5, 7.8))); }
+    }
+    const qa = smooth(t, 7.2, 8.0) * (1 - smooth(t, 9.6, 10.2));
+    text(c, 'Как развернуть шар на плоский лист?', 128, 870, { font: 'italic 500 50px Serif', color: PARCH, a: qa * .95 });
+  }
+  // ---------------- shot 3: lamp, glass, paper cylinder
+  if (t > 10.4 && t < 16.4) {
+    const ca = smooth(t, 10.9, 11.6) * (1 - smooth(t, 12.3, 12.9));
+    text(c, 'Одинаковые круги на шаре', 128, 880, { font: 'italic 500 46px Serif', color: OCHRE, a: ca });
+    const la = smooth(t, 12.9, 13.6) * (1 - smooth(t, 15.6, 16.2));
+    if (la > 0) {
+      // the circles' images on the paper: each label is the true linear scale 1/cos(lat)
+      CIRC_LAT.forEach((lat, i) => {
+        const y = mercY(lat), s = (CIRC_LON + CIRC_R / Math.cos(lat * D2R) * 1.0) * D2R + .04;
+        const p0 = project3(M, sheetW(s, y, S.k, .002)), p1 = project3(M, sheetW(s + .28, y, S.k, .002));
+        const f = outC(lin(t, 12.9 + i * .18, 13.5 + i * .18));
+        c.strokeStyle = rgba(PARCH, .75 * la); c.lineWidth = 1; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(lerp(p0[0], p1[0], f), lerp(p0[1], p1[1], f)); c.stroke();
+        const lab = ['×1', '×1,15', '×2', '×3,9'][i];
+        text(c, lab, p1[0] + 10, p1[1] + 7, { font: '400 24px Mono', color: PARCH, a: la * f, track: 1 });
+        text(c, lat + '°', p1[0] + 10, p1[1] + 32, { font: '400 16px Mono', color: PARCH, a: la * f * .7, track: 1 });
+      });
+      text(c, 'На карте они растут к полюсу', 128, 870, { font: 'italic 500 46px Serif', color: PARCH, a: la * smooth(t, 13.6, 14.2) });
+      text(c, 'ДЛИНЫ × 1/COS φ  ·  ПЛОЩАДИ × 1/COS² φ', 130, 912, { font: '400 18px Mono', color: PARCH, a: la * smooth(t, 13.9, 14.5) * .8, track: 2.4 });
+    }
+  }
+  // ---------------- shots 4-5: the flat map (round-1 overlay, timed at tv = t - 14)
+  const tv = t - TV;
+  if (t > 15.8 && t < 30.2) drawMapOverlay(t, tv, M, S);
+  // ---------------- closing: Greenland and Africa drawn on the orbital globe
+  if (t > 29.0) {
+    const g2 = { c: GC2, r: 1, rot: globe2Rot(t), lon0: 0 }, oa = smooth(t, 29.8, 30.8) * (1 - smooth(t, DUR - .4, DUR));
+    c.lineWidth = 1.3; c.strokeStyle = rgba(PARCH, .9 * oa);
+    for (const r of GEO.africa_stroke) polyline(c, r.map(p => globePt(M, p[0], p[1], g2)), cubic(lin(t, 29.8, 31.0)));
+    c.strokeStyle = rgba(OCHRE, oa); c.lineWidth = 1.5;
+    for (const r of GEO.greenland) polyline(c, r.map(p => globePt(M, p[0], p[1], g2)), cubic(lin(t, 30.0, 31.0)), true);
+    const fa = smooth(t, 30.6, 31.4) * (1 - smooth(t, DUR - .4, DUR));
+    text(c, 'На глобусе пропорции честные', 128, 880, { font: 'italic 500 46px Serif', color: PARCH, a: fa * .95 });
+    text(c, 'АФРИКА ≈ 14 ГРЕНЛАНДИЙ', 130, 920, { font: '400 17px Mono', color: OCHRE, a: fa * .9, track: 2.6 });
+  }
+}
+function drawMapOverlay(t, tv, M, S) {
+  const c = octx, k = S.k;
+  const pr = (lon, lat, z = 0) => project3(M, sheetW(lon * D2R, mercY(lat), k, z));
+  const fadeAll = 1 - smooth(t, 28.3, 29.2);
+  // graticule (hairlines) — on the cylinder already, so they follow the unroll
+  const ga = smooth(t, 15.8, 16.8) * (1 - .45 * smooth(tv, 11.4, 12.6)) * fadeAll;
+  const lats = [-80, -60, -40, -20, 0, 20, 40, 60, 70, 80];
+  for (const la of lats) {
+    const pts = []; for (let lo = -180; lo <= 180; lo += 3) { const q = pr(lo + S0 * R2D, la, .001); if (k > .05) q.hide = Math.abs(lo) > 165 * (1 - .0) && k > .5; pts.push(q); }
+    c.strokeStyle = la === 0 ? rgba(PARCH, .42 * ga) : rgba(SLATE, .30 * ga); c.lineWidth = la === 0 ? 1.2 : .9; polyline(c, pts);
+  }
+  for (let lo = -170; lo <= 190; lo += 10) {
+    const pts = []; for (let la = -84; la <= 84; la += 2) pts.push(pr(lo + S0 * R2D - 5, la, .001));
+    c.strokeStyle = rgba(SLATE, .24 * ga * smooth(k, .35, 0)); c.lineWidth = .9; polyline(c, pts);
+  }
+  const la_a = ga * smooth(t, 17.6, 18.4);
+  for (const la of lats) {
+    const A = pr(-170, la), B = pr(170, la), X = 70;
+    if ((A[0] - X) * (B[0] - X) > 0) continue;
+    const y = A[1] + (B[1] - A[1]) * (X - A[0]) / (B[0] - A[0]); if (y < 40 || y > H - 140) continue;
+    text(c, fmtLat(la), X, y - 7, { font: '400 14px Mono', color: la === 0 ? PARCH : SLATE, a: la_a * (la === 0 ? .9 : .75), track: 1 });
+    if (la === 0) text(c, 'ЭКВАТОР', X + 36, y - 7, { font: '400 14px Mono', color: PARCH, a: la_a * .8, track: 2.4 });
+  }
+  if (k > .02) return;
+  const ca = .18 * smooth(t, 17.8, 18.8) * (1 - .5 * smooth(tv, 11.2, 12.4)) * fadeAll;
+  if (ca > 0) { c.strokeStyle = rgba(PARCH, ca); c.lineWidth = .8; for (const r of GEO.coast) for (const s of splitWrap(r.map(p => pr(p[0], p[1])))) polyline(c, s); }
+  const afDraw = cubic(lin(t, 18.0, 19.6)), afHi = smooth(tv, 10.8, 12.0);
+  if (afDraw > 0) {
+    if (afHi > 0) { c.fillStyle = rgba(PARCH, .07 * afHi * fadeAll); c.beginPath(); for (const r of GEO.africa_fill) { r.forEach((p, i) => { const q = pr(p[0], p[1]); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.closePath(); } c.fill('nonzero'); }
+    c.strokeStyle = rgba(PARCH, (.78 + .2 * afHi) * fadeAll); c.lineWidth = 1.5 + .4 * afHi;
+    for (const r of GEO.africa_stroke) polyline(c, r.map(p => pr(p[0], p[1])), afDraw);
+  }
+  const glDraw = cubic(lin(t, 17.8, 19.3)), lift = liftAt(tv), trv = travel(tv), moved = tv > 7.55;
+  if (glDraw > 0) {
+    c.strokeStyle = rgba(OCHRE, (moved ? .55 : .95) * fadeAll); c.lineWidth = moved ? 1.1 : 1.6; if (moved) c.setLineDash([5, 6]);
+    for (const r of GEO.greenland) polyline(c, r.map(p => pr(p[0], p[1])), glDraw, true); c.setLineDash([]);
+  }
+  const R = moved ? glRot(trv) : null;
+  if (moved) { const z = lift * .045; c.strokeStyle = rgba(OCHRE, fadeAll); c.lineWidth = 1.7;
+    for (const r of GEO.greenland) polyline(c, r.map(p => { const q = rotPt(R, p[0], p[1]); return project(M, q[0], q[1], z); }), 1, true); }
+  const glc = moved ? (() => { const q = rotPt(R, C0[0], C0[1]); return project(M, q[0], q[1], lift * .045); })() : pr(C0[0], C0[1]);
+  { const a = smooth(t, 18.8, 19.6) * (1 - smooth(tv, 6.3, 6.8)); const p = pr(-8, 77);
+    text(c, 'Гренландия', p[0] + 6, p[1], { font: '600 46px Serif', color: OCHRE, a });
+    text(c, 'НА КАРТЕ', p[0] + 8, p[1] + 32, { font: '400 16px Mono', color: OCHRE, a: a * .9, track: 2.4 }); }
+  { const a = smooth(t, 19.2, 20.0) * (1 - smooth(tv, 7.0, 7.6)); const p = pr(53, 6);
+    text(c, 'Африка', p[0] + 10, p[1], { font: '600 46px Serif', color: PARCH, a });
+    text(c, 'НА КАРТЕ', p[0] + 12, p[1] + 32, { font: '400 16px Mono', color: PARCH, a: a * .9, track: 2.4 }); }
+  const lad = smooth(tv, 6.75, 7.5) * (1 - smooth(tv, 8.0, 8.6));
+  if (lad > 0) {
+    const ys = [50, 55, 60, 65, 70, 75, 80].map(l => [l, pr(-4, l)]);
+    c.strokeStyle = rgba(PARCH, .7 * lad); c.lineWidth = 1;
+    c.beginPath(); c.moveTo(ys[0][1][0], ys[0][1][1]); c.lineTo(ys[6][1][0], ys[6][1][1]); c.stroke();
+    ys.forEach(([l, p], i) => { const f = outC(lin(tv, 6.75 + i * .07, 7.2 + i * .07)), w = l % 10 === 0 ? 16 : 9;
+      c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0] + w * f, p[1]); c.stroke();
+      if (l % 10 === 0) text(c, l + '°', p[0] + 24, p[1] + 5, { font: '400 14px Mono', color: PARCH, a: lad * f * .85, track: 1 }); });
+    const s1 = ys[0][1], s2 = ys[2][1], s3 = ys[4][1], s4 = ys[6][1], h1 = Math.abs(s2[1] - s1[1]), h2 = Math.abs(s4[1] - s3[1]);
+    text(c, '×' + (h2 / h1).toFixed(1).replace('.', ','), s3[0] + 70, (s3[1] + s4[1]) / 2 + 6, { font: '400 16px Mono', color: OCHRE, a: lad * smooth(tv, 7.0, 7.5), track: 1 });
+    c.strokeStyle = rgba(OCHRE, .8 * lad * smooth(tv, 7.0, 7.5));
+    c.beginPath(); c.moveTo(s3[0] + 56, s3[1]); c.lineTo(s3[0] + 62, s3[1]); c.lineTo(s3[0] + 62, s4[1]); c.lineTo(s3[0] + 56, s4[1]); c.stroke();
+  }
+  const fa = smooth(tv, 11.5, 12.3) * fadeAll;
+  if (fa > 0) {
+    const colX = 1290, ex = colX - 24, ey = 520, lf = cubic(lin(tv, 11.5, 12.2));
+    c.strokeStyle = rgba(OCHRE, .85 * fa); c.lineWidth = 1;
+    c.beginPath(); c.arc(glc[0], glc[1], 3.2, 0, 2 * PI); c.fillStyle = rgba(OCHRE, fa); c.fill();
+    c.beginPath(); c.moveTo(glc[0], glc[1]); c.lineTo(lerp(glc[0], ex, lf), lerp(glc[1], ey, lf)); c.stroke();
+    text(c, 'Гренландия', colX, ey + 10, { font: '600 46px Serif', color: OCHRE, a: smooth(tv, 11.9, 12.5) * fadeAll });
+    text(c, '2,17 МЛН КМ²', colX + 2, ey + 42, { font: '400 16px Mono', color: OCHRE, a: smooth(tv, 12.1, 12.7) * .9 * fadeAll, track: 2.4 });
+    const ay = 352, ap = pr(38, 9), alf = cubic(lin(tv, 11.3, 12.0));
+    c.strokeStyle = rgba(PARCH, .8 * fa); c.fillStyle = rgba(PARCH, fa);
+    c.beginPath(); c.arc(ap[0], ap[1], 3.2, 0, 2 * PI); c.fill();
+    c.beginPath(); c.moveTo(ap[0], ap[1]); c.lineTo(lerp(ap[0], colX - 24, alf), lerp(ap[1], ay - 14, alf)); c.stroke();
+    text(c, 'Африка', colX, ay, { font: '600 46px Serif', color: PARCH, a: smooth(tv, 11.7, 12.3) * fadeAll });
+    text(c, '30,4 МЛН КМ²', colX + 2, ay + 32, { font: '400 16px Mono', color: PARCH, a: smooth(tv, 11.9, 12.5) * .9 * fadeAll, track: 2.4 });
+    const rf = outC(lin(tv, 12.5, 13.2));
+    c.strokeStyle = rgba(PARCH, .5 * rf * fadeAll); c.beginPath(); c.moveTo(colX, 640); c.lineTo(colX + 380 * rf, 640); c.stroke();
+    text(c, '×14', colX - 6, 770, { font: '500 140px Serif', color: PARCH, a: smooth(tv, 12.6, 13.3) * fadeAll });
+    text(c, 'В ДЕЙСТВИТЕЛЬНОСТИ', colX + 236, 712, { font: '400 16px Mono', color: PARCH, a: smooth(tv, 12.9, 13.5) * .7 * fadeAll, track: 2.4 });
+    text(c, 'АФРИКА БОЛЬШЕ', colX + 236, 738, { font: '400 16px Mono', color: PARCH, a: smooth(tv, 12.9, 13.5) * .7 * fadeAll, track: 2.4 });
+  }
+}
+
+// ======================= FRAME =======================
+window.render = function (t) {
+  const S = P(t), cam = camAt(t), M = lookMats(cam);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, FB.f); gl.viewport(0, 0, W, H);
+  gl.clearColor(.006, .008, .010, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.disable(gl.CULL_FACE);
+  if (S.desk) { gl.disable(gl.DEPTH_TEST); drawDesk(t, M); }
+  else {
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST);
+    if (S.globe2) drawGlobe(t, M, { c: GC2, r: 1, rot: globe2Rot(t), lon0: 0, dof: .25 });
+    const rot = RY3(-S.spin);
+    if (S.lamp > .002 && S.k > .3) { gl.disable(gl.BLEND); drawFloor(t, M, S.lamp * smooth(S.k, .3, .9)); gl.enable(gl.BLEND); }
+    // far to near: inside of the sheet's far half, lamp, glass back, glass front, the sheet's near half
+    if (S.sheet && S.k > .02) drawSheet(t, M, S, -1);
+    if (S.showGlobe) {
+      if (S.glass > 0) { drawGlobe(t, M, { rot, glass: S.glass, circ: S.circles, lamp: S.lamp, side: -1, alpha: S.glass }); if (S.lamp > 0) drawLamp(M, S.lamp * flick(t)); }
+      drawGlobe(t, M, { rot, glass: S.glass, circ: S.circles, lamp: S.lamp, side: 1, alpha: 1 - smooth(t, 16.0, 17.2) });
+    }
+    if (S.sheet) drawSheet(t, M, S, 1);
+    if (S.k < .02) drawGreenland(t, M);
+    gl.disable(gl.BLEND);
+  }
+  drawOverlay(t, M, S);
+  gl.bindTexture(gl.TEXTURE_2D, TX.over); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, over); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
+  const p = PR.post; gl.useProgram(p.p); bindQuad(p);
+  useTex(p, 'uScene', FB.t, 0); useTex(p, 'uOver', TX.over, 1); useTex(p, 'uPaper', TX.paper, 2);
+  u1(p, 'uFrame', Math.round(t * 30)); u1(p, 'uFlash', S.flash); u1(p, 'uVig', S.desk ? .25 : .38);
+  u1(p, 'uFade', smooth(t, 0, .9) * (1 - smooth(t, DUR - .35, DUR + .05)));
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+};
+window.DUR = DUR;
+init().catch(e => { console.error(e.stack || e); throw e; });
+</script></body></html>
