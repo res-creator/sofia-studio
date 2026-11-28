@@ -1,0 +1,8 @@
+*.mp4
+frames/
+out/
+raw/
+stills/
+stills_final/
+node_modules/
+data/*.png
