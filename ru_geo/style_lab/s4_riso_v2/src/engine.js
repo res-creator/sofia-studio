@@ -52,7 +52,9 @@ void main(){
       float row = floor(vGeo.y / uGeoPer + .5);
       float fy = vGeo.y / uGeoPer - row;
       float fx = vGeo.x * cos(row * uGeoPer) / uGeoPer + fi * .33 + mod(row, 2.) * .5;
-      spot = .5 + .25 * (cos(6.28318 * fx) + cos(6.28318 * fy));
+      // round dots: spot falls with distance from the dot centre; area of the dot = density
+      float dist = length(vec2(fract(fx) - .5, fy));
+      spot = 1. - dist * 1.1284;            // = 1 - dist/sqrt(1/pi): spot > 1-d  <=>  pi*dist^2 < d
       gp = vec2(fx, fy) * 9.;
     } else {
       vec2 r = R(uAng[i]) * px / uPer;

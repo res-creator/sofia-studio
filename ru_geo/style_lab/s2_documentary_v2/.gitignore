@@ -8,3 +8,8 @@ node_modules/
 sound.wav
 render.pid
 render.log
+stills_final/
+assets/*.jpg
+assets/*.png
+data/*.png
+*.wav

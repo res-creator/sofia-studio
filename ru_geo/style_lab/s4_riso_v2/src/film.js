@@ -455,13 +455,12 @@ function grips(t, u1, u2, R) {
   }
 }
 function readouts(t, u1, u2, R) {
-  const lats = [0, 30, 50, 65, 80];
-  lats.forEach((la, i) => {
-    const t0 = S.stepA[0] + .3 + i * .08; if (t < t0) return;
+  [0, 45, 65, 80].forEach((la, i) => {
+    const t0 = S.stepA[0] + .2 + i * .1; if (t < t0) return;
     const phi = la * D2R, hx = lerp(Math.cos(phi), 1, u1) / Math.cos(phi), hy = lerp(1, 1 / Math.cos(phi), u2);
-    const tg = tagTex('ro' + i, [{ s: '×' + fmt(hx * hy), f: FONTS.U7(40), h: 46, col: ink(1, 0, la >= 65 ? 1 : 0) }, { s: la + '° широты', f: FONTS.M5(22), h: 28 }]);
+    const tg = tagTex('ro' + i, [{ s: `${la}°  ×${fmt(hx * hy)}`, f: FONTS.U7(40), h: 46, col: ink(1, 0, la >= 65 ? 1 : 0) }]);
     const y = memXY(0, phi, u1, u2)[1], pop = oB(seg(t, t0, t0 + .35), 2);
-    E.draw(spriteMesh(tg, 30.8 + (1 - pop) * 3, y, ZM + .02, .015 * (i % 2 ? 1 : -1), 0.62, [0, .5]), { tex: tg, per: 5, off: R, shadow: { zs: 0.0, a: .28 } });
+    E.draw(spriteMesh(tg, 30.7 + (1 - pop) * 3, y, ZM + .02, .012 * (i % 2 ? 1 : -1), 0.75, [0, .5]), { tex: tg, per: 5, off: R, shadow: { zs: 0.0, a: .28 } });
   });
 }
 function pinnedTag(key, lines, x, y, t0, t, R, scale = 1, rot = 0) {

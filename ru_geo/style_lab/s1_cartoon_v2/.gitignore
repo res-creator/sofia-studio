@@ -4,3 +4,8 @@ out/
 raw/
 stills/
 node_modules/
+stills_final/
+assets/*.jpg
+assets/*.png
+data/*.png
+*.wav

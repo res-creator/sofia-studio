@@ -1,0 +1,37 @@
+«Мысленный эксперимент» · style lab round 2 · direction 2 «Artistic documentary» — s2_documentary_v2.mp4
+(1920×1080, 30 fps, 32.6 s, H.264 crf 23 + AAC). Topic: why Greenland looks as big as Africa on the Mercator map.
+
+## Archival images (public domain)
+- assets/plate.jpg — Gerard Mercator, «Nova et aucta orbis terrae descriptio…», Duisburg 1569, sheet 1 of 14 (BnF btv1b7200344k),
+  public domain, Wikimedia Commons:
+  https://commons.wikimedia.org/wiki/File:Nova_et_aucta_orbis_terrae_descriptio_ad_usum_navigantium_emendate_accomodata_-_illustriss..._principi..._Wilhelmo_Duci_juliae,_Clivorum_et_Monti_Opus_hoc..._eius_auspiciis_inchoatum..._-_Gerardus_Mercator..._-_btv1b7200344k_(01_of_14).jpg
+- assets/atlas.jpg — Mercator, «Atlas sive Cosmographicae Meditationes…», 1595, title page (frontispiece), public domain:
+  https://commons.wikimedia.org/wiki/File:Mercator_Atlas_1595_page_5_main_frontispiece.jpg
+  (both copied from ../../country_sizes/archive/img; credits in ../../country_sizes/archive/credits.json).
+  Modified: sepia-toned, relief-lit by a virtual lamp, depth of field; the ink rhumb line on the 1569 sheet is drawn by us.
+
+## Earth imagery
+- assets/earth.jpg — NASA Blue Marble, «Whole world - land and oceans» (NASA Goddard / Visible Earth), public domain;
+  Wikimedia Commons 3840-px rendition of File:Whole_world_-_land_and_oceans_12000.jpg
+  (https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg), downloaded 2026-11-28. Colour held toward sepia.
+- assets/sat.jpg — Sentinel-2 cloudless 2016 – https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel
+  data 2016 & 2017), CC BY 4.0 (z4 Web-Mercator mosaic, from ../../lemo/cs_globe/raw). Colour-graded, masked.
+  Description line (required): Satellite imagery: Sentinel-2 cloudless 2016 – https://s2maps.eu by EOX IT Services GmbH
+  (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0. Blue Marble: NASA. Maps of 1569 and 1595: Gerard Mercator,
+  public domain (BnF / Wikimedia Commons).
+
+## Geography and maths (public domain data)
+- Natural Earth 50m countries + land via world-atlas@2.0.2 (jsdelivr). assets/geo.json, gl_mask.png, af_mask.png (round-1
+  tools/prep.py), assets/land.png (tools/prep2.py: land mask, equirect 4096×2048).
+- Mercator y = ln tan(π/4 + φ/2). The paper cylinder carries exactly the Mercator image (the «lamp» is a metaphor: a real point
+  light would give the central cylindrical projection, y = tan φ, which stretches even more). The equal circles (radius 5.5° at
+  lat 0/30/60/75°, lon 30° W) are computed per pixel on the sphere and on the sheet, so their growth is the true 1/cos φ (labels
+  ×1, ×1,15, ×2, ×3,9). Greenland's cut-out is rotated on the sphere and re-projected each frame (round 1).
+  Greenland 2.155 M km², Africa without small islands 30.0 M km² (ratio 13.9); on screen 2,17 / 30,4 млн км², ×14.
+
+## Fonts (SIL OFL 1.1, Google Fonts CSS API, subset: Russian, Latin, digits, punctuation, α φ ²; tools/fonts.py)
+Cormorant Garamond 500 / 500 italic / 600 (Christian Thalmann); IBM Plex Mono 300 / 400 (IBM).
+
+## Sound — tools/sound.py, synthesised (numpy/scipy). No samples, no music.
+## Code — index.html (WebGL2 + 2D overlay), tools/*, render.sh: ours; tools/frames.mjs from ../../lemo/dp_maps; rendered with the
+Lemo-Opuscar core/render/page.mjs. Table wood and paper textures procedural. No AI-generated images, no 3D models.
