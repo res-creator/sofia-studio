@@ -39,7 +39,7 @@ put(hum)
 def crackle(a, b, c, d, dens, amp, pan=0):
     x = np.zeros(n); k = rng.random(n) < dens / SR; x[k] = rng.standard_normal(k.sum())
     put(bp(x, 900, 6000) * env(a, b, c, d) * amp + bp(N(), 400, 3000) * env(a, b, c, d) * amp * .08, pan)
-crackle(10.4, 10.8, 12.0, 12.4, 220, .5, -.3)
+crackle(10.9, 11.2, 12.4, 12.8, 220, .5, -.3)
 crackle(15.6, 16.0, 17.9, 18.4, 300, .55, .3)
 # outlines drawn: pen
 put(bp(N(), 2500, 7000) * (1 + .6 * np.sin(2 * np.pi * 13 * t)) * env(17.8, 18.1, 19.4, 19.8) * .016, .1)

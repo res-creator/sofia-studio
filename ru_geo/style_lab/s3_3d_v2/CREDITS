@@ -1,0 +1,31 @@
+Style lab round 2 · direction 3 «Clay Atlas» (s3_3d_v2.mp4, 33.0 s, 1920×1080, 30 fps, H.264 crf 22 + AAC)
+Everything on screen is drawn in code (three.js): no photos, no AI images, no 3D models, no music files.
+
+## Geodata
+- Natural Earth 1:50m admin-0 countries (public domain), via world-atlas@2.0.2 (ISC) + topojson-client@3.1.0 (ISC):
+  Africa (51 countries incl. Madagascar), Greenland, the rest of the land (tools/prep.mjs, as round 1).
+- The globe's pale south cap is schematic (Antarctica is not in the data set used; it is never part of the comparison).
+
+## Maths (all computed from that data)
+- Mercator: x = λ, y = ln tan(π/4 + φ/2). The paper cylinder IS the Mercator sheet: a point at height y on the cylinder
+  shows latitude φ = 2·atan(e^y) − π/2, so the print really runs away towards the poles (labels 0°/30°/60°/75° sit on
+  the real parallels).
+- Distortion relief (tools/prep2.mjs): each landmass rises to 0.2 × (its Mercator area ÷ its true spherical area).
+  Africa ×1.12, Greenland ×16.4 (on screen «на карте ×1,1», «×16»).
+- Greenland's journey: its real coastline rotated rigidly on the sphere (south along its meridian, then east; later west
+  into the Atlantic) and re-projected with Mercator every frame → true area at every frame (method of thetruesize.com).
+- 14 pieces: Africa cut into 7 bands of equal true area along latitude, each band halved along a meridian, areas computed
+  in the cylindrical equal-area plane (λ, sin φ): 14 × 2.141 M km² (this data: Africa 29.97, Greenland 2.155 M km²).
+  On screen the reference figures 30,4 / 2,17 млн км², ×14.
+
+## Fonts
+- Manrope 500/800 (Mikhail Sharanda), SIL OFL 1.1, Google Fonts CSS API, Cyrillic subset (tools/fonts.py).
+
+## Code
+- three.js r170 (MIT) from the Lemo-Opuscar library; its core/three/post.js (MSAA, depth of field, grade), core/lib.js
+  easing and core/render frame renderer. tools/frames.mjs, stills.mjs from ../../lemo/dp_maps. Everything else written for
+  this film (index.html, tools/prep.mjs, prep2.mjs, ocean.py, tex2.py, sound.py, render.sh).
+
+## Sound
+- Synthesised in numpy/scipy (tools/sound.py): room tone, drone, turntable hum, paper whooshes and crackle, clay taps,
+  a rising tone for the projection, landing thud, wire cut, 14 counted mallet notes, a final chord.

@@ -24,7 +24,7 @@ import { makePost } from '/core/three/post.js';
 import { clamp, lerp, seg, ss, eio, eo, back, mulberry } from '/core/lib.js';
 
 const Wd = 1920, Ht = 1080, Q = new URLSearchParams(location.search), SS = +(Q.get('ss') || 1);
-const DUR = 30;
+const DUR = 33;
 const C = { bg: '#141d22', table: '#302c27', bone: '#ece4d3', terra: '#b8553b', terra2: '#c86d47', ochre: '#d7a14e', ink: '#16232a', teal: '#3d5f6a' };
 const K = 36 / (2 * Math.PI), D2R = Math.PI / 180;
 const mercY = lat => Math.log(Math.tan(Math.PI / 4 + Math.max(-85, Math.min(85, lat)) * D2R / 2)) * K;
@@ -57,9 +57,9 @@ const camera = new THREE.PerspectiveCamera(30, Wd / Ht, .3, 300);
 
 const key = new THREE.DirectionalLight('#fff0da', 2.6);
 key.position.set(-6, 24, -10); key.target.position.set(8, 0, -14);
-key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
 Object.assign(key.shadow.camera, { left: -38, right: 38, top: 32, bottom: -32, near: 1, far: 90 });
-key.shadow.radius = 6; key.shadow.blurSamples = 16; key.shadow.bias = -.0004;
+key.shadow.radius = 4; key.shadow.blurSamples = 10; key.shadow.bias = -.0004;
 scene.add(key, key.target);
 const rim = new THREE.DirectionalLight('#ffd9a8', .9); rim.position.set(40, 10, -44); scene.add(rim);   // the desk lamp's side
 const cool = new THREE.DirectionalLight('#b9d2f2', .55); cool.position.set(-30, 8, 20); scene.add(cool);
@@ -339,11 +339,11 @@ const Ck = [
   [17.2, [2.5, 3.2, 9], [-2.5, 2.4, -9]],
   [18.8, ...v1cam(-1.0, -6.0, 31, -26, 57)], [20.4, ...v1cam(-1.2, -7.4, 32, -30, 55, 1.0)],
   [23.2, ...v1cam(1.4, -1.6, 21, -22, 50, .4)], [24.3, ...v1cam(1.3, -2.0, 22, -18, 49)],
-  [25.6, [0.6, 19.0, 1.4], [0.6, 0, -.2]], [28.4, [0.7, 19.4, 1.1], [0.7, 0, -.1]],
-  [31.5, [-17, 27, 33], [9, -2, -12]],
+  [25.6, [0.4, 18.0, 6.8], [0.4, 0, -.4]], [28.4, [0.6, 18.6, 6.2], [0.6, 0, -.3]], [30.0, [0.7, 19.6, 6.4], [0.7, 0, -.3]],
+  [33.0, [-15, 25, 37], [12, -1, -14]],
 ];
-const Cr = { pos: track(Ck.map(k => [k[0], k[1]])), tgt: track(Ck.map(k => [k[0], k[2]])), fov: track([[13, [30, 0, 0]], [15.6, [36, 0, 0]], [18.8, [30, 0, 0]], [31.5, [32, 0, 0]]]) };
-const roll = track([[0, [-2, 0, 0]], [4.4, [1.5, 0, 0]], [9.0, [-1, 0, 0]], [11.2, [0, 0, 0]], [13.0, [0, 0, 0]], [15.6, [-2.5, 0, 0]], [18.8, [1.2, 0, 0]], [23.2, [-1.2, 0, 0]], [25.6, [0, 0, 0]], [28.4, [0, 0, 0]], [31.5, [-1.5, 0, 0]]]);
+const Cr = { pos: track(Ck.map(k => [k[0], k[1]])), tgt: track(Ck.map(k => [k[0], k[2]])), fov: track([[13, [30, 0, 0]], [15.6, [36, 0, 0]], [18.8, [30, 0, 0]], [30.0, [30, 0, 0]], [33.0, [34, 0, 0]]]) };
+const roll = track([[0, [-2, 0, 0]], [4.4, [1.5, 0, 0]], [9.0, [-1, 0, 0]], [11.2, [0, 0, 0]], [13.0, [0, 0, 0]], [15.6, [-2.5, 0, 0]], [18.8, [1.2, 0, 0]], [23.2, [-1.2, 0, 0]], [25.6, [0, 0, 0]], [30.0, [0, 0, 0]], [33.0, [-1.5, 0, 0]]]);
 let sheetK = 0;
 function setCamera(t) {
   let pos, tgt, fov, up = new THREE.Vector3(0, 1, 0);
@@ -431,7 +431,7 @@ function frame(t) {
     if (!s.gr) s.mesh.scale.y = s.scale;
   }
   // colours
-  const tint = ss(seg(t, T.tint, T.tint + .8));
+  const tint = t >= T.swap ? 1 : 0;   // the sheet's print already carries the two colours
   grMat.color.copy(COL.bone).lerp(COL.terra, Math.max(tint, ss(seg(t, T.relief[0] + .3, T.relief[0] + 1.0))));
   afMat.color.copy(COL.bone).lerp(COL.ochre, Math.max(tint, ss(seg(t, T.relief[0] + .3, T.relief[0] + 1.0))));
   // Greenland: lift, fly to the equator (true size), land on Africa; then step aside into the Atlantic
@@ -457,7 +457,7 @@ function frame(t) {
 
   const d = setCamera(t);
   post.dof.focus = t < 4.4 ? lerp(2.4, d * .9, ss(seg(t, 0, 2.6))) : d; post.dof.maxCoc = 12;
-  post.dof.aper = t < 2.6 ? lerp(90, 260, seg(t, 0, 2.6)) : t < T.swap ? lerp(260, 160, ss(seg(t, 5, 7))) : t < 18.8 ? lerp(420, 220, ss(seg(t, 17.2, 18.8))) : t < 25 ? 300 : lerp(120, 420, ss(seg(t, 28.6, 31)));
+  post.dof.aper = t < 2.6 ? lerp(90, 260, seg(t, 0, 2.6)) : t < T.swap ? lerp(260, 160, ss(seg(t, 5, 7))) : t < 18.8 ? lerp(420, 220, ss(seg(t, 17.2, 18.8))) : t < 25 ? 300 : lerp(120, 380, ss(seg(t, 30.0, 32.5)));
   post.composer.render();
 
   // ---------- overlay ----------
@@ -491,7 +491,7 @@ function frame(t) {
   const [fx, fy] = proj(grx, 0, -gry);
   text(fx, fy + 10, 'на карте', ss(seg(t, T.lift[0] + 1.4, T.lift[0] + 2.2)) * (1 - ss(seg(t, 24.0, 24.6))), '500 30px Man');
   // shot 5: Greenland as the unit, Africa counted in Greenlands
-  const g5 = ss(seg(t, T.aside[1] - .2, T.aside[1] + .5)) * (1 - ss(seg(t, 29.6, 30.4)));
+  const g5 = ss(seg(t, T.aside[1] - .2, T.aside[1] + .5)) * (1 - ss(seg(t, 30.2, 30.9)));
   tag(gx, gy - 6, 0, -130, C.terra, 'ГРЕНЛАНДИЯ', '2,17 млн км²', g5, 1);
   cells.forEach((c, i) => {
     const k = seg(t, T.count[0] + i * dc, T.count[0] + i * dc + .3);
@@ -499,14 +499,16 @@ function frame(t) {
     text(x, y + 11, String(i + 1), ss(k) * (1 - ss(seg(t, T.x14 + .2, T.x14 + 1.0))), '800 32px Man', 'center', C.bone, .7);
   });
   const xa = seg(t, T.x14, T.x14 + .8);
-  const [ax5, ay5] = proj(15 * D2R * K, HL, -mercY(-20));
-  tag(ax5, ay5, -230, 60, C.ochre, 'АФРИКА', '30,4 млн км²', ss(xa) * (1 - ss(seg(t, 29.6, 30.4))), 1);
-  if (xa > 0) {
-    g.save(); g.globalAlpha = ss(xa); g.textAlign = 'right'; g.font = '800 170px Man'; g.letterSpacing = '0px';
-    g.shadowColor = 'rgba(8,14,18,.5)'; g.shadowBlur = 24; g.shadowOffsetY = 5; g.fillStyle = C.bone;
-    const sc = lerp(.9, 1, eo(xa)); g.translate(1800, 250); g.scale(sc, sc); g.fillText('×14', 0, 0); g.restore();
-    TX.push({ text: '×14', x0: 1480, y0: 120, x1: 1800, y1: 250 });
-    text(1800, 310, 'Африка больше Гренландии', ss(seg(t, T.x14 + .4, T.x14 + 1.2)), '500 32px Man', 'right');
+  const [ax5, ay5] = proj(34 * D2R * K, HL, -mercY(-16));
+  tag(ax5, ay5, 240, 40, C.ochre, 'АФРИКА', '30,4 млн км²', ss(xa) * (1 - ss(seg(t, 30.2, 30.9))), 1);
+  if (xa > 0) {   // the payoff plate: ×14 on ink, top right
+    g.save(); g.globalAlpha = ss(xa); const sc = lerp(.92, 1, eo(xa)), pw = 520, ph = 250, px = 1840 - pw, py = 70;
+    g.translate(px + pw, py); g.scale(sc, sc); g.translate(-pw, 0);
+    g.shadowColor = 'rgba(6,12,16,.4)'; g.shadowBlur = 24; g.shadowOffsetY = 8; g.fillStyle = 'rgba(22,35,42,.9)'; rr(0, 0, pw, ph, 14); g.fill(); g.shadowColor = 'transparent';
+    g.fillStyle = C.terra; g.fillRect(0, 22, 6, ph - 44);
+    g.fillStyle = C.bone; g.textAlign = 'left'; g.font = '800 150px Man'; g.letterSpacing = '0px'; g.fillText('×14', 40, 160);
+    g.globalAlpha = ss(xa) * ss(seg(t, T.x14 + .4, T.x14 + 1.2)) * .92; g.font = '500 30px Man'; g.letterSpacing = '0.5px'; g.fillText('Африка больше Гренландии', 44, 214);
+    g.restore(); TX.push({ text: '×14', x0: px, y0: py, x1: px + pw, y1: py + ph });
   }
 }
 window.render = t => frame(t);

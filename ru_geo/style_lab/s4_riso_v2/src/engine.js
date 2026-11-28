@@ -20,7 +20,7 @@ uniform sampler2D uTex; uniform sampler2D uTexB; uniform int uTwo;
 uniform vec2 uSize; uniform float uPer; uniform vec2 uOff[3]; uniform float uAng[3];
 uniform vec3 uInk[3]; uniform vec3 uPaper; uniform int uMode; uniform int uGeo; uniform float uGeoPer;
 uniform float uFocus; uniform float uDof; uniform float uSeed; uniform float uShadowA; uniform float uAlpha; uniform float uBlurAdd;
-uniform vec3 uPool; uniform int uShadow; uniform float uSheet;
+uniform vec3 uPool; uniform int uShadow; uniform float uSheet; uniform int uGrat;
 in vec2 vUV; in vec2 vGeo; in float vShade; in float vDepth; in vec3 vW;
 out vec4 o;
 float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
@@ -40,11 +40,18 @@ void main(){
   if (alpha < 0.003) discard;
   vec2 px = uv * uSize;
   vec3 col = uMode == 1 ? vec3(1.) : uPaper;
+  float gline = 0.;
+  if (uGrat == 1) {   // graticule printed with a constant line width, every 15 degrees
+    vec2 dg = vGeo * 57.29578;
+    float dm = abs(fract(dg.x / 15. + .5) - .5) * 15., dpp = abs(fract(dg.y / 15. + .5) - .5) * 15.;
+    vec2 wd = max(fwidth(dg), vec2(1e-4));
+    gline = max(1. - smoothstep(.55, 1.25, dm / wd.x), 1. - smoothstep(.55, 1.25, dpp / wd.y)) * step(abs(dg.y), 80.);
+  }
   for (int i = 0; i < 3; i++) {
     float fi = float(i);
     vec2 q = uv + uOff[i] / uSize;
     vec4 s = back ? texture(uTexB, q, blur) : texture(uTex, q, blur);
-    float d = i == 0 ? s.r : (i == 1 ? s.g : s.b);
+    float d = i == 0 ? max(s.r, gline) : (i == 1 ? s.g : s.b);
     float spot;
     vec2 gp;
     if (uGeo == 1) {
@@ -188,7 +195,7 @@ function draw(m, o) {
   gl.uniform1f(U.uPer, o.per || 7); gl.uniform1fv(U.uAng, (o.ang || [15, 0, 75]).map(a => a * Math.PI / 180));
   gl.uniform2fv(U.uOff, (o.off || [[0, 0], [1.6, -1.1], [-1.2, 1.5]]).flat());
   gl.uniform3fv(U.uPaper, hex(o.paper || '#F3EDE1'));
-  gl.uniform1i(U.uGeo, o.geo ? 1 : 0); gl.uniform1f(U.uGeoPer, o.geo || 0.03);
+  gl.uniform1i(U.uGeo, o.geo ? 1 : 0); gl.uniform1i(U.uGrat, o.grat ? 1 : 0); gl.uniform1f(U.uGeoPer, o.geo || 0.03);
   gl.uniform1f(U.uAlpha, o.alpha ?? 1); gl.uniform1f(U.uBlurAdd, o.blurAdd || 0); gl.uniform1f(U.uSheet, o.sheet || 0.37);
   gl.uniform3fv(U.uL, L);
   if (o.shadow) {
@@ -206,5 +213,6 @@ function draw(m, o) {
 }
 function scissor(x0, x1) { gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.round(x0), 0, Math.max(0, Math.round(x1 - x0)), 1080); }
 function clearDepth() { gl.clear(gl.DEPTH_BUFFER_BIT); }
-return { init, tex, grid, quad, camera, project, begin, draw, scissor, clearDepth, V, get gl() { return gl; } };
+function setPool(p) { gl.uniform3fv(U.uPool, p); }
+return { setPool, init, tex, grid, quad, camera, project, begin, draw, scissor, clearDepth, V, get gl() { return gl; } };
 })();

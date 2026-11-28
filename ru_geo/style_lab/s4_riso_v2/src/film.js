@@ -62,7 +62,7 @@ const FONTS = { U9: (s) => `900 ${s}px U`, U7: (s) => `700 ${s}px U`, M5: (s) =>
 function drawMat() {
   const PX = 12, W = 200 * PX, H = 140 * PX, c = cv(W, H), x = X(c);
   x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
-  x.fillStyle = ink(.34, .92, 0); x.beginPath(); x.roundRect(2, 2, W - 4, H - 4, 40); x.fill();
+  x.fillStyle = ink(.93, .42, 0); x.beginPath(); x.roundRect(2, 2, W - 4, H - 4, 40); x.fill();
   // grid knocked out of the blue plate (prints as lighter lines)
   mode(x, 'mul');
   for (let i = 1; i < 200; i++) { x.fillStyle = i % 5 ? 'rgb(140,255,255)' : 'rgb(0,255,255)'; x.fillRect(i * PX - (i % 5 ? .5 : 1), 8, i % 5 ? 1 : 2, H - 16); }
@@ -151,7 +151,6 @@ function drawMembrane(opt = {}) {
   x.fillStyle = ink(.56, 0, 0); x.beginPath(); path(G.land); x.fill();
   x.fillStyle = ink(0, .6, 0); x.beginPath(); path(G.africa); x.fill();
   x.fillStyle = ink(0, 0, .6); x.beginPath(); path(G.greenland); x.fill();
-  mode(x, 'add'); x.strokeStyle = ink(1, 0, 0); x.lineWidth = 2.4; x.beginPath(); path(GRAT); x.stroke(); mode(x);
   // the route along the globe (revealed in shot 4)
   if (opt.arc > 0) {
     const pts = ARC.slice(0, Math.max(2, Math.round(ARC.length * opt.arc)));
@@ -192,7 +191,7 @@ function drawPoster() {
   text(x, 'В АФРИКУ ПОМЕЩАЕТСЯ', 70, 220, FONTS.M7(34), ink(1, 0, 0), { ls: 2 });
   text(x, '×14', 62 + 14, 560 + 12, FONTS.U9(370), ink(0, 0, 1), { mode: 'add' });
   text(x, '×14', 62, 560, FONTS.U9(370), ink(1, 0, 0), { mode: 'add' });
-  text(x, 'ГРЕНЛАНДИЙ', 70, 700, FONTS.U9(92), ink(1, 0, 0));
+  text(x, 'ГРЕНЛАНДИЙ', 70, 700, FONTS.U9(76), ink(1, 0, 0));
   const row = (y, col, a, b) => { x.fillStyle = col; x.fillRect(70, y - 34, 40, 40); text(x, a, 132, y, FONTS.U7(36), ink(1, 0, 0)); text(x, b, 520, y, FONTS.M5(34), ink(1, 0, 0)); };
   row(820, ink(0, 1, 0), 'АФРИКА', '30,4 млн км²');
   row(884, ink(0, 0, 1), 'ГРЕНЛАНДИЯ', '2,17 млн км²');
@@ -424,7 +423,7 @@ function table(t, R) {
   const mt = memTex(key === '0|false|0' ? 'base' : key, { cut: cutU, hole, arc: arcU });
   if (t > S.turn[0] + .2) {
     const mm = memMesh(u1, u2);
-    E.draw(mm, { tex: mt, geo: 0.03, off: R.map(o => o.map(v => v * .5)), shadow: { zs: 0.5, a: .25 } });
+    E.draw(mm, { tex: mt, geo: 0.03, grat: true, off: R.map(o => o.map(v => v * .5)), shadow: { zs: 0.5, a: .25 } });
     grips(t, u1, u2, R);
   }
   // page 3 (cover) turning onto the table
@@ -446,12 +445,12 @@ function grips(t, u1, u2, R) {
   CLIPS.forEach(([side, la], i) => {
     const lam = side * Math.PI, phi = la * D2R;
     const p = memXY(lam * .995, phi, u1, u2), drop = (1 - clamp(inU * 1.15 - i * .015)) * 9;
-    E.draw(spriteMesh(T.clip, p[0] + side * 1.05, p[1], ZM + .25 + drop, -side * Math.PI / 2, 1), { tex: T.clip, per: 5, off: R, shadow: { zs: 0.5, a: .3 } });
+    E.draw(spriteMesh(T.clip, p[0] + side * 1.05, p[1], ZM + .25 + drop, -side * Math.PI / 2, 1), { tex: T.clip, per: 5, off: R, shadow: { zs: 0.5, a: .3 / (1 + drop * .5) } });
   });
   if (t < S.jawsIn[0]) return;
   for (const s of [1, -1]) {
     const y = memXY(0, s * PMAX, u1, u2)[1] + s * .55, drop = (1 - jawU) * 10;
-    E.draw(spriteMesh(T.jaw, MC[0], y, ZM + .3 + drop, 0), { tex: T.jaw, per: 5, off: R, shadow: { zs: 0.5, a: .32 } });
+    E.draw(spriteMesh(T.jaw, MC[0], y, ZM + .3 + drop, 0), { tex: T.jaw, per: 5, off: R, shadow: { zs: 0.5, a: .32 / (1 + drop * .5) } });
   }
 }
 function readouts(t, u1, u2, R) {
@@ -496,7 +495,7 @@ function piece(t, R) {
   const lift = t < S.press[0] ? oB(seg(t, ...S.lift), 1.4) * 2.2 : 2.2 * (1 - ioQ(seg(t, ...S.press)));
   const tilt = 0.05 * Math.sin(seg(t, S.lift[0], S.press[0]) * Math.PI);
   const m = pieceMesh(lo, la, ZM + .02 + lift, tilt);
-  if (t < S.press[1]) E.draw(m, { tex: T.piece, geo: .03, off: R, shadow: { zs: ZM, a: .34 } });
+  if (t < S.press[1]) E.draw(m, { tex: T.piece, geo: .03, grat: true, off: R, shadow: { zs: ZM, a: .34 } });
   else E.draw(pieceMesh(LAND[0], LAND[1], ZM + .01), { tex: T.piece, geo: .03, mode: 'multiply', off: reg(t, [{ t: S.press[1], a: 10 }]) });
   // its tag: latitude and how much the map inflates it
   if (t < 24.2) {
@@ -504,7 +503,7 @@ function piece(t, R) {
     const lines = [{ s: 'ГРЕНЛАНДИЯ', f: FONTS.U7(44), h: 52 }, { s: `${Math.round(la)}° с.ш. · на карте ×${fmt(sc)}`.replace('-', '−').replace('с.ш.', la < 0 ? 'ю.ш.' : 'с.ш.').replace('−', ''), f: FONTS.M5(28), h: 36 }];
     const tg = tagTex('piece', lines), c = memW(lo, la);
     const bw = 8.5 * Math.cos(la * D2R) / Math.cos(73 * D2R) * 0 + 4.2;
-    E.draw(spriteMesh(tg, c[0] - bw, c[1] - 1.2, ZM + .03 + lift * .7, .02, .55, [1, .5]), { tex: tg, per: 5, off: R, shadow: { zs: ZM, a: .3 } });
+    E.draw(spriteMesh(tg, c[0] - bw, c[1] - 1.2, ZM + .03 + lift * .3, .02, .55, [1, .5]), { tex: tg, per: 5, off: R, shadow: { zs: ZM, a: .2 } });
   }
 }
 function stampState(t) {
@@ -533,8 +532,8 @@ function counter(t, R) {
   const tg = tagTex('count', [{ s: 'В АФРИКУ ПОМЕЩАЕТСЯ', f: FONTS.M7(26), h: 34, ls: 2 }, { s: '×' + n, f: FONTS.U9(190), h: 190 }, { s: 'ГРЕНЛАНДИЙ', f: FONTS.U9(54), h: 64 }]);
   const u = oB(seg(t, 23.2, 23.8), 1.4);
   const fin = n === 14 ? oB(seg(t, S.stamps[12], S.stamps[12] + .4), 3) : 1;
-  E.draw(spriteMesh(tg, A0[0] + 8.8 + (1 - u) * 6, A0[1] + .6, ZM + .04 + (1 - u) * 3, -.03, .62 * (0.94 + 0.06 * fin)), { tex: tg, per: 5, off: reg(t, n === 14 ? [{ t: S.stamps[12], a: 9 }] : []), shadow: { zs: ZM, a: .32 } });
-  E.draw(spriteMesh(T.pin, A0[0] + 8.8 + (1 - u) * 6, A0[1] + .6 + tg.hcm * .62 * .5 - .3, ZM + .3 + (1 - u) * 4, 0, .75), { tex: T.pin, per: 5, off: R, shadow: { zs: ZM, a: .35 } });
+  E.draw(spriteMesh(tg, A0[0] + 7.4 + (1 - u) * 6, A0[1] + .4, ZM + .04 + (1 - u) * 3, -.03, .5 * (0.94 + 0.06 * fin)), { tex: tg, per: 5, off: reg(t, n === 14 ? [{ t: S.stamps[12], a: 9 }] : []), shadow: { zs: ZM, a: .32 } });
+  E.draw(spriteMesh(T.pin, A0[0] + 7.4 + (1 - u) * 6, A0[1] + .4 + tg.hcm * .5 * .5 - .3, ZM + .3 + (1 - u) * 4, 0, .75), { tex: T.pin, per: 5, off: R, shadow: { zs: ZM, a: .35 } });
 }
 // the closing poster lies on another part of the table
 const PC = [0, -160];
@@ -543,6 +542,7 @@ const MAT2 = E.quad(PC[0], PC[1], 200, 140, 0, 0);
 function poster(t, R) {
   const u = ioS(seg(t, S.roll[0] + .4, DUR));
   const d = lerp(46.4, 53, u);
+  E.setPool([PC[0], PC[1], 0.10]);
   E.camera([PC[0] + .3 * u, PC[1] - .6 * u, d], [PC[0], PC[1] + .1 * u, 0], [0, 1, 0], 32, d, 0);
   E.draw(MAT2, { tex: T.mat, per: 3.2, off: R });
   E.draw(POSTM, { tex: T.poster, per: 6.5, off: R, shadow: { zs: 0, a: .3 } });
