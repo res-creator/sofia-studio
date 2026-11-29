@@ -123,9 +123,9 @@ export const S26Halfway: React.FC = () => {
   const dash = interpolate(f, [26, 36], [0, 1], { ...clamp, easing: ease.out });
   const ropeLen = body - (cabY + 0.2);
   const tilt = interpolate(f, [0, 70], [0, 1], { ...clamp, easing: ease.inOut });
-  const cam: Cam = { pos: [3.6, cabY + 0.6 + tilt * 0.4, 6.4], target: [0.1, cabY + 0.4 + tilt * 0.3, -0.3], fov: 42, roll: -0.02 };
+  const cam: Cam = { pos: [2.6, cabY + 0.5 + tilt * 0.3, 4.6], target: [0.1, cabY + 0.35 + tilt * 0.2, -0.3], fov: 42, roll: -0.02 };
   const lime = new THREE.Color(C.lime);
-  const L = project([-1.2, half, 0.2], cam), R = project([1.4, half, 0.2], cam);
+  const L = project([-1.7, half, 0.2], cam), R = project([1.9, half, 0.2], cam);
   const pc = project([0.18, cabY + 0.1, 0], cam);
   return (
     <AbsoluteFill>
@@ -137,8 +137,8 @@ export const S26Halfway: React.FC = () => {
         <directionalLight position={[-6, 10, 8]} intensity={2.4} color="#fff4e8" />
         <directionalLight position={[7, 4, -6]} intensity={1.8} color="#9fc6ff" />
         <ambientLight intensity={0.45} color="#9db4d6" />
-        <TowerModel clipX={0.0} slabs rotationY={0} />
-        <mesh position={[0, body / 2, -0.17]}><boxGeometry args={[0.36, body, 0.02]} /><meshStandardMaterial color="#1a2633" roughness={0.8} /></mesh>
+        <group scale={[1.7, 1, 1.7]}><TowerModel clipX={0.0} slabs rotationY={0} /></group>
+        <mesh position={[0, body / 2, -0.29]}><boxGeometry args={[0.36, body, 0.02]} /><meshStandardMaterial color="#1a2633" roughness={0.8} /></mesh>
         <group position={[0, cabY, -0.02]}><TimurCabin s={0.4} /></group>
         <mesh position={[0, cabY + 0.17 + ropeLen / 2, -0.02]}>
           <cylinderGeometry args={[0.012, 0.012, ropeLen, 8]} />
@@ -154,7 +154,7 @@ export const S26Halfway: React.FC = () => {
         </svg>
       )}
       <Pill text="половина пути" x={R.x + 24} y={R.y} start={30} size={42} dot="#ffffff" />
-      <Pill text="Тимур" x={pc.x - 250} y={pc.y + 40} start={2} size={36} />
+      <Pill text="Тимур" x={pc.x - 260} y={pc.y + 70} start={2} size={36} />
       <Vignette strength={0.35} />
       <Grain id="s26" />
     </AbsoluteFill>
@@ -167,7 +167,10 @@ export const S30Card: React.FC = () => <ChapterCard number="1" word="ТРОС" i
 // ---- real footage shots of the second half of the cold open ----
 export const S20Tensile: React.FC = () => <Footage src="c20_tensile.mp4" scale={[1.04, 1.1]} credit="Видео: Cristian V., CC BY 4.0" />;
 export const S22Dubai: React.FC = () => <Footage src="c22_dubai_dusk.mp4" scale={[1.08, 1.12]} pan={[[0, 20], [-30, 10]]} />;
-export const S24Ropes: React.FC = () => <Footage src="c24_ropes.mp4" scale={[1.1, 1.16]} credit="Видео: escalatorgeek881, CC BY 3.0" />;
-export const S25Atrium: React.FC = () => <Footage src="c25_atrium.mp4" scale={[1.04, 1.1]} pan={[[0, 30], [0, -10]]} />;
-export const S27Machine: React.FC = () => <Footage src="c27_machine.mp4" scale={[1.06, 1.12]} pan={[[30, 0], [-30, 0]]} credit="Видео: escalatorgeek881, CC BY 3.0" />;
+// 0.24 substitution: no licensed «glove on wire rope» clip; strands being laid into rope (Neuthal rope works).
+export const S24Ropes: React.FC = () => <Footage src="c24_ropes.mp4" scale={[1.12, 1.2]} credit="Видео: ChristophRoser, CC BY-SA 4.0" />;
+// 0.25 POV in the car: floor indicator counting up (sped up ×4).
+export const S25Atrium: React.FC = () => <Footage src="c25_indicator.mp4" scale={[1.1, 1.16]} pan={[[0, 10], [0, -10]]} credit="Видео: escalatorgeek881, CC BY 3.0" />;
+// 0.27 substitution: no licensed machine-room clip; indicator counting floors down (×2.5) under «неприятная арифметика».
+export const S27Machine: React.FC = () => <Footage src="c27_countdown.mp4" scale={[1.08, 1.14]} pan={[[20, 0], [-20, 0]]} credit="Видео: escalatorgeek881, CC BY 3.0" />;
 export const S28Formula: React.FC = () => <Footage src="c28_formula.mp4" scale={[1.05, 1.16]} />;

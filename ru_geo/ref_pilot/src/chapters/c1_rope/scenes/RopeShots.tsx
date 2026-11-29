@@ -20,7 +20,7 @@ export const R01Turn: React.FC = () => {
   const cam: Cam = { pos: [Math.sin(orbit) * 15, 0.6, Math.cos(orbit) * 15], target: [0, 0, 0], fov: 32 };
   return (
     <Stage cam={cam} id="r01" seed={101} exposure={0.9}>
-      <group rotation={[lerp(0.35, 1.25, t), lerp(-0.7, -0.15, t), lerp(1.05, 0.2, t)]} scale={0.95}>
+      <group rotation={[lerp(0.35, 1.25, t), lerp(-0.7, -0.15, t), lerp(1.05, 0.2, t)]} scale={0.85} position={[0, lerp(0, -0.6, t), 0]}>
         <SteelRope periods={2} lay={6} y0={-6} color="#9aa2aa" roughness={0.34} tubular={90} radial={10} />
         <RopeEndCaps y={6} lay={6} />
         <RopeEndCaps y={-6} lay={6} flip />
@@ -36,8 +36,8 @@ export const R03Gpa: React.FC = () => {
   const cam: Cam = { pos: [0.6, 0.4, 12.5 - push * 0.6], target: [0, 0, 0], fov: 32 };
   return (
     <Stage cam={cam} id="r03" seed={103} exposure={0.9}
-      underlay={<OutlineGlyphs text="1–2 ГПа" size={330} x={960} y={540} start={2} step={2.4} seed="gpa" />}>
-      <group rotation={[1.25, -0.15, 0.2 + push * 0.08]} scale={0.95}>
+      underlay={<OutlineGlyphs text="1–2 ГПа" size={300} x={1230} y={470} start={2} step={2.4} seed="gpa" />}>
+      <group rotation={[1.25, -0.15, 0.2 + push * 0.08]} scale={0.6} position={[-3.0, -0.9, 0]}>
         <SteelRope periods={2} lay={6} y0={-6} color="#9aa2aa" roughness={0.34} tubular={90} radial={10} />
         <RopeEndCaps y={6} lay={6} />
       </group>
@@ -119,7 +119,7 @@ export const R07Segments: React.FC = () => {
   const f = useCurrentFrame();
   const tilt = ramp(f, 0, 79, ease.inOut);
   const cy = lerp(2.4, 6.6, tilt);
-  const cam: Cam = { pos: [3.2, cy, 12.5], target: [0, cy, 0], fov: 38 };
+  const cam: Cam = { pos: [2.2, cy, 8.0], target: [0.4, cy, 0], fov: 38 };
   const seg = 1.15, n = 8;
   return (
     <Stage cam={cam} id="r07" seed={107} drift={[0, -tilt * 80]}
@@ -130,11 +130,11 @@ export const R07Segments: React.FC = () => {
             const t0 = 6 + i * 9; const k = interpolate(f, [t0, t0 + 6], [0, 1], { ...clamp, easing: ease.out });
             if (k <= 0) return null;
             const p = project([0.75, (i + 0.85) * seg, 0], cam);
-            const L = (26 + i * 13) * k;
+            const L = (40 + i * 22) * k;
             return (
               <g key={i} style={{ filter: "drop-shadow(0 0 6px rgba(215,224,18,.6))" }}>
-                <line x1={p.x} y1={p.y} x2={p.x} y2={p.y + L} stroke={C.lime} strokeWidth={9} strokeLinecap="round" />
-                <path d={`M${p.x - 16} ${p.y + L - 8}L${p.x} ${p.y + L + 14}L${p.x + 16} ${p.y + L - 8}`} fill={C.lime} stroke={C.lime} strokeWidth={4} strokeLinejoin="round" />
+                <line x1={p.x} y1={p.y} x2={p.x} y2={p.y + L} stroke={C.lime} strokeWidth={13} strokeLinecap="round" />
+                <path d={`M${p.x - 22} ${p.y + L - 10}L${p.x} ${p.y + L + 20}L${p.x + 22} ${p.y + L - 10}`} fill={C.lime} stroke={C.lime} strokeWidth={4} strokeLinejoin="round" />
               </g>
             );
           })}
@@ -152,7 +152,7 @@ export const R09Question: React.FC = () => {
   const cam: Cam = { pos: [1.4, 2, 9 - push * 0.4], target: [0, 2, 0], fov: 36 };
   return (
     <Stage cam={cam} id="r09" seed={109} underlay={<OutlineGlyphs text="?" size={720} x={1010} y={520} start={1} seed="q109" strokeW={13} />}>
-      <group position={[-0.3, 0, 0]}><VRope y0={-12} y1={18} r={0.38} /></group>
+      <group position={[-1.3, 0, 0]}><VRope y0={-12} y1={18} r={0.38} /></group>
     </Stage>
   );
 };
@@ -177,27 +177,36 @@ export const R10LoadBars: React.FC = () => {
   const glowH = top * fill;
   const bars = Array.from({ length: n }, (_, i) => {
     const h = 0.6 + (i / (n - 1)) * (top - 1.6);
-    const t0 = i === 0 ? 8 : 56 + ((h - 0.6) / (top - 1.6)) * 116;
+    // appear when the rising camera has the bar just above frame centre
+    let t0 = 8;
+    if (i > 0) { t0 = 56; while (t0 < 200 && lerp(1.6, top - 2.2, ramp(t0, 56, 176, ease.inOut)) < h - 1.2) t0++; }
     return { h, t0, w: 0.14 + 0.86 * (h / top) };
   });
   return (
     <Stage cam={cam} id="r10" seed={110} drift={[0, -rise * 160]} smear={interpolate(f, [56, 90, 150, 176], [0, 5, 5, 0], clamp)}
       overlay={
-        <>
+        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+          <defs>
+            {bars.map((b, i) => {
+              const col = "#" + new THREE.Color("#ffffff").lerp(new THREE.Color(C.crimsonBright), b.h / top).getHexString();
+              return <linearGradient key={i} id={`lb${i}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={col} /><stop offset="0.75" stopColor={col} /><stop offset="1" stopColor={col} stopOpacity={0} /></linearGradient>;
+            })}
+            <filter id="lbsh" x="-10%" y="-50%" width="120%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="10" floodOpacity="0.45" /></filter>
+          </defs>
           {bars.map((b, i) => {
             const k = interpolate(f, [b.t0, b.t0 + 12], [0, 1], { ...clamp, easing: ease.out });
             if (k <= 0) return null;
             const p = project([0.55, b.h, 0], cam);
-            const col = new THREE.Color("#ffffff").lerp(new THREE.Color(C.crimsonBright), b.h / top);
+            if (p.y < -80 || p.y > 1160) return null;
+            const w = Math.max(i === 0 ? 300 : 60, 820 * b.w) * k;
             return (
-              <div key={i} style={{ position: "absolute", left: p.x + 30, top: p.y - 26, height: 52, width: 760 * b.w * k, borderRadius: 26,
-                background: `linear-gradient(90deg, #${col.getHexString()} 0%, #${col.getHexString()} 70%, rgba(255,255,255,0) 100%)`,
-                boxShadow: "0 8px 24px rgba(0,0,0,.45)", display: "flex", alignItems: "center", paddingLeft: 26, overflow: "hidden" }}>
-                {i === 0 && <span style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 34, color: "#16181b", opacity: k, whiteSpace: "nowrap" }}>нагрузка</span>}
-              </div>
+              <g key={i} style={{ filter: "drop-shadow(0 8px 12px rgba(0,0,0,.45))" }}>
+                <rect x={p.x + 30} y={p.y - 26} width={w} height={52} rx={3} fill={`url(#lb${i})`} />
+                {i === 0 && <text x={p.x + 58} y={p.y + 12} fontFamily="Montserrat" fontWeight={800} fontSize={34} fill="#16181b" opacity={k}>нагрузка</text>}
+              </g>
             );
           })}
-        </>
+        </svg>
       }>
       <VRope y0={0} y1={top} r={0.3} />
       <group scale={0.3}><RopeEndCaps y={0} lay={6} flip /></group>
@@ -232,7 +241,7 @@ export const R13TopSnap: React.FC = () => {
   return (
     <Stage cam={cam} id="r13" seed={113} exposure={0.85}
       overlay={<>{SNAPS.map((b, i) => { const a = (b.strand / 6) * Math.PI * 2 + (b.at / 6) * Math.PI * 2; return <SparksOverlay key={i} origin={[Math.cos(a) * 0.95, b.at, Math.sin(a) * 0.95]} dir={[Math.cos(a), 0.2, Math.sin(a)]} t={(f - b.t0) / 30} cam={cam} seed={`t${i}`} />; })}</>}>
-      <SteelRope periods={2} lay={6} y0={-10.5} color="#9aa2aa" roughness={0.36} tubular={120} radial={10} broken={broken} emissive="#ff3020" emissiveIntensity={0.25 * heat} />
+      <SteelRope periods={2} lay={6} y0={-10.5} color="#9aa2aa" roughness={0.36} tubular={120} radial={10} broken={broken} emissive="#ff3020" emissiveIntensity={0.1 * heat} />
       <Clamp />
       <pointLight position={[1.2, 0.8, 1.4]} color="#ff4a30" intensity={6 * heat} distance={5} />
     </Stage>
@@ -243,9 +252,9 @@ export const R13TopSnap: React.FC = () => {
 export const R14Fall: React.FC = () => {
   const f = useCurrentFrame();
   const t = Math.max(0, f - 6) / 30;
-  const dy = -0.5 * 26 * t * t;
+  const dy = -0.5 * 12 * t * t;
   const cam: Cam = { pos: [1.4, 0.3, 5.2], target: [0, 0.2, 0], fov: 34, roll: 0.05 };
-  const v = 26 * t;
+  const v = 12 * t;
   return (
     <Stage cam={cam} id="r14" seed={114} exposure={0.85} smear={Math.min(24, v * 0.9)}>
       <group position={[0, dy, 0]}>
@@ -263,7 +272,7 @@ export const R40TwoRopes: React.FC = () => {
   const f = useCurrentFrame();
   const orbit = lerp(-0.13, 0.13, ramp(f, 0, 99, (x) => x));
   const cam: Cam = { pos: [Math.sin(orbit) * 10, 1.0, Math.cos(orbit) * 10], target: [0, 1.0, 0], fov: 34 };
-  const tex = useStrandTexture("#26292d", "#5c636b", 30);
+  const tex = useStrandTexture("#3a3f46", "#8a929b", 30);
   const whip = interpolate(f, [91, 99], [0, 1], clamp);
   const pL = project([-1.6, 2.6, 0], cam), pR = project([1.6, 2.6, 0], cam);
   const eL = project([1.6 - 0.55, -4, 0], cam), eR = project([1.6 + 0.55, -4, 0], cam), eL2 = project([1.6 - 0.55, 8, 0], cam), eR2 = project([1.6 + 0.55, 8, 0], cam);
@@ -281,7 +290,7 @@ export const R40TwoRopes: React.FC = () => {
       <group position={[-1.6, 0, 0]}><VRope y0={-6} y1={12} r={0.5} /></group>
       <mesh position={[1.6, 3, 0]}>
         <cylinderGeometry args={[0.5, 0.5, 20, 32, 1, true]} />
-        <meshStandardMaterial map={tex} transparent opacity={0.5} roughness={0.4} metalness={0.2} depthWrite={false} side={THREE.DoubleSide} />
+        <meshStandardMaterial map={tex} transparent opacity={0.62} roughness={0.4} metalness={0.3} depthWrite={false} side={THREE.DoubleSide} />
       </mesh>
     </Stage>
   );

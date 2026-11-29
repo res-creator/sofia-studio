@@ -19,14 +19,20 @@ src/
     Footage.tsx               Footage (graded clip + camera push/pan/shake + in-scene children + credit), Plate (still photo)
     Transitions.tsx           PixelFilter/PixelDissolve (П1), WhiteFlash (П2), WhipBlur (П4/П7), MotionSmear (directional motion blur)
     Edit.tsx                  ChapterEdit: shots → <Sequence>s + outgoing transitions (cut | pixel | flash)
-    MapSatellite.tsx          Г12 satellite plate with camera, CountryPop (Г9 flag fill pushed out of the map), DashedRoute, MapPin
+    MapSatellite.tsx          Г12 satellite plate with camera, CountryPop (Г9 country pushed out: flat accent `fill` or `flag`), FlagPin, DashedRoute, MapPin
+    ChapterCard.tsx           Г7 chapter card: graphite, giant outline number (morphology outline, no inner contours), 3D icon pop, word typed per letter
+    CounterPlate.tsx          Г11 silver counter plate: opens from a strip, digits roll to `text` (e.g. "1854") or odometer `value` (km)
+    Callout3D.tsx             Г2 callouts / edge dashes / Г4 brackets pinned to 3D points (project with the shot camera)
     SparksOverlay.tsx         spark streaks projected from 3D into 2D (glow)
     three/                    react-three-fiber pieces (all driven by useCurrentFrame, no useFrame)
       env.tsx                 GLSetup (ACES, sRGB, clipping), StudioEnv (soft-box PMREM reflections, no network HDR)
       CameraRig.tsx           frame-driven camera + project() to pin 2D overlays to 3D points
       SteelRope.tsx           procedural 6×19 wire rope (instanced per lay period), SteelRopeLite (far LOD), broken wires
       Shaft.tsx               endless lift shaft (ribs, rails, lamps, fog)
-      TowerModel.tsx          Burj-like Y-plan supertall (setback tiers + spire), reveal/clip/slabs, GhostTower (dashed)
+      TowerModel.tsx          supertalls in one scale (1 unit = 100 m): variant "burj" | "taipei" | "jeddah"; window-grid facade on a
+                              matte-satin material; reveal/clipX/slabs, GhostTower (dashed). TOWER_HEIGHT per variant
+      RopeHank.tsx            «моток троса» icon (steel or dark/carbon), useStrandTexture (twisted-strand map for rope tubes)
+      SteelRope.tsx           … + RopeEndCaps (cut face: 7×19 wire discs)
       Scales.tsx              Г17 chrome balance, RopeCoil, MiniCabin
       GroundShadow.tsx        soft contact shadow
   chapters/

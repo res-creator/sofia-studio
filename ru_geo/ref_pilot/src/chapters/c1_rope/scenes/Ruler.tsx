@@ -104,7 +104,7 @@ export const RulerA: React.FC = () => {
         </>
       }>
       <Ground />
-      <Clouds y0={18} y1={60} n={30} spread={70} opacity={0.45} />
+      <Clouds y0={22} y1={70} n={30} spread={110} opacity={0.28} />
       <BigRope x={0} top={A} len={A - 0.6} r={r} broken={snap} />
       {growB > 0 && <BigRope x={BX} top={B * growB} len={Math.max(0.1, B * growB - 0.6)} r={r} />}
       <TowerModel position={[BURJ_X, 0, 0]} rotationY={0.5} />

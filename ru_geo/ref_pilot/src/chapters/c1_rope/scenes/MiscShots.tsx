@@ -52,7 +52,7 @@ const DocShot: React.FC<{ page: React.ReactNode; focus: [number, number]; pill: 
 
 /** 1.19 «Это расчёт автора,…»: our squared sheet with the formula L = σ / (ρ·g); the line «L ≈ 13–26 км» gets the lime marker. */
 export const D19Calc: React.FC = () => (
-  <DocShot focus={[560, 930]} pill="расчёт автора" pillDot={C.lime} pillStart={10} push={[0, 30]} page={
+  <DocShot focus={[560, 820]} pill="расчёт автора" pillDot={C.lime} pillStart={10} push={[0, 30]} page={
     <Paper>
       <div style={{ fontFamily: FONT.small, fontSize: 52, color: "#30353b", fontWeight: 600, marginBottom: 40 }}>Длина, при которой канат рвётся под собственным весом</div>
       <div style={{ fontFamily: FONT.head, fontSize: 120, fontWeight: 800, color: "#16181b", margin: "30px 0 50px" }}>L = σ / (ρ · g)</div>
@@ -122,14 +122,14 @@ export const B24Ten: React.FC = () => {
 export const S26Sections: React.FC = () => {
   const f = useCurrentFrame();
   const orbit = lerp(-0.18, 0.18, ramp(f, 0, 108, (x) => x));
-  const cam: Cam = { pos: [Math.sin(orbit) * 17, 7.5, Math.cos(orbit) * 17], target: [0, 0.6, 0], fov: 32 };
-  const kinds = [{ lay: 6, color: "#a3abb3", sc: 1 }, { lay: 4, color: "#8d959d", sc: 1.1 }, { lay: 9, color: "#b6bdc4", sc: 0.85 }];
+  const cam: Cam = { pos: [Math.sin(orbit) * 12, 5.2, Math.cos(orbit) * 12], target: [0, 0.4, 0], fov: 32 };
+  const kinds = [{ lay: 6, color: "#a3abb3", sc: 1.25 }, { lay: 5, color: "#8d959d", sc: 1.4 }, { lay: 8, color: "#b6bdc4", sc: 1.05 }];
   return (
     <Stage cam={cam} bg="studio" id="s26" exposure={1.0} room="room"
       overlay={<Pill text="конструкция каната" x={760} y={930} start={14} size={46} />}>
       {kinds.map((k, i) => (
         <group key={i} position={[(i - 1) * 3.6, 0, 0]} rotation={[0, f * 0.012 + i, 0]} scale={k.sc}>
-          <group scale={[1, 0.5, 1]} position={[0, -k.lay * 0.25, 0]}>
+          <group scale={0.5} position={[0, -k.lay * 0.25, 0]}>
             <SteelRope periods={1} lay={k.lay} y0={0} color={k.color} roughness={0.3} tubular={70} radial={8} />
             <RopeEndCaps y={k.lay} lay={k.lay} />
           </group>
@@ -173,12 +173,23 @@ export const S36Scales: React.FC = () => {
 };
 
 // ---------------------------------------------------------------- 1.44–1.46 Otis 1854 reconstruction
-const wood = { color: "#7a5435", roughness: 0.82, metalness: 0.0 };
-const iron = { color: "#3b3f44", roughness: 0.55, metalness: 0.7 };
+const iron = { color: "#4a4f56", roughness: 0.42, metalness: 0.85 };
+/** Oak-like wood grain (canvas): long streaks + a few knots. */
+const useWood = () => useMemo(() => {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 512; const g = c.getContext("2d")!;
+  g.fillStyle = "#7b5536"; g.fillRect(0, 0, 128, 512);
+  for (let i = 0; i < 70; i++) {
+    const x = random(`wx${i}`) * 128, w = 1 + random(`ww${i}`) * 3, l = random(`wl${i}`) * 0.35;
+    g.fillStyle = `rgba(${random(`wc${i}`) > 0.5 ? "40,24,12" : "160,118,78"},${0.15 + l})`; g.fillRect(x, 0, w, 512);
+  }
+  for (let k = 0; k < 3; k++) { const y = 80 + k * 160, x = 30 + random(`kx${k}`) * 70; g.strokeStyle = "rgba(45,26,12,.5)"; g.lineWidth = 2; for (let r = 3; r < 16; r += 4) { g.beginPath(); g.ellipse(x, y, r, r * 2.6, 0, 0, Math.PI * 2); g.stroke(); } }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map: t, roughness: 0.78, metalness: 0 });
+}, []);
 /** Toothed rack (ratchet) on a guide post. */
-const Rack: React.FC<{ x: number; dir: 1 | -1 }> = ({ x, dir }) => (
+const Rack: React.FC<{ x: number; dir: 1 | -1; wood: THREE.Material }> = ({ x, dir, wood }) => (
   <group position={[x, 0, 0]}>
-    <mesh position={[0, 4, 0]}><boxGeometry args={[0.36, 8, 0.5]} /><meshStandardMaterial {...wood} /></mesh>
+    <mesh position={[0, 4, 0]} material={wood}><boxGeometry args={[0.36, 8, 0.5]} /></mesh>
     {Array.from({ length: 30 }, (_, i) => (
       <mesh key={i} position={[dir * 0.2, 0.4 + i * 0.25, 0]} rotation={[0, 0, dir * 0.6]}><boxGeometry args={[0.12, 0.14, 0.34]} /><meshStandardMaterial {...iron} /></mesh>
     ))}
@@ -199,8 +210,9 @@ export const O44Otis: React.FC = () => {
   const sh = caught ? Math.max(0, 1 - (f - cut - 7) / 9) : 0;
   const macro = ramp(f, 92, 122, ease.inOut);
   const py = 3.2 + drop;
-  const camWide: Cam = { pos: [3.5, 4.2, 11], target: [0, 3.7, 0], fov: 36 };
-  const camMacro: Cam = { pos: [-0.2, py + 0.25, 2.6], target: [-1.15, py + 0.05, 0], fov: 34 };
+  const wood = useWood();
+  const camWide: Cam = { pos: [2.6, 4.1, 8.2 - ramp(f, 0, 90, (x) => x) * 0.8], target: [0, 3.9, 0], fov: 36 };
+  const camMacro: Cam = { pos: [0.3, py + 0.9, 3.4], target: [-1.0, py, 0], fov: 34 };
   const cam: Cam = {
     pos: camWide.pos.map((v, i) => lerp(v, camMacro.pos[i], macro) + (i < 2 ? Math.sin(f * (3 + i)) * 0.06 * sh : 0)) as any,
     target: camWide.target.map((v, i) => lerp(v, camMacro.target[i], macro)) as any, fov: 36 - 2 * macro,
@@ -212,14 +224,14 @@ export const O44Otis: React.FC = () => {
   const ropeTopGap = f >= cut ? Math.min(1.2, (f - cut) * 0.12) : 0;
   return (
     <Stage cam={cam} id="o44" seed={144} exposure={0.95}
-      overlay={f >= 112 ? <Callout3D cam={cam} at={[-1.2, py + 0.05, 0.2]} text="защёлка" start={114} dir={1} rise={90} shelf={360} size={80} /> : null}>
-      <Rack x={-1.45} dir={1} />
-      <Rack x={1.45} dir={-1} />
-      <mesh position={[0, 8.15, 0]}><boxGeometry args={[3.6, 0.36, 0.6]} /><meshStandardMaterial {...wood} /></mesh>
+      overlay={f >= 112 ? <Callout3D cam={cam} at={[-1.25, py + 0.1, 0.15]} text="защёлка" start={112} dir={1} rise={110} shelf={380} size={84} /> : null}>
+      <Rack x={-1.45} dir={1} wood={wood} />
+      <Rack x={1.45} dir={-1} wood={wood} />
+      <mesh position={[0, 8.15, 0]} material={wood}><boxGeometry args={[3.6, 0.36, 0.6]} /></mesh>
       <mesh position={[0, 8.0, 0.0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.28, 0.28, 0.3, 24]} /><meshStandardMaterial {...iron} /></mesh>
       {/* platform with arched iron spring */}
       <group position={[0, py, 0]}>
-        <mesh><boxGeometry args={[2.5, 0.14, 1.6]} /><meshStandardMaterial {...wood} /></mesh>
+        <mesh material={wood}><boxGeometry args={[2.5, 0.2, 1.6]} /></mesh>
         <mesh position={[0, 0.9, 0]} rotation={[0, 0, 0]}><torusGeometry args={[1.05, 0.05, 10, 40, Math.PI]} /><meshStandardMaterial {...iron} /></mesh>
         {[-1, 1].map((s) => (
           <group key={s} position={[s * 1.05, 0.15, 0]} rotation={[0, 0, s * (-0.9 + pawl * 0.9)]}>
@@ -236,8 +248,9 @@ export const O44Otis: React.FC = () => {
       </mesh>
       {/* axe */}
       <group position={[lerp(4, 0.75, axeIn), 6.1, 0.3]} rotation={[0, 0, axeA]} visible={f >= 30}>
-        <mesh position={[0, -0.6, 0]}><cylinderGeometry args={[0.04, 0.05, 1.4, 10]} /><meshStandardMaterial color="#6b4a2c" roughness={0.8} /></mesh>
-        <mesh position={[-0.18, 0.05, 0]}><boxGeometry args={[0.4, 0.3, 0.05]} /><meshStandardMaterial color="#b8bec5" metalness={0.9} roughness={0.3} /></mesh>
+        <mesh position={[0.15, -0.9, 0]} material={wood}><cylinderGeometry args={[0.06, 0.075, 2.1, 12]} /></mesh>
+        <mesh position={[-0.28, 0.12, 0]} rotation={[0, 0, 0.1]}><boxGeometry args={[0.75, 0.42, 0.06]} /><meshStandardMaterial color="#9aa1a8" metalness={0.9} roughness={0.28} /></mesh>
+        <mesh position={[-0.68, 0.12, 0]}><boxGeometry args={[0.06, 0.6, 0.03]} /><meshStandardMaterial color="#e8ecef" metalness={1} roughness={0.15} /></mesh>
       </group>
       <GroundShadow size={[5, 3]} opacity={0.55} />
       {swing > 2 && null}
@@ -279,8 +292,8 @@ export const Parallax: React.FC<{ src: string; credit?: string; focus?: [number,
   );
 };
 
-/** 1.41 «Лифт на тросе придумали давно.»: New York Crystal Palace interior (1853, lithograph, CC0 Met) in 2.5D. */
-export const A41Palace: React.FC = () => <Parallax src="img/c1_crystal_palace.jpg" focus={[50, 45]} credit="Литография: Charles Parsons, 1853, The Met, CC0" />;
+/** 1.41 «Лифт на тросе придумали давно.»: New York Crystal Palace interior (c1853 lithograph, Library of Congress, PD) in 2.5D. */
+export const A41Palace: React.FC = () => <Parallax src="img/c1_crystal_palace.jpg" focus={[50, 45]} credit="Литография, ок. 1853, Библиотека Конгресса, общественное достояние" />;
 
 /** 1.42 «В тысяча восемьсот пятьдесят четвёртом году…»: the same plate darkens and blurs (П6), silver counter rolls to «1854», «Нью-Йорк». */
 export const A42Year: React.FC = () => {

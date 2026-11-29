@@ -15,7 +15,7 @@ export const F23GlassLift: React.FC = () => <Footage src="c1_23_glasslift.mp4" s
 export const F28Atrium: React.FC = () => <Footage src="c1_28_atrium.mp4" scale={[1.04, 1.08]} />;
 export const F32Doors: React.FC = () => <Footage src="c1_32_doors.mp4" scale={[1.02, 1.07]} />;
 export const F33WalkIn: React.FC = () => <Footage src="c1_33_walkin.mp4" scale={[1.04, 1.06]} />;
-export const F34Floor: React.FC = () => <Footage src="c1_34_floor.mp4" scale={[1.1, 1.16]} />;
+export const F34Floor: React.FC = () => <Footage src="c1_34_press.mp4" scale={[1.08, 1.12]} credit="Видео: escalatorgeek881, CC BY 3.0" />;
 export const F35Carbon: React.FC = () => <Plate src="img/c1_carbon.jpg" scale={[1.08, 1.2]} pan={[[60, 0], [-60, 0]]} credit="Фото: Christine Twigg, CC BY-SA 4.0" />;
 export const F39Lab: React.FC = () => <Footage src="c1_39_lab.mp4" scale={[1.04, 1.1]} filter="saturate(.85)" />;
 export const F48Burj: React.FC = () => <Footage src="c1_48_burj.mp4" scale={[1.1, 1.18]} />;

@@ -811,18 +811,6 @@
    "agent": "A"
   },
   {
-   "name": "c25_atrium",
-   "shot": "0.25",
-   "ss": 1.7,
-   "dur": 2.25,
-   "local": "../building_height/archive/broll/lift_cabins_atrium.mp4",
-   "source": "Pixabay",
-   "author": "Skylent",
-   "licence": "Pixabay Content License",
-   "page": "https://pixabay.com/videos/id-3735/",
-   "agent": "A"
-  },
-  {
    "name": "c3_05_tacoma",
    "shot": "3.05",
    "ss": 62.5,
@@ -1085,18 +1073,6 @@
    "agent": "A"
   },
   {
-   "name": "c1_34_floor",
-   "shot": "1.34",
-   "ss": 5.8,
-   "dur": 1.1,
-   "source": "Coverr",
-   "author": "Coverr",
-   "licence": "Coverr License",
-   "page": "https://coverr.co/videos/solo-elevator-ride",
-   "download": "https://cdn.coverr.co/videos/coverr-solo-elevator-ride/1080p.mp4?download=true",
-   "agent": "A"
-  },
-  {
    "name": "c1_39_lab",
    "shot": "1.39",
    "ss": 2.0,
@@ -1145,18 +1121,6 @@
    "agent": "A"
   },
   {
-   "name": "c1_22_lab2",
-   "shot": "1.22",
-   "ss": 6.5,
-   "dur": 2.9,
-   "source": "Pixabay",
-   "author": "tiburi",
-   "licence": "Pixabay Content License",
-   "page": "https://pixabay.com/videos/id-4372/",
-   "download": "https://cdn.pixabay.com/video/2016/08/11/4372-178617297_large.mp4",
-   "agent": "A"
-  },
-  {
    "name": "c1_29_shaftup",
    "shot": "1.29",
    "ss": 2.2,
@@ -1167,6 +1131,99 @@
    "licence": "CC BY 3.0",
    "page": "https://commons.wikimedia.org/wiki/File:View_upwards_the_Fernsehturm_Berlin_elevator_shaft.webm",
    "onscreen": "Видео: Sebastian Wallroth, CC BY 3.0",
+   "agent": "A"
+  },
+  {
+   "name": "c20_tensile",
+   "shot": "0.20",
+   "ss": 7.7,
+   "dur": 1.9,
+   "source": "Wikimedia Commons",
+   "author": "Cristian V.",
+   "licence": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tensile_test_-_steel_sample.ogv",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/3/31/Tensile_test_-_steel_sample.ogv",
+   "onscreen": "Видео: Cristian V., CC BY 4.0",
+   "note": "vertical clip: centre crop 600x1080 at x=660, zoomed, over a blurred copy",
+   "agent": "A"
+  },
+  {
+   "name": "c24_ropes",
+   "shot": "0.24",
+   "ss": 0.5,
+   "dur": 1.9,
+   "source": "Wikimedia Commons",
+   "author": "ChristophRoser",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Neuthal_Rope_Making.webm",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/8/86/Neuthal_Rope_Making.webm",
+   "onscreen": "Видео: ChristophRoser, CC BY-SA 4.0",
+   "agent": "A"
+  },
+  {
+   "name": "c25_indicator",
+   "shot": "0.25",
+   "ss": 54,
+   "dur": 2.2,
+   "page": "https://commons.wikimedia.org/wiki/File:Otis_Traction_Elevators_at_the_Margate_Tower_in_Myrtle_Beach.webm",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/5/54/Otis_Traction_Elevators_at_the_Margate_Tower_in_Myrtle_Beach.webm",
+   "source": "Wikimedia Commons",
+   "author": "escalatorgeek881",
+   "licence": "CC BY 3.0",
+   "onscreen": "Видео: escalatorgeek881, CC BY 3.0",
+   "agent": "A",
+   "speed": 4
+  },
+  {
+   "name": "c27_countdown",
+   "shot": "0.27",
+   "ss": 150,
+   "dur": 2.7,
+   "page": "https://commons.wikimedia.org/wiki/File:ThyssenKrupp_Traction_Main_Elevators_at_the_Monterey_Bay_Suites_in_Myrtle_Beach.webm",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/e/ee/ThyssenKrupp_Traction_Main_Elevators_at_the_Monterey_Bay_Suites_in_Myrtle_Beach.webm",
+   "source": "Wikimedia Commons",
+   "author": "escalatorgeek881",
+   "licence": "CC BY 3.0",
+   "onscreen": "Видео: escalatorgeek881, CC BY 3.0",
+   "agent": "A",
+   "speed": 2.5
+  },
+  {
+   "name": "c1_27_making",
+   "shot": "1.27",
+   "ss": 5.0,
+   "dur": 2.5,
+   "source": "Wikimedia Commons",
+   "author": "ChristophRoser",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Neuthal_Rope_Making.webm",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/8/86/Neuthal_Rope_Making.webm",
+   "onscreen": "Видео: ChristophRoser, CC BY-SA 4.0",
+   "agent": "A"
+  },
+  {
+   "name": "c1_34_press",
+   "shot": "1.34",
+   "ss": 67.5,
+   "dur": 1.1,
+   "page": "https://commons.wikimedia.org/wiki/File:ThyssenKrupp_Traction_Main_Elevators_at_the_Monterey_Bay_Suites_in_Myrtle_Beach.webm",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/e/ee/ThyssenKrupp_Traction_Main_Elevators_at_the_Monterey_Bay_Suites_in_Myrtle_Beach.webm",
+   "source": "Wikimedia Commons",
+   "author": "escalatorgeek881",
+   "licence": "CC BY 3.0",
+   "onscreen": "Видео: escalatorgeek881, CC BY 3.0",
+   "agent": "A"
+  },
+  {
+   "name": "c1_22_hoist2",
+   "shot": "1.22",
+   "ss": 9.0,
+   "dur": 2.9,
+   "source": "Pixabay",
+   "author": "Coverr-Free-Footage",
+   "licence": "Pixabay Content License",
+   "page": "https://pixabay.com/videos/id-1009/",
+   "download": "https://cdn.pixabay.com/video/2015/10/16/1009-142621189_large.mp4",
    "agent": "A"
   }
  ],
@@ -1452,6 +1509,73 @@
    "page": "https://s2maps.eu",
    "onscreen": "Снимок Земли: Sentinel-2 cloudless 2016, EOX, CC BY 4.0",
    "agent": "B"
+  },
+  {
+   "name": "img/c1_spool.jpg",
+   "shot": "1.15",
+   "local": "../building_height/archive/broll/wire_rope_drum.jpg",
+   "source": "Wikimedia Commons",
+   "author": "W.carter",
+   "licence": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Steel_wire_rope_on_a_drum.jpg",
+   "onscreen": "Фото: W.carter, CC0",
+   "agent": "A"
+  },
+  {
+   "name": "img/c1_carbon.jpg",
+   "shot": "1.35",
+   "local": "../building_height/archive/broll/carbon_weave.jpg",
+   "source": "Wikimedia Commons",
+   "author": "Christine Twigg",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Carbon_fibre_weave.jpg",
+   "onscreen": "Фото: Christine Twigg, CC BY-SA 4.0",
+   "agent": "A"
+  },
+  {
+   "name": "img/c1_lookdown.jpg",
+   "shot": "1.53",
+   "local": "../building_height/archive/broll/burj_lookdown.jpg",
+   "source": "Wikimedia Commons",
+   "author": "Jimmy Baikovicius",
+   "licence": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Dubai-_At_The_Top_Burj_Khalifa_-_140515-2193-jikatu_(15100351735).jpg",
+   "onscreen": "Фото: Jimmy Baikovicius, CC BY-SA 2.0",
+   "agent": "A"
+  },
+  {
+   "name": "img/c1_operator.jpg",
+   "shot": "1.47",
+   "download": "https://tile.loc.gov/storage-services/service/pnp/fsa/8c06000/8c06100/8c06136v.jpg",
+   "source": "Library of Congress (FSA/OWI)",
+   "author": "Jack Delano",
+   "licence": "Public domain (no known restrictions)",
+   "page": "https://www.loc.gov/pictures/item/2017795164/",
+   "onscreen": "Фото: Jack Delano, FSA/OWI, 1941, Библиотека Конгресса, общественное достояние",
+   "agent": "A"
+  },
+  {
+   "name": "img/c1_crystal_palace.jpg",
+   "shot": "1.41-1.42",
+   "download": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/08300/08321v.jpg",
+   "source": "Library of Congress",
+   "author": "Popular Graphic Arts (lithograph, c1853)",
+   "licence": "Public domain",
+   "page": "https://www.loc.gov/pictures/item/2003656950/",
+   "onscreen": "Литография, ок. 1853, Библиотека Конгресса, общественное достояние",
+   "note": "cropped to the hall interior",
+   "agent": "A"
+  },
+  {
+   "name": "img/c1_otis1854.jpg",
+   "shot": "1.43",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Elisha_OTIS_1854_%28cropped%29.jpg",
+   "source": "Wikimedia Commons",
+   "author": "unknown (1854 engraving)",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Elisha_OTIS_1854_(cropped).jpg",
+   "onscreen": "Гравюра 1854 г., общественное достояние",
+   "agent": "A"
   }
  ]
 }

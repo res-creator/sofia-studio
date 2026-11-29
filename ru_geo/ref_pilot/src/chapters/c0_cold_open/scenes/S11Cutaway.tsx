@@ -35,9 +35,10 @@ export const S11Cutaway: React.FC = () => {
         <directionalLight position={[-6, 10, 8]} intensity={2.4} color="#fff4e8" />
         <directionalLight position={[7, 4, -6]} intensity={1.8} color="#9fc6ff" />
         <ambientLight intensity={0.45} color="#9db4d6" />
-        <TowerModel clipX={0.0} slabs rotationY={0} />
+        {/* plan widened ×1.7: stylised cut-away so the tower is not a sliver (brief: avoid very narrow subjects) */}
+        <group scale={[1.7, 1, 1.7]}><TowerModel clipX={0.0} slabs rotationY={0} /></group>
         {/* core shaft back wall (dark) */}
-        <mesh position={[0, body / 2, -0.17]}><boxGeometry args={[0.36, body, 0.02]} /><meshStandardMaterial color="#1a2633" roughness={0.8} /></mesh>
+        <mesh position={[0, body / 2, -0.29]}><boxGeometry args={[0.36, body, 0.02]} /><meshStandardMaterial color="#1a2633" roughness={0.8} /></mesh>
         {/* cabin */}
         <RoundedBox args={[0.24, 0.3, 0.24]} radius={0.025} smoothness={3} position={[0, cabY, -0.02]}>
           <meshStandardMaterial color={C.lime} emissive={C.lime} emissiveIntensity={0.25} roughness={0.35} metalness={0.1} />

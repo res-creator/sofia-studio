@@ -5,11 +5,11 @@ import { Cam } from "../../../lib/three/CameraRig";
 import { Stage, lerp, ramp } from "./common";
 
 /**
- * Shots whose first choice is a Wikimedia Commons clip (elevator machine rooms by escalatorgeek881, CC BY 3.0; rope
- * making, ChristophRoser, CC BY-SA 4.0). Commons answered 429 for this session for a long time, so each has a
- * legal fallback; flip HAVE.x to true once the clip is prepped into public/footage.
+ * Shots that wanted footage we could not license (no free machine-room / worn-rope / technician clip was found; the
+ * escalatorgeek881 Commons videos turned out to be ride POVs only). Each has a legal substitute; flip HAVE.x to true
+ * if a real clip is prepped into public/footage under that name.
  */
-export const HAVE = { sheave: false, frayed: false, tech: false, making: false, cables: false };
+export const HAVE = { sheave: false, frayed: false, tech: false, making: true, cables: false };
 const ESC = "Видео: escalatorgeek881, CC BY 3.0";
 
 const FRAYED = [{ strand: 1, wire: 9, at: 1.0, open: 1 }, { strand: 1, wire: 11, at: 2.2, open: 0.8 }, { strand: 2, wire: 8, at: 0.4, open: 0.9 }, { strand: 0, wire: 12, at: 3.0, open: 0.7 }, { strand: 2, wire: 13, at: 1.6, open: 1 }];
@@ -32,10 +32,10 @@ export const C20Frayed: React.FC = () => {
   );
 };
 
-/** 1.22 «Он показывает порядок, а не норму.»: technician at work. Fallback: a later moment of the lab clip. */
+/** 1.22 «Он показывает порядок, а не норму.»: technician at work. Fallback: a builders' hoist on a tower under construction (later moment of the 1.08 clip). */
 export const C22Tech: React.FC = () => HAVE.tech
   ? <Footage src="c1_22_tech.mp4" scale={[1.06, 1.12]} credit={ESC} />
-  : <Footage src="c1_22_lab2.mp4" scale={[1.15, 1.22]} pan={[[-80, 0], [-40, 0]]} />;
+  : <Footage src="c1_22_hoist2.mp4" scale={[1.08, 1.14]} pan={[[0, -20], [0, 20]]} />;
 
 /** 1.27 «…и зависят от конструкции каната.»: strands being laid into rope. Fallback: 3D rope spinning on its axis (stranding). */
 export const C27Making: React.FC = () => {

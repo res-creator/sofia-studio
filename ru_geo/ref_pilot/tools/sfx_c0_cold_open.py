@@ -112,6 +112,23 @@ add(S["0.17"] + 8 / fps, tick(1500, 0.04), 0.15)
 for k in range(4): add(S["0.17"] + (18 + 2.4 * k) / fps, tick(2800, 0.025), 0.12)
 add(S["0.17"] + 40 / fps, whoosh(0.6, 300, 3500, .6), 0.35)
 add(S["0.17"] + 48 / fps, pop(800, 0.12), 0.25)
+# ---- second half (agent A): shots 0.20–0.30, frames from timeline.ts
+S2 = {k: v / fps for k, v in {"0.20": 945, "0.21": 1000, "0.22": 1080, "0.23": 1117, "0.24": 1184, "0.25": 1238, "0.26": 1300,
+      "0.27": 1372, "0.28": 1450, "0.30": 1530}.items()}
+add(S2["0.20"], hum(1.8, 70), 0.10); add(S2["0.20"] + 1.2, twang(900, 0.4), 0.10)           # tensile machine strain
+add(S2["0.21"] + 6 / fps, whoosh(2.0, 150, 900, .5), 0.25)                                  # fall along the rope
+for k in range(18): add(S2["0.21"] + (8 + k * 3) / fps, tick(2400, 0.02), 0.06)            # counter clicking
+add(S2["0.21"] + 66 / fps, clank(0.6), 0.22)                                                # counter stops on «?»
+add(S2["0.22"], bed(1.3, 350, 1.0), 0.10)
+add(S2["0.23"] + 8 / fps, pop(900, 0.1), 0.22); add(S2["0.23"] + 14 / fps, pop(1150), 0.15); add(S2["0.23"] + 18 / fps, hum(1.6, 110), 0.07)
+add(S2["0.24"], bed(1.8, 700, 1.0), 0.08)
+for k in range(6): add(S2["0.25"] + k * 0.33, tick(3200, 0.025), 0.09)
+add(S2["0.26"] + 26 / fps, whoosh(0.4, 1500, 4000, .5), 0.12); add(S2["0.26"] + 30 / fps, pop(1100), 0.2)
+for k in range(7): add(S2["0.27"] + k * 0.38, tick(2600, 0.025), 0.08)
+add(S2["0.28"], bed(2.6, 1800, 0.6), 0.05)
+add(S2["0.30"] - 1.5, riser(1.45), 0.35); add(S2["0.30"] - 1 / fps, hit(1.3), 0.6)            # П2 flash into the card
+add(S2["0.30"] + 3 / fps, pop(700, 0.12), 0.25)
+for k in range(4): add(S2["0.30"] + (7 + k * 2.2) / fps, tick(2200, 0.03), 0.08)
 
 SFX_GAIN = float(os.environ.get("SFX_GAIN", "0.4"))
 mix = np.stack([L, R], 1)

@@ -69,7 +69,7 @@ export const CounterPlate: React.FC<{
         {cells.map((c, i) => c.kind === "static" ? (
           <span key={i} style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: size, lineHeight: `${cellH}px`, color: "#16181b", whiteSpace: "pre", position: "relative" }}>{c.ch}</span>
         ) : (
-          <span key={i} style={{ display: "inline-block", height: cellH, overflow: "hidden", position: "relative", width: size * 0.66, textAlign: "center" }}>
+          <span key={i} style={{ display: "inline-block", height: cellH, overflow: "hidden", position: "relative", width: size * 0.66, textAlign: "center", opacity: c.pos < 0 ? 0 : 1 }}>
             <span style={{ position: "absolute", left: 0, right: 0, top: 0, transform: `translateY(${-((c.pos % 10) + 10) * cellH}px)`, filter: roll > 0 && roll < 0.85 && value === undefined ? `blur(${(1 - roll) * 2.2}px)` : undefined }}>
               {Array.from({ length: 31 }, (_, k) => (
                 <div key={k} style={{ height: cellH, fontFamily: FONT.head, fontWeight: 800, fontSize: size, lineHeight: `${cellH}px`, color: "#16181b" }}>{k % 10}</div>
