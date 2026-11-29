@@ -152,7 +152,7 @@ function bars(ctx, t, d, p) {
   p.items.forEach((it, i) => { const at = it.at != null ? it.at : 0.6 + i * 0.7; const u = E.out(clamp(seg(t, at, at + 1.2))); const y = y0 + i * (bh + gap);
     text(ctx, it.label, x0, y - 14, { size: 34, font: F.bold, color: C.cream, alpha: fade(t, at - 0.3) });
     ctx.fillStyle = hexA(C.iceL, 0.12); rr(ctx, x0, y, bw, bh, 8); ctx.fill();
-    const wv = bw * Math.abs(it.v) / p.max * u; ctx.fillStyle = it.color || C.red; rr(ctx, x0, y, Math.max(wv, 2), bh, 8); ctx.fill();
+    const mn = p.min || 0; const wv = bw * Math.max(0.04, (Math.abs(it.v) - mn) / (p.max - mn)) * u; /* p.min: axis does not start at zero */ ctx.fillStyle = it.color || C.red; rr(ctx, x0, y, Math.max(wv, 2), bh, 8); ctx.fill();
     if (it.err) { ctx.save(); ctx.globalAlpha = u; ctx.strokeStyle = C.cream; ctx.lineWidth = 3; const xe0 = x0 + bw * (Math.abs(it.v) - it.err) / p.max, xe1 = x0 + bw * (Math.abs(it.v) + it.err) / p.max;
       ctx.beginPath(); ctx.moveTo(xe0, y + bh / 2); ctx.lineTo(xe1, y + bh / 2); ctx.moveTo(xe0, y + 30); ctx.lineTo(xe0, y + bh - 30); ctx.moveTo(xe1, y + 30); ctx.lineTo(xe1, y + bh - 30); ctx.stroke(); ctx.restore(); }
     if (u > 0) text(ctx, it.text || ('−' + Math.round(Math.abs(it.v) * u) + '%'), x0 + Math.max(wv, 2) + (it.err ? bw * it.err / p.max : 0) + 24, y + bh / 2 + 22, { size: 64, font: F.head, color: C.cream, alpha: u });

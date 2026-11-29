@@ -1,6 +1,6 @@
 # EP18 upload kit — How It's Run
 
-**File:** `iquitos_biggest_city_you_cant_drive_to.mp4` (1920×1080, 30 fps, 10:42, −14 LUFS). Not in git (GitHub large-file storage is full); delivered as a file. The compressed copy for sending is named exactly like the title.
+**File:** `iquitos_biggest_city_you_cant_drive_to.mp4` (1920×1080, 30 fps, 10:21, −14 LUFS). Not in git (GitHub large-file storage is full); delivered as a file. The compressed copy for sending is named exactly like the title.
 
 **Mid-roll ads:** over 8 minutes, so mid-rolls are allowed. Put them on chapter breaks at about 3:28 and 7:01.
 
@@ -38,15 +38,15 @@ Alternatives (A/B test):
 ```
 Picture a city of about half a million people: traffic jams, universities, nightlife. Now try to drive there. You can't. No highway goes in and no highway goes out. Every car on its streets arrived on a boat.
 
-This is Iquitos, in the Peruvian Amazon, the largest city in the world with no road connection. We follow the rubber rush that built it (and its dark side), the river that feeds it, a city that makes its own electricity, thirty thousand mototaxis, the floating neighborhood of Belén where the river rises about twelve meters a year, and the road that still goes nowhere.
+This is Iquitos, in the Peruvian Amazon, the largest city in the world with no road connection. We follow the rubber rush that built it (and its dark side), the river that feeds it, a city that makes its own electricity, thirty thousand mototaxis, the floating neighborhood of Belén where the river has swung by about twelve meters between its record low and record high, and the road that still goes nowhere.
 
 Chapters
 0:00 The biggest city you can't drive to
-1:14 1. The rubber rush
-3:28 2. Everything arrives by water
-5:26 3. A city on its own
-7:01 4. The neighborhood that floats
-8:38 5. The road that goes nowhere
+0:56 1. The rubber rush
+3:10 2. Everything arrives by water
+5:08 3. A city on its own
+6:43 4. The neighborhood that floats
+8:17 5. The road that goes nowhere
 
 Main sources
 - Guinness World Records (largest city with no major road connection); Britannica

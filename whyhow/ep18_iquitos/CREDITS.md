@@ -155,3 +155,4 @@ Stock video (Pixabay Content License, free for commercial use):
 Maps, charts and animation: How It's Run (own work). Map data: Natural Earth (public domain).
 Music: Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 — Life of Riley, Investigations, Daily Beetle, Wallpaper, Carefree, Airport Lounge.
 Voice: synthetic (AI) narration in the channel's own designed voice; script by How It's Run.
+- U S Coast Guards conduct pollution control exercise during RS24 (8467698).jpg — U.S. Air Force photo by Staff Sgt. Marco Gomez — Public domain — https://commons.wikimedia.org/wiki/File:U_S_Coast_Guards_conduct_pollution_control_exercise_during_RS24_(8467698).jpg

@@ -50,7 +50,7 @@ const K = { old1925: 'cm_ccc_no_11_1925_vista_panoramica_de_una_parte_de_', st19
   dol1: 'cm_bufeo_colorado', dol2: 'cm_amazon_river_dolphin_6', dol3: 'cm_amazon_river_dolphin_3', dol4: 'cm_inia_geoffrensis_geoffrensis_62673186', dol5: 'cm_inia_geoffrensis_179341177', agu1: 'cm_aguaje_fruto', agu2: 'cm_fruto_de_aguaje_mauritia_flexuosa',
   fruit1: 'cm_iquitos_peru_11470824354', fruit2: 'cm_cauz89an', fruit3: 'cm_local_fruit', fruit4: 'cm_more_fruit', nanay: 'cm_the_amazon_meets_rio_nanay', sunset: 'cm_atardecer', amz1983: 'cm_amazon_1983_50734537801', defor: 'cm_deforestation',
   pxMist: 'px_amazon_river_mist_aerial', pxClouds: 'px_amazon_river_clouds_aerial', pxBend: 'px_amazon_bend_clouds_aerial', pxBrown: 'px_wide_brown_river_forest', pxBanks: 'px_jungle_river_banks', pxStilt: 'px_stilt_house_riverbank', pxMuddy: 'px_muddy_river_far_hills',
-  pxBoatTop: 'px_boat_on_dark_river_top', pxCanopy: 'px_rainforest_canopy_flyover', pxBarge: 'px_barge_tow_city_river', pxCanoe: 'px_canoe_topdown_river', pxMudTop: 'px_muddy_river_canopy_top', pxTap: 'px_rubber_tapping_cut', pxSwamp: 'px_boat_swamp_river', pxDark: 'px_dark_river_jungle_aerial', pxPlants: 'px_river_floating_plants_aerial' };
+  pxBoatTop: 'px_boat_on_dark_river_top', pxCanopy: 'px_rainforest_canopy_flyover', pxBarge: 'px_barge_tow_city_river', pxCanoe: 'px_canoe_topdown_river', pxMudTop: 'px_muddy_river_canopy_top', pxTap: 'px_rubber_tapping_cut', pxSwamp: 'px_boat_swamp_river', pxDark: 'px_dark_river_jungle_aerial', pxPlants: 'px_river_floating_plants_aerial', tapped2: 'cm_tapped_rubber_tree', dolB: 'cm_bufeo_colorado', refinery: 'cm_rs24_petroperu_river', drone2: 'cm_morb_drone', nx6b: 'cm_iquitos_nx_6', nx8: 'cm_iquitos_nx_8', cathedral2: 'cm_catedral_de_iquitos_peru', plazaOld: 'cm_iquitos_2012_plaza', fruitMkt: 'cm_iquitos_peru_11470824354', floatVil: 'cm_amazonas_floating_village_iquitos_photo_by_sasch', iqAmz2: 'cm_iquitos_amazonico', ave3: 'cm_avenida_la_participacion' };
 const G = { iq: { lon: -73.25, lat: -3.75 }, lima: { lon: -77.04, lat: -12.05 }, yuri: { lon: -76.09, lat: -5.90 }, nauta: { lon: -73.58, lat: -4.51 }, belem: { lon: -48.5, lat: -1.45 }, manaus: { lon: -60.02, lat: -3.1 }, sara: { lon: -77.40, lat: -4.57 }, estrecho: { lon: -72.95, lat: -2.45 }, puc: { lon: -74.55, lat: -8.38 } };
 const GL = (o = {}) => ({ relief: true, borders: true, lon: -73.25, lat: -3.75, R: 2600, ...o });
 // Amazon course (rough, for an animated route): Iquitos -> Leticia -> Manaus -> Santarém -> mouth
@@ -89,16 +89,11 @@ function build(T) {
   beats('A003', [
     V(K.port1, 'PORT OF IQUITOS, 2026', { over: [low('NO HIGHWAY IN OR OUT', 'highway')] }),
     V(K.timber, 'RIVERBANK, IQUITOS', { cutW: 'Every' }),
-    V(K.port2, 'PORT OF IQUITOS', { cutW: 'arrived' }),
     V(K.plane, 'PLANE AT IQUITOS AIRPORT', { cutW: 'Or' }),
   ]);
   beats('A004', [
     S('globe', GL({ lon: [[0, -62], [3, -73.25]], lat: [[0, -8], [3, -3.75]], R: [[0, 900], [3, 5200]], pins: [{ ...G.iq, label: 'IQUITOS', at: 1.2 }] })),
     Q('Guinness', 'GUINNESS WORLD RECORDS', 'NO ROAD', 'CONNECTION', 'LARGEST CITY WITHOUT ONE', 'Source: Guinness World Records'),
-  ]);
-  beats('A005', [
-    V(K.plaza, 'PLAZA DE ARMAS, IQUITOS'),
-    V(K.ave1, 'AVENIDA QUIÑONES, IQUITOS', { cutW: 'It\'s', over: [low('BIGGER THAN PITTSBURGH OR ST. LOUIS', 'Pittsburgh')] }),
   ]);
   beats('A006', [
     V(K.malecon, 'MALECÓN TARAPACÁ, IQUITOS'),
@@ -106,10 +101,8 @@ function build(T) {
     V(K.nanay, 'WHERE THE AMAZON MEETS THE NANAY, IQUITOS', { cutW: 'three', over: [low('3 RIVERS: AMAZON · NANAY · ITAYA', 'rivers')] }),
   ]);
   beats('A007', [
-    V(K.rubberLanding, 'RUBBER AT THE LANDING STAGE, IQUITOS (EARLY 1900s)', { sfx: 'click', over: [low('1 · THE RUBBER RUSH', 'rubber')] }),
-    V(K.pxBrown, 'AMAZON-TYPE RIVER · ' + IL, { cutW: 'follow', over: [low('2 · THE RIVER', 'river')] }),
-    V(K.float3, 'FLOATING HOUSES, IQUITOS', { cutW: 'visit', over: [low('3 · THE FLOATING NEIGHBORHOOD', 'floats')] }),
-    V(K.road3, 'ROUTE LO-103 (IQUITOS–NAUTA)', { cutW: 'and', over: [low('4 · THE ROAD TO NOWHERE', 'road')] }),
+    V(K.plazaOld, 'PLAZA DE ARMAS FROM ABOVE, IQUITOS'),
+    V(K.pxBrown, 'AMAZON-TYPE RIVER · ' + IL, { cutW: 'And' }),
   ]);
   add(T.e('A007') + 0.15, S('title', { lines: ['THE BIGGEST CITY', 'YOU CAN\'T DRIVE TO'], hl: 1, img: K.air, credit: '', brand: true, sfx: 'riser' }), 'cut');
 
@@ -138,6 +131,7 @@ function build(T) {
   ]);
   beats('A012', [
     A(K.river1926, 'AMAZON STEAMER, 1926'),
+    A(K.pier, 'LOWER END OF THE PIER, IQUITOS (EARLY 1900s)', { cutW: 'One' }),
     V(K.pxBoatTop, 'BOAT ON A RAINFOREST RIVER · ' + IL, { cutW: 'So', over: [low('CARLOS FITZCARRALD', 'Fitzcarrald')] }),
     A(K.atracadero, 'LANDING AT IQUITOS (EARLY 1900s)', { cutW: 'and' }),
   ]);
@@ -148,7 +142,8 @@ function build(T) {
   ]);
   beats('A014', [A(K.rubberProc, 'PROCESSING RUBBER, PUTUMAYO, c. 1912'), V(K.pxTap, 'RUBBER TREE · ' + IL, { cutW: 'The' })]);
   beats('A015', [
-    A(K.arana, 'JULIO CÉSAR ARANA (CENTRE), PUTUMAYO', { over: [low('JULIO CÉSAR ARANA', 'Arana')] }),
+    A(K.prospero1910, 'PRÓSPERO STREET, IQUITOS, 1910'),
+    A(K.arana, 'JULIO CÉSAR ARANA (CENTER), PUTUMAYO', { cutW: 'Julio', over: [low('JULIO CÉSAR ARANA', 'Arana')] }),
     A(K.rubberLoad, 'PUTUMAYO, c. 1912', { cutW: 'exposed', kb: { z: [1.25, 1.05] }, over: [low('EXPOSED IN 1912', 'twelve')] }),
     Q('Historians', 'PUTUMAYO, 1879–1912', 'TENS OF THOUSANDS', 'OF DEATHS', null, 'Sources: Casement report; Hardenburg (1912); historians\' estimates'),
   ]);
@@ -158,6 +153,7 @@ function build(T) {
   ]);
   beats('A017', [
     V(K.tapTree, 'RUBBER PLANTATION TREE · ' + IL),
+    V(K.tapped2, 'TAPPED RUBBER TREE · ' + IL, { cutW: 'which' }),
     A(K.st1929a, 'IQUITOS, 1929', { cutW: 'By', over: [low('BY THE 1920s, THE BOOM WAS OVER', 'twenties')] }),
     A(K.church1929, 'IQUITOS CHURCH, 1929', { cutW: 'But' }),
   ]);
@@ -174,6 +170,7 @@ function build(T) {
   beats('A020', [A(K.booth, 'THE BOOTH PIER, IQUITOS (EARLY 1900s)'), A(K.transat, 'TRANSATLANTIC STEAMSHIPS, PORT OF IQUITOS', { cutW: 'A' })]);
   beats('A020B', [
     V(K.dol2, 'AMAZON RIVER DOLPHIN', { over: [low('PINK RIVER DOLPHINS', 'pink')] }),
+    V(K.dolB, 'PINK RIVER DOLPHIN', { cutW: 'Yes' }),
     V(K.dol4, 'AMAZON RIVER DOLPHIN', { cutW: 'Locals' }),
     V(K.dol5, 'AMAZON RIVER DOLPHIN', { cutW: 'and' }),
   ]);
@@ -186,7 +183,7 @@ function build(T) {
     V(K.pxBarge, 'RIVER BARGE · ' + IL, { cutW: 'Cars' }),
     V(K.shipyard, 'SHIPYARD ON THE RIVER, IQUITOS', { cutW: 'all' }),
   ]);
-  beats('A023', [V(K.port1, 'RIVERBOATS, IQUITOS'), V(K.pxSwamp, 'RIVERBOAT · ' + IL, { cutW: 'and' }), V(K.amz1983, 'AMAZON AT DUSK, 1983', { cutW: 'Honestly' })]);
+  beats('A023', [V(K.pxBanks, 'RIVERBANKS · ' + IL), V(K.pxSwamp, 'RIVERBOAT · ' + IL, { cutW: 'and' }), V(K.amz1983, 'AMAZON AT DUSK, 1983', { cutW: 'Honestly' })]);
   beats('A024', [
     V(K.airport, 'IQUITOS AIRPORT FROM THE AIR', { over: [low('LIMA: ~600 MILES · UNDER 2 HOURS', 'Lima')] }),
     V(K.plane, 'PLANE AT IQUITOS AIRPORT', { cutW: 'For' }),
@@ -201,14 +198,14 @@ function build(T) {
   // ===== CH3 =====
   chapter('A025B', 3, 'A city on its own');
   beats('A025B', [V(K.road2, 'IQUITOS–NAUTA ROAD'), V(K.night, 'IQUITOS AT NIGHT', { cutW: 'But' })]);
-  beats('A026', [V(K.skyline, 'IQUITOS AT NIGHT', { over: [low('NOT ON PERU\'S NATIONAL GRID', 'grid')] })]);
+  beats('A026', [V(K.ave3, 'STREET AND POWER LINES, IQUITOS'), V(K.skyline, 'IQUITOS AT NIGHT', { cutW: 'Iquitos', over: [low('NOT ON PERU\'S NATIONAL GRID', 'grid')] })]);
   beats('A027', [V(K.power1, 'ELECTRO ORIENTE, IQUITOS'), V(K.power2, 'ELECTRO ORIENTE, IQUITOS', { cutW: 'Fuel', over: [low('FUEL OIL · BY BARGE', 'barge')] })]);
   beats('A028', [
     S('globe', GL({ lon: -75.2, lat: -5.0, R: 4200, pins: [{ ...G.iq, label: 'IQUITOS', at: 0.2 }, { lon: -76.97, lat: -6.03, label: 'MOYOBAMBA', at: 0.6, align: 'right', dx: -22 }], routes: [{ pts: [[-76.97, -6.03], [-76.0, -5.3], [-74.8, -4.7], [-73.25, -3.75]], at: 0.6, dur: 1.8, label: 'PLANNED POWER LINE · ~360 MI' }] })),
     Q('It', 'MOYOBAMBA–IQUITOS LINE', 'SIGNED 2014', null, 'STILL NOT BUILT', 'Sources: Mongabay; Congreso del Perú (2024)'),
   ]);
-  beats('A029', [V(K.pxMuddy, 'LOW AMAZON RIVER · ' + IL, { over: [low('2023–2024: RECORD LOW RIVERS', 'record')] }), V(K.pxBarge, 'BARGE ON A RIVER · ' + IL, { cutW: 'fuel' })]);
-  beats('A029B', [V(K.amz2, 'AMAZON RIVER NEAR IQUITOS', { over: [low('OIL REFINERY ~9 MI FROM THE CITY', 'nine')] }), Q('In', 'SEPTEMBER 2026', 'FUEL BOAT STUCK', null, 'THE RIVER WAS TOO LOW', 'Source: Petroperú'), V(K.timber, 'RIVERBANK, IQUITOS', { cutW: 'simply' })]);
+  beats('A029', [V(K.pxMuddy, 'LOW AMAZON RIVER · ' + IL), V(K.nx8, 'RIVERSIDE HOMES, IQUITOS', { cutW: 'In', over: [low('2023–2024: RECORD LOW RIVERS', 'record')] }), V(K.pxBarge, 'BARGE ON A RIVER · ' + IL, { cutW: 'fuel' })]);
+  beats('A029B', [V(K.refinery, 'PETROPERÚ SPILL DRILL ON THE AMAZON, IQUITOS, 2024', { over: [low('OIL REFINERY ~9 MI FROM THE CITY', 'nine')] }), V(K.amz2, 'AMAZON RIVER NEAR IQUITOS', { cutW: 'But' }), Q('In', 'SEPTEMBER 2026', 'FUEL BOAT STUCK', null, 'THE RIVER WAS TOO LOW', 'Source: Petroperú'), V(K.timber, 'RIVERBANK, IQUITOS', { cutW: 'simply' })]);
   beats('A030', [V(K.moto1, 'MOTOTAXIS, IQUITOS'), V(K.jam, 'MOTOTAXI TRAFFIC, IQUITOS', { cutW: 'Iquitos' })]);
   beats('A031', [V(K.moto5, 'A MOTOTAXI, IQUITOS', { over: [low('THE MOTOTAXI', 'mototaxi')] }), Q('One', 'MOTOTAXIS IN IQUITOS', '~30,000', null, 'ONE STUDENT STUDY\'S ESTIMATE', 'Source: Universidad Científica del Perú thesis')]);
   beats('A032', [V(K.moto3, 'MOTOTAXIS, IQUITOS'), V(K.traffic, 'IQUITOS TRAFFIC', { cutW: 'A' }), V(K.moto2, 'MOTOTAXI, IQUITOS', { cutW: 'It\'s' })]);
@@ -218,35 +215,35 @@ function build(T) {
   beats('A032B', [V(K.nanay, 'WHERE THE AMAZON MEETS THE NANAY'), V(K.sunset, 'RIVER AT DUSK, IQUITOS', { cutW: 'And' })]);
   beats('A033', [V(K.varzea, 'FLOODED FOREST NEAR IQUITOS'), V(K.flood2, 'FLOOD SEASON, IQUITOS', { cutW: 'Every' })]);
   beats('A034', [
-    S('bars', { title: 'AMAZON AT IQUITOS (ENAPU GAUGE)', sub: 'metres above sea level', max: 120, min: 100, items: [{ label: 'DRY SEASON LOW', v: 105.4, text: '~105 M', color: C('iceL'), at: 0.4 }, { label: 'FLOOD SEASON HIGH', v: 117.8, text: '~118 M', color: Yc, at: 1.1 }], source: 'Source: SENAMHI (2010 low; 2024–2025 highs)' }),
-    V(K.flood1, 'FLOODING, IQUITOS', { cutW: 'That\'s', over: [low('~12 M (40 FT) ≈ A 4-STORY BUILDING', 'forty')] }),
+    S('bars', { title: 'AMAZON AT IQUITOS (ENAPU GAUGE)', sub: 'meters above sea level · axis starts at 100 m', max: 120, min: 100, items: [{ label: 'RECORD LOW (2010)', v: 105.4, text: '~105 m', color: C('iceL'), at: 0.4 }, { label: 'RECORD HIGH (2024–25)', v: 117.8, text: '~118 m', color: Yc, at: 1.1 }], source: 'Source: SENAMHI (2010 low; 2024–2025 highs)' }),
+    V(K.flood1, 'FLOODING, IQUITOS', { cutW: 'That\'s', over: [low('RECORD GAP ~12 m (40 FT) ≈ 4 STORIES', 'forty')] }),
   ]);
-  beats('A035', [V(K.belen1, 'BELÉN, IQUITOS'), V(K.venice, 'BELÉN, "VENICE OF THE AMAZON"', { cutW: 'Meet', over: [low('BELÉN', 'Belén')] })]);
+  beats('A035', [V(K.belen1, 'BELÉN, IQUITOS'), V(K.venice, 'BELÉN, "VENICE OF THE JUNGLE"', { cutW: 'Meet', over: [low('BELÉN', 'Belén')] })]);
   beats('A036', [V(K.belenLife, 'STILT HOUSES, BELÉN'), V(K.float1, 'A FLOATING HOUSE, IQUITOS', { cutW: 'Others' }), V(K.float3, 'FLOATING HOUSES ON THE AMAZON', { cutW: 'so' })]);
   beats('A037', [V(K.belenSt, 'BELÉN BAJO', { over: [low('FEBRUARY → JULY: STREETS BECOME CANALS', 'February')] }), V(K.belen2, 'CANOES, BELÉN', { cutW: 'In' }), V(K.canoe, 'CANOE ON THE RIVER, IQUITOS', { cutW: 'by' })]);
   beats('A038', [V(K.mkt1, 'BELÉN MARKET'), V(K.mkt3, 'BELÉN MARKET', { cutW: 'Fish' }), V(K.fruit2, 'FRUIT STALL, IQUITOS', { cutW: 'It\'s' })]);
   beats('A038B', [V(K.agu2, 'AGUAJE FRUIT', { over: [low('AGUAJE (PALM FRUIT)', 'aguaje')] }), V(K.agu1, 'AGUAJE FRUIT', { cutW: 'Locals' })]);
   beats('A039', [V(K.belenLow2, 'BELÉN, LOW TOWN'), V(K.belen4, 'BELÉN, IQUITOS', { cutW: 'But' }), V(K.belen3, 'BELÉN, IQUITOS', { cutW: 'in' })]);
-  beats('A039B', [V(K.fest1, 'FESTIVAL DE BELÉN'), V(K.fest2, 'FESTIVAL DE BELÉN', { cutW: 'Music' }), V(K.fest3, 'FESTIVAL DE BELÉN', { cutW: 'right' })]);
+  beats('A039B', [V(K.fest1, 'BELÉN FESTIVAL'), V(K.fest2, 'BELÉN FESTIVAL', { cutW: 'Music' }), V(K.fest3, 'BELÉN FESTIVAL', { cutW: 'right' })]);
 
   // ===== CH5 =====
   chapter('A040', 5, 'The road that goes nowhere');
   beats('A040', [V(K.road2, 'IQUITOS–NAUTA ROAD', { over: [head('WHY NOT BUILD A ROAD?', 'road', 200, 72)] })]);
   beats('A041', [
-    S('globe', GL({ lon: -75.3, lat: -3.9, R: 5600, pins: [{ ...G.iq, label: 'IQUITOS', at: 0.2 }, { ...G.sara, label: 'SARAMIRIZA', at: 0.6, align: 'right', dx: -22 }], routes: [{ pts: [[-73.25, -3.75], [-74.2, -3.6], [-75.3, -3.4], [-76.4, -3.9], [-77.4, -4.57]], at: 0.6, dur: 2.0, label: 'PROPOSED HIGHWAY (SCHEMATIC)' }] })),
+    S('globe', GL({ lon: -75.3, lat: -3.9, R: 5600, pins: [{ ...G.iq, label: 'IQUITOS', at: 0.2 }, { ...G.sara, label: 'SARAMIRIZA', at: 0.6, align: 'right', dx: -22, dy: -14 }], routes: [{ pts: [[-73.25, -3.75], [-74.2, -3.6], [-75.3, -3.4], [-76.4, -3.9], [-77.4, -4.57]], at: 0.6, dur: 2.0, label: 'PROPOSED HIGHWAY (SCHEMATIC)', lx: -10, ly: 74 }] })),
     V(K.roadBuild, 'ROAD UNDER CONSTRUCTION, IQUITOS AREA', { cutW: 'to' }),
   ]);
-  beats('A042', [V(K.port2, 'GOODS AT THE PORT, IQUITOS', { over: [low('SUPPORTERS: CHEAPER EVERYTHING', 'cheaper')] })]);
+  beats('A042', [V(K.fruitMkt, 'MARKET STALLS, IQUITOS', { over: [low('SUPPORTERS: CHEAPER EVERYTHING', 'cheaper')] })]);
   beats('A043', [V(K.pxPlants, 'SWAMP FOREST · ' + IL, { over: [low('PEAT SWAMPS · PROTECTED FORESTS', 'peat')] }), V(K.pxCanopy, 'AMAZON RAINFOREST · ' + IL, { cutW: 'And' })]);
-  beats('A044', [V(K.defor, 'DEFORESTATION, LORETO'), V(K.pxMudTop, 'RIVER AND FOREST · ' + IL, { cutW: 'new' })]);
-  beats('A044B', [S('globe', GL({ lon: -73.0, lat: -3.0, R: 9000, pins: [{ ...G.iq, label: 'IQUITOS', at: 0.2 }, { ...G.estrecho, label: 'EL ESTRECHO', at: 0.6 }] })), V(K.defor, 'CLEARED FOREST, LORETO', { cutW: 'reporters', kb: { z: [1.25, 1.05] } })]);
+  beats('A044', [V(K.pxMudTop, 'RIVER AND FOREST · ' + IL), V(K.pxBanks, 'FOREST EDGE · ' + IL, { cutW: 'new' })]);
+  beats('A044B', [S('globe', GL({ lon: -73.0, lat: -3.0, R: 9000, pins: [{ ...G.iq, label: 'IQUITOS', at: 0.2 }, { ...G.estrecho, label: 'EL ESTRECHO', at: 0.6 }], routes: [{ pts: [[-73.08, -3.50], [-73.05, -3.2], [-73.0, -2.85], [-72.95, -2.45]], at: 0.9, dur: 1.8, label: 'ROAD NORTH (SCHEMATIC)', lx: 24, ly: 80 }] })), V(K.defor, 'CLEARED FOREST, LORETO', { cutW: 'reporters' })]);
   beats('A045', [V(K.pxMist, 'AMAZON RAINFOREST · ' + IL), V(K.air, 'IQUITOS AND THE FOREST AROUND IT', { cutW: 'is' })]);
 
   beats('A045B', [V(K.pxClouds, 'AMAZON RAINFOREST · ' + IL), V(K.pxBend, 'AMAZON RAINFOREST · ' + IL, { cutW: 'Maybe', n: 2 })]);
 
   // ===== END =====
   beats('A046', [V(K.port1, 'RIVERBOATS, IQUITOS'), V(K.power1, 'ELECTRO ORIENTE, IQUITOS', { cutW: 'with' }), V(K.moto4, 'MOTOTAXI, IQUITOS', { cutW: 'with', n: 2 }), V(K.float2, 'A FLOATING HOUSE, IQUITOS', { cutW: 'and' })]);
-  beats('A047', [V(K.jam, 'IQUITOS TRAFFIC'), V(K.pxBarge, 'BARGE ON THE RIVER · ' + IL, { cutW: 'It' }), V(K.santaClara, 'IQUITOS', { cutW: 'In' })]);
+  beats('A047', [V(K.jam, 'IQUITOS TRAFFIC'), V(K.floatVil, 'FLOATING VILLAGE, IQUITOS', { cutW: 'It' }), V(K.santaClara, 'IQUITOS', { cutW: 'In' })]);
   beats('A048', [V(K.malecon2, 'MALECÓN, IQUITOS', { over: [head('BOAT OR PLANE ONLY. WOULD YOU?', 'Would', 200, 64, Yc)] }), V(K.sunset, 'IQUITOS AT DUSK', { cutW: 'And' })]);
   add(T.tl.voiceEnd + 0.4, S('endscreen', {}), 'fade');
   return out;

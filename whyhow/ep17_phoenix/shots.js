@@ -59,6 +59,7 @@ function build(T) {
     V('px_phoenix_mountains_aerial', 'PHOENIX, ARIZONA', { over: [low('JULY 2023', 'July')] }),
     I('px_arizona_desert_morning', 'SONORAN DESERT', { cutW: 'It\'s' }),
     S('stats', { cutW: 'And', head: 'PHOENIX, SUMMER 2023', items: [], sfx: 'boom', over: [at(head('110°F+', null, 480, 170, Yc), 0.05), at(head('31 DAYS IN A ROW', null, 640, 84), 0.4)], source: 'Source: National Weather Service Phoenix' }),
+    V('cm_phoenix_skyline_day', 'DOWNTOWN PHOENIX', { cutW: 'Thirty-one' }),
   ], { start: 0 });
   beats('A002', [I('px_backyard_pool_aerial', 'A BACKYARD POOL')]);
   beats('A003', [
@@ -74,7 +75,7 @@ function build(T) {
   ]);
   beats('A005', [
     V('gov_iss_phoenix_metro', 'METRO PHOENIX FROM THE SPACE STATION', { over: [head('PUMPED FROM UNDERGROUND?', 'first', 200, 72)] }),
-    Q('Nope', 'CITY OF PHOENIX WATER SUPPLY', 'GROUNDWATER: ~2%', null, null, 'Source: City of Phoenix Water Services'),
+    Q('For', 'CITY OF PHOENIX WATER SUPPLY', 'GROUNDWATER: ~2%', null, null, 'Source: City of Phoenix Water Services'),
   ]);
   beats('A006', [
     I('px_lawn_sprinkler_house', 'A LAWN SPRINKLER', { over: [head('WASTING IT?', 'Second', 200, 80)] }),
@@ -96,25 +97,29 @@ function build(T) {
   chapter('A008', 1, 'The first engineers');
   beats('A008', [V('cm_pueblo_grande_pithouses', 'HOHOKAM PITHOUSE REPLICAS, PUEBLO GRANDE')]);
   beats('A009', [
-    V('cm_park_of_the_canals_mesa', 'PREHISTORIC HOHOKAM CANAL, MESA', { over: [low('BUILT WITH STICKS AND BASKETS', 'digging')] }),
-    V('cm_phoenix_aerial_downtown', 'THE SALT RIVER VALLEY TODAY', { cutW: 'Archaeologists' }),
+    V('cm_park_of_the_canals_mesa', 'PREHISTORIC HOHOKAM CANAL, MESA'),
+    V('cm_hohokam_canal_reconstructed', 'RECONSTRUCTED HOHOKAM CANAL', { cutW: 'With', over: [low('BUILT WITH STICKS AND BASKETS', 'digging')] }),
+    V('cm_pueblo_grande_canal_map', 'MAP: HOHOKAM CANALS UNDER TODAY\'S PHOENIX AREA (PUEBLO GRANDE MUSEUM)', { cutW: 'Lots' }),
     Q('maybe', 'HOHOKAM CANALS (ESTIMATES)', 'UP TO ~1,000 MILES', null, 'BUILT OVER CENTURIES', 'Sources: Pueblo Grande Museum; ASCE; UA WRRC'),
   ]);
   beats('A010', [
-    V('cm_hohokam_canal_reconstructed', 'RECONSTRUCTED HOHOKAM CANAL'),
-    V('cm_hohokam_canals_map', 'MAP: PREHISTORIC CANALS OF THE SALT RIVER VALLEY', { cutW: 'gravity' }),
+    V('cm_park_canals_mormon', 'PARK OF THE CANALS, MESA: AN ANCIENT HOHOKAM CANAL'),
+    V('cm_phoenix_aerial_downtown', 'THE SALT RIVER VALLEY TODAY', { cutW: 'gravity' }),
   ]);
   beats('A010B', [
     V('cm_sky_harbor_planes', 'PHOENIX SKY HARBOR AIRPORT'),
+    V('cm_pueblo_grande_park', 'PUEBLO GRANDE RUINS, NEXT TO THE AIRPORT', { cutW: 'there\'s' }),
     V('cm_pueblo_grande_crosscut_canal', 'PUEBLO GRANDE: ANCIENT CANAL BANK', { cutW: 'Jets', over: [head('THOUSAND-YEAR-OLD PLUMBING', 'plumbing', 200, 64, Yc)] }),
   ]);
   beats('A011', [
-    V('cm_pueblo_grande_rooms', 'PUEBLO GRANDE RUINS', { over: [low('~1400s: THE BIG VILLAGES EMPTY', 'fourteen')] }),
+    V('cm_pueblo_grande_rooms', 'PUEBLO GRANDE RUINS'),
+    V('cm_pueblo_grande_walls', 'PUEBLO GRANDE RUINS, PHOENIX', { cutW: 'Their', over: [low('~1400s: THE BIG VILLAGES EMPTY', 'emptied')] }),
     V('cm_pueblo_grande_marker', 'PUEBLO GRANDE, NATIONAL HISTORIC LANDMARK', { cutW: 'But' }),
   ]);
   beats('A012', [
-    A('cm_jack_swilling_portrait', 'JACK SWILLING', { kb: { z: [1.0, 1.05], y: [0.34, 0.38] }, over: [low('JACK SWILLING · 1867', 'Swilling')] }),
-    V('px_arizona_desert_morning', 'SALT RIVER VALLEY', { cutW: 'long' }),
+    V('px_arizona_desert_morning', 'SALT RIVER VALLEY'),
+    A('cm_jack_swilling_portrait', 'JACK SWILLING', { cutW: 'named', kb: { z: [1.0, 1.05], y: [0.34, 0.38] }, over: [low('JACK SWILLING · 1867', 'Swilling')] }),
+    V('cm_pueblo_grande_canal_map', 'HOHOKAM CANAL ROUTES (PUEBLO GRANDE MUSEUM MAP)', { cutW: 'long' }),
   ]);
   beats('A013', [
     A('cm_jack_swilling', 'JACK SWILLING'),
@@ -139,7 +144,9 @@ function build(T) {
     V('cm_granite_reef_nara', 'SALT RIVER, EARLY 1900s (NARA)', { cutW: 'Other', over: [low('...FLOODS THE NEXT', 'flooded')] }),
   ]);
   beats('A018', [
-    A('cm_granite_reef_dam', 'GRANITE REEF DIVERSION DAM (RECLAMATION)', { over: [low('1902: THE RECLAMATION ACT', 'nineteen')] }),
+    V('cm_granite_reef_aerial', 'GRANITE REEF DIVERSION DAM FROM THE AIR'),
+    A('cm_granite_reef_dam', 'GRANITE REEF DIVERSION DAM (RECLAMATION)', { cutW: 'In', over: [low('1902: THE RECLAMATION ACT', 'nineteen')] }),
+    A('cm_granite_reef_nara', 'SALT RIVER, EARLY 1900s (NARA)', { cutW: 'And' }),
     V('cm_srp_crosscut_powerhouse', 'SALT RIVER PROJECT, CROSS CUT CANAL (NARA)', { cutW: 'They', over: [low('FARMERS PLEDGED THEIR LAND', 'collateral')] }),
   ]);
   beats('A019', [
@@ -158,7 +165,7 @@ function build(T) {
   ]);
   beats('A022', [
     V('cm_salt_river_dry_bed_b', 'THE SALT RIVER IN PHOENIX: USUALLY DRY'),
-    V('cm_tempe_town_lake_dry', 'TEMPE TOWN LAKE, DRAINED', { cutW: 'So', over: [low('1999: TEMPE BUILDS A LAKE', 'nineteen')] }),
+    V('cm_tempe_town_lake_pano', 'TEMPE TOWN LAKE', { cutW: 'So', over: [low('1999: TEMPE BUILDS A LAKE', 'nineteen')] }),
     V('cm_tempe_town_lake_dams', 'TEMPE TOWN LAKE DAMS', { cutW: 'filled' }),
   ]);
   beats('A023', [V('cm_tempe_town_lake_night', 'TEMPE TOWN LAKE AT NIGHT')]);
@@ -167,7 +174,7 @@ function build(T) {
   chapter('A024', 3, 'A river 336 miles away');
   beats('A024', [
     V('px_arizona_desert_lake_cliffs', 'ARIZONA RESERVOIR, SALT RIVER COUNTRY'),
-    S('bars', { cutW: 'But', title: 'WHERE PHOENIX\'S TAP WATER COMES FROM', sub: 'share of the city\'s supply', max: 60, items: [{ label: 'SALT & VERDE RIVERS', v: 58, text: '~58%', color: C('iceL'), at: 0.3 }, { label: 'COLORADO RIVER (CAP)', v: 40, text: '~40%', color: Yc, w: 'Colorado' }, { label: 'GROUNDWATER', v: 2, text: '~2%', color: C('red'), at: 1.4 }], source: 'Source: City of Phoenix Water Services' }),
+    S('bars', { cutW: 'But', title: 'WHERE PHOENIX\'S TAP WATER COMES FROM', sub: 'share of the city\'s supply', max: 60, items: [{ label: 'SALT & VERDE RIVERS', v: 58, text: '~58%', color: C('iceL'), at: 0.3 }, { label: 'COLORADO RIVER (CAP)', v: 40, text: '~40%', color: Yc, w: 'Colorado' }, { label: 'GROUNDWATER', v: 2, text: '~2%', color: '#8A929C', at: 1.4 }], source: 'Source: City of Phoenix Water Services' }),
     V('cm_lake_havasu', 'LAKE HAVASU, COLORADO RIVER', { cutW: 'The' }),
   ]);
   beats('A025', [
@@ -193,7 +200,8 @@ function build(T) {
     V('cm_cap_canal_2013', 'CAP CANAL THROUGH THE HILLS', { cutW: 'A' }),
   ]);
   beats('A029', [
-    I('px_cooling_towers', 'A POWER STATION', { over: [low('ONE OF ARIZONA\'S BIGGEST POWER USERS', 'biggest')] }),
+    I('px_cooling_towers', 'A POWER STATION'),
+    V('cm_cap_aqueduct', 'CENTRAL ARIZONA PROJECT', { cutW: 'The', over: [low('ONE OF ARIZONA\'S BIGGEST POWER USERS', 'biggest')] }),
     V('cm_phoenix_skyline_lights', 'PHOENIX AT NIGHT', { cutW: 'Basically', over: [head('IT DRINKS ELECTRICITY', 'electricity', 200, 70, Yc)] }),
   ]);
   beats('A030', [V('cm_downtown_from_sky_harbor', 'DOWNTOWN PHOENIX')]);
@@ -210,7 +218,8 @@ function build(T) {
   ]);
   beats('A032', [
     V('cm_hoover_intake_towers', 'HOOVER DAM INTAKE TOWERS'),
-    Q('Arizona', 'ARIZONA\'S 2023 COLORADO RIVER CUT', '592,000 ACRE-FEET', null, '≈ 1/5 OF THE STATE\'S SHARE', 'Source: Bureau of Reclamation / ADWR'),
+    Q('five', 'ARIZONA\'S 2023 COLORADO RIVER CUT', '592,000 ACRE-FEET', null, null, 'Source: Bureau of Reclamation / ADWR'),
+    V('cm_lake_mead_2022_aster', 'LAKE MEAD, 2022 (NASA)', { cutW: 'That\'s', over: [low('≈ 1/5 OF ARIZONA\'S SHARE', 'fifth')] }),
   ]);
   beats('A033', [
     I('px_scottsdale_golf_mccormick', 'A FIELD OF GRASS', { over: [low('1 ACRE-FOOT ≈ A FOOTBALL FIELD, 1 FT DEEP', 'football')] }),
@@ -218,7 +227,8 @@ function build(T) {
   ]);
   beats('A034', [
     V('cm_lake_mead_low', 'LAKE MEAD AT LOW WATER (RECLAMATION)', { over: [low('ARIZONA: JUNIOR RIGHTS', 'junior')] }),
-    Q('In', 'NEW FEDERAL PLAN (AUG 2026)', '760,000 ACRE-FEET', 'A YEAR', '2027 AND 2028', 'Source: Bureau of Reclamation, via Axios / City of Phoenix'),
+    V('cm_hoover_dam', 'HOOVER DAM', { cutW: 'In' }),
+    Q('seven', 'NEW FEDERAL PLAN (AUG 2026)', '760,000 ACRE-FEET', 'A YEAR', '2027 AND 2028', 'Source: Bureau of Reclamation, via Axios / City of Phoenix'),
   ]);
   beats('A035', [
     V('px_phoenix_mountains_aerial_b', 'THE PHOENIX AREA', { over: [low('THE WATER UNDER YOUR FEET', 'under')] }),
@@ -226,32 +236,35 @@ function build(T) {
     Q('Over', 'PHOENIX-AREA GROUNDWATER, NEXT 100 YEARS', '~4.8 MILLION', 'ACRE-FEET SHORT', null, 'Source: ADWR groundwater model (June 2023)'),
   ]);
   beats('A036', [
-    I('px_suburb_aerial_mountains', 'A NEW SUBDIVISION', { over: [low('NO NEW SUBDIVISIONS ON GROUNDWATER ALONE', 'subdivisions')] }),
+    V('cm_phoenix_aerial_sprawl', 'THE PHOENIX AREA FROM THE AIR', { over: [low('NO NEW SUBDIVISIONS ON GROUNDWATER ALONE', 'subdivisions')] }),
     V('cm_phoenix_suburbs_edge', 'THE EDGE OF PHOENIX\'S SUBURBS', { cutW: 'Not' }),
   ]);
   beats('A036B', [
     V('cm_phoenix_aerial_1', 'PHOENIX FROM THE AIR'),
-    S('stats', { cutW: 'Since', head: 'TO BUILD A NEW HOME IN THE PHOENIX AREA', items: [], over: [at(head('100 YEARS', null, 500, 160, Yc), 0.1), at(head('OF WATER, PROVEN', null, 640, 70), 0.4)], source: 'Source: ADWR Assured Water Supply rules' }),
+    V('px_phoenix_mountains_aerial_b', 'THE PHOENIX AREA', { cutW: 'Since' }),
+    S('stats', { cutW: 'one', head: 'TO BUILD A NEW HOME IN THE PHOENIX AREA', items: [], over: [at(head('100 YEARS', null, 500, 160, Yc), 0.1), at(head('OF WATER, PROVEN', null, 640, 70), 0.4)], source: 'Source: ADWR Assured Water Supply rules' }),
   ]);
   beats('A037', [V('gov_iss_phoenix_day', 'PHOENIX FROM THE SPACE STATION', { over: [head('PLANNED FOR THIS', 'planning', 200, 72, Yc)] })]);
 
   // ===== CH5 =====
   chapter('A038', 5, 'The desert\'s clever tricks');
   beats('A038', [
-    V('gov_iss_phoenix_day', 'THE PHOENIX AREA FROM SPACE', { over: [low('PALO VERDE: ~50 MILES WEST OF PHOENIX', 'fifty')] }),
-    V('cm_palo_verde_aerial', 'PALO VERDE NUCLEAR GENERATING STATION', { cutW: 'And', over: [low('COOLED WITH TREATED WASTEWATER', 'cooled')] }),
+    I('px_tap_water_hands', 'A KITCHEN TAP'),
+    V('cm_palo_verde_aerial', 'PALO VERDE NUCLEAR GENERATING STATION', { cutW: 'About', over: [low('PALO VERDE: ~50 MILES WEST OF PHOENIX', 'fifty')] }),
+    I('px_cooling_towers', 'COOLING TOWERS', { cutW: 'And', over: [low('COOLED WITH TREATED WASTEWATER', 'cooled')] }),
   ]);
   beats('A039', [
-    I('px_arizona_desert_morning', 'THE DESERT WEST OF PHOENIX', { over: [head('NO LAKE. NO RIVER. NO OCEAN.', 'isn\'t', 200, 60, Yc)] }),
-    I('px_farm_irrigation_canal', 'A WATER PIPELINE ROUTE', { cutW: 'Its' }),
+    V('cm_palo_verde_aerial', 'PALO VERDE NUCLEAR GENERATING STATION', { over: [head('NO LAKE. NO RIVER. NO OCEAN.', 'isn\'t', 200, 60, Yc)] }),
+    I('px_pool_water_closeup', 'WATER', { cutW: 'Its', over: [low('PIPED IN FROM A TREATMENT PLANT', 'pipeline')] }),
   ]);
   beats('A040', [
-    V('cm_lake_pleasant', 'LAKE PLEASANT (CAP STORAGE), NORTH OF PHOENIX', { over: [low('BANKING WATER UNDERGROUND', 'pour')] }),
-    Q('The', 'CITY OF PHOENIX, STORED UNDERGROUND', '180,000+ ACRE-FEET', null, null, 'Source: City of Phoenix Water Services'),
+    V('cm_lake_pleasant', 'LAKE PLEASANT (CAP STORAGE), NORTH OF PHOENIX'),
+    I('px_dry_reservoir_bed', 'DRY GROUND', { cutW: 'pour', over: [low('BANKING WATER UNDERGROUND', 'aquifer')] }),
+    Q('city', 'CITY OF PHOENIX, STORED UNDERGROUND', '180,000+ ACRE-FEET', null, null, 'Source: City of Phoenix Water Services'),
   ]);
   beats('A041', [
     V('px_arizona_cotton_fields', 'ARIZONA COTTON FIELDS', { over: [low('FARMS: ~70% OF ARIZONA\'S WATER', 'seventy')] }),
-    I('px_suburb_aerial_mountains', 'A SUBURB', { cutW: 'The', kb: { z: [1.2, 1.05] } }),
+    V('cm_phoenix_suburbs_plane', 'PHOENIX SUBURBS', { cutW: 'same' }),
   ]);
   beats('A041B', [
     I('px_saguaro_desert', 'A DESERT YARD', { over: [low('LAWNS → GRAVEL AND CACTUS', 'gravel')] }),
@@ -259,11 +272,11 @@ function build(T) {
     V('cm_phoenix_aerial_grid', 'PHOENIX', { cutW: 'That\'s', kb: { z: [1.05, 1.2] } }),
   ]);
   beats('A042', [
-    I('px_farm_irrigation_canal', 'FARMLAND AND A CANAL', { over: [low('GILA RIVER INDIAN COMMUNITY, SOUTH OF PHOENIX', 'Gila')] }),
-    I('px_solar_panels_close', 'SOLAR PANELS', { cutW: 'switched', over: [low('2024: FIRST SOLAR-OVER-CANAL IN THE US', 'first')] }),
+    S('globe', GL({ lon: [[0, -112.1], [3, -112.0]], lat: [[0, 33.35], [3, 33.28]], R: [[0, 26000], [3, 30000]], pins: [{ ...G.phx, label: 'PHOENIX', at: 0.2 }, { ...G.gila, label: 'GILA RIVER INDIAN COMMUNITY', at: 1.0, align: 'right', dx: -22 }] })),
+    I('px_solar_farm_desert', 'SOLAR PANELS', { cutW: 'switched', over: [low('2024: FIRST SOLAR-OVER-CANAL IN THE US', 'first')] }),
   ]);
   beats('A043', [
-    I('px_solar_farm_desert', 'SOLAR IN THE DESERT', { over: [head('POWER ON TOP. WATER BELOW.', 'Electricity', 200, 62, Yc)] }),
+    V('cm_grand_canal_2012', 'A CANAL IN PHOENIX', { over: [head('POWER ON TOP. WATER BELOW.', 'Electricity', 200, 62, Yc)] }),
     V('cm_hohokam_canal', 'HOHOKAM CANAL', { cutW: 'The' }),
   ]);
 

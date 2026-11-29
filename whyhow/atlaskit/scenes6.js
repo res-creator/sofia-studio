@@ -41,7 +41,7 @@ function flatmap(ctx, t, d, p) {
   polys(ctx, P, LAND); ctx.fillStyle = p.land || '#F3EBDA'; ctx.fill('evenodd');
   polys(ctx, P, CTRY); ctx.strokeStyle = p.dark ? 'rgba(255,255,255,0.12)' : 'rgba(120,105,80,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
   polys(ctx, P, LAND); ctx.strokeStyle = p.dark ? 'rgba(255,255,255,0.35)' : 'rgba(90,120,135,0.55)'; ctx.lineWidth = 2; ctx.stroke();
-  for (const r of p.routes || []) drawRoute(ctx, P, r, t, { color: r.color || C.yellow, w: 7, glow: false, dash: false });
+  for (const r of p.routes || []) drawRoute(ctx, P, r, t, { color: r.color || C.yellow, w: 7, glow: false, dash: false, dark: p.dark });
   for (const pin of p.pins || []) { const a = eout(clamp(seg(t, pin.at || 0, (pin.at || 0) + 0.5))); if (a <= 0) continue; const [x, y] = P(pin.lon, pin.lat);
     ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = p.dark ? C.yellow : '#2B2D33'; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.stroke();
     text(ctx, pin.label, x + (pin.dx || 22), y + (pin.dy || 10), { size: pin.size || 40, font: F.bold, color: p.dark ? '#FFFFFF' : '#2B2D33', align: pin.align || 'left', shadow: p.dark ? 10 : 0 }); ctx.restore(); }
@@ -98,7 +98,7 @@ function drawRoute(ctx, P, r, t, o) { const u = ease(clamp(seg(t, r.at || 0, (r.
   let rem = tot * u, head = pts[0]; ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = o.color; ctx.lineWidth = o.w; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
   for (let i = 1; i < pts.length && rem > 0; i++) { const f = Math.min(1, rem / L[i - 1]); const x = lerp(pts[i - 1][0], pts[i][0], f), y = lerp(pts[i - 1][1], pts[i][1], f); ctx.lineTo(x + (o.rough ? Math.sin(i * 3) * 1.5 : 0), y); head = [x, y]; rem -= L[i - 1]; }
   ctx.stroke(); ctx.fillStyle = o.color; ctx.beginPath(); ctx.arc(head[0], head[1], o.w * 1.4, 0, 7); ctx.fill(); ctx.restore();
-  if (r.label && u > 0.95) text(ctx, r.label, head[0] + 20, head[1] + 50, { size: 34, font: o.rough ? F.monoB : F.bold, color: o.rough ? '#1F1B14' : '#2B2D33' }); }
+  if (r.label && u > 0.95) text(ctx, r.label, head[0] + (r.lx != null ? r.lx : 20), head[1] + (r.ly != null ? r.ly : 50), { size: 34, font: o.rough ? F.monoB : F.bold, color: o.rough ? '#1F1B14' : (o.dark ? '#FFFFFF' : '#2B2D33'), align: r.lalign || 'left', shadow: o.dark ? 10 : 0 }); }  // dark map: white label (critic Nov 29 2026)
 
 // ---------- B1M-style overlay (on footage): thin location tag + clean title ----------
 // overlay o = {type:'b1m', text, sub, at, mode:'tag'|'title'}
