@@ -19,8 +19,8 @@ export const CalendarOne: React.FC = () => {
   const f = useCurrentFrame();
   const p = interpolate(f, [38, 60], [0, 1], { ...clamp, easing: ease.inOut });
   const k = interpolate(f, [0, 87], [0, 1], { ...clamp, easing: ease.inOut });
-  const cam: Cam = { pos: lerp3([2.6, 8.6, 5.6], [1.9, 7.4, 4.4], k), target: [0.6, 0, -0.2], fov: 34, roll: -0.04 };
-  const DAY = 15;
+  const cam: Cam = { pos: lerp3([-1.0, 10.6, 6.8], [-1.4, 9.4, 5.6], k), target: [-2.3, 0, -0.1], fov: 34, roll: -0.03 };
+  const DAY = 18;
   const paint = (g: CanvasRenderingContext2D, W: number, H: number) => monthPage(g, W, H, {
     title: "МАРТ", first: 6, days: 31,
     over: (cellAt) => { const c = cellAt(DAY); markerCircle(g, c.x, c.y, c.c * 0.42, p, "#C8321E", 11, 2); },
@@ -32,15 +32,15 @@ export const CalendarOne: React.FC = () => {
   const sheetRot = -0.12;
   const lx = ((cx / W) - 0.5) * 6, lz = ((cy / H) - 0.5) * 7.5;
   const bx = lx * Math.cos(sheetRot) + lz * Math.sin(sheetRot), bz = -lx * Math.sin(sheetRot) + lz * Math.cos(sheetRot);
-  const pts = useMemo(() => new Float32Array([bx, 0.2, bz, 1]), [bx, bz]);
+  const pts = useMemo(() => new Float32Array([0, 0, 0, 1]), []);
   return (
     <WorldGrade world="warm" id="c3b" top={<SceneWord text={<>ОДНА<span style={{ color: C.lime }}>.</span></>} x={110} y={760} size={170} start={60} sub="обычно — за месяц" />}>
       <TableSet cam={cam} hdriIntensity={0.8} hdriRot={1.4} exposure={1.05}>
         <KeyLight pos={[-7, 10, 4]} intensity={2.6} />
-        <PaperSheet paint={paint} paintKey={`c${Math.round(p * 60)}`} rot={[0, sheetRot, 0]} curl={0.18} />
-        <group scale={bead}><Beads pts={pts} r={0.2} emissive={0.5} /></group>
+        <PaperSheet paint={paint} paintKey={`c${Math.round(p * 60)}`} pos={[0, 0.06, 0]} rot={[0, sheetRot, 0]} curl={0.18} />
+        <group position={[bx, 0.37, bz]} scale={Math.max(0.001, bead)}><Beads pts={pts} r={0.3} emissive={0.6} /></group>
         {/* a second, earlier month page under it: depth */}
-        <PaperSheet paint={(g, w, h) => monthPage(g, w, h, { title: "ФЕВРАЛЬ", first: 6, days: 28 })} paintKey="feb" pos={[-1.2, 0.005, -1.1]} rot={[0, 0.22, 0]} curl={0.1} />
+        <PaperSheet paint={(g, w, h) => monthPage(g, w, h, { title: "ФЕВРАЛЬ", first: 6, days: 28 })} paintKey="feb" pos={[4.6, 0.01, -3.4]} rot={[0, -0.32, 0]} curl={0.1} />
       </TableSet>
     </WorldGrade>
   );
@@ -62,7 +62,7 @@ const beadTex = (() => {
     t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(70, 30); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
 })();
-const HEAP_C: V3 = [-2, 0, -34];
+const HEAP_C: V3 = [-2, 0, -56];
 const Heap: React.FC = () => {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: beadTex(), roughness: 0.35, emissive: new THREE.Color("#e39a3b"), emissiveIntensity: 0.12 }), []);
   const pts = useMemo(() => heapFill(9000, 24, 13, HEAP_C, 0.16, "hp"), []);
@@ -84,8 +84,8 @@ export const JarHeap: React.FC = () => {
   }, [count, all]);
   const pull = interpolate(f, [100, 196], [0, 1], { ...clamp, easing: ease.inOut });
   const cam: Cam = {
-    pos: lerp3([3.1, 3.4, 6.6], [10, 9.5, 26], pull),
-    target: lerp3([0, 1.3, 0], [-1.5, 4.5, -18], pull), fov: 34 + 4 * pull,
+    pos: lerp3([3.0, 5.4, 6.4], [6.5, 5.2, 14.5], pull),
+    target: lerp3([0, 0.7, 0], [-1.5, 3.2, -40], pull), fov: 34 + 6 * pull,
   };
   const jp = project([1.5, 3.2, 0], cam), hp = project([HEAP_C[0] + 8, 13, HEAP_C[2]], cam);
   return (
@@ -93,10 +93,10 @@ export const JarHeap: React.FC = () => {
       <SceneWord text="НЕСКОЛЬКО СОТЕН" x={110} y={210} size={104} start={58} out={104} sub="за всю жизнь" />
       {f > 100 && <div style={{ position: "absolute", left: jp.x + 20, top: jp.y - 30, fontFamily: FONT.head, fontWeight: 800, fontSize: 34, color: "#fff", textShadow: "0 3px 10px rgba(0,0,0,.8)",
         opacity: interpolate(f, [150, 162], [0, 1], clamp) }}>← за всю жизнь</div>}
-      <SceneWord text={<>В ТЫСЯЧИ РАЗ <span style={{ color: C.lime }}>БОЛЬШЕ</span></>} x={Math.min(1800, hp.x)} y={Math.max(160, hp.y - 120)} size={96} start={176} align="right" sub="запас к рождению" />
+      <SceneWord text={<>В ТЫСЯЧИ РАЗ <span style={{ color: C.lime }}>БОЛЬШЕ</span></>} x={960} y={170} size={110} start={176} align="center" sub="запас к рождению" />
     </>}>
       <TableSet cam={cam} hdriIntensity={0.85} hdriRot={0.8} exposure={1.05}>
-        <KeyLight pos={[-12, 22, 10]} intensity={2.5} size={40} target={[0, 0, -15]} />
+        <KeyLight pos={[-14, 26, 6]} intensity={2.5} size={45} target={[0, 0, -26]} />
         <Jar />
         <Beads pts={pts} r={0.16} count={count} />
         <Heap />

@@ -34,7 +34,7 @@ const streaks = (() => {
 export const PhotoFinish: React.FC = () => {
   const f = useCurrentFrame();
   const push = interpolate(f, [0, 44], [0, 1], { ...clamp, easing: ease.out });
-  const cam: Cam = { pos: [-0.9 * push, 0.05, 60 - 14 * push], target: [-0.9 * push, 0.05, 0], fov: 8.5 };
+  const cam: Cam = { pos: [-0.7 - 0.5 * push, 0.05, 44 - 10 * push], target: [-0.7 - 0.5 * push, 0.05, 0], fov: 8.5 };
   const bg = useMemo(() => new THREE.MeshBasicMaterial({ map: streaks(), toneMapped: false }), []);
   const tFreeze = 219.0;
   const A: [number, number, number] = [0.42, 0.75, 0], B: [number, number, number] = [-0.12, -0.7, 0]; // winner head past the line, Гоша a hair behind

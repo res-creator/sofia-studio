@@ -18,14 +18,28 @@ export const WoodTable: React.FC<{ size?: [number, number]; repeat?: [number, nu
     </mesh>
   );
 };
-export const Felt: React.FC<{ size?: [number, number]; repeat?: [number, number]; color?: string }> = ({ size = [80, 60], repeat = [14, 10.5], color = "#2B4A57" }) => {
-  const map = useTex("c5/tex/velour_velvet_diff_1k.jpg", { repeat });
-  const nor = useTex("c5/tex/velour_velvet_nor_1k.jpg", { srgb: false, repeat });
-  if (!map || !nor) return null;
+/** Casino felt: procedural fibre noise (canvas) as colour + bump, deep teal. */
+function feltCanvas(color: string) {
+  const c = document.createElement("canvas"); c.width = c.height = 1024; const g = c.getContext("2d")!;
+  g.fillStyle = color; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 60000; i++) {
+    const x = Math.random() * 1024, y = Math.random() * 1024, l = 2 + Math.random() * 6, a = Math.random() * Math.PI;
+    g.strokeStyle = Math.random() < 0.5 ? `rgba(255,255,255,${0.02 + Math.random() * 0.05})` : `rgba(0,0,0,${0.04 + Math.random() * 0.08})`;
+    g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+  }
+  return c;
+}
+export const Felt: React.FC<{ size?: [number, number]; repeat?: [number, number]; color?: string }> = ({ size = [80, 60], repeat = [16, 12], color = "#1F4A50" }) => {
+  const { map, bump } = useMemo(() => {
+    const cv = feltCanvas(color);
+    const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(...repeat); map.anisotropy = 8;
+    const bump = new THREE.CanvasTexture(cv); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(...repeat);
+    return { map, bump };
+  }, [color, repeat.join()]);
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
       <planeGeometry args={size} />
-      <meshStandardMaterial map={map} normalMap={nor} color={color} roughness={0.95} normalScale={new THREE.Vector2(0.6, 0.6)} />
+      <meshStandardMaterial map={map} bumpMap={bump} bumpScale={1.5} roughness={0.97} />
     </mesh>
   );
 };

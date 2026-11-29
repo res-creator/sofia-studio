@@ -50,12 +50,11 @@ export const TableSet: React.FC<{ cam: Cam; hdri?: string; hdriIntensity?: numbe
 );
 
 /** Amber glass beads (stand-ins for egg cells in the «запас» metaphor): one InstancedMesh of spheres. */
-export const Beads: React.FC<{ pts: Float32Array; r?: number; color?: string; detail?: number; emissive?: number; count?: number }> = ({ pts, r = 0.16, color = "#E39A3B", detail = 2, emissive = 0.18, count }) => {
+export const Beads: React.FC<{ pts: Float32Array; r?: number; color?: string; detail?: number; emissive?: number; count?: number }> = ({ pts, r = 0.16, color = "#D9801F", detail = 2, emissive = 0.22, count }) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   const n = pts.length / 4;
   const geo = useMemo(() => new THREE.IcosahedronGeometry(1, detail), [detail]);
-  const mat = useMemo(() => new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, emissive: new THREE.Color(color), emissiveIntensity: emissive,
-    sheen: 0.4, sheenColor: new THREE.Color("#ffd9a0") }), [color, emissive]);
+  const mat = useMemo(() => new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, emissive: new THREE.Color(color), emissiveIntensity: emissive, envMapIntensity: 0.7 }), [color, emissive]);
   useLayoutEffect(() => {
     const m = ref.current!; const M = new THREE.Matrix4(); const q = new THREE.Quaternion(); const s = new THREE.Vector3(); const p = new THREE.Vector3();
     for (let i = 0; i < n; i++) { const sc = r * pts[i * 4 + 3]; p.set(pts[i * 4], pts[i * 4 + 1], pts[i * 4 + 2]); s.set(sc, sc, sc); M.compose(p, q, s); m.setMatrixAt(i, M); }

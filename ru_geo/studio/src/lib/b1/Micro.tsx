@@ -27,7 +27,7 @@ function partGeometry(part: Part) {
     // mitochondrial sheath: helical ridges
     const pa = g.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < pa.count; i++) {
-      const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i), a = Math.atan2(z, y), k = 1 + 0.18 * Math.sin(a * 1 + x * 70);
+      const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i), a = Math.atan2(z, y), k = 1 + 0.07 * Math.sin(a + x * 90);
       pa.setXYZ(i, x, y * k, z * k);
     }
     g.computeVertexNormals(); return g.toNonIndexed();
@@ -101,10 +101,10 @@ export const FiberMesh: React.FC<{ t: number; n?: number; seed?: string; box?: [
 }) => {
   const geo = useMemo(() => {
     // one gently S-bent tube, length 1 along x (scaled per instance)
-    const pts = Array.from({ length: 9 }, (_, i) => new THREE.Vector3(i / 8 - 0.5, 0.05 * Math.sin(i * 0.9), 0.04 * Math.cos(i * 1.3)));
-    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 1, 10, false);
+    const pts = Array.from({ length: 9 }, (_, i) => new THREE.Vector3(i / 8 - 0.5, 0.07 * Math.sin(i * 1.4), 0.06 * Math.cos(i * 1.9)));
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 64, r / 12, 8, false);
     return g;
-  }, []);
+  }, [r]);
   const mat = useMemo(() => fiberMaterial({ core, rim, opacity, fogR }), [core, rim, opacity, fogR?.join()]);
   const ref = useRef<THREE.InstancedMesh>(null);
   const inst = useMemo(() => Array.from({ length: n }, (_, i) => {
@@ -116,7 +116,7 @@ export const FiberMesh: React.FC<{ t: number; n?: number; seed?: string; box?: [
     const m = ref.current!; mat.uniforms.uTime.value = t;
     inst.forEach((s, i) => {
       const e = new THREE.Euler(s.e.x + 0.04 * Math.sin(t * 0.6 + s.ph), s.e.y + 0.03 * Math.cos(t * 0.5 + s.ph), s.e.z);
-      m.setMatrixAt(i, new THREE.Matrix4().compose(new THREE.Vector3(...s.p), new THREE.Quaternion().setFromEuler(e), new THREE.Vector3(s.L, s.th, s.th)));
+      m.setMatrixAt(i, new THREE.Matrix4().compose(new THREE.Vector3(...s.p), new THREE.Quaternion().setFromEuler(e), new THREE.Vector3(s.L, s.L, s.L).multiplyScalar(0.6 + 0.8 * (s.th / r) * 0.5)));
     });
     m.instanceMatrix.needsUpdate = true;
   });
@@ -127,9 +127,9 @@ export const FiberMesh: React.FC<{ t: number; n?: number; seed?: string; box?: [
 export const RibbedTube: React.FC<{ t: number; R?: number; len?: number; z0?: number; rings?: number; core?: string; rim?: string; opacity?: number; fogR?: [number, number]; bend?: number }> = ({
   t, R = 6, len = 120, z0 = 20, rings = 46, core = "#2a6d72", rim = "#bff6ff", opacity = 1, fogR = [10, 90], bend = 0.004,
 }) => {
-  const ringGeo = useMemo(() => new THREE.TorusGeometry(1, 0.16, 12, 64), []);
+  const ringGeo = useMemo(() => new THREE.TorusGeometry(1, 0.32, 16, 72), []);
   const foldGeo = useMemo(() => { const g = new THREE.CylinderGeometry(1, 1, 1, 10, 1, true); g.rotateX(Math.PI / 2); return g; }, []);
-  const mat = useMemo(() => fiberMaterial({ core, rim, fogR, opacity: 0.8 * opacity }), [core, rim, fogR.join(), opacity]);
+  const mat = useMemo(() => fiberMaterial({ core, rim, fogR, opacity: 0.42 * opacity }), [core, rim, fogR.join(), opacity]);
   const mat2 = useMemo(() => fiberMaterial({ core, rim, fogR, opacity: 0.5 * opacity }), [core, rim, fogR.join(), opacity]);
   const r1 = useRef<THREE.InstancedMesh>(null), r2 = useRef<THREE.InstancedMesh>(null);
   const nf = 14;
@@ -160,15 +160,15 @@ export const FoldWall: React.FC<{ t: number; y0?: number; span?: [number, number
   t, y0 = -2, span = [-30, 30], z = [-14, 2], n = 40, seed = "fw", core = "#3c5f5c", rim = "#ffe2b8", warm = MICRO.amber,
 }) => {
   const geo = useMemo(() => new THREE.SphereGeometry(1, 40, 24), []);
-  const mat = useMemo(() => fiberMaterial({ core, rim, warm, fogR: [12, 80], opacity: 0.9 }), [core, rim, warm]);
+  const mat = useMemo(() => fiberMaterial({ core, rim, warm, fogR: [12, 80], opacity: 0.55 }), [core, rim, warm]);
   const ref = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
     mat.uniforms.uTime.value = t;
     for (let i = 0; i < n; i++) {
       const rr = (k: string) => random(`${seed}${k}${i}`);
       const x = span[0] + (span[1] - span[0]) * (i / n) + (rr("x") - 0.5) * 3, zz = z[0] + rr("z") * (z[1] - z[0]);
-      const s = 2.2 + rr("s") * 2.4, br = 1 + 0.02 * Math.sin(t * 0.7 + i);
-      ref.current!.setMatrixAt(i, new THREE.Matrix4().compose(new THREE.Vector3(x, y0 - s * 0.55, zz), new THREE.Quaternion(), new THREE.Vector3(s * 1.5 * br, s * 0.8 * br, s * br)));
+      const s = 1.3 + rr("s") * 1.6, br = 1 + 0.02 * Math.sin(t * 0.7 + i);
+      ref.current!.setMatrixAt(i, new THREE.Matrix4().compose(new THREE.Vector3(x, y0 - s * 0.55, zz), new THREE.Quaternion(), new THREE.Vector3(s * 1.7 * br, s * 0.55 * br, s * 0.9 * br)));
     }
     ref.current!.instanceMatrix.needsUpdate = true;
   });

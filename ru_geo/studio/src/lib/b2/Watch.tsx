@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
+import { useThree } from "@react-three/fiber";
 import { useGltf } from "./assets";
 
 /**
@@ -35,32 +36,34 @@ export const Watch: React.FC<{
   shadow?: boolean;
 }> = ({ paint, glow, paintKey, hands = { h: 300, m: 60, s: 0 }, handsOpacity = 1, glass = 0.1, glowGain = 2.2 }) => {
   const scene = useGltf("models/b2/pocket_watch/pocket_watch.gltf");
+  const { advance, invalidate } = useThree() as any;
+  useLayoutEffect(() => { if (scene) { invalidate(); try { advance(performance.now()); } catch {} } }, [scene]);
   const map = useCanvasTex(paint, paintKey, true);
   const emi = useCanvasTex(glow, paintKey, false);
   const dialMat = useMemo(() => new THREE.MeshPhysicalMaterial({ map, emissiveMap: emi, emissive: new THREE.Color("#ffffff"), emissiveIntensity: glowGain,
     roughness: 0.32, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.15, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), [map, emi]);
   dialMat.emissiveIntensity = glowGain;
-  useLayoutEffect(() => {
-    if (!scene) return;
+  if (scene && scene.userData.glass !== glass) {
+    scene.userData.glass = glass;
     scene.traverse((o: any) => {
       if (!o.isMesh) return;
-      const n = o.name || o.parent?.name || "";
-      if (o.material?.name === "pocket_watch_glass") {
+      if (o.material?.name === "pocket_watch_glass" || o.userData.isGlass) {
         // cheap glass (no transmission pass under software GL): thin clear coat that still mirrors the HDRI
+        o.userData.isGlass = true;
         o.material = new THREE.MeshPhysicalMaterial({ color: "#ffffff", transparent: true, opacity: glass, roughness: 0.04, metalness: 0, clearcoat: 1, envMapIntensity: 2.2, depthWrite: false });
         o.renderOrder = 5;
       }
     });
-  }, [scene, glass]);
-  useLayoutEffect(() => {
-    if (!scene) return;
+  }
+  // applied during render (not in an effect) so the very frame that is rendered already has the hands in place
+  if (scene) {
     const set = (name: string, deg: number, rest: number) => {
       const o = scene.getObjectByName(name); if (!o) return;
-      o.rotation.set(0, 0, -((deg - rest) * Math.PI) / 180);
+      o.rotation.set(0, 0, -((deg - rest) * Math.PI) / 180); o.updateMatrix();
       o.traverse((m: any) => { if (m.isMesh) { m.material.transparent = handsOpacity < 1; m.material.opacity = handsOpacity; m.visible = handsOpacity > 0.01; } });
     };
     set("pocket_watch_hand_hours", hands.h, REST.h); set("pocket_watch_hand_minutes", hands.m, REST.m); set("pocket_watch_hand_secondes", hands.s, REST.s);
-  });
+  }
   if (!scene) return null;
   return (
     <group scale={K}>
@@ -73,14 +76,19 @@ export const Watch: React.FC<{
 // ---------------- dial painters ----------------
 const INK = "#1b1611";
 /** Cream enamel base with a soft radial falloff and fine grain (painted once per key). */
+const enamelCache = new Map<string, HTMLCanvasElement>();
 export function paintEnamel(g: CanvasRenderingContext2D, S: number, tint = "#f3ecdc") {
-  const c = S / 2;
-  const gr = g.createRadialGradient(c * 0.85, c * 0.8, S * 0.05, c, c, S * 0.52);
-  gr.addColorStop(0, tint); gr.addColorStop(0.75, "#e9dfc8"); gr.addColorStop(1, "#c9bb9c");
-  g.fillStyle = gr; g.fillRect(0, 0, S, S);
-  // grain (deterministic)
-  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? "60,45,20" : "255,255,255"},${0.025 + rnd() * 0.03})`; g.fillRect(rnd() * S, rnd() * S, 1.5, 1.5); }
+  const key = `${S}${tint}`;
+  if (!enamelCache.has(key)) {
+    const cv = document.createElement("canvas"); cv.width = cv.height = S; const e = cv.getContext("2d")!; const c = S / 2;
+    const gr = e.createRadialGradient(c * 0.85, c * 0.8, S * 0.05, c, c, S * 0.52);
+    gr.addColorStop(0, tint); gr.addColorStop(0.75, "#e9dfc8"); gr.addColorStop(1, "#c9bb9c");
+    e.fillStyle = gr; e.fillRect(0, 0, S, S);
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 9000; i++) { e.fillStyle = `rgba(${rnd() < 0.5 ? "60,45,20" : "255,255,255"},${0.025 + rnd() * 0.03})`; e.fillRect(rnd() * S, rnd() * S, 1.5, 1.5); }
+    enamelCache.set(key, cv);
+  }
+  g.drawImage(enamelCache.get(key)!, 0, 0);
 }
 /** Classic stopwatch face: 60 ticks, bold 5-s bars, numerals 5…60, inner track. `alpha` lets the face fade during a morph. */
 export function paintClockFace(g: CanvasRenderingContext2D, S: number, alpha = 1) {
@@ -123,4 +131,13 @@ export function arc(g: CanvasRenderingContext2D, S: number, a: number, b: number
   const c = S / 2, A = (a / 28) * Math.PI * 2 - Math.PI / 2, B = (b / 28) * Math.PI * 2 - Math.PI / 2;
   g.save(); g.globalAlpha = alpha; g.fillStyle = color;
   g.beginPath(); g.arc(c, c, S * r1, A, B); g.arc(c, c, S * r0, B, A, true); g.closePath(); g.fill(); g.restore();
+}
+
+/** World point on a FACE-UP watch (group at [0, WATCH_Y, 0], rotation [-π/2, 0, 0], no spin): day d (fractional, 0 = 12 o'clock,
+ *  clockwise seen from above), radius as a fraction of the dial radius, height h above the dial. */
+export const WATCH_Y = 0.32;
+export const DIAL_TOP = WATCH_Y + 0.0041 * K;
+export function dialPoint(day: number, rFrac: number, h = 0): [number, number, number] {
+  const a = (day / 28) * Math.PI * 2, r = rFrac * DIAL_R;
+  return [Math.sin(a) * r, DIAL_TOP + h, -Math.cos(a) * r];
 }

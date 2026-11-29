@@ -52,13 +52,13 @@ export function projectMap(mx: number, my: number, cam: MapCam, mz = 0) {
   return { x: OX + (X - OX) * k, y: OY + (Y - OY) * k, s: k };
 }
 
-export type Dots = { n: number; seed: string; speed: number; t: number; survive: (i: number) => number; side?: (i: number) => 1 | -1; from?: number };
+export type Dots = { n: number; seed: string; speed: number; t: number; survive: (i: number) => number; side?: (i: number) => 1 | -1; from?: number; spread?: number };
 /** GPS runner dots: dot i sits at s = from + (phase_i + t*speed_i), and vanishes past its survive(i) distance (drops out). */
 const RunnerDots: React.FC<{ d: Dots }> = ({ d }) => {
   const els: React.ReactNode[] = [];
   for (let i = 0; i < d.n; i++) {
     const ph = random(`${d.seed}p${i}`), sp = 0.75 + 0.5 * random(`${d.seed}v${i}`);
-    const s = (d.from ?? 0) + ph * 900 + d.t * d.speed * sp;
+    const sp0 = d.spread ?? 900; const s = (d.from ?? 0) + ((ph * sp0 + d.t * d.speed * sp) % sp0);
     const lim = d.survive(i);
     const fade = interpolate(s, [lim - 40, lim], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     if (fade <= 0) continue;
@@ -87,10 +87,11 @@ export const CourseMap: React.FC<{
   );
   const rad = (cam.rot * Math.PI) / 180;
   return (
-    <AbsoluteFill style={{ background: "#071014", overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 70% at 50% 70%, #13232a 0%, #0a1519 60%, #050a0c 100%)", overflow: "hidden" }}>
       <AbsoluteFill style={{ perspective: P, perspectiveOrigin: `${OX}px ${OY}px` }}>
         <div style={{ position: "absolute", left: 0, top: 0, width: MAP.w, height: MAP.h, transformOrigin: "0 0",
-          transform: `translate(${OX}px, ${OY}px) rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg) scale(${cam.zoom}) translate(${-cam.x}px, ${-cam.y}px)` }}>
+          transform: `translate(${OX}px, ${OY}px) rotateX(${cam.tilt}deg) rotateZ(${cam.rot}deg) scale(${cam.zoom}) translate(${-cam.x}px, ${-cam.y}px)`,
+          WebkitMaskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, rgba(0,0,0,0) 100%)", maskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 72%, rgba(0,0,0,0) 100%)" }}>
           <Img src={staticFile("img/b1/course_map.jpg")} style={{ position: "absolute", inset: 0, width: MAP.w, height: MAP.h }} />
           {/* warm glow where the egg waits (breathing) */}
           <div style={{ position: "absolute", left: EGG.x - 420, top: EGG.y - 420, width: 840, height: 840, borderRadius: "50%", opacity: eggGlow * (0.75 + 0.25 * Math.sin(f / 18)),
@@ -135,7 +136,7 @@ export const MapGate: React.FC<{ cam: MapCam; mx: number; my: number; label: str
   const a = projectMap(mx - width / 2, my, cam), b = projectMap(mx + width / 2, my, cam), top = projectMap(mx, my, cam, 150);
   const cx = (a.x + b.x) / 2, w = Math.hypot(b.x - a.x, b.y - a.y), h = Math.max(30, (a.y + b.y) / 2 - top.y);
   if (pop <= 0) return null;
-  const s = Math.max(0.5, Math.min(2.2, w / 260));
+  const s = Math.max(0.8, Math.min(2.0, w / 260));
   return (
     <div style={{ position: "absolute", left: cx, top: (a.y + b.y) / 2, transform: `translate(-50%, -100%) scaleY(${pop})`, transformOrigin: "50% 100%", width: w, height: h * 1.25 }}>
       <svg width={w} height={h * 1.25} style={{ position: "absolute", inset: 0, overflow: "visible", filter: `drop-shadow(0 0 ${14 * lit}px ${color})` }}>
@@ -154,16 +155,17 @@ export const MapGate: React.FC<{ cam: MapCam; mx: number; my: number; label: str
 };
 
 /** Stat flag pinned to a map point (leader line up to a panel), for counts at checkpoints. */
-export const MapFlag: React.FC<{ cam: MapCam; mx: number; my: number; label: string; value: string; start?: number; side?: 1 | -1; up?: number; accent?: string; size?: number }> = ({
-  cam, mx, my, label, value, start = 0, side = 1, up = 230, accent = C.lime, size = 64,
+export const MapFlag: React.FC<{ cam: MapCam; mx: number; my: number; label: string; value: string; start?: number; side?: 1 | -1; up?: number; accent?: string; size?: number; to?: [number, number]; out?: number }> = ({
+  cam, mx, my, label, value, start = 0, side = 1, up = 230, accent = C.lime, size = 64, to, out = 1e9,
 }) => {
   const f = useCurrentFrame();
   const k = interpolate(f, [start, start + 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease.out });
   const p = projectMap(mx, my, cam);
-  if (k <= 0) return null;
-  const ex = p.x + side * 90, ey = p.y - up * k;
+  const o = interpolate(f, [out, out + 8], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (k <= 0 || o <= 0) return null;
+  const ex = to ? p.x + (to[0] - p.x) * k : p.x + side * 90, ey = to ? p.y + (to[1] - p.y) * k : p.y - up * k;
   return (
-    <>
+    <div style={{ position: "absolute", inset: 0, opacity: o }}>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible", filter: "drop-shadow(0 3px 6px rgba(0,0,0,.7))" }}>
         <circle cx={p.x} cy={p.y} r={12} fill={accent} />
         <circle cx={p.x} cy={p.y} r={22 + 6 * Math.sin(f / 5)} fill="none" stroke={accent} strokeWidth={3} opacity={0.6} />
@@ -177,7 +179,7 @@ export const MapFlag: React.FC<{ cam: MapCam; mx: number; my: number; label: str
           <div style={{ fontWeight: 900, fontSize: size, lineHeight: 1.02, color: "#fff", whiteSpace: "nowrap" }}>{value}</div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 export const MAPCOL = { egg: MICRO.amber };

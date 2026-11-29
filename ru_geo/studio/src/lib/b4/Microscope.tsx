@@ -20,7 +20,7 @@ function hammeredTexture(seed: string) {
     const x = random(`${seed}x${i}`) * s, y = random(`${seed}y${i}`) * s, r = 6 + random(`${seed}r${i}`) * 22;
     const gr = g.createRadialGradient(x, y, 0, x, y, r);
     const v = random(`${seed}v${i}`) < 0.5 ? 0 : 255;
-    gr.addColorStop(0, `rgba(${v},${v},${v},0.10)`); gr.addColorStop(1, `rgba(${v},${v},${v},0)`);
+    gr.addColorStop(0, `rgba(${v},${v},${v},0.05)`); gr.addColorStop(1, `rgba(${v},${v},${v},0)`);
     g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
   }
   // fine file scratches
@@ -40,7 +40,7 @@ function patinaTexture(seed: string) {
     const x = random(`${seed}px${i}`) * s, y = random(`${seed}py${i}`) * s, r = 10 + random(`${seed}pr${i}`) * 60;
     const gr = g.createRadialGradient(x, y, 0, x, y, r);
     const dark = random(`${seed}pd${i}`) < 0.6;
-    gr.addColorStop(0, dark ? "rgba(110,70,25,0.22)" : "rgba(255,225,150,0.18)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    gr.addColorStop(0, dark ? "rgba(110,70,25,0.07)" : "rgba(255,225,150,0.06)"); gr.addColorStop(1, "rgba(0,0,0,0)");
     g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
   }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
@@ -73,7 +73,7 @@ export const LeeuwenhoekMicroscope: React.FC<{ glow?: number; pin?: number }> = 
   const m = useMemo(() => {
     const bump = hammeredTexture("lwb"), pat = patinaTexture("lwp");
     bump.repeat.set(1.2, 1.2); pat.repeat.set(1, 1);
-    const brass = new THREE.MeshPhysicalMaterial({ color: "#ffffff", map: pat, metalness: 1, roughness: 0.34, bumpMap: bump, bumpScale: 2.2, clearcoat: 0.25, clearcoatRoughness: 0.45 });
+    const brass = new THREE.MeshPhysicalMaterial({ color: "#ffffff", map: pat, metalness: 1, roughness: 0.3, bumpMap: bump, bumpScale: 0.9, clearcoat: 0.25, clearcoatRoughness: 0.45 });
     const brassEdge = new THREE.MeshPhysicalMaterial({ color: "#d9ad62", metalness: 1, roughness: 0.22 });
     const steel = new THREE.MeshPhysicalMaterial({ color: "#c9c3b6", metalness: 1, roughness: 0.3, bumpMap: bump, bumpScale: 0.8 });
     const glass = new THREE.MeshPhysicalMaterial({ color: "#ffffff", metalness: 0, roughness: 0.02, transmission: 1, thickness: 0.17, ior: 1.52, attenuationColor: new THREE.Color("#e8f6ff"), attenuationDistance: 2, envMapIntensity: 1.6, specularIntensity: 1, clearcoat: 1 });

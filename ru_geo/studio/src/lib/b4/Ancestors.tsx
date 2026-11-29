@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import * as THREE from "three";
-import { continueRender, delayRender, random, staticFile } from "remotion";
+import { random } from "remotion";
+import { useTex } from "./tex";
 import { C } from "../theme";
 
 /**
@@ -11,18 +12,10 @@ import { C } from "../theme";
  * Units: metres. Line runs from z=0 (now) to z = -LINE_LEN. Use with <CameraRig/> (no HDRI needed, unlit shaders).
  */
 export const LINE_LEN = 300;
+// clothed figures only where details are readable (advertiser-safe); the athletes in crop tops only as far silhouettes
+const FIG_NEAR = ["r_relay", "r_girl1", "r_girl2"];
 const FIG = ["r_relay", "r_sui1", "r_girl1", "r_gbr1", "r_sui2", "r_girl2", "r_bel2"];
 const ASPECT: Record<string, number> = { r_relay: 474 / 900, r_sui1: 270 / 733, r_girl1: 194 / 428, r_gbr1: 260 / 713, r_sui2: 293 / 683, r_girl2: 170 / 450, r_bel2: 245 / 555, irhoud: 827 / 900 };
-const texCache = new Map<string, THREE.Texture>();
-function useTex(name: string) {
-  return useMemo(() => {
-    if (texCache.has(name)) return texCache.get(name)!;
-    const h = delayRender(`tex ${name}`);
-    const t = new THREE.TextureLoader().load(staticFile(`img/b4/cut/${name}.png`), () => continueRender(h), undefined, () => continueRender(h));
-    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; texCache.set(name, t); return t;
-  }, [name]);
-}
-
 const CARD_VERT = `varying vec2 vUv; varying float vDepth; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.); vDepth = -mv.z; gl_Position = projectionMatrix * mv; }`;
 const CARD_FRAG = `uniform sampler2D uMap; uniform float uEra; uniform vec3 uFog; uniform float uFogNear; uniform float uFogFar; uniform float uLift; uniform float uCheck;
 varying vec2 vUv; varying float vDepth;
@@ -73,8 +66,9 @@ export function makeLine(n = 90, seed = "anc"): Fig[] {
   let z = -3.2;
   for (let i = 0; i < n; i++) {
     const r = (k: string) => random(`${seed}${k}${i}`);
-    const name = i === 0 ? "r_relay" : FIG[Math.floor(r("n") * FIG.length)];
     const era = Math.min(3, Math.pow(Math.max(0, -z - 6) / 95, 0.85) * 1.6);
+    const pool = era < 2.4 ? FIG_NEAR : FIG;
+    const name = i === 0 ? "r_relay" : pool[(i + Math.floor(r("n") * 2)) % pool.length];
     out.push({ name, z, x: (i % 2 ? 0.55 : -0.55) + (r("x") - 0.5) * 0.3, h: name.startsWith("r_girl") ? 1.5 : 1.75 + (r("h") - 0.5) * 0.12, era, flip: r("f") < 0.5 });
     z -= 2.3 + i * 0.045;
     if (-z > LINE_LEN) break;
@@ -84,17 +78,18 @@ export function makeLine(n = 90, seed = "anc"): Fig[] {
 export const handPoint = (g: Fig): [number, number, number] => [g.x + (g.flip ? -0.18 : 0.18), g.h * 0.52, g.z + 0.02];
 
 const Card: React.FC<{ g: Fig; fog: THREE.Color; lift: number; check: number }> = ({ g, fog, lift, check }) => {
-  const map = useTex(g.name);
-  const mat = useMemo(() => new THREE.ShaderMaterial({ vertexShader: CARD_VERT, fragmentShader: CARD_FRAG, side: THREE.DoubleSide,
+  const map = useTex(`img/b4/cut/${g.name}.png`);
+  const mat = useMemo(() => map && new THREE.ShaderMaterial({ vertexShader: CARD_VERT, fragmentShader: CARD_FRAG, side: THREE.DoubleSide,
     uniforms: { uMap: { value: map }, uEra: { value: g.era }, uFog: { value: fog }, uFogNear: { value: 40 }, uFogFar: { value: 300 }, uLift: { value: 0 }, uCheck: { value: 0 } } }), [map, g.era]);
+  if (!mat) return null;
   mat.uniforms.uLift.value = lift; mat.uniforms.uCheck.value = check;
   const w = g.h * ASPECT[g.name];
   return <mesh material={mat} position={[g.x, g.h / 2, g.z]} scale={[g.flip ? -w : w, g.h, 1]}><planeGeometry args={[1, 1]} /></mesh>;
 };
 
 export const AncestorWorld: React.FC<{
-  line: Fig[]; link?: number; baton?: number; batonDrop?: number; horizon?: number; checks?: number; skull?: number; lift?: (i: number) => number;
-}> = ({ line, link = 0, baton = -1, batonDrop = 0, horizon = 0.42, checks = 0, skull = 1, lift }) => {
+  line: Fig[]; link?: number; baton?: number; batonPos?: [number, number, number]; batonDrop?: number; horizon?: number; checks?: number; skull?: number; lift?: (i: number) => number;
+}> = ({ line, link = 0, baton = -1, batonPos, batonDrop = 0, horizon = 0.42, checks = 0, skull = 1, lift }) => {
   const fog = useMemo(() => new THREE.Color("#c98a4c"), []);
   const sky = useMemo(() => new THREE.ShaderMaterial({ vertexShader: SKY_VERT, fragmentShader: SKY_FRAG, depthWrite: false, depthTest: false,
     uniforms: { uHorizon: { value: horizon }, uTop: { value: new THREE.Color("#2a1a12") }, uMid: { value: new THREE.Color("#d2955a") }, uSun: { value: new THREE.Color("#ffe3a8") } } }), []);
@@ -115,16 +110,16 @@ export const AncestorWorld: React.FC<{
     g.fillStyle = gr; g.fillRect(0, 0, s, s);
     return new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   }, []);
-  const bp = baton >= 0 ? curve.getPointAt(1 - Math.min(1, baton)) : null;
-  const skullMap = useTex("irhoud");
-  const skullMat = useMemo(() => new THREE.ShaderMaterial({ vertexShader: CARD_VERT, fragmentShader: CARD_FRAG, side: THREE.DoubleSide,
+  const bp = batonPos ? new THREE.Vector3(...batonPos) : baton >= 0 ? curve.getPointAt(1 - Math.min(1, baton)) : null;
+  const skullMap = useTex("img/b4/cut/irhoud.png");
+  const skullMat = useMemo(() => skullMap && new THREE.ShaderMaterial({ vertexShader: CARD_VERT, fragmentShader: CARD_FRAG, side: THREE.DoubleSide,
     uniforms: { uMap: { value: skullMap }, uEra: { value: 0.35 }, uFog: { value: fog }, uFogNear: { value: 400 }, uFogFar: { value: 900 }, uLift: { value: 0.05 }, uCheck: { value: 0 } } }), [skullMap, fog]);
   const last = line[line.length - 1];
   const sz = last.z - 9;
   return (
     <group>
       <mesh material={sky} frustumCulled={false} renderOrder={-10}><planeGeometry args={[2, 2]} /></mesh>
-      <mesh material={ground} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -LINE_LEN / 2]}><planeGeometry args={[60, LINE_LEN + 120, 1, 1]} /></mesh>
+      <mesh material={ground} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -LINE_LEN / 2 - 600]}><planeGeometry args={[900, LINE_LEN + 1400, 1, 1]} /></mesh>
       {line.map((g, i) => <Card key={i} g={g} fog={fog} lift={lift ? lift(i) : 0} check={i < checks * line.length ? 1 : 0} />)}
       <mesh geometry={tube} material={lime} />
       {bp && (
@@ -133,7 +128,7 @@ export const AncestorWorld: React.FC<{
           <sprite material={glow} scale={[0.9, 0.9, 1]} />
         </group>
       )}
-      {skull > 0.01 && <mesh material={skullMat} position={[0, 1.6, sz]} scale={[3.2 * ASPECT.irhoud, 3.2, 1]}><planeGeometry args={[1, 1]} /></mesh>}
+      {skull > 0.01 && skullMat && <mesh material={skullMat} position={[0, 1.6, sz]} scale={[3.2 * ASPECT.irhoud, 3.2, 1]}><planeGeometry args={[1, 1]} /></mesh>}
     </group>
   );
 };

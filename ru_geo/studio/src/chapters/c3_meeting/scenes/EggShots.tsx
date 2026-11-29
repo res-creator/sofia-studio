@@ -80,13 +80,14 @@ export const EggWaits: React.FC = () => {
 
 // ---- 3.04 the gathering: dozens arrive from the left and dig into the corona; on «только один» one gets the ring ----
 const N_G = 34;
+const WIN = 5; // the winner: fixed target on the camera-facing side
 const gatherTarget = (i: number): V3 => {
+  if (i === WIN) return mul(norm([-0.92, -0.05, 0.4]), R * 1.1);
   // targets on the camera-facing / left hemisphere of the corona cloud
   const u = random(`gt${i}`) * 1.5 - 0.75, a = Math.PI * (0.55 + random(`ga${i}`) * 0.95);
   const sq = Math.sqrt(1 - u * u);
   return mul([Math.cos(a) * sq, u, Math.sin(a) * sq * -1 + 0.35], R * (1.12 + 0.18 * random(`gr${i}`)));
 };
-const WIN = 5; // index of the winner (camera-facing), chosen for a clear silhouette
 const gatherCell = (i: number, t: number, t0: number) => {
   const tgt = gatherTarget(i), n = norm(tgt);
   const arrive = 0.4 + random(`gar${i}`) * 3.4; // seconds after shot start
@@ -132,7 +133,7 @@ const tapeTex = (() => {
     g.fillStyle = "#D7E012"; g.fillRect(0, 0, 1024, 64);
     g.fillStyle = "#121410"; g.font = "900 44px Montserrat"; g.textBaseline = "middle";
     for (let x = 10; x < 1024; x += 256) g.fillText("ФИНИШ", x, 34);
-    tex = new THREE.CanvasTexture(cv); tex.wrapS = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.repeat.set(3, 1);
+    tex = new THREE.CanvasTexture(cv); tex.wrapS = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.repeat.set(0.55, 1);
     return tex;
   };
 })();
@@ -148,7 +149,7 @@ const Tape: React.FC<{ f: number }> = ({ f }) => {
   const geos = useMemo(() => {
     const { n, axis, tang } = tapeFrame();
     const snap = f >= TAPE_HIT, ft = Math.max(0, f - TAPE_HIT);
-    const gap = snap ? 0.015 + 0.5 * (1 - Math.exp(-ft / 4)) : 0;
+    const gap = snap ? 0.01 + 0.13 * (1 - Math.exp(-ft / 4)) : 0;
     const press = !snap ? interpolate(f, [TAPE_HIT - 8, TAPE_HIT], [0, 1], clamp) : 0;
     const W = 0.42, SEG = 90;
     const mk = (s0: number, s1: number, side: number) => {
@@ -162,7 +163,7 @@ const Tape: React.FC<{ f: number }> = ({ f }) => {
         const bow = press * Math.exp(-Math.pow(a / 0.18, 2)) * 0.18;           // tape stretches in front of the head
         const c = v.clone().multiplyScalar(R + lift).add(axis.clone().multiplyScalar(bow));
         const tw = axis.clone().applyAxisAngle(v, fl * 4);
-        for (const sgn of [-1, 1]) { const q = c.clone().add(tw.clone().multiplyScalar((sgn * W) / 2)).add(n.clone().multiplyScalar(fl * sgn * 0.3)); P.push(q.x, q.y, q.z); UV.push((a * R) / 2.2, sgn < 0 ? 0 : 1); }
+        for (const sgn of [-1, 1]) { const q = c.clone().add(tw.clone().multiplyScalar((sgn * W) / 2)).add(n.clone().multiplyScalar(fl * sgn * 0.3)); P.push(q.x, q.y, q.z); UV.push((-a * R) / 2.2, sgn < 0 ? 0 : 1); }
         if (i < SEG) { const k = i * 2; I.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
       }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(I);
@@ -184,7 +185,7 @@ export const TapeShot: React.FC = () => {
   const sink = interpolate(f, [TAPE_HIT, 81], [0, 0.6], { ...clamp, easing: ease.inOut });
   // the head skims in across the surface (along +axis) and dives through the tape into the shell
   const head = add(add(hit, mul(AX, -8.5 * (1 - k))), mul(N, 0.28 + 1.4 * (1 - k)));
-  const winner = add(add(head, mul(N, -sink)), mul(AX, 0.25));
+  const winner = add(head, mul(N, -sink));
   const dir = norm(add(mul(AX, 1 - 0.55 * k), mul(N, -0.35 - 0.6 * k)));
   const cam: Cam = { pos: add(add(add(hit, mul(N, 3.1)), mul(TG, -3.4 + f * 0.006)), mul(AX, -1.6)), target: add(add(hit, mul(AX, -0.4)), mul(TG, 0.6)), fov: 38 };
   const flash = f >= TAPE_HIT ? Math.exp(-(f - TAPE_HIT) / 6) : 0;
@@ -192,7 +193,7 @@ export const TapeShot: React.FC = () => {
   return (
     <WorldGrade world="micro" id="c3e" top={<>
       <LabFrame start={-20} mag="×1000" readouts={["37 °C"]} />
-      {flash > 0.02 && <AbsoluteFill style={{ background: `radial-gradient(circle 420px at ${hp.x}px ${hp.y}px, rgba(255,240,200,${0.8 * flash}) 0%, rgba(255,200,120,0) 100%)`, mixBlendMode: "screen" }} />}
+      {flash > 0.02 && <AbsoluteFill style={{ background: `radial-gradient(circle 420px at ${hp.x}px ${hp.y}px, rgba(255,240,200,${0.45 * flash}) 0%, rgba(255,200,120,0) 100%)`, mixBlendMode: "screen" }} />}
     </>}>
       <EggStage cam={cam} t={t} focus={dist(cam.pos, hit)} egg={{ ripDir: N_TAPE, ripT: f >= TAPE_HIT ? (f - TAPE_HIT) / 30 : -1, glow: 1 + 1.5 * flash, corona: 0.35 }}
         front={<>
@@ -244,14 +245,14 @@ export const Subscribe: React.FC = () => {
   const G: V3 = [-13, -1.2, 8];
   const gp: V3 = add(G, [-f * 0.012, Math.sin(f / 20) * 0.08, 0]);
   const toEgg = norm(mul(G, -1)), perp = norm([-toEgg[2], 0, toEgg[0]]);
-  const cam: Cam = { pos: add(add(add(G, mul(toEgg, -1.6)), mul(perp, -3.3 - f * 0.004)), [0, 0.7, 0]), target: add(G, mul(toEgg, 1.9)), fov: 34 };
+  const cam: Cam = { pos: add(add(add(G, mul(toEgg, -2.2)), mul(perp, -3.6 - f * 0.004)), [0, 0.9, 0]), target: add(add(G, mul(toEgg, 0.9)), [0, 0.3, 0]), fov: 34 };
   const hp = project(add(gp, [0.05, 0, 0]), cam), s = pxPerUnit(cam, gp);
   const tilt = interpolate(f, [8, 30], [0, -6], { ...clamp, easing: ease.out });
   return (
     <WorldGrade world="micro" id="c3i" top={<>
       <SubscribeBug start={6} press={44} sub="если вам тоже было его жалко" />
       <div style={{ position: "absolute", inset: 0, transform: `rotate(${tilt}deg)`, transformOrigin: `${hp.x}px ${hp.y}px` }}>
-        <TrackedLabel at={{ x: hp.x, y: hp.y, s: 1 }} box={[0.7 * s, 0.45 * s]} name="ГОША" chip="2" sub="пришёл вторым" side="right" lead={[110, -70]} start={-20} size={72} />
+        <TrackedLabel at={{ x: hp.x, y: hp.y, s: 1 }} box={[0.7 * s, 0.45 * s]} name="ГОША" chip="2" sub="пришёл вторым" side="left" lead={[90, -120]} start={-20} size={72} />
       </div>
     </>}>
       <EggStage cam={cam} t={t} egg={{ hard: 1, glow: 1.3 }} eggLayer="back" backBlur={9} focus={dist(cam.pos, gp)}

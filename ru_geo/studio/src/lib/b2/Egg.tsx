@@ -36,7 +36,7 @@ void main(){
   float key = pow(max(dot(N, normalize(vec3(-0.5, 0.75, 0.45))), 0.), 1.8);
   col += uWarm * key * 0.55;
   col = mix(col, uHardCol * (0.8 + 0.4 * fib), uHard * (0.35 + 0.5 * fr));
-  col += vec3(1., 0.95, 0.75) * vRip * 1.4;
+  col += vec3(1., 0.95, 0.75) * vRip * 0.8;
   float a = (0.10 + 0.75 * fr + 0.12 * fib) * (1. + uHard * 0.6) + vRip * 0.6;
   gl_FragColor = vec4(col, clamp(a * uOpacity, 0., 1.));
 }`;
@@ -66,8 +66,8 @@ uniform vec3 uRim; uniform vec3 uCore; uniform vec3 uWarm; uniform float uOpacit
 void main(){
   vec3 N = normalize(vN); vec3 V = normalize(vV); float fr = pow(1. - abs(dot(N, V)), 2.2);
   float lam = max(dot(N, normalize(vec3(-0.5, 0.75, 0.45))), 0.);
-  vec3 col = mix(uCore * (0.45 + 0.9 * lam), uRim * (0.6 + 0.4 * lam), fr * 0.7) + uWarm * pow(lam, 2.) * 0.35;
-  gl_FragColor = vec4(col, clamp((0.62 + 0.3 * fr) * uOpacity * (0.75 + 0.25 * vSeed), 0., 1.));
+  vec3 col = mix(uCore * (0.6 + 0.8 * lam), uRim * (0.7 + 0.3 * lam), fr * 0.8) + uWarm * pow(lam, 2.) * 0.3;
+  gl_FragColor = vec4(col, clamp((0.30 + 0.45 * fr) * uOpacity * (0.7 + 0.3 * vSeed), 0., 1.));
 }`;
 const c = (h: string) => new THREE.Color(h);
 
@@ -93,7 +93,7 @@ export const Egg: React.FC<{
   );
 };
 
-const Corona: React.FC<{ t: number; r: number; opacity: number; n?: number }> = ({ t, r, opacity, n = 1300 }) => {
+const Corona: React.FC<{ t: number; r: number; opacity: number; n?: number }> = ({ t, r, opacity, n = 900 }) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   const { geo, mat } = useMemo(() => {
     const g = new THREE.IcosahedronGeometry(1, 2);
@@ -101,7 +101,7 @@ const Corona: React.FC<{ t: number; r: number; opacity: number; n?: number }> = 
     ig.setAttribute("aSeed", new THREE.InstancedBufferAttribute(new Float32Array(Array.from({ length: n }, (_, i) => random(`cs${i}`))), 1));
     ig.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4);
     const m = new THREE.ShaderMaterial({ vertexShader: CORONA_VERT, fragmentShader: CORONA_FRAG, transparent: true, depthWrite: false,
-      uniforms: { uRim: { value: c("#FFE9C4") }, uCore: { value: c("#9C7447") }, uWarm: { value: c("#FFB547") }, uOpacity: { value: 1 }, uTime: { value: 0 } } });
+      uniforms: { uRim: { value: c("#FFE9C4") }, uCore: { value: c("#D2A26A") }, uWarm: { value: c("#FFB547") }, uOpacity: { value: 1 }, uTime: { value: 0 } } });
     return { geo: ig, mat: m };
   }, [n]);
   mat.uniforms.uTime.value = t; mat.uniforms.uOpacity.value = opacity;

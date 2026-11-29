@@ -77,7 +77,7 @@ export const MonthDial: React.FC<{ fill?: number; win?: [number, number]; wk?: n
           <mesh position={[0, -0.1, 0]} material={S.needle}><boxGeometry args={[0.05, 0.2, 0.02]} /></mesh>
         </group>
       )}
-      <mesh position={[0, 0, 0.07]} material={S.needle}><cylinderGeometry args={[0.06, 0.06, 0.04, 24]} /></mesh>
+      <mesh position={[0, 0, 0.07]} rotation={[Math.PI / 2, 0, 0]} material={S.needle}><cylinderGeometry args={[0.06, 0.06, 0.04, 24]} /></mesh>
       {dim > 0.01 && <mesh material={dimMat} position={[0, 0, 0.09]}><circleGeometry args={[0.87, 64]} /></mesh>}
       <mesh material={S.glass} position={[0, 0, 0.08]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 0.12, 1]}><sphereGeometry args={[0.88, 48, 16, 0, TAU, 0, Math.PI / 2]} /></mesh>
     </group>

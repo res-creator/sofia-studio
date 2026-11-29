@@ -293,6 +293,140 @@
    "author": "quocvuong",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / quocvuong"
+  },
+  {
+   "name": "b1_corral",
+   "chapter": "c1_start",
+   "local": "raw/px15741.mp4",
+   "download": "https://cdn.pixabay.com/video/2018/04/22/15741-266043634_large.mp4",
+   "ss": 8.0,
+   "dur": 5.2,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-15741/",
+   "author": "needvid",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / needvid"
+  },
+  {
+   "name": "b1_wide",
+   "chapter": "c1_start",
+   "local": "raw/px120683.mp4",
+   "download": "https://cdn.pixabay.com/video/2022/06/18/120683-721759770_large.mp4",
+   "ss": 36.0,
+   "dur": 5.2,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120683/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "note": "fg matte public/footage/b1_wide_fg (tools/depth.py fgseq thr 0.62)"
+  },
+  {
+   "name": "b1_bibs",
+   "chapter": "c1_start",
+   "local": "raw/px120683.mp4",
+   "download": "https://cdn.pixabay.com/video/2022/06/18/120683-721759770_large.mp4",
+   "ss": 20.9,
+   "dur": 5.4,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120683/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "special": "slowmo 0.45 minterpolate (see tools/b1/README note in timeline); bib tracks src/data/b1/bib*.json"
+  },
+  {
+   "name": "b1_corral2",
+   "chapter": "c1_start",
+   "local": "raw/px15741.mp4",
+   "download": "https://cdn.pixabay.com/video/2018/04/22/15741-266043634_large.mp4",
+   "ss": 14.0,
+   "dur": 5.4,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-15741/",
+   "author": "needvid",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / needvid"
+  },
+  {
+   "name": "b1_behind",
+   "chapter": "c1_start",
+   "local": "raw/px120679.mp4",
+   "download": "https://cdn.pixabay.com/video/2022/06/18/120679-721759754_large.mp4",
+   "ss": 20.0,
+   "dur": 4.2,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120679/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld"
+  },
+  {
+   "name": "b1_norway",
+   "chapter": "c1_start",
+   "local": "raw/cv_norway.mp4",
+   "download": "https://cdn.coverr.co/videos/coverr-a-road-in-norway-4488/1080p.mp4?download=true",
+   "ss": 2.0,
+   "dur": 5.3,
+   "source": "Coverr",
+   "page": "https://coverr.co/videos/a-road-in-norway-f0j1ettrcq",
+   "author": "Coverr",
+   "license": "Coverr License (free for commercial use, no attribution required)",
+   "credit": "Coverr"
+  },
+  {
+   "name": "b2_sift",
+   "chapter": "c2_route",
+   "local": "raw/cv_sift.mp4",
+   "download": "https://cdn.coverr.co/videos/coverr-sifting-flour-into-the-bowl-6271/1080p.mp4?download=true",
+   "ss": 9.0,
+   "dur": 2.0,
+   "source": "Coverr",
+   "page": "https://coverr.co/videos/sifting-flour-into-the-bowl-wrj0mpfqjh",
+   "author": "Coverr",
+   "license": "Coverr License (free for commercial use, no attribution required)",
+   "credit": "Coverr"
+  },
+  {
+   "name": "b2_hairpin",
+   "chapter": "c2_route",
+   "local": "raw/px205589.mp4",
+   "download": "https://cdn.pixabay.com/video/2024/03/25/205589-927335742_large.mp4",
+   "ss": 4.0,
+   "dur": 3.4,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-205589/",
+   "author": "nuwaus",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / nuwaus"
+  },
+  {
+   "name": "b2_tent",
+   "chapter": "c2_route",
+   "local": "raw/px31569.mp4",
+   "download": "https://cdn.pixabay.com/video/2020/01/25/31569-387675206_large.mp4",
+   "ss": 4.0,
+   "dur": 2.1,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-31569/",
+   "author": "Relaxing_Guru",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Relaxing_Guru",
+   "speed": 0.6
+  },
+  {
+   "name": "b2_finish",
+   "chapter": "c2_route",
+   "local": "raw/px138443.mp4",
+   "download": "https://cdn.pixabay.com/video/2022/11/10/138443-769724615_large.mp4",
+   "ss": 4.4,
+   "dur": 6.3,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-138443/",
+   "author": "aerofotografialincoln",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / aerofotografialincoln",
+   "special": "slowmo 0.5 minterpolate; arch track src/data/b1/arch.json"
   }
  ],
  "photos": [
@@ -403,6 +537,172 @@
    "page": "https://polyhaven.com/a/wood_table_worn",
    "license": "CC0",
    "credit": "Poly Haven (CC0)"
+  }
+ ],
+ "images": [
+  {
+   "name": "img/b1/still20.jpg",
+   "chapter": "c1_start",
+   "kind": "still frame of px120683 @28.0 s",
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120683/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)"
+  },
+  {
+   "name": "img/b1/pi_1201014.jpg",
+   "chapter": "c1_start",
+   "kind": "photo",
+   "source": "Pixabay",
+   "page": "https://pixabay.com/photos/running-track-numbers-fog-1201014/",
+   "author": "RemazteredStudio",
+   "license": "Pixabay Content License (free, no attribution required)"
+  },
+  {
+   "name": "img/b1/pi_1867053.jpg",
+   "chapter": "c1_start",
+   "kind": "photo",
+   "source": "Pixabay",
+   "page": "https://pixabay.com/photos/track-and-field-athletic-field-1867053/",
+   "author": "Pexels",
+   "license": "Pixabay Content License (free, no attribution required)"
+  },
+  {
+   "name": "img/b1/pi_1834859_c.jpg",
+   "chapter": "c1_start",
+   "kind": "photo (cropped)",
+   "source": "Pixabay",
+   "page": "https://pixabay.com/photos/arrows-barren-direction-road-1834859/",
+   "author": "Pexels",
+   "license": "Pixabay Content License (free, no attribution required)"
+  },
+  {
+   "name": "img/b1/jerrycan_cut.png",
+   "chapter": "c1_start",
+   "kind": "rembg cut-out of photo 708568",
+   "source": "Pixabay",
+   "page": "https://pixabay.com/photos/petrol-cans-petrol-canister-fuel-708568/",
+   "author": "wilhei",
+   "license": "Pixabay Content License (free, no attribution required)"
+  },
+  {
+   "name": "img/b1/course_map.jpg",
+   "chapter": "c2_route",
+   "kind": "procedural (tools/b1/make_map.py)",
+   "source": "own",
+   "license": "own work"
+  }
+ ],
+ "images_b4": [
+  {
+   "file": "public/img/b4/delft169.jpg",
+   "use": "6.01–6.02, 6.06 bg",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:View_of_Delft,_by_Johannes_Vermeer.jpg",
+   "author": "Johannes Vermeer",
+   "license": "Public domain"
+  },
+  {
+   "file": "public/img/b4/portrait169.jpg",
+   "use": "6.03–6.04",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Jan_Verkolje_-_Antonie_van_Leeuwenhoek.jpg",
+   "author": "Jan Verkolje",
+   "license": "Public domain"
+  },
+  {
+   "file": "public/img/b4/lw_drawing.jpg",
+   "use": "6.04",
+   "source": "Wikimedia Commons / Wellcome Collection",
+   "page": "https://commons.wikimedia.org/wiki/File:Leeuwenhoek,_Microscopic_observations_Wellcome_L0001349.jpg",
+   "author": "Wellcome Collection",
+   "license": "CC BY 4.0"
+  },
+  {
+   "file": "public/img/b4/lw_letter.jpg",
+   "use": "6.05",
+   "source": "Wikimedia Commons (Philosophical Transactions 1677)",
+   "page": "https://commons.wikimedia.org/wiki/File:Leeuwenhoek-De_Natis_E_Semine_Genitali_Animalculis.pdf",
+   "author": "Antonie van Leeuwenhoek",
+   "license": "Public domain"
+  },
+  {
+   "file": "public/img/b4/blaeu.jpg",
+   "use": "6.07",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Delft_-_Delfi_Batavorum_vernacule_Delft_(1649).jpg",
+   "author": "Joan Blaeu (Toonneel der Steden, 1649)",
+   "license": "Public domain"
+  },
+  {
+   "file": "public/img/b4/hartsoeker_crop.png",
+   "use": "6.08–6.10, 6.12",
+   "source": "Wikimedia Commons / Wellcome Collection",
+   "page": "https://commons.wikimedia.org/wiki/File:N._Hartsoeker,_Essay_de_dioptrique_Wellcome_M0016638.jpg",
+   "author": "Nicolaas Hartsoeker, 1694 (Wellcome Collection)",
+   "license": "CC BY 4.0"
+  },
+  {
+   "file": "public/img/b4/cut/matry.png",
+   "use": "6.09",
+   "source": "Pixabay",
+   "page": "https://pixabay.com/photos/babushka-matryoshka-puppet-wood-1666132/",
+   "author": "Couleur",
+   "license": "Pixabay Content License"
+  },
+  {
+   "file": "public/img/b4/oocyte.jpg",
+   "use": "6.12",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Oocyte_with_Zona_pellucida_(27771482282).jpg",
+   "author": "ZEISS Microscopy",
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "file": "public/img/b4/cut/r_relay.png",
+   "use": "ancestor line",
+   "source": "Pixabay",
+   "page": "https://pixabay.com/photos/runner-track-athlete-relay-race-1544448/",
+   "author": "KeithJJ",
+   "license": "Pixabay Content License"
+  },
+  {
+   "file": "public/img/b4/cut/r_girl1.png, r_girl2.png",
+   "use": "ancestor line",
+   "source": "Pixabay",
+   "page": "https://pixabay.com/photos/sports-girls-athletic-run-fit-4027245/",
+   "author": "CikguWan",
+   "license": "Pixabay Content License"
+  },
+  {
+   "file": "public/img/b4/cut/r_sui1.png, r_sui2.png, r_gbr1.png, r_bel2.png",
+   "use": "ancestor line (far silhouettes only)",
+   "source": "Pixabay",
+   "page": "https://pixabay.com/photos/women-running-race-racing-athletes-655353/",
+   "author": "ThomasWolter",
+   "license": "Pixabay Content License"
+  },
+  {
+   "file": "public/img/b4/cut/irhoud.png",
+   "use": "6.15",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Jebel_Irhoud_1._Homo_Sapiens.jpg",
+   "author": "Ryan Somma",
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "file": "public/img/b4/family.jpg",
+   "use": "7.15",
+   "source": "Pixabay",
+   "page": "https://pixabay.com/photos/grandparents-old-photos-old-people-1956838/",
+   "author": "WLloydCain",
+   "license": "Pixabay Content License"
+  },
+  {
+   "file": "public/img/b4/swarm_bg.jpg",
+   "use": "7.01 card bg",
+   "source": "own render (cold open frame 18.9 s)",
+   "license": "own"
   }
  ]
 }

@@ -34,7 +34,7 @@ export const Tape: React.FC = () => {
   const out = interpolate(f, [4, 70], [0.12, 1], { ...clamp, easing: ease.out });
   const c0: Cam = { pos: [8.2, 1.15, 3.4], target: [6.4, 0.15, 0], fov: 34 };
   const c1: Cam = { pos: [4.6, 1.5, 3.9], target: [3.3, 0.05, 0], fov: 32 };
-  const c2: Cam = { pos: [2.9, 1.75, 3.3], target: [2.75, 0.02, 0.1], fov: 31 };
+  const c2: Cam = { pos: [2.9, 1.9, 3.5], target: [2.75, 0.5, -0.4], fov: 31 };
   const cam = f < 90 ? mixCam(c0, c1, kf(f, 0, 90, ease.inOut)) : mixCam(c1, c2, kf(f, 90, 154, ease.inOut));
   const x0 = LEN * (1 - out); // tip position while pulling out (housing stays at x = LEN)
   const m5 = kf(f, 176, 10, ease.back), m3 = kf(f, 201, 10, ease.back), zone = kf(f, 206, 16);
@@ -49,7 +49,7 @@ export const Tape: React.FC = () => {
       {m5 > 0 && <OutlineText text="1/5" size={150} x={p5.x - 30} y={p5.y + 250} width={500} start={176} dur={10} color="#F4F7C8" stroke={7} />}
       {m3 > 0 && <OutlineText text="1/3" size={150} x={p3.x + 50} y={p3.y + 250} width={500} start={201} dur={10} color="#F4F7C8" stroke={7} />}
       {zone > 0 && (
-        <div style={{ position: "absolute", left: (p5.x + p3.x) / 2, top: p3.y - 150, transform: "translateX(-50%)", opacity: zone, fontFamily: FONT.head, fontWeight: 800, fontSize: 38,
+        <div style={{ position: "absolute", left: (p5.x + p3.x) / 2, top: p3.y - 130, transform: "translateX(-50%)", opacity: zone, fontFamily: FONT.head, fontWeight: 800, fontSize: 38,
           color: "#fff", whiteSpace: "nowrap", textShadow: "0 4px 14px rgba(0,0,0,.8)" }}>от одной пятой до трети</div>
       )}
     </>}>
@@ -110,7 +110,7 @@ export const DiceShot: React.FC = () => {
   // camera: low beauty dolly on throw 1 → reframe on the pair → crane up to the table
   const cA: Cam = { pos: [HERO[0] - 2.4, 1.45, HERO[2] + 3.6], target: [HERO[0] - 0.9, 0.55, HERO[2]], fov: 30 };
   const cB: Cam = { pos: [HERO[0] + 1.6, 2.2, HERO[2] + 4.4], target: [HERO[0] + 0.1, 0.45, HERO[2]], fov: 30 };
-  const cC: Cam = { pos: [-1.0, 20, 15.5], target: [-1.6, 0, 1.8], fov: 34 };
+  const cC: Cam = { pos: [-1.8, 21, 15.0], target: [-2.6, 0, -1.6], fov: 34 };
   let cam = f < 100 ? mixCam(cA, { ...cA, pos: [cA.pos[0] + 0.5, cA.pos[1] - 0.1, cA.pos[2] - 0.4] }, kf(f, 0, 100, ease.inOut)) : mixCam(cA, cB, kf(f, 96, 40, ease.inOut));
   if (show) cam = mixCam(cB, cC, crane);
   const ring = kf(f, 168, 10, ease.back);
@@ -138,7 +138,7 @@ export const DiceShot: React.FC = () => {
       )}
       <div style={{ position: "absolute", left: 96, top: 80, fontFamily: FONT.head, filter: "drop-shadow(0 6px 18px rgba(0,0,0,.75))" }}>
         <div style={{ fontWeight: 800, fontSize: 42, color: "rgba(255,255,255,.9)", letterSpacing: 4, opacity: kf(f, 14, 10) * (1 - t3) }}>ОДИН МЕСЯЦ = ДВА БРОСКА</div>
-        <div style={{ display: "flex", gap: 28, marginTop: 10, opacity: 1 - t3 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 10, opacity: 1 - t3 }}>
           <div style={{ fontWeight: 900, fontSize: 70, color: "#fff", opacity: t1 }}>бросок 1</div>
           <div style={{ fontWeight: 900, fontSize: 70, color: "#fff", opacity: t2 }}>бросок 2: <span style={{ color: C.lime }}>6</span></div>
         </div>
@@ -205,20 +205,18 @@ export const Age: React.FC = () => {
   const f = useCurrentFrame();
   const gw = interpolate(f, [70, 262], [0, 1], { ...clamp, easing: ease.inOut });
   const gm = interpolate(f, [262, 336], [0, 1], { ...clamp, easing: ease.inOut });
-  const tip = wirePoint(WOMEN, Math.max(0.001, gw));
-  // camera follows the women's wire tip, low across the paper; then pulls back for both wires
-  const follow: Cam = { pos: [tip.x - 0.8, 2.0, 5.6], target: [tip.x + 0.6, 0.85, 0], fov: 34 };
-  const start: Cam = { pos: [-4.6, 2.2, 6.4], target: [-3.6, 0.8, 0], fov: 34 };
+  const start: Cam = { pos: [-4.8, 2.5, 7.2], target: [-2.4, 1.3, 0], fov: 34 };
+  const mid: Cam = { pos: [0.4, 2.7, 7.9], target: [0.9, 1.2, 0], fov: 34 };
   const wide: Cam = { pos: [1.6, 4.1, 10.6], target: [0.2, 0.6, 0.2], fov: 34 };
-  let cam = mixCam(start, follow, kf(f, 60, 60, ease.inOut));
+  let cam = mixCam(start, mid, kf(f, 40, 220, ease.inOut));
   cam = mixCam(cam, wide, kf(f, 250, 90, ease.inOut));
-  const tW = project([ageX(26), 1.78, 0], cam), tM = project([ageX(41), 1.06, 0], cam);
+  const tW = project([ageX(22.5), 1.8, 0], cam), tM = project([ageX(41), 1.06, 0], cam);
   const lw = kf(f, 96, 12), lm = kf(f, 300, 12), soft = kf(f, 328, 12);
   return (
     <WorldGrade world="paper" id="c5g" amount={0.55} top={<>
-      <div style={{ position: "absolute", left: 96, top: 76, fontFamily: FONT.head, filter: "drop-shadow(0 4px 14px rgba(40,20,5,.45))", opacity: kf(f, 12, 12) }}>
-        <div style={{ fontWeight: 800, fontSize: 40, color: "#5A3A16", letterSpacing: 4 }}>ШАНС ЗА ЦИКЛ</div>
-        <div style={{ fontWeight: 900, fontSize: 92, lineHeight: 1, color: "#2B1D10" }}>зависит от возраста</div>
+      <div style={{ position: "absolute", right: 96, top: 76, textAlign: "right", fontFamily: FONT.head, filter: "drop-shadow(0 6px 18px rgba(0,0,0,.7))", opacity: kf(f, 12, 12) }}>
+        <div style={{ fontWeight: 800, fontSize: 40, color: PAPER.warm, letterSpacing: 4 }}>ШАНС ЗА ЦИКЛ</div>
+        <div style={{ fontWeight: 900, fontSize: 92, lineHeight: 1, color: "#FFF4E2" }}>зависит от возраста</div>
       </div>
       <div style={{ position: "absolute", left: tW.x, top: tW.y - 40, transform: "translate(-50%,-100%)", opacity: lw, fontFamily: FONT.head, fontWeight: 900, fontSize: 52,
         color: "#fff", background: "#B4612A", padding: "6px 18px", borderRadius: 6, boxShadow: "0 8px 20px rgba(60,30,5,.35)" }}>женщины</div>
