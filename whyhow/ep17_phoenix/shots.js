@@ -259,7 +259,7 @@ function build(T) {
   ]);
   beats('A040', [
     V('cm_lake_pleasant', 'LAKE PLEASANT (CAP STORAGE), NORTH OF PHOENIX'),
-    I('px_dry_reservoir_bed', 'DRY GROUND', { cutW: 'pour', over: [low('BANKING WATER UNDERGROUND', 'aquifer')] }),
+    V('cm_cap_canal_geodil', 'CENTRAL ARIZONA PROJECT WATER', { cutW: 'pour', over: [low('BANKING WATER UNDERGROUND', 'aquifer')] }),
     Q('city', 'CITY OF PHOENIX, STORED UNDERGROUND', '180,000+ ACRE-FEET', null, null, 'Source: City of Phoenix Water Services'),
   ]);
   beats('A041', [
@@ -272,7 +272,7 @@ function build(T) {
     V('cm_phoenix_aerial_grid', 'PHOENIX', { cutW: 'That\'s', kb: { z: [1.05, 1.2] } }),
   ]);
   beats('A042', [
-    S('globe', GL({ lon: [[0, -112.1], [3, -112.0]], lat: [[0, 33.35], [3, 33.28]], R: [[0, 26000], [3, 30000]], pins: [{ ...G.phx, label: 'PHOENIX', at: 0.2 }, { ...G.gila, label: 'GILA RIVER INDIAN COMMUNITY', at: 1.0, align: 'right', dx: -22 }] })),
+    S('globe', GL({ lon: [[0, -112.1], [3, -112.0]], lat: [[0, 33.35], [3, 33.28]], R: [[0, 11000], [3, 12500]], pins: [{ ...G.phx, label: 'PHOENIX', at: 0.2 }, { ...G.gila, label: 'GILA RIVER INDIAN COMMUNITY', at: 1.0, align: 'right', dx: -22 }] })),
     I('px_solar_farm_desert', 'SOLAR PANELS', { cutW: 'switched', over: [low('2024: FIRST SOLAR-OVER-CANAL IN THE US', 'first')] }),
   ]);
   beats('A043', [

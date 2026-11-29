@@ -2,7 +2,7 @@
 
 **File:** `phoenix_how_it_exists.mp4` (1920×1080, 30 fps, 11:23, −14.1 LUFS). Not in git (GitHub large-file quota is full); delivered as a file. Delivered copy: `How Phoenix Exists in the Desert.mp4` (250 MB). The render master was deleted to free disk; re-render with `rend.sh` if needed.
 
-**Mid-roll ads:** over 8 minutes, so mid-rolls are allowed. Place them on chapter breaks at about 4:56 and 8:40.
+**Mid-roll ads:** over 8 minutes, so mid-rolls are allowed. Place them on chapter breaks at about 4:56 and 8:41.
 
 **Thumbnails** (1280×720), owner's Hong Kong look (white place name, yellow hook, yellow arrow, real photo):
 - `phoenix_cover_A.jpg` (main): real CAP canal winding past Phoenix suburbs (Onel5969, CC BY-SA 3.0). Text: "PHOENIX / DRINKS A RIVER / 190 MILES AWAY".
@@ -49,11 +49,11 @@ It's not mostly groundwater, and Phoenix isn't wasting it either: the average re
 
 Chapters
 0:00 A city in the desert
-1:28 1. The first engineers
+1:29 1. The first engineers
 3:26 2. The dam with a president
 4:56 3. A river 336 miles away
 6:42 4. The shrinking river
-8:40 5. The desert's clever tricks
+8:41 5. The desert's clever tricks
 
 Main sources
 - National Weather Service Phoenix (2023 heat record); NOAA climate normals
