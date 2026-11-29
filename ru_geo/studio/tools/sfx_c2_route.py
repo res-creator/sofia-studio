@@ -26,7 +26,8 @@ add(st("hairpin"), bed(dur("hairpin"), 700, 0.35), 1.0)
 for k in range(4): add(st("hairpin") + 0.35 + k * 0.27, pop(1300, 0.06), 0.3)
 add(ft(148.0), pop(900), 0.45); add(ft(152.8), pop(1100), 0.45)
 t0 = st("sources")
-for k in range(50): add(t0 + k * 0.045, tick(1500 + 400 * (k % 3), 0.02), 0.22, pan=0.5 * np.sin(k))
+for k in range(9): add(t0 + k * 0.066, tick(1500 + 400 * (k % 3), 0.02), 0.2, pan=0.5 * np.sin(k))   # editor r2: LEDs settle at 0.3/0.6 s
+add(t0 + 0.33, pop(900, 0.08), 0.3); add(t0 + 0.6, pop(1100, 0.08), 0.3)
 add(st("tent"), bed(dur("tent") + 0.5, 500, 0.3), 1.0)
 add(st("shelter"), bed(dur("shelter"), 200, 0.55), 1.0); add(ft(160.9), pop(800), 0.4)
 # stopwatch: ticks until the freeze
@@ -38,8 +39,8 @@ add(sw0, hum(dur("stopwatch"), 60) * 0.3, 0.6)
 add(st("goshaTube"), bed(dur("goshaTube"), 200, 0.65), 1.0); add(ft(172.0), pop(950), 0.5)
 for k in range(3): add(ft(175.6) + k * 0.7, pop(1100 + 150 * k), 0.4)
 # dice
-for d0 in [st("dice"), ft(179.6)]:
-    for k in range(7): add(d0 + 0.05 + k * 0.13 * (1 + k * 0.15), thump(160 + 40 * (k % 2), 0.08), 0.45 * (1 - k / 9))
+add(st("dice"), bed(dur("dice"), 900, 0.2), 1.0)   # editor r2: the dice shot became a drone view of the race: distant crowd only
+add(ft(178.3), pop(900, 0.08), 0.3); add(ft(179.9), pop(1150, 0.08), 0.3)
 add(st("mapUnknown") + 3.4, whoosh(1.0, 1500, 200, 0.3), 0.3)
 add(st("finish"), bed(dur("finish"), 1400, 0.25), 1.0)
 add(ft(187.4), pop(900), 0.45); add(ft(189.3), riser(1.6) * 0.5 + hum(1.6, 220) * 0.3, 0.45)

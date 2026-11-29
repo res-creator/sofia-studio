@@ -26,7 +26,7 @@ for t in [27.9, 28.0, 28.15, 28.3, 28.4, 28.55]: add(t, pop(1500, 0.06), 0.25)
 add(st("goshaAmong"), whoosh(0.9, 300, 1500), 0.5); add(30.6, pop(950), 0.5)
 # split-flap clatter
 t0 = st("splitFlap")
-for k in range(70): add(t0 + 0.05 + k * 0.038 + 0.01 * np.sin(k), tick(1800 + 300 * (k % 3), 0.02), 0.35 * (1 - k / 90), pan=0.4 * np.sin(k))
+for k in range(14): add(t0 + 0.03 + k * 0.045 + 0.01 * np.sin(k), tick(1800 + 300 * (k % 3), 0.02), 0.3 * (1 - k / 20), pan=0.4 * np.sin(k))   # editor r2: flips settle in 0.7 s
 add(st("roadAhead") + 0.35, pop(900), 0.4); add(st("roadAhead") + 1.3, pop(1200), 0.5)
 # warm data world: quiet pad only
 add(st("third"), hum(6.9, 110) * 0.35 + hum(6.9, 165) * 0.2, 0.6)

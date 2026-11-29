@@ -31,12 +31,13 @@ export const Meeting: React.FC = () => {
   const cam: Cam = { pos: [-0.8 + f * 0.004, 1.1, 10.5 - f * 0.008], target: [0.8, 0.1, -1], fov: 34 };
   const hp = project([head[0] + 0.25, head[1], head[2]], cam);
   const old = 1 - ramp(f, 166, 40, ease.inOut);
+  const lift = 1 - ramp(f, 0, 30); // editor round 2: no dark opening — brighter, wider field at the head of the shot
   const rip = interpolate(f, [124, 190], [0, 1], clamp);
   const enter = ramp(f, 128, 40, ease.inOut);
   return (
     <WorldGrade world="micro" amount={1 - old * 0.6} id="c6k" top={<>
       <LabFrame start={168} mag="×400" readouts={["37 °C"]} />
-      <HistCaption kicker="XIX ВЕК" text="увидели" x={110} y={110} start={20} size={64} />
+      <HistCaption kicker="XIX ВЕК" text="увидели" x={110} y={110} start={0} size={64} />
       {rip > 0 && rip < 1 && (
         <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
           {[0, 0.18, 0.36].map((d, i) => {
@@ -50,8 +51,8 @@ export const Meeting: React.FC = () => {
         <div style={{ position: "absolute", left: 120, top: 955, fontFamily: FONT.head, fontWeight: 900, fontSize: 64, color: "#fff", textShadow: "0 6px 20px rgba(0,0,0,.8)" }}>двух <span style={{ color: C.lime }}>клеток</span></div>
       </div>
     </>}>
-      <AbsoluteFill style={{ filter: old > 0.02 ? `sepia(${0.85 * old}) saturate(${1 - 0.3 * old}) contrast(${1 + 0.1 * old})` : undefined }}>
-        <MicroStage cam={cam} t={t} palette={AMBER} warm={1.8} caustic={0.7} backBlur={6} exposure={1.1}
+      <AbsoluteFill style={{ filter: `brightness(${1.25 + 0.35 * lift})` + (old > 0.02 ? ` sepia(${0.85 * old}) saturate(${1 - 0.3 * old}) contrast(${1 + 0.1 * old})` : "") }}>
+        <MicroStage cam={cam} t={t} palette={AMBER} warm={1.8} caustic={0.7} backBlur={6} exposure={1.1 + 0.5 * lift}
           back={<SpermSwarm swarm={others} t={t} opacity={0.6} />}
           front={<>
             <Membrane r={5.7} pos={EGG} t={t} core="#5a3416" rim="#FFE2B8" warm={MICRO.amber} opacity={0.5} grain={0.25} pow={3.0} seg={96} />
@@ -61,7 +62,7 @@ export const Meeting: React.FC = () => {
           </>} />
       </AbsoluteFill>
       {/* the old instrument's round field of view, opening as we «understand» */}
-      <AbsoluteFill style={{ background: `radial-gradient(circle ${560 + 900 * (1 - old)}px at 960px 540px, rgba(0,0,0,0) 86%, rgba(10,6,2,${0.95 * old}) 100%)` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(circle ${760 + 700 * (1 - old)}px at 960px 540px, rgba(0,0,0,0) 86%, rgba(10,6,2,${0.95 * old}) 100%)` }} />
     </WorldGrade>
   );
 };
@@ -79,7 +80,7 @@ export const Tale: React.FC = () => {
     <AbsoluteFill style={{ background: "#000" }}>
       <AbsoluteFill style={{ clipPath: `inset(0 ${1920 - seam}px 0 0)` }}>
         <WorldGrade world="paper" amount={0.4} id="c6l1" top={
-          <div style={{ position: "absolute", left: 110 - 300 * w, top: 120, opacity: k1 }}>
+          <div style={{ position: "absolute", left: 110 - 50 * w, top: 120, opacity: k1, transform: `scale(${1 - 0.3 * w})`, transformOrigin: "0 0" }}>
             <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: PAPER.warm }}>ДОЛГОЕ ВРЕМЯ</div>
             <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 120, color: "#fff", lineHeight: 1, textShadow: "0 8px 26px rgba(0,0,0,.8)" }}>СКАЗКА</div>
           </div>}>

@@ -49,7 +49,7 @@ export const PhotoFinish: React.FC = () => {
         <rect x={0} y={990} width={1920} height={90} fill="rgba(8,10,12,.82)" />
         {Array.from({ length: 97 }, (_, i) => <line key={i} x1={i * 20} x2={i * 20} y1={990} y2={i % 5 === 0 ? 1030 : 1010} stroke="#fff" strokeWidth={i % 5 === 0 ? 3 : 1.5} opacity={0.8} />)}
       </svg>
-      <div style={{ position: "absolute", left: 64, top: 56, background: "#fff", color: "#0B0F14", fontFamily: FONT.head, fontWeight: 900, fontSize: 44, padding: "10px 22px",
+      <div style={{ position: "absolute", left: 96, top: 84, background: "#fff", color: "#0B0F14", fontFamily: FONT.head, fontWeight: 900, fontSize: 52, padding: "10px 22px",
         clipPath: `inset(0 ${100 - pop * 100}% 0 0)` }}>ФОТОФИНИШ</div>
       <TrackedLabel at={{ x: a.x, y: a.y, s: 1 }} box={[200, 120]} name="1" side="right" lead={[90, -40]} start={4} size={70} color="#ffffff" />
       <TrackedLabel at={{ x: b.x, y: b.y, s: 1 }} box={[200, 120]} name="ГОША" chip="2" sub="пришёл вторым" side="left" lead={[90, 150]} start={10} size={84} />
@@ -75,7 +75,7 @@ export const Steps: React.FC = () => {
       <HudStat label="шагов" value="миллионы" x={64} y={640} size={96} start={2} />
       <HudStat label="приз" value="—" x={64} y={840} size={96} start={34} accent={C.crimsonBright} />
     </>}>
-      <Footage src="b2_steps.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} />
+      <Footage src="b2_feet.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} />
     </WorldGrade>
   );
 };

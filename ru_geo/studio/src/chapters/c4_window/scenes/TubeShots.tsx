@@ -31,8 +31,8 @@ const WaitClock: React.FC<{ hours: number; label?: string }> = ({ hours, label =
   const h = Math.floor(hours), m = Math.floor((hours % 1) * 60);
   return (
     <div style={{ position: "absolute", left: 110, top: 96, fontFamily: FONT.head, color: MICRO.hud, filter: "drop-shadow(0 2px 8px rgba(0,0,0,.8))" }}>
-      <div style={{ fontWeight: 800, fontSize: 38, letterSpacing: 3, color: MICRO.hudDim }}>{label} · УСКОРЕННО</div>
-      <div style={{ fontWeight: 900, fontSize: 84, fontVariantNumeric: "tabular-nums" }}>{String(h).padStart(2, "0")}:{String(m).padStart(2, "0")}<span style={{ fontSize: 40 }}> ч</span></div>
+      <div style={{ fontWeight: 800, fontSize: 42, letterSpacing: 3, color: MICRO.hudDim }}>{label} · УСКОРЕННО</div>
+      <div style={{ fontWeight: 900, fontSize: 124, lineHeight: 1.05, fontVariantNumeric: "tabular-nums" }}>{String(h).padStart(2, "0")}:{String(m).padStart(2, "0")}<span style={{ fontSize: 60 }}> ч</span></div>
     </div>
   );
 };

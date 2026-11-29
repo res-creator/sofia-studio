@@ -103,7 +103,8 @@
    "page": "https://pixabay.com/videos/id-71458/",
    "author": "dhrubo0",
    "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / dhrubo0"
+   "credit": "Pixabay / dhrubo0",
+   "status": "replaced in editor round 2 (2026-11-29): no longer on screen"
   },
   {
    "name": "c0_behind",
@@ -240,7 +241,8 @@
    "page": "https://pixabay.com/videos/id-120679/",
    "author": "Matthias_Groeneveld",
    "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Matthias_Groeneveld"
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "status": "replaced in editor round 2 (2026-11-29): no longer on screen"
   },
   {
    "name": "c7_question",
@@ -279,7 +281,8 @@
    "page": "https://pixabay.com/videos/id-143376/",
    "author": "Amorn_mimi",
    "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Amorn_mimi"
+   "credit": "Pixabay / Amorn_mimi",
+   "status": "replaced in editor round 2 (2026-11-29): no longer on screen"
   },
   {
    "name": "c7_couple",
@@ -346,7 +349,8 @@
    "page": "https://pixabay.com/videos/id-15741/",
    "author": "needvid",
    "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / needvid"
+   "credit": "Pixabay / needvid",
+   "status": "replaced in editor round 2 (2026-11-29): no longer on screen"
   },
   {
    "name": "b1_behind",
@@ -359,7 +363,8 @@
    "page": "https://pixabay.com/videos/id-120679/",
    "author": "Matthias_Groeneveld",
    "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Matthias_Groeneveld"
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "status": "replaced in editor round 2 (2026-11-29): no longer on screen"
   },
   {
    "name": "b1_norway",
@@ -439,7 +444,8 @@
    "local": "raw/px120448.mp4",
    "license": "Pixabay Content License (free, no attribution required)",
    "ss": 31.3,
-   "dur": 2.3
+   "dur": 2.3,
+   "status": "replaced in editor round 2 (2026-11-29): no longer on screen"
   },
   {
    "name": "b2_leader",
@@ -493,6 +499,156 @@
    "license": "Pixabay Content License (free, no attribution required)",
    "ss": 4,
    "dur": 6.7
+  },
+  {
+   "name": "c0_spect",
+   "chapter": "c0_cold_open",
+   "local": "raw/px120446.mp4 (deleted after prep)",
+   "download": "https://cdn.pixabay.com/video/2022/06/15/120446-720880540_large.mp4",
+   "ss": 36.8,
+   "dur": 2.6,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120446/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "use": "0.13 listener: spectator at the roadside = the viewer (plate ВЫ)",
+   "added": "editor round 2 (2026-11-29)"
+  },
+  {
+   "name": "c0_road",
+   "chapter": "c0_cold_open",
+   "local": "raw/px120682.mp4 (deleted after prep)",
+   "download": "https://cdn.pixabay.com/video/2022/06/18/120682-721759767_large.mp4",
+   "ss": 2.5,
+   "dur": 4.7,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120682/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "use": "0.14 roadAhead: street race with spectators",
+   "added": "editor round 2 (2026-11-29)"
+  },
+  {
+   "name": "b1_start",
+   "chapter": "c1_start",
+   "local": "raw/px120684.mp4 (deleted after prep)",
+   "download": "https://cdn.pixabay.com/video/2022/06/18/120684-721759774_large.mp4",
+   "ss": 0.3,
+   "dur": 5.1,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120684/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "use": "1.02 corralBoard: start-line atmosphere, smoke cannons",
+   "added": "editor round 2 (2026-11-29)"
+  },
+  {
+   "name": "b1_one",
+   "chapter": "c1_start",
+   "local": "raw/px120680.mp4 (deleted after prep)",
+   "download": "https://cdn.pixabay.com/video/2022/06/18/120680-721759758_large.mp4",
+   "ss": 0.5,
+   "dur": 5.4,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120680/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "use": "1.08 whyMany: side view of the pack, one runner tagged",
+   "added": "editor round 2 (2026-11-29)"
+  },
+  {
+   "name": "b1_aerial",
+   "chapter": "c1_start",
+   "local": "raw/px277693.mp4 (deleted after prep)",
+   "download": "https://cdn.pixabay.com/video/2025/05/08/277693_large.mp4",
+   "ss": 0.5,
+   "dur": 4.2,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-277693/",
+   "author": "rhyzper",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / rhyzper",
+   "use": "1.15 easyPart: drone over the race",
+   "added": "editor round 2 (2026-11-29)"
+  },
+  {
+   "name": "b2_select",
+   "chapter": "c2_route",
+   "local": "raw/px277693.mp4 (deleted after prep)",
+   "download": "https://cdn.pixabay.com/video/2025/05/08/277693_large.mp4",
+   "ss": 8.8,
+   "dur": 3.7,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-277693/",
+   "author": "rhyzper",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / rhyzper",
+   "use": "2.16 dice→ОТБОР: drone over the race (wide)",
+   "added": "editor round 2 (2026-11-29)"
+  },
+  {
+   "name": "b2_feet",
+   "chapter": "c3_meeting",
+   "local": "raw/px15748.mp4 (deleted after prep)",
+   "download": "https://cdn.pixabay.com/video/2018/04/22/15748-266043652_large.mp4",
+   "ss": 14.0,
+   "dur": 2.3,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-15748/",
+   "author": "anncapictures",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / anncapictures",
+   "use": "3.08 steps: runners' feet",
+   "added": "editor round 2 (2026-11-29)"
+  },
+  {
+   "name": "c6_spect",
+   "chapter": "c6_past",
+   "local": "raw/px120446.mp4 (deleted after prep)",
+   "download": "https://cdn.pixabay.com/video/2022/06/15/120446-720880540_large.mp4",
+   "ss": 40.5,
+   "dur": 4.4,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120446/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "use": "6.16–6.19 answer + blurred board background: spectators",
+   "added": "editor round 2 (2026-11-29)"
+  },
+  {
+   "name": "c5_year_run",
+   "chapter": "c5_month",
+   "local": "raw/px120680.mp4 (deleted after prep)",
+   "download": "https://cdn.pixabay.com/video/2022/06/18/120680-721759758_large.mp4",
+   "ss": 11.5,
+   "dur": 4.6,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120680/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "use": "5.15 year: the pack passing (12-month strip)",
+   "added": "editor round 2 (2026-11-29)"
+  },
+  {
+   "name": "c7_lab",
+   "chapter": "c7_result",
+   "local": "raw/px262188.mp4 (deleted after prep)",
+   "download": "https://cdn.pixabay.com/video/2025/03/03/262188_small.mp4",
+   "ss": 1.0,
+   "dur": 6.0,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-262188/",
+   "author": "Kost9n4",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Kost9n4",
+   "use": "7.06 doctor→lab microscope with a petri dish",
+   "added": "editor round 2 (2026-11-29)"
   }
  ],
  "photos": [

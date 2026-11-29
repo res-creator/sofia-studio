@@ -22,7 +22,7 @@ for i, L in enumerate([92, 125, 194, 262, 327, 379]):
 for t in [3.5, 4.0, 7.1, 9.0, 11.2]: add(t, whoosh(0.35, 400, 2600), 0.35)
 add(386 / 30, whoosh(1.4, 1500, 200, 0.3), 0.4); add(442 / 30, pop(880, 0.12), 0.45)
 # tape measure: blade pulled out, two clamps
-t0 = st("tape"); add(t0 + 0.1, crackle(2.0, 260) * 0.5, 0.5); add(t0 + 2.3, tick(2400, 0.04), 0.5)
+t0 = st("tape"); add(t0 + 1.3, tick(2400, 0.04), 0.4)   # editor r2: blade scrape removed (texture under the voice)
 for t in [176, 201]: add(t0 + t / 30, pop(1100, 0.09), 0.55); add(t0 + t / 30 + 0.02, thump(140, 0.12), 0.4)
 # reels spin again and miss
 t0 = st("reelsNo"); ratchet(t0 + 0.2, 3.1, gain=0.14)
@@ -34,15 +34,15 @@ for k in range(10): add(t0 + 0.1 + k * 0.36, thump(95, 0.12), 0.3, pan=0.3 - 0.0
 add(t0 + 0.6, pop(900), 0.35); add(t0 + 2.7, pop(1200), 0.4)
 # dice: tumbles on felt (soft thuds), ring ping
 t0 = st("dice")
-for d0, land in [(2, 78), (112, 166)]:
+for d0, land in [(-24, 22), (116, 150)]:
     for u in [0.42, 0.68, 0.84, 0.94]: add(t0 + (d0 + u * (land - d0)) / 30, mix(thump(150, 0.1), tick(900, 0.02) * 0.3), 0.5 * (1.1 - u))
-add(t0 + 168 / 30, pop(1300, 0.15), 0.45); add(t0 + 184 / 30, whoosh(2.0, 300, 1800, 0.5), 0.4)
-for i in range(11): add(t0 + (214 + i * 2.7) / 30, tick(2600 + 80 * i, 0.03), 0.25)
+add(t0 + 151 / 30, pop(1300, 0.15), 0.4)
+for i in range(11): add(t0 + (200 + i * 2.2) / 30, tick(2600 + 80 * i, 0.03), 0.2)
 # real dice: room tone only (the clip is silent): two soft knocks when they land
 t0 = st("diceReal"); add(t0 + 0.35, thump(170, 0.1), 0.4); add(t0 + 0.6, thump(160, 0.1), 0.3)
 for i in range(6): add(t0 + (128 + i * 5) / 30, tick(2200, 0.03), 0.25)
 # age: paper world, a soft wire "draw" swish
-t0 = st("age"); add(t0 + 2.3, whoosh(6.0, 300, 900, 0.5) * 0.4, 0.3); add(t0 + 8.7, whoosh(2.4, 300, 900, 0.5) * 0.4, 0.25)
+t0 = st("age")   # editor r2: wire swishes removed (texture under the voice)
 # crowd: low city murmur
 t0 = st("crowd"); add(t0, bed(5.8, 700, 0.3), 1.0); add(t0 + 76 / 30, pop(950), 0.4)
 # warm, sensitive part: one quiet pad from the embryo to the end, no hits

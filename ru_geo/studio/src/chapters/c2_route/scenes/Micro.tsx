@@ -153,7 +153,7 @@ export const GoshaTube: React.FC = () => {
   return (
     <WorldGrade world="micro" id="c215" top={<>
       <LabFrame start={-20} mag="×400" readouts={["37 °C", "ТРУБА"]} />
-      <TrackedLabel at={{ x: hp.x, y: hp.y, s: 1 }} box={[0.6 * s, 0.5 * s]} name="ГОША" chip="№ 1" sub={f > at("goshaTube", 174.0) ? "не герой" : "тоже в трубе"} side="right" lead={[110, -90]} start={at("goshaTube", 172.0)} size={66} />
+      <TrackedLabel at={{ x: hp.x, y: hp.y, s: 1 }} box={[0.6 * s, 0.5 * s]} name="ГОША" chip="№ 1" sub={f > at("goshaTube", 174.0) ? "не герой" : "тоже в трубе"} side="right" lead={[110, -90]} start={-8} size={66} />
       <div style={{ position: "absolute", left: 110, bottom: 110, fontFamily: FONT.head }}>
         <div style={{ fontWeight: 900, fontSize: 64, color: "#fff", opacity: ramp(f, at("goshaTube", 174.9), 10), textShadow: "0 6px 20px rgba(0,0,0,.8)", marginBottom: 14 }}>ПОВЕЗЛО С:</div>
         <div style={{ display: "flex", gap: 16 }}>

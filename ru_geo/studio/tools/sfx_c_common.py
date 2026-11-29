@@ -64,14 +64,37 @@ def hum(dur, f=96):
     fade = np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / (0.2 * SR)); return y * fade
 
 
+# ---- editor round 2 (owner: background SFX too loud/harsh): soften every noise-based sound at the source ---------------------------
+# whooshes / risers / scrapes / beds are low-passed (~4–5 kHz), shorter, with gentler attacks and much lower level; hits and clanks
+# lose their bright noise layer. The whole bus is then −5 dB (SFX_GAIN 0.4 → 0.225) and ducked under the voice in the assembly.
+_whoosh, _riser, _crackle, _hit, _clank, _twang, _bed, _hum, _tick, _pop = whoosh, riser, crackle, hit, clank, twang, bed, hum, tick, pop
+def _soft_edges(y, a=0.04, r=0.12):
+    n = len(y); i = np.arange(n) / SR; return y * np.minimum(1, i / a) * np.minimum(1, (n - np.arange(n)) / SR / r)
+def whoosh(dur=0.5, f0=300, f1=2500, peak=0.6):
+    y = _soft_edges(lp(lp(_whoosh(dur * 0.7, min(f0, 3000), min(f1, 3000), peak), 4500), 4500), 0.06, 0.15) * 0.4
+    out = np.zeros(int(SR * dur)); out[:len(y)] = y[:len(out)]; return out  # same length as asked (shorter sound, silent tail)
+def riser(dur=1.4):
+    y = _soft_edges(lp(lp(_riser(dur * 0.8), 4000), 4000), 0.2, 0.1) * 0.35; out = np.zeros(int(SR * dur)); out[:len(y)] = y[:len(out)]; return out
+def crackle(dur=0.6, density=180):
+    y = lp(lp(_crackle(dur * 0.7, density), 4000), 4000) * 0.3; out = np.zeros(int(SR * dur)); out[:len(y)] = y[:len(out)]; return out
+def hit(dur=1.2):
+    y = _soft_edges(thump(48, dur * 0.8), 0.004, 0.25) * 0.6; out = np.zeros(int(SR * dur)); out[:len(y)] = y[:len(out)]; return out
+def clank(dur=0.9):
+    y = lp(_clank(dur * 0.7), 3500) * 0.6; out = np.zeros(int(SR * dur)); out[:len(y)] = y[:len(out)]; return out
+def twang(f=1500, dur=0.45): return lp(_twang(f, dur), 3500) * 0.35
+def bed(dur, fc=300, amp=1.0): return _bed(dur, min(fc, 900), amp) * 0.6
+def hum(dur, f=96): return _hum(dur, f) * 0.7
+def tick(f=2600, dur=0.03): return _soft_edges(lp(_tick(min(f, 2600), dur), 5000), 0.002, 0.01) * 0.7
+def pop(f=900, dur=0.09): return _soft_edges(_pop(f, dur), 0.003, 0.03) * 0.8
+
 import re
 def shots(slug):
     t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'chapters', slug, 'timeline.ts')).read()
     return {m[0]: (int(m[1]) / 30.0, int(m[2]) / 30.0, m[3]) for m in re.findall(r'id: "([\d.]+)", from: (\d+), to: (\d+), name: "(\w+)"', t)}
 def write(out):
-    SFX_GAIN = float(os.environ.get("SFX_GAIN", "0.4"))
+    SFX_GAIN = float(os.environ.get("SFX_GAIN", str(0.4 * 10 ** (-5 / 20))))  # editor round 2: bus −5 dB on top of the per-sound cuts (accents ≈ −8 dB, noise ≈ −15…−20 dB)
     mix = np.stack([L, R], 1)
-    mix = np.stack([lp(mix[:, 0], 9000), lp(mix[:, 1], 9000)], 1) * SFX_GAIN
+    mix = np.stack([lp(lp(mix[:, 0], 5500), 5500), lp(lp(mix[:, 1], 5500), 5500)], 1) * SFX_GAIN
     mix = np.clip(mix, -1, 1)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with wave.open(out, "wb") as w:

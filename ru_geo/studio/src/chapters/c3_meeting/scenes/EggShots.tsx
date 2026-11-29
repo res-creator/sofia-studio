@@ -250,7 +250,7 @@ export const Subscribe: React.FC = () => {
   const tilt = interpolate(f, [8, 30], [0, -6], { ...clamp, easing: ease.out });
   return (
     <WorldGrade world="micro" id="c3i" top={<>
-      <SubscribeBug start={6} press={44} sub="если вам тоже было его жалко" />
+      <SubscribeBug start={6} press={44} y={84} x={96} sub="если вам тоже было его жалко" />
       <div style={{ position: "absolute", inset: 0, transform: `rotate(${tilt}deg)`, transformOrigin: `${hp.x}px ${hp.y}px` }}>
         <TrackedLabel at={{ x: hp.x, y: hp.y, s: 1 }} box={[0.7 * s, 0.45 * s]} name="ГОША" chip="2" sub="пришёл вторым" side="left" lead={[90, -120]} start={-20} size={72} />
       </div>

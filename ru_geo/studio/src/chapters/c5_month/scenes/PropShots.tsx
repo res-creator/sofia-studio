@@ -31,25 +31,26 @@ const Clamp: React.FC<{ x: number; k: number }> = ({ x, k }) => (
 );
 export const Tape: React.FC = () => {
   const f = useCurrentFrame();
-  const out = interpolate(f, [4, 70], [0.12, 1], { ...clamp, easing: ease.out });
-  const c0: Cam = { pos: [8.2, 1.15, 3.4], target: [6.4, 0.15, 0], fov: 34 };
+  // editor round 2: the tape is already half out and the housing is in frame on the first frame (no empty table)
+  const out = interpolate(f, [0, 40], [0.55, 1], { ...clamp, easing: ease.out });
+  const c0: Cam = { pos: [9.6, 1.7, 4.4], target: [8.0, 0.25, 0], fov: 38 };
   const c1: Cam = { pos: [4.6, 1.5, 3.9], target: [3.3, 0.05, 0], fov: 32 };
   const c2: Cam = { pos: [2.9, 1.9, 3.5], target: [2.75, 0.5, -0.4], fov: 31 };
-  const cam = f < 90 ? mixCam(c0, c1, kf(f, 0, 90, ease.inOut)) : mixCam(c1, c2, kf(f, 90, 154, ease.inOut));
+  const cam = f < 70 ? mixCam(c0, c1, kf(f, 0, 70, ease.inOut)) : mixCam(c1, c2, kf(f, 70, 110, ease.inOut));
   const x0 = LEN * (1 - out); // tip position while pulling out (housing stays at x = LEN)
   const m5 = kf(f, 176, 10, ease.back), m3 = kf(f, 201, 10, ease.back), zone = kf(f, 206, 16);
   const p5 = project([2, 0.42, 0], cam), p3 = project([LEN / 3, 0.42, 0], cam);
   return (
     <WorldGrade world="warm" id="c5t" amount={0.55} top={<>
       <div style={{ position: "absolute", left: 96, top: 80, fontFamily: FONT.head, filter: "drop-shadow(0 6px 18px rgba(0,0,0,.7))" }}>
-        <div style={{ fontWeight: 800, fontSize: 42, color: C.lime, letterSpacing: 6, opacity: kf(f, 8, 10) }}>ИТОГ</div>
+        <div style={{ fontWeight: 800, fontSize: 48, color: C.lime, letterSpacing: 6, opacity: kf(f, 0, 8) }}>ИТОГ</div>
         <div style={{ fontWeight: 900, fontSize: 84, lineHeight: 1.0, color: "#fff", opacity: kf(f, 34, 12), transform: `translateY(${(1 - kf(f, 34, 12)) * 18}px)` }}>шанс за один цикл</div>
-        <div style={{ fontWeight: 700, fontSize: 36, color: "rgba(255,255,255,.82)", marginTop: 12, opacity: kf(f, 130, 12) }}>у здоровой пары · по разным исследованиям</div>
+        <div style={{ fontWeight: 800, fontSize: 44, color: "rgba(255,255,255,.9)", marginTop: 12, opacity: kf(f, 130, 12) }}>у здоровой пары · по разным исследованиям</div>
       </div>
       {m5 > 0 && <OutlineText text="1/5" size={150} x={p5.x - 30} y={p5.y + 250} width={500} start={176} dur={10} color="#F4F7C8" stroke={7} />}
       {m3 > 0 && <OutlineText text="1/3" size={150} x={p3.x + 50} y={p3.y + 250} width={500} start={201} dur={10} color="#F4F7C8" stroke={7} />}
       {zone > 0 && (
-        <div style={{ position: "absolute", left: (p5.x + p3.x) / 2, top: p3.y - 130, transform: "translateX(-50%)", opacity: zone, fontFamily: FONT.head, fontWeight: 800, fontSize: 38,
+        <div style={{ position: "absolute", left: (p5.x + p3.x) / 2, top: p3.y - 130, transform: "translateX(-50%)", opacity: zone, fontFamily: FONT.head, fontWeight: 800, fontSize: 48,
           color: "#fff", whiteSpace: "nowrap", textShadow: "0 4px 14px rgba(0,0,0,.8)" }}>от одной пятой до трети</div>
       )}
     </>}>
@@ -104,15 +105,17 @@ const RANK = (() => {
 })();
 export const DiceShot: React.FC = () => {
   const f = useCurrentFrame();
-  const A = throwDie(f, { start: 2, land: 78, from: [HERO[0] - 5.5, 3.2, HERO[2] + 1.2], to: [HERO[0] - 0.62, 0.5, HERO[2]], value: 3, yaw: 0.18, axis: [0.4, 0.3, 1], spins: 2.6 });
-  const B = throwDie(f, { start: 112, land: 166, from: [HERO[0] + 5.0, 3.0, HERO[2] + 1.6], to: [HERO[0] + 0.62, 0.5, HERO[2]], value: 6, yaw: -0.12, axis: [-0.5, 0.2, -1], spins: 2.2 });
+  // editor round 2: faster — throw 1 is already in the air on frame 0 and lands at 0.9 s; throw 2 lands on «шестёрку»; the crane
+  // to the 6×6 table starts right after, the 35 other pairs rain down quicker.
+  const A = throwDie(f, { start: -24, land: 22, from: [HERO[0] - 5.5, 3.2, HERO[2] + 1.2], to: [HERO[0] - 0.62, 0.5, HERO[2]], value: 3, yaw: 0.18, axis: [0.4, 0.3, 1], spins: 2.6 });
+  const B = throwDie(f, { start: 116, land: 150, from: [HERO[0] + 5.0, 3.0, HERO[2] + 1.6], to: [HERO[0] + 0.62, 0.5, HERO[2]], value: 6, yaw: -0.12, axis: [-0.5, 0.2, -1], spins: 2.2 });
   const dice: DieT[] = [A];
-  if (f >= 108) dice.push(B);
-  const crane = kf(f, 184, 62, ease.inOut);
+  if (f >= 112) dice.push(B);
+  const crane = kf(f, 160, 48, ease.inOut);
   const show = crane > 0.02;
   // the other 35 pairs rain down onto the table during the crane (nearest to the hero pair first)
   gridDice.forEach((g, j) => {
-    const t0 = 188 + RANK[j] * 1.15, u = Math.min(1, Math.max(0, (f - t0) / 11));
+    const t0 = 162 + RANK[j] * 0.8, u = Math.min(1, Math.max(0, (f - t0) / 11));
     if (f < t0 - 11) return;
     const lift = 16 * (1 - u) * (1 - u), bounce = u >= 1 ? 0.12 * Math.max(0, 1 - (f - t0 - 11) / 6) * Math.abs(Math.sin((f - t0 - 11) * 0.9)) : 0;
     const spin = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0.4, 0.2, 1).normalize(), 2.4 * (1 - u));
@@ -122,13 +125,13 @@ export const DiceShot: React.FC = () => {
   const cA: Cam = { pos: [HERO[0] - 2.4, 1.45, HERO[2] + 3.6], target: [HERO[0] - 0.9, 0.55, HERO[2]], fov: 30 };
   const cB: Cam = { pos: [HERO[0] + 1.6, 2.2, HERO[2] + 4.4], target: [HERO[0] + 0.1, 0.45, HERO[2]], fov: 30 };
   const cC: Cam = { pos: [-1.8, 21, 15.0], target: [-2.6, 0, -1.6], fov: 34 };
-  let cam = f < 100 ? mixCam(cA, { ...cA, pos: [cA.pos[0] + 0.5, cA.pos[1] - 0.1, cA.pos[2] - 0.4] }, kf(f, 0, 100, ease.inOut)) : mixCam(cA, cB, kf(f, 96, 40, ease.inOut));
+  let cam = f < 100 ? mixCam(cA, { ...cA, pos: [cA.pos[0] + 0.5, cA.pos[1] - 0.1, cA.pos[2] - 0.4] }, kf(f, 0, 100, ease.inOut)) : mixCam(cA, cB, kf(f, 96, 24, ease.inOut));
   if (show) cam = mixCam(cB, cC, crane);
-  const ring = kf(f, 168, 10, ease.back);
+  const ring = kf(f, 151, 8, ease.back);
   const hp = project([HERO[0] + 0.62, 0.5, HERO[2]], cam);
   const pxu = 1080 / (2 * Math.hypot(cam.pos[0] - HERO[0], cam.pos[1], cam.pos[2] - HERO[2]) * Math.tan(((cam.fov ?? 30) * Math.PI) / 360));
-  const lit = kf(f, 230, 26);
-  const t1 = kf(f, 84, 10), t2 = kf(f, 168, 10), t3 = kf(f, 196, 12);
+  const lit = kf(f, 200, 24);
+  const t1 = kf(f, 26, 8), t2 = kf(f, 150, 8), t3 = kf(f, 190, 12);
   return (
     <WorldGrade world="warm" id="c5d" amount={0.35} top={<>
       {/* outline every pair that contains a six (projected cell rectangles) */}
@@ -148,14 +151,14 @@ export const DiceShot: React.FC = () => {
         </svg>
       )}
       <div style={{ position: "absolute", left: 96, top: 80, fontFamily: FONT.head, filter: "drop-shadow(0 6px 18px rgba(0,0,0,.75))" }}>
-        <div style={{ fontWeight: 800, fontSize: 42, color: "rgba(255,255,255,.9)", letterSpacing: 4, opacity: kf(f, 14, 10) * (1 - t3) }}>ОДИН МЕСЯЦ = ДВА БРОСКА</div>
+        <div style={{ fontWeight: 800, fontSize: 48, color: "rgba(255,255,255,.9)", letterSpacing: 4, opacity: kf(f, 0, 8) * (1 - t3) }}>ОДИН МЕСЯЦ = ДВА БРОСКА</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 10, opacity: 1 - t3 }}>
           <div style={{ fontWeight: 900, fontSize: 70, color: "#fff", opacity: t1 }}>бросок 1</div>
           <div style={{ fontWeight: 900, fontSize: 70, color: "#fff", opacity: t2 }}>бросок 2: <span style={{ color: C.lime }}>6</span></div>
         </div>
       </div>
       <div style={{ position: "absolute", left: 96, top: 70, fontFamily: FONT.head, opacity: t3, transform: `translateY(${(1 - t3) * 24}px)`, filter: "drop-shadow(0 6px 18px rgba(0,0,0,.8))" }}>
-        <div style={{ fontWeight: 800, fontSize: 44, color: "rgba(255,255,255,.9)", letterSpacing: 3 }}>ШЕСТЁРКА ВЫПАДАЕТ ПРИМЕРНО</div>
+        <div style={{ fontWeight: 800, fontSize: 50, color: "rgba(255,255,255,.9)", letterSpacing: 3 }}>ШЕСТЁРКА ВЫПАДАЕТ ПРИМЕРНО</div>
         <div style={{ fontWeight: 900, fontSize: 112, lineHeight: 1, color: "#fff" }}>У КАЖДОГО <span style={{ color: C.lime }}>ТРЕТЬЕГО</span></div>
       </div>
     </>}>
@@ -213,25 +216,33 @@ const Paper: React.FC = () => {
   );
 };
 export const Age: React.FC = () => {
+  // editor round 2: the graph is complete in frame from the first frame (the women's wire is already standing and finishes
+  // drawing within 0.8 s), the camera holds a wide frame with a slow push, labels are pinned inside the safe area.
   const f = useCurrentFrame();
-  const gw = interpolate(f, [70, 262], [0, 1], { ...clamp, easing: ease.inOut });
-  const gm = interpolate(f, [262, 336], [0, 1], { ...clamp, easing: ease.inOut });
-  const start: Cam = { pos: [-4.8, 2.5, 7.2], target: [-2.4, 1.3, 0], fov: 34 };
-  const mid: Cam = { pos: [0.4, 2.7, 7.9], target: [0.9, 1.2, 0], fov: 34 };
-  const wide: Cam = { pos: [1.6, 4.1, 10.6], target: [0.2, 0.6, 0.2], fov: 34 };
-  let cam = mixCam(start, mid, kf(f, 40, 220, ease.inOut));
-  cam = mixCam(cam, wide, kf(f, 250, 90, ease.inOut));
-  const tW = project([ageX(22.5), 1.8, 0], cam), tM = project([ageX(41), 1.06, 0], cam);
-  const lw = kf(f, 96, 12), lm = kf(f, 300, 12), soft = kf(f, 328, 12);
+  const gw = interpolate(f, [0, 24], [0.55, 1], { ...clamp, easing: ease.out });
+  const gm = interpolate(f, [262, 300], [0, 1], { ...clamp, easing: ease.inOut });
+  const A: Cam = { pos: [0.2, 3.6, 9.6], target: [0.2, 0.75, 0.2], fov: 34 };
+  const B: Cam = { pos: [-0.2, 3.3, 9.0], target: [-0.1, 0.85, 0.2], fov: 34 };
+  const W2: Cam = { pos: [1.0, 3.8, 10.0], target: [0.3, 0.7, 0.2], fov: 34 };
+  let cam = mixCam(A, B, kf(f, 0, 250, ease.inOut));
+  cam = mixCam(cam, W2, kf(f, 250, 70, ease.inOut));
+  const pin = (p: { x: number; y: number }) => ({ x: Math.min(1700, Math.max(240, p.x)), y: Math.min(980, Math.max(330, p.y)) });
+  const tW = pin(project([ageX(25), 1.85, 0], cam)), tM = pin(project([ageX(41), 1.06, -0.6], cam));
+  const band = project([ageX(27), 0.05, 1.0], cam);
+  const lw = kf(f, 80, 10), lm = kf(f, 270, 10), soft = kf(f, 328, 12), b2 = kf(f, 120, 12), dn = kf(f, 212, 12);
   return (
     <WorldGrade world="paper" id="c5g" amount={0.55} top={<>
-      <div style={{ position: "absolute", right: 96, top: 76, textAlign: "right", fontFamily: FONT.head, filter: "drop-shadow(0 6px 18px rgba(0,0,0,.7))", opacity: kf(f, 12, 12) }}>
-        <div style={{ fontWeight: 800, fontSize: 40, color: PAPER.warm, letterSpacing: 4 }}>ШАНС ЗА ЦИКЛ</div>
+      <div style={{ position: "absolute", right: 96, top: 76, textAlign: "right", fontFamily: FONT.head, filter: "drop-shadow(0 6px 18px rgba(0,0,0,.7))", opacity: kf(f, 0, 8) }}>
+        <div style={{ fontWeight: 800, fontSize: 46, color: PAPER.warm, letterSpacing: 4 }}>ШАНС ЗА ЦИКЛ</div>
         <div style={{ fontWeight: 900, fontSize: 92, lineHeight: 1, color: "#FFF4E2" }}>зависит от возраста</div>
       </div>
-      <div style={{ position: "absolute", left: tW.x, top: tW.y - 40, transform: "translate(-50%,-100%)", opacity: lw, fontFamily: FONT.head, fontWeight: 900, fontSize: 52,
-        color: "#fff", background: "#B4612A", padding: "6px 18px", borderRadius: 6, boxShadow: "0 8px 20px rgba(60,30,5,.35)" }}>женщины</div>
-      <div style={{ position: "absolute", left: tM.x, top: tM.y - 36, transform: "translate(-50%,-100%)", opacity: lm, fontFamily: FONT.head, fontWeight: 900, fontSize: 52,
+      <div style={{ position: "absolute", left: tW.x, top: tW.y - 40, transform: "translate(-50%,-100%)", opacity: lw, fontFamily: FONT.head, fontWeight: 900, fontSize: 56,
+        color: "#fff", background: "#B4612A", padding: "6px 18px", borderRadius: 6, boxShadow: "0 8px 20px rgba(60,30,5,.35)", whiteSpace: "nowrap" }}>женщины</div>
+      <div style={{ position: "absolute", left: Math.min(1200, Math.max(110, band.x - 300)), top: Math.min(960, band.y + 40), opacity: b2, fontFamily: FONT.head, fontWeight: 900, fontSize: 48,
+        color: "#1A0E06", background: C.lime, padding: "6px 16px", borderRadius: 6, whiteSpace: "nowrap" }}>выше всего: 20-е и начало 30-х</div>
+      <div style={{ position: "absolute", left: 1450, top: 560, opacity: dn * (1 - lm), fontFamily: FONT.head, fontWeight: 900, fontSize: 52, color: "#fff", whiteSpace: "nowrap",
+        textShadow: "0 6px 18px rgba(0,0,0,.8)", transform: "translateX(-50%)" }}>понемногу ↘</div>
+      <div style={{ position: "absolute", left: tM.x, top: tM.y - 36, transform: "translate(-50%,-100%)", opacity: lm, fontFamily: FONT.head, fontWeight: 900, fontSize: 56,
         color: "#fff", background: "#4E6470", padding: "6px 18px", borderRadius: 6, boxShadow: "0 8px 20px rgba(20,30,40,.35)", whiteSpace: "nowrap" }}>
         мужчины <span style={{ opacity: soft, color: "#E6F2F6", fontWeight: 700 }}>· мягче</span></div>
     </>}>

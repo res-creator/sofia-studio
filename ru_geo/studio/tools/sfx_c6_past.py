@@ -32,8 +32,8 @@ add(st("lookBack"), bed(2.2, 1400, 0.25), 1.0); add(st("lookBack") + 1.3, whoosh
 add(st("relay"), bed(15.5, 450, 0.4), 1.0)                                                 # wind over the road of ages
 for k in range(8): add(st("relay") + 3.4 + k * 0.6, pop(1500 + 120 * k, 0.12), 0.18)       # baton passing hands
 add(st("relayFar"), riser(4.0), 0.3); add(st("relayFar") + 4.2, hit(1.2), 0.4)
-flaps(st("board400") + 0.1, 55); add(st("board400") + 5.35, thump(70, 0.45), 0.75)
-flaps(st("boardJump"), 150, 0.044, 0.22); add(st("boardJump") + 5.0, thump(65, 0.5), 0.75)
+flaps(st("board400"), 8, 0.05, 0.25); flaps(st("board400") + 1.0, 10, 0.05, 0.25); add(st("board400") + 5.35, thump(70, 0.45), 0.5)   # editor r2: short flips
+flaps(st("boardJump") + 56 / 30, 10, 0.05, 0.22); add(st("boardJump") + 5.0, thump(65, 0.5), 0.5)
 add(st("batonDrop") + 0.6, whoosh(2.4, 900, 200, 0.7), 0.4); add(st("batonDrop") + 3.1, pop(600, 0.15), 0.55)
 add(st("answer"), bed(4.0, 1400, 0.25), 1.0); add(st("answer") + 1.4, riser(2.6), 0.4)
 add(T - 0.08, hit(0.6), 0.45)

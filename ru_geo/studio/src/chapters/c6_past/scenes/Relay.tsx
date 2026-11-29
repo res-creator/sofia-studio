@@ -82,7 +82,8 @@ export const RelayFar: React.FC = () => {
   const f = useCurrentFrame();
   const line = useLine();
   const sp = skullPos(line);
-  const A: Cam = { pos: [3.5, 7, -60], target: [0, 1, -170], fov: 36 };
+  // editor round 2: open close on the line (people in frame from the first frame), not on an empty track
+  const A: Cam = { pos: [2.2, 2.4, -46], target: [0, 1.3, -80], fov: 36 };
   const B: Cam = { pos: [2.4, 2.6, sp[2] + 13], target: [0, 1.7, sp[2]], fov: 36 };
   const k = interpolate(f, [0, 150], [0, 1], { ...clamp, easing: ease.inOut });
   const cam = mixCam(A, B, k);
@@ -142,7 +143,7 @@ export const Answer: React.FC = () => (
     <HudBug title="ЗАБЕГ · ПРЯМОЙ ЭФИР" start={-30} clockFrom={(FILM0 + from("answer")) / 30} />
     <HudStat label="следующий этап" value="ОТВЕТ" x={1856} y={760} align="right" size={110} start={16} />
   </>}>
-    <Footage src="c6_answer.mp4" scale={[1.02, 1.12]} vignette={0} filter="sepia(.15) saturate(1.1)" />
+    <Footage src="c6_spect.mp4" scale={[1.02, 1.1]} vignette={0} filter="sepia(.15) saturate(1.1)" />
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,190,110,.18), rgba(0,0,0,0) 60%)", mixBlendMode: "soft-light" }} />
   </WorldGrade>
 );
@@ -175,7 +176,7 @@ const Stamp: React.FC<{ text: string; x: number; y: number; start: number; rot?:
 };
 const BoardBg: React.FC = () => (
   <AbsoluteFill style={{ filter: "blur(18px) brightness(0.38) saturate(0.9)", transform: "scale(1.12)" }}>
-    <Footage src="c6_answer.mp4" scale={[1.0, 1.04]} vignette={0} />
+    <Footage src="c6_spect.mp4" scale={[1.0, 1.04]} vignette={0} />
   </AbsoluteFill>
 );
 
@@ -187,8 +188,8 @@ export const Board400: React.FC = () => {
     <WorldGrade world="race" id="c6r" top={<Stamp text="ЯКОБЫ" x={1430} y={300} start={160} />}>
       <BoardBg />
       <BoardPanel title="ЧАСТО ВСТРЕЧАЕТСЯ" push={interpolate(f, [0, 235], [1, 1.06], clamp)}>
-        <SplitFlap text="1 ИЗ" x={70} y={130} cellW={112} cellH={170} gap={12} start={2} every={3} settle={30} stagger={2} seed="b1" />
-        <SplitFlap text="400 ТРЛН" x={70} y={330} cellW={150} cellH={226} gap={14} start={6} every={3} settle={58} stagger={3} seed="b2" />
+        <SplitFlap text="1 ИЗ" x={70} y={130} cellW={112} cellH={170} gap={12} start={0} every={2} settle={8} stagger={1} flips={2} seed="b1" />
+        <SplitFlap text="400 ТРЛН" x={70} y={330} cellW={150} cellH={226} gap={14} start={30} every={2} settle={44} stagger={1} flips={2} seed="b2" />
         <div style={{ position: "absolute", left: 70, bottom: 56, fontFamily: FONT.head, fontWeight: 800, fontSize: 44, color: "#fff", opacity: ramp(f, 168, 12) }}>
           ВЕРОЯТНОСТЬ <span style={{ color: C.lime }}>ВАШЕГО РОЖДЕНИЯ</span></div>
       </BoardPanel>
@@ -204,12 +205,12 @@ export const BoardJump: React.FC = () => {
   const f = useCurrentFrame();
   const chips = ["ЧТО СЧИТАТЬ?", "С КАКОГО МОМЕНТА?", "ЧЕЙ ШАНС?"];
   return (
-    <WorldGrade world="race" id="c6s" top={<Stamp text="СТРОГОГО ИЗМЕРЕНИЯ НЕТ" x={960} y={880} start={150} rot={-4} size={74} color={C.lime} />}>
+    <WorldGrade world="race" id="c6s" top={<Stamp text="СТРОГОГО ИЗМЕРЕНИЯ НЕТ" x={960} y={935} start={150} rot={-4} size={74} color={C.lime} />}>
       <BoardBg />
       <BoardPanel title="ИГРА С ДОПУЩЕНИЯМИ" push={interpolate(f, [0, 202], [1.08, 1.16], clamp)} ry={12} rx={3} x={260} y={120}>
-        <SplitFlap text="1 ИЗ" x={70} y={130} cellW={112} cellH={170} gap={12} start={-40} every={3} settle={-40} stagger={0} seed="b1" />
-        <SplitFlap text="???????????" charset="0123456789" x={70} y={330} cellW={112} cellH={176} gap={10} start={0} every={3} seed="b3" />
-        <div style={{ position: "absolute", left: 70, top: 560, display: "flex", gap: 22 }}>
+        <SplitFlap text="1 ИЗ" from="1 ИЗ" x={70} y={130} cellW={112} cellH={170} gap={12} seed="b1" />
+        <SplitFlap text="??? ????" from="400 ТРЛН" charset="0123456789" x={70} y={330} cellW={150} cellH={226} gap={14} start={56} every={2} settle={62} stagger={1} flips={2} seed="b3" />
+        <div style={{ position: "absolute", left: 70, top: 590, display: "flex", gap: 22 }}>
           {chips.map((c, i) => {
             const on = ramp(f, 30 + i * 22, 8, ease.back);
             const flip = Math.floor((f - 30 - i * 22) / 18) % 2 === 0;

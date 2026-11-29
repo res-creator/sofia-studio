@@ -70,7 +70,7 @@ export const Crowd: React.FC = () => {
   return (
     <WorldGrade world="warm" id="c5cr" amount={0.45} top={<>
       <div style={{ position: "absolute", right: 96, top: 76, textAlign: "right", fontFamily: FONT.head, filter: "drop-shadow(0 6px 18px rgba(0,0,0,.5))", opacity: kf(f, 6, 10) * fade }}>
-        <div style={{ fontWeight: 800, fontSize: 40, color: "#2B1D10", letterSpacing: 4 }}>ОБЩАЯ ЗАКОНОМЕРНОСТЬ</div>
+        <div style={{ fontWeight: 800, fontSize: 50, color: "#2B1D10", letterSpacing: 4 }}>ОБЩАЯ ЗАКОНОМЕРНОСТЬ</div>
         <div style={{ fontWeight: 900, fontSize: 104, lineHeight: 1, color: "#1A120A" }}>по группам</div>
       </div>
     </>}>
@@ -94,10 +94,11 @@ export const Crowd: React.FC = () => {
 // on the right the route as a course map (the tract is always a race course): a slow dot travels «несколько дней» to «стенка».
 export const Embryo: React.FC = () => {
   const f = useCurrentFrame();
-  const iris = interpolate(f, [4, 64], [0, 1], { ...clamp, easing: ease.inOut });
+  // editor round 2: the aperture is already open on frame 0 (no dark opening)
+  const iris = interpolate(f, [0, 24], [0.8, 1], { ...clamp, easing: ease.out });
   const R = 420 * iris, cx = 860, cy = 540;
   const route = kf(f, 118, 20, ease.inOut), dot = interpolate(f, [130, 245], [0, 1], { ...clamp, easing: ease.inOut });
-  const y0 = 230, y1 = 860, rx = 1560;
+  const y0 = 230, y1 = 860, rx = 1500;
   const path = `M${rx} ${y0} C ${rx + 140} ${y0 + 170}, ${rx - 160} ${y0 + 330}, ${rx} ${(y0 + y1) / 2 + 60} S ${rx + 90} ${y1 - 80}, ${rx} ${y1}`;
   const py = y0 + (y1 - y0) * dot, px = rx + 70 * Math.sin(dot * Math.PI * 2.2) * (1 - dot);
   return (
@@ -112,10 +113,10 @@ export const Embryo: React.FC = () => {
           <circle cx={px} cy={py} r={14} fill="#FFE2B8" style={{ filter: "drop-shadow(0 0 12px #FFB547)" }} />
         </g>
       </svg>
-      <div style={{ position: "absolute", left: rx + 40, top: y0 - 26, fontFamily: FONT.head, fontWeight: 800, fontSize: 36, color: "rgba(255,236,210,.85)", opacity: route }}>труба</div>
-      <div style={{ position: "absolute", left: rx + 44, top: y1 - 24, fontFamily: FONT.head, fontWeight: 900, fontSize: 44, color: "#fff", opacity: kf(f, 188, 12) }}>стенка матки</div>
-      <div style={{ position: "absolute", left: rx + 90, top: (y0 + y1) / 2 - 10, width: 260, textAlign: "left", fontFamily: FONT.head, fontWeight: 800, fontSize: 40, lineHeight: 1.1, color: "#fff", opacity: kf(f, 128, 12), textShadow: soft }}>несколько дней пути</div>
-      <div style={{ position: "absolute", left: 96, top: 440, fontFamily: FONT.head, fontWeight: 900, fontSize: 72, lineHeight: 1.05, color: "#FFF1DE", opacity: kf(f, 74, 12), textShadow: soft }}>клетка<br />делится</div>
+      <div style={{ position: "absolute", left: rx + 40, top: y0 - 26, fontFamily: FONT.head, fontWeight: 900, fontSize: 50, color: "rgba(255,236,210,.95)", opacity: route }}>труба</div>
+      <div style={{ position: "absolute", left: rx + 44, top: y1 - 24, fontFamily: FONT.head, fontWeight: 900, fontSize: 50, color: "#fff", opacity: kf(f, 188, 12), whiteSpace: "nowrap", transform: "translateX(-100%) translateX(-80px)" }}>стенка матки</div>
+      <div style={{ position: "absolute", left: rx + 70, top: (y0 + y1) / 2 - 30, width: 290, textAlign: "left", fontFamily: FONT.head, fontWeight: 900, fontSize: 46, lineHeight: 1.08, color: "#fff", opacity: kf(f, 128, 12), textShadow: soft }}>несколько дней пути</div>
+      <div style={{ position: "absolute", left: 96, top: 440, fontFamily: FONT.head, fontWeight: 900, fontSize: 80, lineHeight: 1.05, color: "#FFF1DE", opacity: kf(f, 20, 12), textShadow: soft }}>клетка<br />делится</div>
       <div style={{ position: "absolute", left: cx - 260, top: cy + R + 40, width: 520, textAlign: "center", fontFamily: FONT.small, fontWeight: 600, fontSize: 24, color: "rgba(255,230,200,.6)", opacity: iris }}>
         реальная съёмка · Zhan et al., PLoS ONE 2016 · CC BY 4.0</div>
     </>}>
@@ -258,44 +259,36 @@ export const Fields: React.FC = () => {
   );
 };
 
-// 5.15 «Бесплодием врачи называют отсутствие беременности после года попыток,» — twelve paper month pages flip one after another.
+// 5.15 «Бесплодием врачи называют отсутствие беременности после года попыток,» — editor round 2: instead of a fourth flip-board
+// (12 month tiles) the race world: a long road race passing; a broadcast «lap» strip of 12 months fills one by one → ГОД.
 const MONTHS = ["ЯНВ", "ФЕВ", "МАР", "АПР", "МАЙ", "ИЮН", "ИЮЛ", "АВГ", "СЕН", "ОКТ", "НОЯ", "ДЕК"];
 export const Year: React.FC = () => {
   const f = useCurrentFrame();
-  const yr = kf(f, 94, 18, ease.inOut);
+  const yr = kf(f, 94, 14, ease.out);
+  const n = Math.min(12, Math.floor(interpolate(f, [8, 92], [0, 12], clamp)));
   return (
-    <WorldGrade world="paper" id="c5y" amount={0.5} top={<>
+    <WorldGrade world="race" id="c5y" amount={0.7} top={<>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,8,12,.7) 0%, rgba(5,8,12,0) 45%), linear-gradient(0deg, rgba(5,8,12,.8) 0%, rgba(5,8,12,0) 40%)" }} />
       <div style={{ position: "absolute", left: 96, top: 70, fontFamily: FONT.head, textShadow: soft }}>
-        <div style={{ fontWeight: 900, fontSize: 118, color: "#FFF4E2", lineHeight: 1, opacity: kf(f, 6, 12) }}>БЕСПЛОДИЕ</div>
-        <div style={{ fontWeight: 800, fontSize: 46, color: "rgba(255,240,220,.9)", marginTop: 12, opacity: kf(f, 30, 12) }}>так врачи называют: нет беременности</div>
-        <div style={{ fontWeight: 900, fontSize: 64, color: "#fff", marginTop: 6, opacity: kf(f, 92, 12) }}>после <span style={{ color: C.lime }}>года</span> попыток</div>
+        <div style={{ fontWeight: 900, fontSize: 118, color: "#fff", lineHeight: 1, opacity: kf(f, 0, 8) }}>БЕСПЛОДИЕ</div>
+        <div style={{ fontWeight: 800, fontSize: 50, color: "rgba(255,255,255,.92)", marginTop: 12, opacity: kf(f, 24, 10) }}>так врачи называют: нет беременности</div>
+      </div>
+      <div style={{ position: "absolute", left: 96, right: 96, bottom: 96, fontFamily: FONT.head }}>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 16 }}>
+          <div style={{ fontWeight: 800, fontSize: 46, color: "rgba(255,255,255,.85)", letterSpacing: 3 }}>ПОПЫТКИ · МЕСЯЦ <span style={{ color: "#fff", fontWeight: 900, fontVariantNumeric: "tabular-nums" }}>{Math.max(1, n)}</span> / 12</div>
+          <div style={{ fontWeight: 900, fontSize: 84, color: "#fff", lineHeight: 1, opacity: yr, transform: `translateY(${(1 - yr) * 20}px)` }}>после <span style={{ color: C.lime }}>года</span> попыток</div>
+        </div>
+        <div style={{ display: "flex", gap: 10 }}>
+          {MONTHS.map((m, i) => {
+            const on = i < n;
+            return <div key={i} style={{ flex: 1, height: 64, borderRadius: 6, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 38,
+              color: on ? "#0B0F14" : "rgba(255,255,255,.75)", background: on ? (yr > 0.5 ? C.lime : "#fff") : "rgba(8,12,18,.6)", border: "2px solid rgba(255,255,255,.35)",
+              boxShadow: yr > 0.5 ? `0 0 18px rgba(215,224,18,${0.5 * yr})` : "none" }}>{m}</div>;
+          })}
+        </div>
       </div>
     </>}>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 80% at 50% 70%, #4a3420 0%, #1a1008 70%, #0b0603 100%)" }} />
-      <AbsoluteFill style={{ perspective: 1800, perspectiveOrigin: "50% 30%" }}>
-        <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformStyle: "preserve-3d", transform: `rotateX(28deg) translateY(${130 - f * 0.4}px) translateZ(${-60 + f * 0.6}px)` }}>
-          {MONTHS.map((m, i) => {
-            const col = i % 6, row = Math.floor(i / 6);
-            const flip = kf(f, 14 + i * 7, 9, ease.inOut);
-            const x = 250 + col * 245, y = 420 + row * 300;
-            return (
-              <div key={i} style={{ position: "absolute", left: x, top: y, width: 210, height: 250, transformStyle: "preserve-3d" }}>
-                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#F6EEDD,#E3D5B8)", borderRadius: 8, boxShadow: "0 30px 40px rgba(0,0,0,.45)" }}>
-                  <div style={{ height: 56, background: "#8E3B22", borderRadius: "8px 8px 0 0", color: "#FFF4E2", fontFamily: FONT.head, fontWeight: 900, fontSize: 38, display: "flex", alignItems: "center", justifyContent: "center" }}>{m}</div>
-                  <div style={{ textAlign: "center", fontFamily: FONT.head, fontWeight: 900, fontSize: 100, color: "rgba(43,29,16,.55)", marginTop: 26, opacity: flip }}>—</div>
-                </div>
-                {flip < 1 && (
-                  <div style={{ position: "absolute", left: 0, top: 56, width: 210, height: 194, transformOrigin: "50% 0", transform: `rotateX(${flip * 175}deg)`, background: "linear-gradient(180deg,#FBF5E8,#E8DCC2)",
-                    borderRadius: "0 0 8px 8px", backfaceVisibility: "hidden", boxShadow: `0 ${10 + 30 * flip}px 30px rgba(0,0,0,${0.15 + 0.25 * flip})` }}>
-                    <div style={{ textAlign: "center", fontFamily: FONT.head, fontWeight: 900, fontSize: 110, color: "rgba(43,29,16,.75)", marginTop: 30 }}>{i + 1}</div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-          <div style={{ position: "absolute", left: 250, top: 1000, height: 12, width: (245 * 5 + 210) * yr, background: C.lime, boxShadow: `0 0 24px ${C.lime}`, borderRadius: 6 }} />
-        </div>
-      </AbsoluteFill>
+      <Footage src="c5_year_run.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0.15} />
     </WorldGrade>
   );
 };

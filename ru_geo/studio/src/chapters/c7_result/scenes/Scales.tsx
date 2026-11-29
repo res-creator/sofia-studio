@@ -121,10 +121,11 @@ const DialStage: React.FC<{ cam: Cam; children: React.ReactNode; bg?: string }> 
 // local: «один месяц» 17–30 · «примерно четверть» 51–75 · «далеко не чудо» 85–118.
 export const OneMonth: React.FC = () => {
   const f = useCurrentFrame();
-  const k = interpolate(f, [0, 40], [0, 1], { ...clamp, easing: ease.out });
+  // editor round 2: no dark, smeared opening — the dial is already lit and readable on frame 0, the pull-back is shorter
+  const k = interpolate(f, [0, 24], [0.75, 1], { ...clamp, easing: ease.out });
   const cam: Cam = { pos: [0.08 + 0.9 * k, 0.75 - 0.95 * k + f * 0.0006, 0.6 + 3.3 * k + f * 0.002], target: [0.05 + 0.25 * k, 0.75 - 0.75 * k, 0], fov: 34 };
   const fill = 0.25 * interpolate(f, [46, 72], [0, 1], { ...clamp, easing: ease.inOut });
-  const smear = Math.abs(interpolate(f + 1, [0, 40], [0, 1], { ...clamp, easing: ease.out }) - k) * 400;
+  const smear = 0;
   return (
     <WorldGrade world="warm" amount={0.5} id="c7d" top={<>
       <Statement kicker="ОДИН МЕСЯЦ" text={<>примерно <span style={{ color: C.lime }}>¼</span></>} x={1810} y={300} start={48} size={110} align="right" />
@@ -185,6 +186,7 @@ export const Doctor: React.FC = () => (
     <Statement kicker="ПРИЧИНЫ" text="бывают разные" x={110} y={300} start={48} size={70} color={PAPER.warm} />
     <Statement kicker="ОБРАТИТЬСЯ К ВРАЧУ" text={<>совершенно <span style={{ color: C.lime }}>нормально</span></>} x={110} y={560} start={98} size={78} color={PAPER.warm} />
   </>}>
-    <Footage src="c7_doctor.mp4" scale={[1.08, 1.16]} pan={[[60, 0], [20, -10]]} vignette={0.1} filter="saturate(.9)" />
+    {/* editor round 2: a real lab (micro world) instead of the generic «doctor with a tablet» stock */}
+    <Footage src="c7_lab.mp4" scale={[1.04, 1.12]} pan={[[80, 0], [40, -10]]} vignette={0.1} filter="saturate(.85) sepia(.12)" />
   </WorldGrade>
 );

@@ -28,7 +28,7 @@
 Вопрос вам: кто в вашей семье ушёл дальше всех, о ком вам что-то рассказывали? Пишите в комментариях.
 
 Озвучка создана с помощью ИИ. Графика, 3D и анимация: собственные. Музыка Mixkit. Звуковые эффекты синтезированы.
-Видео и фото: Pixabay (авторы: 818376, Activedia, aerofotografialincoln, Amorn_mimi, anncapictures, ARTXROOM, BlenderTimer, burtontherunner, CikguWan, Couleur, Coverr-Free-Footage, dhrubo0, elsimage, ernestflowerss, glorydays2012pro, Hucklebarry, julianmolina, KeithJJ, Matthias_Groeneveld, needvid, nuwaus, Pexels, quocvuong, Relaxing_Guru, RemazteredStudio, ThomasWolter, wilhei, WLloydCain), Coverr (свободные лицензии).
+Видео и фото: Pixabay (авторы: 818376, Activedia, aerofotografialincoln, anncapictures, ARTXROOM, BlenderTimer, burtontherunner, CikguWan, Couleur, Coverr-Free-Footage, elsimage, ernestflowerss, glorydays2012pro, Hucklebarry, julianmolina, KeithJJ, Kost9n4, Matthias_Groeneveld, needvid, nuwaus, Pexels, quocvuong, Relaxing_Guru, RemazteredStudio, rhyzper, ThomasWolter, wilhei, WLloydCain), Coverr (свободные лицензии).
 3D-модели, текстуры и HDRI: Poly Haven (CC0).
 По лицензиям CC (Wikimedia Commons):
 - Деление эмбриона, реальная съёмка: Zhan Q., Ye Z., Clarke R., Rosenwaks Z., Zaninovic N., PLoS ONE 2016, CC BY 4.0;

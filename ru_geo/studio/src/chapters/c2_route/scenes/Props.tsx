@@ -62,35 +62,25 @@ const roll = (f: number, a: number, d: number, from: [number, number, number], t
   const v = Math.abs(interpolate(f + 1, [a, a + d], [0, 1], { ...clamp, easing: ease.out }) - k);
   return { pos, rot, v };
 };
+// editor round 2: the generic dice-on-green-felt is replaced by the race world: the field from a drone, a tight funnel of
+// runners in one lane; the words land on the voice («отчасти жёсткий» 178.3 · «отчасти случайный» 179.9). Dice stay only in ch. 5.
 export const DiceShot: React.FC = () => {
   const f = useCurrentFrame();
-  const a = roll(f, -6, 40, [-5.2, 0.5, 1.8], [-1.1, 0.5, 0.2], [9, 4, 6], 6);
-  const b = roll(f, at("dice", 179.6), 36, [6, 0.5, 2.5], [1.2, 0.5, 0.6], [-8, 5, -7], 3);
-  const smear = Math.min(14, Math.max(a.v, b.v) * 300);
+  const a = ramp(f, at("dice", 178.3), 10), b = ramp(f, at("dice", 179.9), 10);
   return (
-    <WorldGrade world="race" id="c216" amount={0.6} top={<>
-      <div style={{ position: "absolute", left: 160, top: 130, fontFamily: FONT.head, opacity: ramp(f, at("dice", 178.3), 10) }}>
-        <div style={{ fontWeight: 800, fontSize: 44, color: "rgba(255,255,255,.85)" }}>отчасти</div>
-        <div style={{ fontWeight: 900, fontSize: 104, color: "#fff", lineHeight: 1 }}>ЖЁСТКИЙ</div>
+    <WorldGrade world="race" id="c216" top={<>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,8,12,.85) 0%, rgba(5,8,12,.55) 32%, rgba(5,8,12,0) 55%)" }} />
+      <Kicker text="ОТБОР" x={110} y={84} start={0} size={72} />
+      <div style={{ position: "absolute", left: 110, top: 170, fontFamily: FONT.head, opacity: a, transform: `translateY(${(1 - a) * 20}px)`, textShadow: "0 6px 22px rgba(0,0,0,.8)" }}>
+        <div style={{ fontWeight: 800, fontSize: 48, color: "rgba(255,255,255,.9)" }}>отчасти</div>
+        <div style={{ fontWeight: 900, fontSize: 112, color: "#fff", lineHeight: 1 }}>ЖЁСТКИЙ</div>
       </div>
-      <div style={{ position: "absolute", right: 160, top: 130, textAlign: "right", fontFamily: FONT.head, opacity: ramp(f, at("dice", 179.9), 10) }}>
-        <div style={{ fontWeight: 800, fontSize: 44, color: "rgba(255,255,255,.85)" }}>отчасти</div>
-        <div style={{ fontWeight: 900, fontSize: 104, color: C.lime, lineHeight: 1 }}>СЛУЧАЙНЫЙ</div>
+      <div style={{ position: "absolute", right: 110, top: 170, textAlign: "right", fontFamily: FONT.head, opacity: b, transform: `translateY(${(1 - b) * 20}px)`, textShadow: "0 6px 22px rgba(0,0,0,.8)" }}>
+        <div style={{ fontWeight: 800, fontSize: 48, color: "rgba(255,255,255,.9)" }}>отчасти</div>
+        <div style={{ fontWeight: 900, fontSize: 112, color: C.lime, lineHeight: 1 }}>СЛУЧАЙНЫЙ</div>
       </div>
-      <Kicker text="ОТБОР" x={960 - 120} y={40} start={0} size={64} />
     </>}>
-      <AbsoluteFill style={{ background: "#0a1410", filter: smear > 1 ? `blur(${smear * 0.15}px)` : undefined }}>
-        <ThreeCanvas width={1920} height={1080} gl={{ antialias: true }} shadows>
-          <CameraRig pos={[0.4 + f * 0.003, 4.2 - f * 0.004, 7.2 - f * 0.006]} target={[0, 0.3, 0.4]} fov={32} />
-          <GLSetup exposure={1.05} />
-          <Hdri file="brown_photostudio_02_1k.hdr" intensity={0.9} rotation={1.4} />
-          <spotLight position={[2, 9, 4]} angle={0.5} penumbra={0.8} intensity={260} color="#fff0dc" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
-          <Felt />
-          <group position={a.pos} rotation={a.rot}><Die /></group>
-          {f >= at("dice", 179.6) && <group position={b.pos} rotation={b.rot}><Die /></group>}
-        </ThreeCanvas>
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 55% at 50% 60%, rgba(0,0,0,0) 30%, rgba(0,0,0,.75) 100%)" }} />
-      </AbsoluteFill>
+      <Footage src="b2_select.mp4" scale={[1.08, 1.16]} pan={[[0, 20], [0, -20]]} vignette={0.15} />
     </WorldGrade>
   );
 };

@@ -47,17 +47,17 @@ export const CorralBoard: React.FC = () => {
     <WorldGrade world="race" id="c12" top={<>
       <Bug shot="corralBoard" />
       <Kicker text="СКОЛЬКО НА СТАРТЕ?" x={70} y={880} start={-4} size={72} out={at("corralBoard", 53.3)} />
-      <div style={{ position: "absolute", left: 1180, top: 600, perspective: 900, filter: "drop-shadow(0 18px 30px rgba(0,0,0,.55))" }}>
+      <div style={{ position: "absolute", left: 880, top: 610, perspective: 900, filter: "drop-shadow(0 18px 30px rgba(0,0,0,.55))" }}>
         <div style={{ position: "relative", transform: `rotateX(${(1 - flip) * 90}deg)`, transformOrigin: "50% 0", opacity: flip > 0.02 ? 1 : 0 }}>
           <div style={{ background: "linear-gradient(180deg,#ffffff,#e4e6e3)", border: "6px solid #1b1d20", borderRadius: 6, padding: "14px 40px 8px",
-            fontFamily: FONT.head, fontWeight: 900, fontSize: 150, lineHeight: 1, color: "#111", letterSpacing: -2, whiteSpace: "nowrap" }}>300 МЛН</div>
+            fontFamily: FONT.head, fontWeight: 900, fontSize: 140, lineHeight: 1, color: "#111", letterSpacing: -2, whiteSpace: "nowrap" }}>300 МЛН</div>
           <div style={{ position: "absolute", left: 0, top: "100%", marginTop: 12, transform: `scale(${chip})`, transformOrigin: "0 0", background: C.lime, color: "#0B0F14",
             fontFamily: FONT.head, fontWeight: 900, fontSize: 48, padding: "6px 18px", whiteSpace: "nowrap" }}>называют чаще всего</div>
           <svg width={720} height={200} style={{ position: "absolute", left: -40, top: -190, overflow: "visible", opacity: top, filter: "drop-shadow(0 0 8px rgba(215,224,18,.6))" }}>
             <path d="M20 190V160H660V190" stroke={C.lime} strokeWidth={8} fill="none" />
             <path d={`M340 160V${160 - 100 * top}M314 ${160 - 74 * top}L340 ${160 - 100 * top}L366 ${160 - 74 * top}`} stroke={C.lime} strokeWidth={8} fill="none" />
           </svg>
-          <div style={{ position: "absolute", left: 390, top: -170, opacity: top, transform: `translateX(${(1 - top) * -20}px)`, fontFamily: FONT.head, fontWeight: 900, fontSize: 64,
+          <div style={{ position: "absolute", left: 0, top: -290, opacity: top, transform: `translateX(${(1 - top) * -20}px)`, fontFamily: FONT.head, fontWeight: 900, fontSize: 64,
             color: "#fff", whiteSpace: "nowrap", textShadow: "0 4px 14px rgba(0,0,0,.85)" }}>ВЕРХНИЙ <span style={{ color: C.lime }}>КРАЙ</span></div>
         </div>
       </div>
@@ -219,7 +219,9 @@ export const WhyMany: React.FC = () => {
       </div>
     </>}>
       <Footage src="b1_one.mp4" scale={[1.0, 1.0]} vignette={0}>
-        <TrackedLabel track={oneRunner as Track} name="НУЖЕН ОДИН" box={[170, 330]} side="left" lead={[120, -40]} start={oneAt} size={64} dimOthers={1} />
+        <div style={{ position: "absolute", inset: 0, opacity: interpolate(f, [noAns - 4, noAns + 4], [1, 0], clamp) }}>
+          <TrackedLabel track={oneRunner as Track} name="НУЖЕН ОДИН" box={[170, 330]} side="left" lead={[120, -40]} start={oneAt} size={64} dimOthers={1} />
+        </div>
       </Footage>
     </WorldGrade>
   );

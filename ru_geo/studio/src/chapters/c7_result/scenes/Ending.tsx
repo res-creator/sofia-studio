@@ -33,14 +33,14 @@ export const Almost: React.FC = () => {
   const strike = ramp(f, 116, 14, ease.inOut);
   const words = (
     <AbsoluteFill>
-      <Desk light={[50, 30]} warmth={0.8} />
+      <Desk light={[50, 34]} warmth={0.9} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 330, textAlign: "center", fontFamily: FONT.head, fontWeight: 900, fontSize: 150, color: PAPER.light, letterSpacing: 2,
-        textShadow: "0 12px 40px rgba(0,0,0,.7)", opacity: ramp(f, 0, 10), whiteSpace: "nowrap", fontSize: 124 }}>«ПОЧТИ НЕВОЗМОЖНО»</div>
+        textShadow: "0 12px 40px rgba(0,0,0,.7)", opacity: 1, whiteSpace: "nowrap", fontSize: 124 }}>«ПОЧТИ НЕВОЗМОЖНО»</div>
     </AbsoluteFill>
   );
   return (
     <WorldGrade world="paper" amount={0.3} id="c7g" top={<>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center", fontFamily: FONT.head, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: PAPER.warm, opacity: ramp(f, 4, 10) }}>ВОТ В ЧЁМ ПОДВОХ</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 120, textAlign: "center", fontFamily: FONT.head, fontWeight: 800, fontSize: 44, letterSpacing: 6, color: PAPER.warm, opacity: ramp(f, 0, 6) }}>ВОТ В ЧЁМ ПОДВОХ</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 700, textAlign: "center", opacity: ramp(f, 76, 12), fontFamily: FONT.head, fontWeight: 900, fontSize: 70, color: "#fff", textShadow: "0 6px 20px rgba(0,0,0,.8)" }}>
         природа не ставит{" "}
         <span style={{ position: "relative", display: "inline-block" }}>на одну попытку
@@ -62,11 +62,11 @@ export const Almost: React.FC = () => {
 // gets its label on its own phrase (inactive panels stay dimmed).
 const Panel: React.FC<{ i: number; start: number; label: React.ReactNode; children: React.ReactNode }> = ({ i, start, label, children }) => {
   const f = useCurrentFrame();
-  const k = ramp(f, i * 4, 16, ease.out);
+  const k = ramp(f, -12 + i * 3, 12, ease.out); // editor round 2: panels already in place on frame 0 (no black opening)
   const on = ramp(f, start, 16, ease.out);
   return (
     <div style={{ position: "absolute", left: i * 640 + 10, top: 0, width: 620, height: 1080, overflow: "hidden", transform: `translateY(${(1 - k) * 1080}px)`, background: "#07090b" }}>
-      <div style={{ position: "absolute", inset: 0, filter: `brightness(${0.32 + 0.68 * on}) saturate(${0.4 + 0.6 * on})` }}>{children}</div>
+      <div style={{ position: "absolute", inset: 0, filter: `brightness(${0.55 + 0.45 * on}) saturate(${0.55 + 0.45 * on})` }}>{children}</div>
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 360, background: "linear-gradient(0deg, rgba(5,7,9,.9), rgba(5,7,9,0))" }} />
       <div style={{ position: "absolute", left: 40, right: 30, bottom: 70, opacity: on, transform: `translateY(${(1 - on) * 30}px)`, fontFamily: FONT.head, fontWeight: 900, fontSize: 56, lineHeight: 1.05, color: "#fff", textShadow: "0 6px 20px rgba(0,0,0,.8)" }}>{label}</div>
       <div style={{ position: "absolute", left: 40, bottom: 50, width: 120 * ramp(f, start + 10, 10), height: 8, background: C.lime }} />
@@ -205,7 +205,7 @@ export const Patience: React.FC = () => {
 export const Queue: React.FC = () => {
   const f = useCurrentFrame();
   const line = useLine();
-  const k = interpolate(f, [0, 179], [0, 1], { ...clamp, easing: ease.inOut });
+  const k = interpolate(f, [0, 179], [0.3, 1], { ...clamp, easing: ease.inOut }); // editor r2: start nearer the line (no empty road)
   const cam: Cam = { pos: [3.2 - 1.0 * k, 1.4 + 0.9 * k, 2.5 - 8 * k], target: [-0.3, 1.0, -24 - 30 * k], fov: 36 };
   const checks = interpolate(f, [134, 172], [0, 1], { ...clamp, easing: ease.in });
   const chip = (t: string, s: number, i: number) => {
@@ -214,8 +214,8 @@ export const Queue: React.FC = () => {
   };
   return (
     <WorldGrade world="paper" amount={0.25} id="c7k" top={<>
-      <div style={{ position: "absolute", left: 110, top: 90, display: "flex", gap: 18 }}>{[chip("много попыток", 2, 0), chip("запасные дни", 38, 1)]}</div>
-      <Statement kicker="ОЧЕНЬ ДЛИННАЯ" text="очередь предков" x={110} y={200} start={76} size={76} color={PAPER.warm} />
+      <div style={{ position: "absolute", left: 110, top: 96, display: "flex", gap: 18 }}>{[chip("много попыток", 2, 0), chip("запасные дни", 38, 1)]}</div>
+      <Statement kicker="ОЧЕНЬ ДЛИННАЯ" text="очередь предков" x={110} y={330} start={76} size={76} color={PAPER.warm} />
       <div style={{ position: "absolute", right: 110, bottom: 110, textAlign: "right", opacity: ramp(f, 134, 12) }}>
         <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 96, color: "#fff", textShadow: "0 8px 26px rgba(0,0,0,.8)" }}>все <span style={{ color: C.lime }}>успели</span> ✓</div>
       </div>
@@ -233,42 +233,37 @@ const FlyPlate: React.FC<{ x: number; y: number; rot: number; name: string; chip
   </div>
 );
 
-// 7.12 «Гоша проиграл забег,» — Гоша in the micro world, plate on; the plate lets go and flies out of frame.
+// 7.12 «Гоша проиграл забег, а вы нет.» — editor round 2 (finale tightened, one beat fewer): Гоша in the micro world, plate on;
+// the plate lets go and flies out; on «а вы нет» (local 65) a new plate drops into the frame: ВЫ · ✓ ФИНИШ. No stock listener.
 export const GoshaLost: React.FC = () => {
   const f = useCurrentFrame();
   const t = (from("goshaLost") + FILM0 + f) / 30;
   const cam: Cam = { pos: [1.4 - f * 0.002, 0.6, 3.2 - f * 0.004], target: [-0.3, 0, 0], fov: 34 };
   const hp = project([0.02, 0, 0], cam);
-  const fly = ramp(f, 36, 25, ease.in);
+  const fly = ramp(f, 36, 22, ease.in);
   const px = hp.x + 120 + 260 * 0.5, py = hp.y - 60 - 60;
+  const you = ramp(f, 63, 9, ease.out);
   return (
     <WorldGrade world="micro" id="c7l" top={<>
       <LabFrame start={-20} mag="×400" readouts={["37 °C"]} />
       {fly <= 0 ? <TrackedLabel at={{ x: hp.x, y: hp.y }} box={[200, 140]} name="ГОША" chip="№ 1" sub="проиграл забег" side="right" lead={[120, -60]} start={-30} size={70} />
-        : <FlyPlate x={px + fly * 1500} y={py - fly * 300} rot={fly * 25} name="ГОША" chip="№ 1" />}
+        : fly < 1 ? <FlyPlate x={px + fly * 1500} y={py - fly * 300} rot={fly * 25} name="ГОША" chip="№ 1" /> : null}
+      {you > 0 && <>
+        <AbsoluteFill style={{ background: "rgba(2,10,12,.45)", opacity: you }} />
+        <FlyPlate x={960} y={-200 + you * 740} rot={-14 * (1 - you)} name="ВЫ" chip="✓ ФИНИШ" scale={1.9} />
+        <div style={{ position: "absolute", left: 0, right: 0, top: 690, textAlign: "center", opacity: ramp(f, 70, 8), fontFamily: FONT.head, fontWeight: 900, fontSize: 72, color: "#fff",
+          textShadow: "0 6px 20px rgba(0,0,0,.85)" }}>а вы — <span style={{ color: C.lime }}>нет</span></div>
+      </>}
     </>}>
       <Alone cam={cam} t={t} others={0.3} />
     </WorldGrade>
   );
 };
-
-// 7.13 «а вы нет.» — the same plate flies in and lands on the listener from the cold open: ВЫ.
-export const YouWon: React.FC = () => {
-  const f = useCurrentFrame();
-  const land = ramp(f, 0, 9, ease.out);
-  return (
-    <WorldGrade world="race" id="c7m" amount={0.6} top={<>
-      {f < 9 ? <FlyPlate x={-300 + land * 900} y={120 + land * 120} rot={-20 * (1 - land)} name="ГОША" chip="№ 1" />
-        : <TrackedLabel at={{ x: 940, y: 360 }} box={[380, 460]} name="ВЫ" chip="№ 1" side="left" lead={[150, 60]} start={-4} size={96} />}
-    </>}>
-      <Footage src="c0_listener.mp4" scale={[1.08, 1.12]} pan={[[-10, 0], [-20, -6]]} vignette={0.1} />
-    </WorldGrade>
-  );
-};
+export const YouWon: React.FC = () => null;
 
 // 7.14 «Потому что в вашей цепочке не меньше двенадцати тысяч поколений ни разу не остановились.» — the cold open's board
-// («ГЛАВНОЕ ЧИСЛО … покажем в конце выпуска») finally settles: 12 000.
-// local: «в вашей цепочке» 23–40 · «не меньше 12 тысяч поколений» 46–90 · «ни разу не остановились» 105–150.
+// («ГЛАВНОЕ ЧИСЛО … ?????????») finally settles: 12 000. Editor round 2: it opens readable (the «?» of the cold open), flips
+// once, quickly, on «не меньше 12 тысяч» (local 46–90) and holds; no scramble on any held frame.
 export const MainNumber: React.FC = () => {
   const f = useCurrentFrame();
   const line = useLine();
@@ -278,9 +273,9 @@ export const MainNumber: React.FC = () => {
         <Line line={line} cam={{ pos: [1.2, 1.6, 2], target: [0, 1.1, -40], fov: 36 }} link={1} />
       </AbsoluteFill>
       <BoardPanel title="ГЛАВНОЕ ЧИСЛО" push={interpolate(f, [0, 159], [1, 1.07], clamp)}>
-        <SplitFlap text="НЕ МЕНЬШЕ" x={70} y={120} cellW={84} cellH={124} gap={9} start={-20} every={3} settle={30} stagger={2} seed="m1" />
-        <SplitFlap text="12 000" charset="0123456789" x={70} y={290} cellW={150} cellH={226} gap={14} start={-40} every={4} settle={58} stagger={3} seed="n" />
-        <div style={{ position: "absolute", left: 70, bottom: 60, fontFamily: FONT.head, fontWeight: 800, fontSize: 48, color: "#fff", opacity: ramp(f, 70, 10) }}>
+        <SplitFlap text="НЕ МЕНЬШЕ" x={70} y={120} cellW={84} cellH={124} gap={9} start={42} every={2} settle={50} stagger={1} flips={2} seed="m1" />
+        <SplitFlap text="12 000" from="?? ???" charset="0123456789" x={70} y={290} cellW={150} cellH={226} gap={14} start={54} every={2} settle={62} stagger={2} flips={2} seed="n" />
+        <div style={{ position: "absolute", left: 70, bottom: 60, fontFamily: FONT.head, fontWeight: 800, fontSize: 52, color: "#fff", opacity: ramp(f, 76, 10) }}>
           ПОКОЛЕНИЙ <span style={{ color: C.lime }}>· НИ РАЗУ НЕ ОСТАНОВИЛИСЬ</span></div>
       </BoardPanel>
     </WorldGrade>

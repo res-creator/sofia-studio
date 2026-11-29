@@ -25,8 +25,8 @@ export const SHOTS: Shot[] = [
   { id: "7.09", from: 1058, to: 1359, name: "sixDials" },   // 554.50–564.53 «Ответ такой … минимум шесть событий … без результата.» six dials must align
   { id: "7.10", from: 1359, to: 1482, name: "patience" },   // 564.53–568.63 «Но это терпеливая статистика, без чудес и без приговоров:» real couple at sunset
   { id: "7.11", from: 1482, to: 1661, name: "queue" },      // 568.63–574.60 «много попыток, запасные дни … которые все успели.» the line of ancestors, every one checked
-  { id: "7.12", from: 1661, to: 1722, name: "goshaLost" },  // 574.60–576.63 «Гоша проиграл забег,» Гоша's plate (micro)
-  { id: "7.13", from: 1722, to: 1752, name: "youWon" },     // 576.63–577.63 «а вы нет.» the plate lands on the listener: ВЫ
+  { id: "7.12", from: 1661, to: 1752, name: "goshaLost" },  // editor round 2: absorbs «а вы нет» (the stock-listener shot 7.13 is gone)  // 574.60–576.63 «Гоша проиграл забег,» Гоша's plate (micro)
+  // 7.13 youWon removed (editor round 2)     // 576.63–577.63 «а вы нет.» the plate lands on the listener: ВЫ
   { id: "7.14", from: 1752, to: 1911, name: "mainNumber" }, // 577.63–582.93 «Потому что … не меньше 12 000 поколений …» the cold-open board finally settles
   { id: "7.15", from: 1911, to: 2031, name: "family" },     // 582.93–586.93 «Кто в вашей семье дальше всех …?» 1890s family photograph
   { id: "7.16", from: 2031, to: 2100, name: "endCard" },    // 586.93–589.23 «Напишите в комментариях.» final card: МЫСЛЕННЫЙ ЭКСПЕРИМЕНТ · подписаться
