@@ -145,11 +145,11 @@ export const MapGate: React.FC<{ cam: MapCam; mx: number; my: number; label: str
       </svg>
       <div style={{ position: "absolute", left: "50%", top: -h * 0.02, transform: `translate(-50%, -60%) scale(${s})`, transformOrigin: "50% 100%", whiteSpace: "nowrap",
         display: "flex", alignItems: "stretch", fontFamily: FONT.head, filter: "drop-shadow(0 8px 16px rgba(0,0,0,.6))" }}>
-        {n !== undefined && <div style={{ background: lit > 0.5 ? color : "#cfd6d8", color: "#0B0F14", fontWeight: 900, fontSize: 30, padding: "6px 14px" }}>{n}</div>}
+        {n !== undefined && <div style={{ background: lit > 0.5 ? color : "#cfd6d8", color: "#0B0F14", fontWeight: 900, fontSize: 38, padding: "6px 14px" }}>{n}</div>}
         <div style={{ background: "rgba(8,12,18,.88)", color: "#fff", fontWeight: 900, fontSize: 36, padding: "4px 18px", letterSpacing: 2 }}>{label}</div>
       </div>
       {sub && <div style={{ position: "absolute", left: "50%", top: h * 1.3, transform: `translateX(-50%) scale(${s})`, transformOrigin: "50% 0", whiteSpace: "nowrap", fontFamily: FONT.head,
-        fontWeight: 800, fontSize: 30, color: "#fff", textShadow: "0 3px 10px rgba(0,0,0,.9)" }}>{sub}</div>}
+        fontWeight: 800, fontSize: 38, color: "#fff", textShadow: "0 3px 10px rgba(0,0,0,.9)" }}>{sub}</div>}
     </div>
   );
 };
@@ -175,7 +175,7 @@ export const MapFlag: React.FC<{ cam: MapCam; mx: number; my: number; label: str
         display: "flex", background: "rgba(8,12,18,.86)", backdropFilter: "blur(6px)", filter: "drop-shadow(0 10px 24px rgba(0,0,0,.5))" }}>
         <div style={{ width: 10, background: accent }} />
         <div style={{ padding: "12px 24px 14px 18px", fontFamily: FONT.head }}>
-          <div style={{ fontWeight: 800, fontSize: 30, color: "rgba(255,255,255,.66)", letterSpacing: 2 }}>{label}</div>
+          <div style={{ fontWeight: 800, fontSize: 38, color: "rgba(255,255,255,.66)", letterSpacing: 2 }}>{label}</div>
           <div style={{ fontWeight: 900, fontSize: size, lineHeight: 1.02, color: "#fff", whiteSpace: "nowrap" }}>{value}</div>
         </div>
       </div>

@@ -124,7 +124,7 @@ export const NotSeen: React.FC = () => {
       <div style={{ position: "absolute", left: 1300, top: 300, transform: `rotate(-9deg) scale(${1.6 - 0.6 * stamp})`, opacity: stamp, border: `8px solid ${PAPER.red}`, borderRadius: 14, padding: "10px 26px",
         fontFamily: FONT.head, fontWeight: 900, fontSize: 84, color: PAPER.red, letterSpacing: 4, background: "rgba(243,232,207,.12)", boxShadow: "0 0 0 3px rgba(180,67,47,.3)" }}>НЕ ВИДЕЛ</div>
       <div style={{ position: "absolute", left: 1300, top: 520, opacity: could, transform: `translateY(${(1 - could) * 20}px)` }}>
-        <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 34, letterSpacing: 5, color: PAPER.warm }}>РИСОВАЛ</div>
+        <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 38, letterSpacing: 5, color: PAPER.warm }}>РИСОВАЛ</div>
         <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 76, lineHeight: 1.02, color: "#fff", textShadow: "0 6px 20px rgba(0,0,0,.8)" }}>что <span style={{ color: C.lime }}>могло бы</span><br />быть видно</div>
       </div>
       <SourceCredit text={CREDIT} />

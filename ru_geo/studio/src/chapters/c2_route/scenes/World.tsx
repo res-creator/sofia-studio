@@ -57,7 +57,7 @@ export const PhStrip: React.FC = () => {
             <div key={i} style={{ position: "absolute", left: 14, right: 14, top: 470 + i * 104, height: 82, borderRadius: 4, background: mix("#e6d75a", c, read(i)),
               boxShadow: "inset 0 2px 4px rgba(0,0,0,.25), inset 0 -2px 0 rgba(255,255,255,.3)" }} />
           ))}
-          <div style={{ position: "absolute", left: 0, right: 0, top: 30, textAlign: "center", fontFamily: FONT.head, fontWeight: 800, fontSize: 28, color: "#7a7f86", writingMode: "vertical-rl" as any, height: 380 }}>pH · ИНДИКАТОР</div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 30, textAlign: "center", fontFamily: FONT.head, fontWeight: 800, fontSize: 38, color: "#7a7f86", writingMode: "vertical-rl" as any, height: 380 }}>pH · ИНДИКАТОР</div>
         </div>
         {/* the indicator scale card */}
         <div style={{ position: "absolute", left: 640, top: 640, width: 1120, height: 230, transform: "rotateX(18deg) rotateZ(-2deg)", background: "linear-gradient(180deg,#f6f1e4,#e6dcc6)", borderRadius: 10,
@@ -66,7 +66,7 @@ export const PhStrip: React.FC = () => {
             {SCALE.map((c, i) => <div key={i} style={{ flex: 1, height: 96, background: c, borderRadius: 4, boxShadow: "inset 0 -3px 0 rgba(0,0,0,.15)" }} />)}
           </div>
           <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-            {SCALE.map((_, i) => <div key={i} style={{ flex: 1, textAlign: "center", fontFamily: FONT.head, fontWeight: 800, fontSize: 30, color: "#3a2a1a" }}>{i + 1}</div>)}
+            {SCALE.map((_, i) => <div key={i} style={{ flex: 1, textAlign: "center", fontFamily: FONT.head, fontWeight: 800, fontSize: 38, color: "#3a2a1a" }}>{i + 1}</div>)}
           </div>
           <div style={{ position: "absolute", left: 30 + ((mark - 1) / 14) * 1060 + 8, top: 6, width: 1060 / 14 - 4, height: 134, border: `7px solid ${C.lime}`, borderRadius: 8,
             boxShadow: `0 0 20px ${C.lime}`, opacity: ramp(f, 24, 6) }} />
@@ -142,24 +142,26 @@ export const Hairpin: React.FC = () => {
   );
 };
 
-// 2.11 «Источники дают разные цифры.» — two stadium LED boards side by side, each spinning its own count; neither settles.
-const LedRoll: React.FC<{ f: number; seed: string; speed: number }> = ({ f, seed, speed }) => (
-  <div style={{ display: "flex", gap: 10 }}>
-    <svg width="0" height="0" style={{ position: "absolute" }}><filter id={`vb${seed}`} x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="1.5 26" /></filter></svg>
-    {[0, 1, 2, 3, 4].map((i) => {
-      const v = f * speed * 3.2 * (1 + i * 0.37) + random(`${seed}${i}`) * 10;
-      return (
-        <div key={i} style={{ width: 96, height: 150, overflow: "hidden", position: "relative", background: "#0b0705", borderRadius: 8 }}>
-          <div style={{ position: "absolute", left: 0, right: 0, top: -(v % 1) * 150, filter: `url(#vb${seed})` }}>
-            {[Math.floor(v) % 10, (Math.floor(v) + 1) % 10].map((d, j) => <div key={j} style={{ height: 150, lineHeight: "150px", textAlign: "center", fontFamily: FONT.head, fontWeight: 800, fontSize: 130,
-              color: "#FFB547", textShadow: "0 0 18px rgba(255,170,60,.9)" }}>{d}</div>)}
-          </div>
-          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 46%)", backgroundSize: "7px 7px" }} />
-        </div>
-      );
-    })}
-  </div>
-);
+// 2.11 «Источники дают разные цифры.» — two stadium LED boards side by side; editor round 2: each rolls briefly and SETTLES on a
+// readable value as narrated just before («сотни или меньше»): ИСТОЧНИК 1 · СОТНИ, ИСТОЧНИК 2 · ДЕСЯТКИ. No held blur.
+const LedWord: React.FC<{ f: number; seed: string; word: string; settle: number }> = ({ f, seed, word, settle }) => {
+  const rolling = f < settle;
+  const k = interpolate(f, [settle, settle + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "relative", height: 150, display: "flex", gap: 10 }}>
+      {rolling ? [0, 1, 2, 3, 4].map((i) => {
+        // whole digits only, changing every 2 frames (no motion-blurred half digits)
+        const d = Math.floor(random(`${seed}${i}_${Math.floor(f / 2)}`) * 10);
+        return <div key={i} style={{ width: 96, height: 150, lineHeight: "150px", textAlign: "center", background: "#0b0705", borderRadius: 8, fontFamily: FONT.head, fontWeight: 800,
+          fontSize: 130, color: "#FFB547", textShadow: "0 0 18px rgba(255,170,60,.9)" }}>{d}</div>;
+      }) : (
+        <div style={{ width: 660, height: 150, lineHeight: "150px", textAlign: "center", background: "#0b0705", borderRadius: 8, fontFamily: FONT.head, fontWeight: 900, fontSize: 100,
+          color: "#FFB547", letterSpacing: 4, textShadow: `0 0 ${18 + 30 * (1 - k)}px rgba(255,170,60,.9)`, transform: `scale(${1.06 - 0.06 * k})` }}>{word}</div>
+      )}
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 46%)", backgroundSize: "7px 7px", pointerEvents: "none" }} />
+    </div>
+  );
+};
 export const Sources: React.FC = () => {
   const f = useCurrentFrame();
   const push = interpolate(f, [0, 72], [1, 1.06]);
@@ -173,8 +175,8 @@ export const Sources: React.FC = () => {
         {[0, 1].map((b) => (
           <div key={b} style={{ position: "absolute", left: b === 0 ? 150 : 1000, top: 380, width: 760, padding: "26px 40px 34px", transform: `rotateY(${b === 0 ? 12 : -12}deg)`,
             background: "linear-gradient(180deg,#1b1d20,#0d0e10)", border: "6px solid #2b2f34", borderRadius: 20, boxShadow: "0 50px 90px rgba(0,0,0,.7)" }}>
-            <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 34, color: "rgba(255,255,255,.75)", letterSpacing: 4, marginBottom: 18 }}>ИСТОЧНИК {b + 1}</div>
-            <LedRoll f={f} seed={`s${b}`} speed={b === 0 ? 0.55 : 0.8} />
+            <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 40, color: "rgba(255,255,255,.8)", letterSpacing: 4, marginBottom: 18 }}>ИСТОЧНИК {b + 1}</div>
+            <LedWord f={f} seed={`s${b}`} word={b === 0 ? "СОТНИ" : "ДЕСЯТКИ"} settle={b === 0 ? 10 : 18} />
           </div>
         ))}
       </AbsoluteFill>

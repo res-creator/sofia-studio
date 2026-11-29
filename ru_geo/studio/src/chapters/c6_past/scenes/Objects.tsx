@@ -118,7 +118,7 @@ export const LensMap: React.FC = () => {
       <HistCaption kicker="РЕМЕСЛО" text="шлифовать стекло" x={110} y={110} start={108} size={66} />
       <div style={{ position: "absolute", left: 110, top: 300, opacity: ramp(f, 146, 10), fontFamily: FONT.head, fontWeight: 900, fontSize: 66, color: C.lime, textShadow: "0 6px 20px rgba(0,0,0,.85)" }}>лучше всех в округе</div>
       <div style={{ position: "absolute", right: 110, bottom: 120, textAlign: "right", opacity: ramp(f, 198, 12), transform: `translateY(${(1 - ramp(f, 198, 12)) * 20}px)` }}>
-        <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 34, letterSpacing: 5, color: PAPER.warm }}>ТАКИХ БЫЛО</div>
+        <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 38, letterSpacing: 5, color: PAPER.warm }}>ТАКИХ БЫЛО</div>
         <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 110, color: "#fff", lineHeight: 1, textShadow: "0 8px 26px rgba(0,0,0,.8)" }}>НЕМНОГО</div>
       </div>
       <SourceCredit text="Йоан Блау, план Делфта, 1649 · общественное достояние" />

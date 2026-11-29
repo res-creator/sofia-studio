@@ -13,7 +13,7 @@ export const SubscribeBug: React.FC<{ start?: number; press?: number; x?: number
   return (
     <div style={{ position: "absolute", left: x, top: y, filter: "drop-shadow(0 10px 22px rgba(0,0,0,.5))" }}>
       <div style={{ display: "flex", alignItems: "stretch", height: 78, clipPath: `inset(0 ${100 - w * 100}% 0 0)`, fontFamily: FONT.head }}>
-        <div style={{ background: RACE.live, color: "#fff", display: "flex", alignItems: "center", gap: 10, padding: "0 20px", fontWeight: 900, fontSize: 34 }}>
+        <div style={{ background: RACE.live, color: "#fff", display: "flex", alignItems: "center", gap: 10, padding: "0 20px", fontWeight: 900, fontSize: 38 }}>
           <div style={{ width: 14, height: 14, borderRadius: 7, background: "#fff", opacity: 0.55 + 0.45 * Math.sin(f / 5) ** 2 }} />LIVE
         </div>
         <div style={{ background: RACE.panel, color: "#fff", display: "flex", alignItems: "center", padding: "0 28px", fontWeight: 900, fontSize: 40, letterSpacing: 1,

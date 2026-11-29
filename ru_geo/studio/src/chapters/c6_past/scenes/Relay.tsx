@@ -157,7 +157,7 @@ export const BoardPanel: React.FC<{ children: React.ReactNode; title: string; pu
     <AbsoluteFill style={{ transform: `scale(${push})`, perspective: 2200 }}>
       <div style={{ position: "absolute", left: x, top: y, width: w, height: h, transform: `rotateY(${ry}deg) rotateX(${rx}deg)`, transformStyle: "preserve-3d",
         background: "linear-gradient(180deg,#1a1d21,#0c0e10)", borderRadius: 26, boxShadow: "0 60px 120px rgba(0,0,0,.7), inset 0 2px 0 rgba(255,255,255,.08), inset 0 -3px 0 rgba(0,0,0,.6)", border: "6px solid #2a2e33" }}>
-        <div style={{ position: "absolute", left: 70, top: 56, fontFamily: FONT.head, fontWeight: 800, fontSize: 34, color: C.lime, letterSpacing: 6 }}>{title}</div>
+        <div style={{ position: "absolute", left: 70, top: 56, fontFamily: FONT.head, fontWeight: 800, fontSize: 38, color: C.lime, letterSpacing: 6 }}>{title}</div>
         {children}
         <div style={{ position: "absolute", inset: 0, borderRadius: 20, background: `linear-gradient(105deg, rgba(255,255,255,0) ${sweep - 12}%, rgba(255,255,255,.09) ${sweep}%, rgba(255,255,255,0) ${sweep + 12}%)` }} />
       </div>

@@ -27,7 +27,7 @@ const CellTag: React.FC<{ cam: Cam; p: V3; text: string; color: string; k: numbe
         <path d={`M${s.x + 24} ${s.y - 24}L${s.x + 60} ${s.y - 60}`} stroke={color} strokeWidth={3} />
       </svg>
       <div style={{ position: "absolute", left: s.x + 62, top: s.y - 60, transform: `translateY(-100%) scale(${0.8 + 0.2 * k})`, transformOrigin: "0 100%", opacity: k, background: dark ? "rgba(8,12,18,.85)" : color,
-        color: dark ? "#fff" : "#0B0F14", fontFamily: FONT.head, fontWeight: 900, fontSize: 30, padding: "4px 12px", whiteSpace: "nowrap", border: dark ? "2px solid rgba(255,255,255,.4)" : undefined }}>{text}</div>
+        color: dark ? "#fff" : "#0B0F14", fontFamily: FONT.head, fontWeight: 900, fontSize: 38, padding: "4px 12px", whiteSpace: "nowrap", border: dark ? "2px solid rgba(255,255,255,.4)" : undefined }}>{text}</div>
     </>
   );
 };
@@ -48,7 +48,7 @@ export const Acid: React.FC = () => {
       <Kicker text="МНОГИЕ ГИБНУТ" x={110} y={110} start={at("acid", 127.3)} size={64} />
       <Kicker text="в первые минуты" x={110} y={186} start={at("acid", 128.7)} size={48} color="#FFB547" />
       <div style={{ position: "absolute", left: 110, top: 900, width: 700, fontFamily: FONT.head }}>
-        <div style={{ fontWeight: 800, fontSize: 30, color: "rgba(255,255,255,.75)", letterSpacing: 2 }}>НА ДИСТАНЦИИ</div>
+        <div style={{ fontWeight: 800, fontSize: 38, color: "rgba(255,255,255,.75)", letterSpacing: 2 }}>НА ДИСТАНЦИИ</div>
         <div style={{ marginTop: 10, height: 22, background: "rgba(255,255,255,.18)", borderRadius: 11 }}>
           <div style={{ width: `${bar * 100}%`, height: 22, background: C.lime, borderRadius: 11, boxShadow: `0 0 14px ${C.lime}` }} />
         </div>

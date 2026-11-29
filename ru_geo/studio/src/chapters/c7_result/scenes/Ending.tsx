@@ -142,13 +142,13 @@ export const SixDials: React.FC = () => {
     <WorldGrade world="warm" amount={0.5} id="c7i" top={<>
       <Statement kicker="ОТВЕТ" text={<>стать папой <span style={{ color: C.lime }}>трудно</span></>} x={110} y={50} start={42} size={64} />
       <div style={{ position: "absolute", right: 110, top: 60, textAlign: "right", opacity: ramp(f, 150, 12), fontFamily: FONT.head }}>
-        <div style={{ fontWeight: 800, fontSize: 32, letterSpacing: 6, color: PAPER.warm }}>В ОДНОМ МЕСЯЦЕ · МИНИМУМ</div>
+        <div style={{ fontWeight: 800, fontSize: 38, letterSpacing: 6, color: PAPER.warm }}>В ОДНОМ МЕСЯЦЕ · МИНИМУМ</div>
         <div style={{ fontWeight: 900, fontSize: 84, color: "#fff", lineHeight: 1 }}>6 СОБЫТИЙ</div>
       </div>
       {EVENTS.map((e, i) => {
         const p = project([pos(i)[0], pos(i)[1] - 1.18, 0.2], cam);
         const locked = f >= LOCK[i] && i < 5;
-        return <div key={i} style={{ position: "absolute", left: p.x, top: p.y, transform: "translateX(-50%)", opacity: appear(i), whiteSpace: "nowrap", fontFamily: FONT.head, fontWeight: 800, fontSize: 32,
+        return <div key={i} style={{ position: "absolute", left: p.x, top: p.y, transform: "translateX(-50%)", opacity: appear(i), whiteSpace: "nowrap", fontFamily: FONT.head, fontWeight: 800, fontSize: 38,
           color: locked ? "#0B0F14" : "#fff", background: locked ? C.lime : "rgba(8,10,12,.75)", padding: "6px 14px", borderRadius: 6 }}>{e}</div>;
       })}
       <div style={{ position: "absolute", inset: 0, opacity: ramp(f, 262, 12) }}>
@@ -229,7 +229,7 @@ export const Queue: React.FC = () => {
 const FlyPlate: React.FC<{ x: number; y: number; rot: number; name: string; chip: string; scale?: number }> = ({ x, y, rot, name, chip, scale = 1 }) => (
   <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${scale})`, display: "flex", filter: "drop-shadow(0 16px 30px rgba(0,0,0,.55))" }}>
     <div style={{ background: "#fff", color: "#0B0F14", fontFamily: FONT.head, fontWeight: 900, fontSize: 70, lineHeight: 1, padding: "11px 22px 8px" }}>{name}</div>
-    <div style={{ background: C.lime, color: "#0B0F14", fontFamily: FONT.head, fontWeight: 900, fontSize: 35, display: "flex", alignItems: "center", padding: "0 15px" }}>{chip}</div>
+    <div style={{ background: C.lime, color: "#0B0F14", fontFamily: FONT.head, fontWeight: 900, fontSize: 38, display: "flex", alignItems: "center", padding: "0 15px" }}>{chip}</div>
   </div>
 );
 

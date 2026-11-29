@@ -10,12 +10,11 @@ import { TrackedLabel, trackAt, type Track } from "../../../lib/race/TrackedLabe
 import { FuelGauge, OnGround, PaintFilter, RollingBib } from "../../../lib/b1/Ground";
 import { clamp, ramp, spring } from "../../../lib/b1/util";
 import { C, FONT, ease } from "../../../lib/theme";
-import board1 from "../../../data/b1/board1.json";
 import bib1 from "../../../data/b1/bib1.json";
 import bib2 from "../../../data/b1/bib2.json";
 import bib3 from "../../../data/b1/bib3.json";
 import bib4 from "../../../data/b1/bib4.json";
-import one from "../../../data/b1/one.json";
+import oneRunner from "../../../data/ed2/one_runner.json";
 import { FILM_FROM, SHOTS } from "../timeline";
 
 const from = (name: string) => SHOTS.find((s) => s.name === name)!.from;
@@ -38,34 +37,32 @@ export const Card: React.FC = () => <ChapterCardV2 number="1" title="Старт"
 // Real start corral with pace boards; the nearest board is re-signed (tracked, inside the plate): «300 МЛН». The camera pushes toward
 // it; «чаще всего» chip; then a lime bracket lifts it to the top: «ВЕРХНИЙ КРАЙ».
 export const CorralBoard: React.FC = () => {
+  // editor round 2: new start-line footage (smoke cannons at the start, side view) instead of the repeated rear-view crowd;
+  // the number is a broadcast graphic (screen-locked), so passing runners never cut through it.
   const f = useCurrentFrame();
-  const p = trackAt(board1 as Track, Math.min(f, 150));
   const flip = ramp(f, at("corralBoard", 53.4), 9, ease.back);
   const chip = ramp(f, at("corralBoard", 54.3), 10);
   const top = ramp(f, at("corralBoard", 56.15), 12);
-  const W = 300, H = 104;
   return (
     <WorldGrade world="race" id="c12" top={<>
       <Bug shot="corralBoard" />
-      <Kicker text="СКОЛЬКО НА СТАРТЕ?" x={70} y={880} start={-4} size={64} out={at("corralBoard", 53.3)} />
-    </>}>
-      <Footage src="b1_corral.mp4" scale={[1.22, 1.46]} pan={[[150, 70], [300, 170]]} vignette={0}>
-        <div style={{ position: "absolute", left: p.x - W / 2, top: p.y - H / 2 - 4, width: W, height: H, perspective: 600 }}>
-          <div style={{ width: W, height: H, background: "linear-gradient(180deg,#ffffff,#e4e6e3)", border: "4px solid #1b1d20", borderRadius: 4, boxShadow: "0 6px 16px rgba(0,0,0,.45)",
-            transform: `rotateX(${(1 - flip) * 90}deg)`, transformOrigin: "50% 0", display: "flex", alignItems: "center", justifyContent: "center",
-            fontFamily: FONT.head, fontWeight: 900, fontSize: 54, color: "#111", letterSpacing: -1, whiteSpace: "nowrap" }}>300 МЛН</div>
-          {/* «чаще всего» chip under the board */}
-          <div style={{ position: "absolute", left: "50%", top: H + 8, transform: `translateX(-50%) scale(${chip})`, transformOrigin: "50% 0", background: C.lime, color: "#0B0F14",
-            fontFamily: FONT.head, fontWeight: 900, fontSize: 28, padding: "4px 12px", whiteSpace: "nowrap" }}>называют чаще всего</div>
-          {/* верхний край: bracket + arrow up */}
-          <svg width={W + 120} height={H + 200} style={{ position: "absolute", left: -60, top: -170, overflow: "visible", opacity: top, filter: "drop-shadow(0 0 8px rgba(215,224,18,.6))" }}>
-            <path d={`M30 ${170 - 10}V${150}H${W + 90}V${170 - 10}`} stroke={C.lime} strokeWidth={6} fill="none" />
-            <path d={`M${(W + 120) / 2} 150V${150 - 90 * top}M${(W + 120) / 2 - 20} ${150 - 70 * top}L${(W + 120) / 2} ${150 - 90 * top}L${(W + 120) / 2 + 20} ${150 - 70 * top}`} stroke={C.lime} strokeWidth={6} fill="none" />
+      <Kicker text="СКОЛЬКО НА СТАРТЕ?" x={70} y={880} start={-4} size={72} out={at("corralBoard", 53.3)} />
+      <div style={{ position: "absolute", left: 1180, top: 600, perspective: 900, filter: "drop-shadow(0 18px 30px rgba(0,0,0,.55))" }}>
+        <div style={{ position: "relative", transform: `rotateX(${(1 - flip) * 90}deg)`, transformOrigin: "50% 0", opacity: flip > 0.02 ? 1 : 0 }}>
+          <div style={{ background: "linear-gradient(180deg,#ffffff,#e4e6e3)", border: "6px solid #1b1d20", borderRadius: 6, padding: "14px 40px 8px",
+            fontFamily: FONT.head, fontWeight: 900, fontSize: 150, lineHeight: 1, color: "#111", letterSpacing: -2, whiteSpace: "nowrap" }}>300 МЛН</div>
+          <div style={{ position: "absolute", left: 0, top: "100%", marginTop: 12, transform: `scale(${chip})`, transformOrigin: "0 0", background: C.lime, color: "#0B0F14",
+            fontFamily: FONT.head, fontWeight: 900, fontSize: 48, padding: "6px 18px", whiteSpace: "nowrap" }}>называют чаще всего</div>
+          <svg width={720} height={200} style={{ position: "absolute", left: -40, top: -190, overflow: "visible", opacity: top, filter: "drop-shadow(0 0 8px rgba(215,224,18,.6))" }}>
+            <path d="M20 190V160H660V190" stroke={C.lime} strokeWidth={8} fill="none" />
+            <path d={`M340 160V${160 - 100 * top}M314 ${160 - 74 * top}L340 ${160 - 100 * top}L366 ${160 - 74 * top}`} stroke={C.lime} strokeWidth={8} fill="none" />
           </svg>
-          <div style={{ position: "absolute", left: W + 70, top: -150, opacity: top, transform: `translateX(${(1 - top) * -20}px)`, fontFamily: FONT.head, fontWeight: 900, fontSize: 48,
+          <div style={{ position: "absolute", left: 390, top: -170, opacity: top, transform: `translateX(${(1 - top) * -20}px)`, fontFamily: FONT.head, fontWeight: 900, fontSize: 64,
             color: "#fff", whiteSpace: "nowrap", textShadow: "0 4px 14px rgba(0,0,0,.85)" }}>ВЕРХНИЙ <span style={{ color: C.lime }}>КРАЙ</span></div>
         </div>
-      </Footage>
+      </div>
+    </>}>
+      <Footage src="b1_start.mp4" scale={[1.02, 1.08]} pan={[[0, 0], [-20, 0]]} vignette={0} />
     </WorldGrade>
   );
 };
@@ -221,8 +218,8 @@ export const WhyMany: React.FC = () => {
         <OutlineText text="ЕДИНОГО ОТВЕТА НЕТ" size={130} x={960} y={880} start={noAns} dur={12} mode="fade" stroke={7} glow={0.5} />
       </div>
     </>}>
-      <Footage src="b1_corral2.mp4" scale={[1.08, 1.16]} pan={[[0, 30], [-40, 40]]} vignette={0}>
-        <TrackedLabel track={one as Track} name="НУЖЕН ОДИН" box={[150, 170]} side="left" lead={[120, -40]} start={oneAt} size={52} dimOthers={1} />
+      <Footage src="b1_one.mp4" scale={[1.0, 1.0]} vignette={0}>
+        <TrackedLabel track={oneRunner as Track} name="НУЖЕН ОДИН" box={[170, 330]} side="left" lead={[120, -40]} start={oneAt} size={64} dimOthers={1} />
       </Footage>
     </WorldGrade>
   );
@@ -306,7 +303,7 @@ export const EasyPart: React.FC = () => {
       <Kicker text="ЛЁГКАЯ ЧАСТЬ" x={70} y={170} start={at("easyPart", 118.3)} size={96} />
       <Kicker text="позади" x={74} y={278} start={at("easyPart", 118.9)} size={56} color={C.lime} />
     </>}>
-      <Footage src="b1_behind.mp4" scale={[1.04, 1.14]} pan={[[0, 0], [0, -20]]} vignette={0} />
+      <Footage src="b1_aerial.mp4" scale={[1.1, 1.18]} pan={[[0, 0], [0, -30]]} vignette={0} />
     </WorldGrade>
   );
 };

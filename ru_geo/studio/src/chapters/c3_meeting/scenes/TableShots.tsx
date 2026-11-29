@@ -92,7 +92,7 @@ export const JarHeap: React.FC = () => {
   return (
     <WorldGrade world="warm" id="c3c" top={<>
       <SceneWord text="НЕСКОЛЬКО СОТЕН" x={110} y={210} size={104} start={58} out={104} sub="за всю жизнь" />
-      {f > 100 && <div style={{ position: "absolute", left: jp.x + 20, top: jp.y - 30, fontFamily: FONT.head, fontWeight: 800, fontSize: 34, color: "#fff", textShadow: "0 3px 10px rgba(0,0,0,.8)",
+      {f > 100 && <div style={{ position: "absolute", left: jp.x + 20, top: jp.y - 30, fontFamily: FONT.head, fontWeight: 800, fontSize: 38, color: "#fff", textShadow: "0 3px 10px rgba(0,0,0,.8)",
         opacity: interpolate(f, [150, 162], [0, 1], clamp) }}>← за всю жизнь</div>}
       <SceneWord text={<>В ТЫСЯЧИ РАЗ <span style={{ color: C.lime }}>БОЛЬШЕ</span></>} x={960} y={170} size={110} start={176} align="center" sub="запас к рождению" />
     </>}>
@@ -120,7 +120,7 @@ export const NotSpeed: React.FC = () => {
     <WorldGrade world="warm" id="c3j" top={<>
       <div style={{ position: "absolute", left: 64, top: 56, display: "flex", height: 70, fontFamily: FONT.head, filter: "drop-shadow(0 8px 18px rgba(0,0,0,.5))",
         clipPath: `inset(0 ${100 - interpolate(f, [4, 16], [0, 100], clamp)}% 0 0)` }}>
-        <div style={{ background: C.lime, color: "#0B0F14", display: "flex", alignItems: "center", padding: "0 20px", fontWeight: 900, fontSize: 32 }}>ДАЛЕЕ</div>
+        <div style={{ background: C.lime, color: "#0B0F14", display: "flex", alignItems: "center", padding: "0 20px", fontWeight: 900, fontSize: 38 }}>ДАЛЕЕ</div>
         <div style={{ background: "rgba(8,12,18,.8)", color: "#fff", display: "flex", alignItems: "center", padding: "0 24px", fontWeight: 800, fontSize: 36 }}>чего ему не хватило</div>
       </div>
       <Struck text="СКОРОСТЬ" x={110} y={850} size={120} start={66} strike={10} />

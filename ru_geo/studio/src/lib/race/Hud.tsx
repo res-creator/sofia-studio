@@ -21,7 +21,7 @@ export const HudBug: React.FC<{ title: string; start?: number; clockFrom?: numbe
   return (
     <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "stretch", height: 72, clipPath: `inset(0 ${100 - w * 100}% 0 0)`,
       fontFamily: FONT.head, filter: "drop-shadow(0 8px 18px rgba(0,0,0,.45))" }}>
-      <div style={{ background: RACE.live, color: "#fff", display: "flex", alignItems: "center", gap: 10, padding: "0 18px", fontWeight: 900, fontSize: 34, letterSpacing: 1 }}>
+      <div style={{ background: RACE.live, color: "#fff", display: "flex", alignItems: "center", gap: 10, padding: "0 18px", fontWeight: 900, fontSize: 38, letterSpacing: 1 }}>
         <div style={{ width: 14, height: 14, borderRadius: 7, background: "#fff", opacity: 0.55 + 0.45 * Math.sin(f / 5) ** 2 }} />LIVE
       </div>
       <div style={{ background: RACE.panel, color: "#fff", display: "flex", alignItems: "center", padding: "0 24px", fontWeight: 800, fontSize: 36, letterSpacing: 0.5,

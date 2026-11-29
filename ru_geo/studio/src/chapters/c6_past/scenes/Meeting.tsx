@@ -80,7 +80,7 @@ export const Tale: React.FC = () => {
       <AbsoluteFill style={{ clipPath: `inset(0 ${1920 - seam}px 0 0)` }}>
         <WorldGrade world="paper" amount={0.4} id="c6l1" top={
           <div style={{ position: "absolute", left: 110 - 300 * w, top: 120, opacity: k1 }}>
-            <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 34, letterSpacing: 6, color: PAPER.warm }}>ДОЛГОЕ ВРЕМЯ</div>
+            <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: PAPER.warm }}>ДОЛГОЕ ВРЕМЯ</div>
             <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 120, color: "#fff", lineHeight: 1, textShadow: "0 8px 26px rgba(0,0,0,.8)" }}>СКАЗКА</div>
           </div>}>
           <Desk light={[45, 30]} />
@@ -92,7 +92,7 @@ export const Tale: React.FC = () => {
         <AbsoluteFill style={{ clipPath: `inset(0 0 0 ${seam}px)` }}>
           <WorldGrade world="micro" amount={0.7} id="c6l2" top={<>
             <div style={{ position: "absolute", left: seam + 80, top: 120, opacity: k2 }}>
-              <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 34, letterSpacing: 6, color: MICRO.hud }}>НА САМОМ ДЕЛЕ</div>
+              <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: MICRO.hud }}>НА САМОМ ДЕЛЕ</div>
               <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 120, color: "#fff", lineHeight: 1, textShadow: "0 8px 26px rgba(0,0,0,.8)" }}>ПРАВДА</div>
             </div>
             <div style={{ position: "absolute", right: 110, bottom: 130, textAlign: "right", fontFamily: FONT.head, fontWeight: 900, fontSize: 72, lineHeight: 1.08, color: "#fff", textShadow: "0 6px 20px rgba(0,0,0,.85)" }}>

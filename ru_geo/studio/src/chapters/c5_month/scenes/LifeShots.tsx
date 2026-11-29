@@ -190,7 +190,7 @@ export const Third: React.FC = () => {
       <div style={{ position: "absolute", left: 120, right: 120, top: 930, height: 120, opacity: bar }}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 46, height: 8, background: "rgba(255,255,255,.28)", borderRadius: 4, transform: `scaleX(${bar})`, transformOrigin: "0 50%" }} />
         <div style={{ position: "absolute", left: 0, width: "12%", top: 40, height: 20, background: PAPER.warm, borderRadius: 10, boxShadow: `0 0 30px ${PAPER.warm}`, transform: `scaleX(${bar})`, transformOrigin: "0 50%" }} />
-        <div style={{ position: "absolute", left: 0, top: 76, fontFamily: FONT.head, fontWeight: 700, fontSize: 30, color: "rgba(255,255,255,.7)" }}>начало срока</div>
+        <div style={{ position: "absolute", left: 0, top: 76, fontFamily: FONT.head, fontWeight: 700, fontSize: 38, color: "rgba(255,255,255,.7)" }}>начало срока</div>
         <div style={{ position: "absolute", left: 0, top: -44, transform: `translateY(${(1 - tag) * 20}px)`, opacity: tag, fontFamily: FONT.head, fontWeight: 900, fontSize: 44,
           color: "#fff", whiteSpace: "nowrap", textShadow: "0 4px 14px rgba(0,0,0,.8)" }}>так рано, что о них не узнают</div>
       </div>

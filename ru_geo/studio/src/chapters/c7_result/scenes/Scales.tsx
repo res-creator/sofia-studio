@@ -32,7 +32,7 @@ export const Statement: React.FC<{ kicker: string; text: React.ReactNode; x: num
   const k = ramp(f, start, 12), r = ramp(f, start + 4, 12);
   return (
     <div style={{ position: "absolute", left: align === "left" ? x : undefined, right: align === "right" ? 1920 - x : undefined, top: y, textAlign: align, fontFamily: FONT.head, filter: "drop-shadow(0 6px 18px rgba(0,0,0,.75))" }}>
-      <div style={{ fontWeight: 800, fontSize: 32, letterSpacing: 6, color, opacity: k, marginBottom: 12 }}>{kicker}</div>
+      <div style={{ fontWeight: 800, fontSize: 38, letterSpacing: 6, color, opacity: k, marginBottom: 12 }}>{kicker}</div>
       <div style={{ fontWeight: 900, fontSize: size, lineHeight: 1.04, color: "#fff", opacity: r, transform: `translateY(${(1 - r) * 18}px)`, whiteSpace: "nowrap" }}>{text}</div>
     </div>
   );

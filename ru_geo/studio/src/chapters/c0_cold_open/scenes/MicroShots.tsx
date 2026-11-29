@@ -189,8 +189,9 @@ export const Title: React.FC = () => {
   const f = useCurrentFrame();
   const t = (from("title") + f) / 30;
   const cam = mixCam({ pos: [6, 4, 30], target: [0, 0, -12], fov: 34 }, { pos: [4, 3, 26], target: [0, 0, -12], fov: 34 }, f / 64);
-  const w1 = interpolate(f, [2, 14], [0, 1], { ...clamp, easing: ease.out });
-  const w2 = interpolate(f, [8, 20], [0, 1], { ...clamp, easing: ease.out });
+  // editor round 2: both lines fully readable within 8 frames and held to the flash (no half-typed title)
+  const w1 = interpolate(f, [0, 6], [0.35, 1], { ...clamp, easing: ease.out });
+  const w2 = interpolate(f, [2, 9], [0.2, 1], { ...clamp, easing: ease.out });
   return (
     <WorldGrade world="micro" id="p" top={
       <div style={{ position: "absolute", left: 0, right: 0, top: 360, textAlign: "center", fontFamily: FONT.head, fontWeight: 900, color: "#fff", lineHeight: 1.02,

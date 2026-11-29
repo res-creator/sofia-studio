@@ -9,6 +9,7 @@ import { StatusCard } from "../../../lib/micro/LabHud";
 import { C, FONT, ease } from "../../../lib/theme";
 import archTrack from "../../../data/track_finish_arch.json";
 import goshaTrack from "../../../data/track_gosha_runner.json";
+import spectMan from "../../../data/ed2/spect_man.json";
 import { SHOTS } from "../timeline";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -76,7 +77,7 @@ export const RouteRuler: React.FC = () => {
     <WorldGrade world="race" id="f" top={<>
       <Bug shot="routeRuler" />
       <div style={{ position: "absolute", right: 70, bottom: 90, textAlign: "right", fontFamily: FONT.head, filter: "drop-shadow(0 8px 20px rgba(0,0,0,.6))" }}>
-        <div style={{ fontWeight: 800, fontSize: 34, color: "rgba(255,255,255,.8)", letterSpacing: 2 }}>ДЛИНА ПУТИ</div>
+        <div style={{ fontWeight: 800, fontSize: 38, color: "rgba(255,255,255,.8)", letterSpacing: 2 }}>ДЛИНА ПУТИ</div>
         <div style={{ fontWeight: 900, fontSize: 150, lineHeight: 1, color: C.lime, WebkitTextStroke: `8px ${C.limeOutline}`, paintOrder: "stroke fill" }}>{mult}</div>
         <div style={{ fontWeight: 800, fontSize: 40, color: "#fff", opacity: lab }}>длины самого бегуна</div>
       </div>
@@ -96,7 +97,7 @@ export const RouteRuler: React.FC = () => {
           })}
           <circle cx={x} cy={y} r={11} fill="#fff" stroke={C.lime} strokeWidth={5} opacity={g > 0.02 ? 1 : 0} />
         </svg>
-        <div style={{ position: "absolute", left: a[0] - 70, top: a[1] - 40, transform: "translate(-100%,-50%)", fontFamily: FONT.head, fontWeight: 900, fontSize: 34, color: "#fff",
+        <div style={{ position: "absolute", left: a[0] - 70, top: a[1] - 40, transform: "translate(-100%,-50%)", fontFamily: FONT.head, fontWeight: 900, fontSize: 38, color: "#fff",
           opacity: unit * interpolate(f, [40, 55], [1, 0], clamp), textShadow: "0 3px 10px rgba(0,0,0,.8)", whiteSpace: "nowrap" }}>1 бегун</div>
       </Footage>
     </WorldGrade>
@@ -113,9 +114,14 @@ export const GoshaRunner: React.FC = () => (
 );
 
 // 0.13 «почему вы вообще слушаете эти слова.» — the listener (you), plain and real; slow push.
+// editor round 2: the generic «woman with headphones» stock is replaced by the race world — a spectator at the roadside
+// (the viewer): plate ВЫ · «смотрите забег» tracked on him (hand-keyed from the clip).
 export const Listener: React.FC = () => (
-  <WorldGrade world="race" id="m" amount={0.6}>
-    <Footage src="c0_listener.mp4" scale={[1.04, 1.12]} pan={[[20, 0], [-20, -10]]} vignette={0.1} />
+  <WorldGrade world="race" id="m" amount={0.6} top={<>
+    <Bug shot="listener" />
+    <TrackedLabel track={spectMan as Track} name="ВЫ" chip="?" sub="почему вы это слушаете" box={[300, 420]} side="right" lead={[110, -20]} start={4} size={84} />
+  </>}>
+    <Footage src="c0_spect.mp4" scale={[1.0, 1.0]} vignette={0.1} />
   </WorldGrade>
 );
 
@@ -130,7 +136,7 @@ export const RoadAhead: React.FC = () => {
       <HudProgress x={200} y={850} w={1520} pos={pos} start={2} runner="ВЫ" to="ФИНИШ"
         waypoints={[{ at: 1, label: "ЧИСЛО", start: 10, color: "#fff" }, { at: 0.5, label: "ЦИФРА ?", start: 38 }]} />
     </>}>
-      <Footage src="c0_behind.mp4" scale={[1.02, 1.12]} pan={[[0, 0], [10, -20]]} vignette={0} />
+      <Footage src="c0_road.mp4" scale={[1.02, 1.08]} pan={[[0, 0], [-10, -10]]} vignette={0} />
     </WorldGrade>
   );
 };

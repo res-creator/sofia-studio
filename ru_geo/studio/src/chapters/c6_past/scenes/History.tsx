@@ -43,7 +43,7 @@ export const Delft: React.FC = () => {
   return (
     <WorldGrade world="paper" amount={0.45} id="c6b" top={<>
       <div style={{ position: "absolute", left: 110, top: 96, opacity: ramp(f, 0, 6) }}>
-        <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 32, letterSpacing: 6, color: PAPER.light, marginBottom: 14, textShadow: "0 3px 10px rgba(0,0,0,.7)" }}>ГОД</div>
+        <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: PAPER.light, marginBottom: 14, textShadow: "0 3px 10px rgba(0,0,0,.7)" }}>ГОД</div>
         <RollNumber from={2026} to={1677} a={0} d={26} x={0} y={0} size={150} />
       </div>
       <div style={{ position: "absolute", left: 1080, top: 640, transform: `translate(-50%,-100%) scale(${pin})`, transformOrigin: "50% 100%", textAlign: "center" }}>
@@ -75,7 +75,7 @@ export const Portrait: React.FC = () => {
           <div style={{ background: C.lime, color: "#0B0F14", fontFamily: FONT.head, fontWeight: 900, fontSize: 44, display: "flex", alignItems: "center", padding: "0 18px" }}>+</div>
           <div style={{ background: "#fff", color: "#0B0F14", fontFamily: FONT.head, fontWeight: 900, fontSize: 64, lineHeight: 1, padding: "12px 22px 8px" }}>ХАМ</div>
         </div>
-        <div style={{ background: "rgba(8,12,18,.82)", color: "#fff", fontFamily: FONT.head, fontWeight: 700, fontSize: 34, padding: "8px 22px" }}>студент-медик</div>
+        <div style={{ background: "rgba(8,12,18,.82)", color: "#fff", fontFamily: FONT.head, fontWeight: 700, fontSize: 38, padding: "8px 22px" }}>студент-медик</div>
       </div>
       <SourceCredit text="Ян Верколье, портрет Левенгука, 1680-е · общественное достояние" />
     </>}>

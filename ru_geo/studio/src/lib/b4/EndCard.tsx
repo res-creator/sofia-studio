@@ -20,7 +20,7 @@ export const EndCard: React.FC<{ bg: string; prompt?: string; promptSub?: string
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 45%, rgba(255,190,110,.18), rgba(0,0,0,.55) 100%)" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 250, textAlign: "center", opacity: a, transform: `translateY(${(1 - a) * 24}px)` }}>
-        <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 34, letterSpacing: 10, color: C.lime }}>КАНАЛ</div>
+        <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 38, letterSpacing: 10, color: C.lime }}>КАНАЛ</div>
         <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 112, lineHeight: 1.0, color: "#fff", marginTop: 14, textShadow: "0 10px 40px rgba(0,0,0,.7)" }}>МЫСЛЕННЫЙ<br />ЭКСПЕРИМЕНТ</div>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 590, display: "flex", justifyContent: "center", gap: 30, opacity: b }}>

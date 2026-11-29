@@ -136,7 +136,7 @@ export const NoAsk: React.FC = () => {
         СПРОСИТЬ ДОРОГУ <span style={{ color: C.lime }}>НЕ У КОГО</span></div>
       {f >= plate && <TrackedLabel at={{ x: hp.x, y: hp.y, s: 1 }} box={[0.62 * s, 0.42 * s]} name="ГОША" chip="№ 1" side="right" lead={[120, -70]} start={plate} size={70} />}
       {f >= sub && <div style={{ position: "absolute", left: hp.x + 0.31 * s + 140, top: hp.y - 0.21 * s - 70 + 8, opacity: ramp(f, sub, 8), background: "rgba(8,12,18,.82)", color: "#fff",
-        fontFamily: FONT.head, fontWeight: 800, fontSize: 34, padding: "8px 22px", whiteSpace: "nowrap" }}>спрашивать <span style={{ color: C.lime }}>не станет</span></div>}
+        fontFamily: FONT.head, fontWeight: 800, fontSize: 38, padding: "8px 22px", whiteSpace: "nowrap" }}>спрашивать <span style={{ color: C.lime }}>не станет</span></div>}
     </>}>
       <MicroStage cam={cam} t={t} backBlur={6}
         back={<SpermSwarm swarm={far} t={t} opacity={0.55} />}
