@@ -105,7 +105,7 @@ if os.path.exists(MF):
         bed[a0:b0] += y * e
     lvl, dk = MU.get('level', 0.055), MU.get('duck', 0.45)   # music RMS between lines / fraction kept under the voice
     music = bed * mgain * lvl * (1 - (1 - dk) * talk) + amb * mgain * (0.03 - 0.015 * talk)
-mix = voice + music + fx * 0.35
+mix = voice + music + fx * float(os.environ.get('FX_GAIN', '0.1'))  # owner Nov 29 2026: sound effects much quieter (was 0.35)
 mix = np.stack([mix, mix], 1) / (np.abs(mix).max() + 1e-9) * 0.8
 tmp = OUT + '.raw.wav'; sf.write(tmp, mix.astype(np.float32), SR)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), OUT], check=True); os.remove(tmp)

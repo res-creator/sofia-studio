@@ -87,7 +87,7 @@ function cutouts(ctx, t, d, p) {
   for (const c of p.cards || []) { const u = eout(clamp(seg(t, c.at || 0, (c.at || 0) + 0.6))); if (u <= 0) continue; const img = IMG[c.img]; const w = c.w || 760, h = w * (c.ar || 0.62);
     ctx.save(); ctx.translate(c.x + (1 - u) * (c.fromX || 0), c.y + (1 - u) * (c.fromY || 80)); ctx.rotate((c.rot || 0) + (1 - u) * 0.04); ctx.globalAlpha = Math.min(1, u * 1.5);
     ctx.shadowColor = 'rgba(40,25,5,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12; ctx.fillStyle = '#FBF8F0'; ctx.fillRect(-w / 2 - 16, -h / 2 - 16, w + 32, h + 32 + (c.caption ? 50 : 0)); ctx.shadowColor = 'transparent';
-    ctx.save(); ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w, h); ctx.clip(); const z = lerp(1.05, 1.14, ease(clamp(t / Math.max(d, 0.1)))); cover(ctx, img, z, 0.5, 0.5, [-w / 2, -h / 2, w, h]); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w, h); ctx.clip(); const z = process.env.KB_MOTION === '1' ? lerp(1.05, 1.14, ease(clamp(t / Math.max(d, 0.1)))) : 1.1; cover(ctx, img, z, 0.5, 0.5, [-w / 2, -h / 2, w, h]); ctx.restore();
     if (c.caption) text(ctx, c.caption, -w / 2, h / 2 + 44, { size: 26, font: F.monoB, color: '#2E2A22' });
     ctx.fillStyle = 'rgba(235,222,190,0.75)'; ctx.save(); ctx.rotate(-0.08); ctx.fillRect(-70, -h / 2 - 34, 140, 40); ctx.restore(); ctx.restore(); }
   if (p.headline) { const a = clamp(seg(t, p.headline.at || 0, (p.headline.at || 0) + 0.1)); if (a > 0) typed(ctx, p.headline.text, p.headline.x || 120, p.headline.y || 1000, t - (p.headline.at || 0), p.headline.size || 104); }

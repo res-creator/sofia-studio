@@ -30,6 +30,10 @@ Read before writing or editing any episode.
 ## Thumbnails
 - Owner's choice: the Hong Kong look (v5 in `whyhow/style_research/thumbnail_ctr.md`, `covers_v5.py` + `covers_v5.js`): vivid photo, Anton stacked lines — place name white, hook yellow #FFE01B — and one yellow arrow. She does NOT like orange plates.
 
+## Owner, Nov 29 2026
+- Photos stand still: no zoom-in, no sideways drift (core.kenBurns is static unless KB_MOTION=1).
+- Sound effects much quieter: mix.py FX_GAIN 0.1 (was 0.35).
+
 ## Typography and colour
 - Tasteful, not loud: one accent colour per video, the rest white or soft grey; no rainbow of bright colours.
 - Text sits on soft blurred or darkened backgrounds, never on busy detail.

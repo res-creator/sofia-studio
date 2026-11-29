@@ -10,7 +10,7 @@ const ease = E.inOut, eout = E.out;
 // soft drifting, blurred photo background
 function blurBg(ctx, img, t, d, o = {}) {
   ctx.save(); ctx.filter = `blur(${o.blur || 22}px) saturate(1.1)`;
-  const z = lerp(1.12, 1.2, ease(clamp(t / Math.max(d, 0.1)))); cover(ctx, img, z, 0.5, 0.5); ctx.restore();
+  const z = process.env.KB_MOTION === '1' ? lerp(1.12, 1.2, ease(clamp(t / Math.max(d, 0.1)))) : 1.16; cover(ctx, img, z, 0.5, 0.5); ctx.restore();
   ctx.fillStyle = `rgba(6,10,20,${o.dark == null ? 0.55 : o.dark})`; ctx.fillRect(0, 0, W, H); vignette(ctx, 0.6);
 }
 
@@ -32,7 +32,7 @@ function kin(ctx, t, o) {
 function mgzoom(ctx, t, d, p) {
   const n = p.imgs.length, sl = d / n, xf = p.xf == null ? 0.28 : p.xf;
   const draw = (k, tt) => { const im = p.imgs[k], u = clamp(tt / sl); const z = im.z || [1, 2.2];
-    const zz = z[0] * Math.pow(z[1] / z[0], E.sine(u)); cover(ctx, IMG[im.img], zz, im.fx == null ? 0.5 : im.fx, im.fy == null ? 0.5 : im.fy); };
+    const zz = process.env.KB_MOTION === '1' ? z[0] * Math.pow(z[1] / z[0], E.sine(u)) : z[0]; cover(ctx, IMG[im.img], zz, im.fx == null ? 0.5 : im.fx, im.fy == null ? 0.5 : im.fy); };
   const k = Math.min(n - 1, Math.floor(t / sl)), tt = t - k * sl; draw(k, tt);
   if (k + 1 < n && tt > sl * (1 - xf)) { const a = ease(clamp((tt - sl * (1 - xf)) / (sl * xf))); ctx.save(); ctx.globalAlpha = a; draw(k + 1, 0); ctx.restore(); }
   vignette(ctx, 0.45); overlays(ctx, t, d, p); if (p.credit) K.credit(ctx, p.credit);
