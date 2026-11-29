@@ -6,3 +6,8 @@ public/footage/
 frames/
 out/
 *.png
+public/footage/
+public/img/
+public/audio/
+*.jpg
+*.mp3

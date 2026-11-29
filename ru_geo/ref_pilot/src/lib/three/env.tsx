@@ -34,14 +34,15 @@ export const StudioEnv: React.FC<{ intensity?: number; rotation?: number; room?:
 };
 
 // Renderer defaults for the channel look: ACES, sRGB, soft shadows.
-export const GLSetup: React.FC<{ exposure?: number }> = ({ exposure = 1 }) => {
+export const GLSetup: React.FC<{ exposure?: number; clipping?: boolean }> = ({ exposure = 1, clipping = false }) => {
   const { gl } = useThree();
   useLayoutEffect(() => {
+    gl.localClippingEnabled = clipping;
     gl.toneMapping = THREE.ACESFilmicToneMapping;
     gl.toneMappingExposure = exposure;
     gl.outputColorSpace = THREE.SRGBColorSpace;
     gl.shadowMap.enabled = true;
     gl.shadowMap.type = THREE.PCFSoftShadowMap;
-  }, [gl, exposure]);
+  }, [gl, exposure, clipping]);
   return null;
 };

@@ -15,7 +15,7 @@ export const TestRope: React.FC = () => {
         <StudioEnv intensity={1} />
         <directionalLight position={[-5, 8, 6]} intensity={2.5} />
         <directionalLight position={[6, 2, -6]} intensity={1.5} color="#9cc4ff" />
-        <SteelRope periods={3} lay={6} y0={0} color="#a9b0b8" roughness={0.3} tubular={160} radial={14} />
+        <SteelRope periods={3} lay={6} y0={0} color="#a9b0b8" roughness={0.3} tubular={140} radial={10} />
       </ThreeCanvas>
     </AbsoluteFill>
   );
