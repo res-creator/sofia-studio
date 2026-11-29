@@ -5,7 +5,7 @@
 **Mid-roll ads:** over 8 minutes, so one mid-roll is allowed; put it on the chapter break at about 5:00.
 
 **Thumbnails** (1280×720), owner's Hong Kong look (white place name, yellow hook, yellow arrow, real photo):
-- `rjukan_cover_A.jpg` (main): the real Rjukan valley in winter seen from Gaustatoppen (Bengt-Inge Larsson, CC BY-SA 4.0). Text: "NORWAY / NO SUN FOR / HALF A YEAR", arrow into the shaded valley.
+- `rjukan_cover_A.jpg` (main): the real Rjukan valley in winter seen from Gaustatoppen (Bengt-Inge Larsson, CC BY-SA 4.0). Text: "NORWAY / NO SUN FOR / HALF A YEAR". Nov 29 2026: valley graded cold blue so the shade reads, arrow points onto the town, bottom-right corner kept empty for the YouTube timestamp.
 - `rjukan_cover_B.jpg` (Test & compare): the real Rjukan town square (Helge Høifødt, CC BY-SA 4.0). Text: "RJUKAN / MIRRORS BRING / THE SUN", arrow to the square.
 
 No free-licence photo of the mirrors exists, so the strongest cover (mirrors on the cliff + sunny spot in a shaded town) is best made by the owner in ChatGPT. Attach the Hong Kong thumbnail as the style reference:

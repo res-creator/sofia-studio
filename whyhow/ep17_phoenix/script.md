@@ -13,7 +13,7 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A003** Sprinklers are ticking on a golf course. There's a lake in the middle of the desert where people paddle around in kayaks. And about five million people are turning on their taps, and water just comes out. [2][3]
 
-**A004** Here's the thing. Phoenix gets about seven inches of rain a year. That's less than a third of what falls on Los Angeles. This is the Sonoran Desert. Cactus country. [4]
+**A004** Here's the thing. Phoenix gets about seven inches of rain a year. That's only about half of what falls on Los Angeles. This is the Sonoran Desert. Cactus country. [4]
 
 **A005** So where does the water come from? Your first guess might be: they pump it from deep underground. Nope. For the city of Phoenix, groundwater is only about two percent of the supply. [5]
 
@@ -103,7 +103,7 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A036** So the state stopped approving new subdivisions that planned to rely on groundwater alone. Not existing homes, not cities with their own surface water. Just new ones banking on the aquifer. [21]
 
-**A036B** And this is a rule Phoenix wrote for itself. Since the nineteen nineties, builders in the Phoenix area have had to prove they have enough water for one hundred years before they can sell a single new home. [26]
+**A036B** And this is a rule Arizona wrote for itself. Since the nineteen nineties, builders in the Phoenix area have had to prove they have enough water for one hundred years before they can sell a single new home. [26]
 
 **A037** That sounds scary. But here's the thing about Phoenix. It has been planning for exactly this moment for a long time. And that's where it gets clever.
 

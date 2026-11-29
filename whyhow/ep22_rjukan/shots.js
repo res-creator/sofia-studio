@@ -75,9 +75,9 @@ function build(T) {
   ], { start: 0 });
   beats('A002', [S('sunvalley', { mode: 'mirror', at: 0.2 }), V(K.square, 'RJUKAN TOWN SQUARE', { cutW: 'pointed' })]);
   beats('A003', [V(K.pano1, 'RJUKAN, NORWAY', { over: [head('WHY BUILD IT HERE?', 'Why', 200, 80)] })]);
-  beats('A004', [V(K.pano2, 'RJUKAN'), V(K.fallsAuto, 'RJUKANFOSSEN, 1910', { cutW: 'The', over: [low('A WATERFALL', 'waterfall')] }), V(K.pxLightning, 'LIGHTNING · ' + IL, { cutW: 'homemade', over: [low('HOMEMADE LIGHTNING', 'lightning')] }), V(K.squareStreet, 'RJUKAN TODAY', { cutW: 'very' })]);
+  beats('A004', [V(K.pano2, 'RJUKAN'), V(K.fallsAuto, 'RJUKANFOSSEN, 1910', { cutW: 'The', over: [low('A WATERFALL', 'waterfall')] }), A(K.arc, 'AN ELECTRIC ARC FLAME', { cutW: 'homemade', over: [low('HOMEMADE LIGHTNING', 'lightning')] }), V(K.squareStreet, 'RJUKAN TODAY', { cutW: 'very' })]);
   beats('A005', [
-    S('globe', GL({ lon: [[0, 12], [3, 8.6]], lat: [[0, 61], [3, 59.88]], R: [[0, 900], [3, 5200]], pins: [{ ...G.rju, label: 'RJUKAN', at: 1.2, align: 'right', dx: -22 }, { ...G.osl, label: 'OSLO', at: 0.6 }] })),
+    S('globe', GL({ lon: [[0, 12], [3, 8.6]], lat: [[0, 61], [3, 59.88]], R: [[0, 900], [3, 5200]], pins: [{ ...G.rju, label: 'RJUKAN', at: 1.2 }] })),
     V(K.mana, 'RJUKAN AND THE MÅNA RIVER', { cutW: 'deep', over: [low('~3,000 PEOPLE', 'thousand')] }),
     V(K.gaustaWinter, 'GAUSTATOPPEN, 1,883 M', { cutW: 'Right', over: [low('~1 MILE ABOVE THE ROOFS', 'mile')] }),
   ]);
@@ -94,7 +94,7 @@ function build(T) {
   beats('A007', [A(K.eyde, 'SAM EYDE, 1910', { over: [low('SAM EYDE', 'Eyde')] }), V(K.eydeStatue, 'STATUE OF SAM EYDE, RJUKAN', { cutW: 'An' })]);
   beats('A008', [A(K.fos1890, 'RJUKANFOSSEN, 1890', { over: [low('1903: HE BUYS THE FALLS', 'three')] }), A(K.fos1880, 'RJUKANFOSSEN, 1880s', { cutW: 'Tourists' }), Q('drops', 'RJUKANFOSSEN', '~104 METERS', null, '≈ A 30-STORY BUILDING', 'Source: Store norske leksikon; Wikipedia')]);
   beats('A009', [V(K.pxWaterfall, 'WATERFALL · ' + IL), A(K.birkeland, 'KRISTIAN BIRKELAND', { cutW: 'Because', over: [low('KRISTIAN BIRKELAND', 'Birkeland')] }), A(K.birkLab, 'BIRKELAND\'S LABORATORY', { cutW: 'fertilizer' })]);
-  beats('A010', [A(K.arc, 'AN EARLY ARC FURNACE (MUSEUM PIECE)', { over: [low('A DISC OF ELECTRIC FIRE', 'disc')] }), V(K.pxLightning, 'LIGHTNING · ' + IL, { cutW: 'It' }), V(K.pxWheat, 'FARM FIELD · ' + IL, { cutW: 'turned', over: [low('NITROGEN → FERTILIZER', 'fertilizer')] })]);
+  beats('A010', [A(K.arc, 'AN EARLY ARC FURNACE (MUSEUM PIECE)', { over: [low('A DISC OF ELECTRIC FIRE', 'disc')] }), V(K.pxLightning, 'STORM SKY · ' + IL, { cutW: 'It', over: [low('NITROGEN FROM THE AIR', 'nitrogen')] }), V(K.pxWheat, 'FARM FIELD · ' + IL, { cutW: 'turned', over: [low('NITROGEN → FERTILIZER', 'fertilizer')] })]);
   beats('A011', [A(K.arcFurnace, 'ELECTRIC ARC FURNACE, RJUKAN'), Q('started', 'DECEMBER 1905', 'NORSK HYDRO', null, 'FOUNDED BY EYDE & BIRKELAND', 'Source: Hydro company history')]);
   beats('A011B', [A(K.rjukanLine, 'THE RJUKAN LINE'), A(K.ferry1942, 'RAIL FERRY "AMMONIA", 1942', { cutW: 'then', over: [low('TRAINS ON A FERRY', 'ferry')] }), V(K.ferry, 'THE FERRY AMMONIA TODAY', { cutW: 'all' })]);
   beats('A012', [A(K.falls1912, 'RJUKAN FALLS POWER HOUSE, 1912'), A(K.vemorkAuto, 'VEMORK POWER STATION, 1910', { cutW: 'When' }), Q('biggest', 'VEMORK, 1911', 'WORLD\'S BIGGEST', 'POWER PLANT', null, 'Sources: Store norske leksikon; Wikipedia')]);
@@ -107,47 +107,47 @@ function build(T) {
   beats('A016', [V(K.fromGaustaW, 'RJUKAN FROM GAUSTATOPPEN, MARCH 2019'), S('sunvalley', { mode: 'shadow', at: 0.3, cutW: 'And' })]);
   beats('A017', [V(K.winterValley, 'THE VALLEY IN WINTER', { over: [low('DAYLIGHT, BUT NO DIRECT SUN', 'daylight')] }), A(K.laundry, 'CARL DØRNBERGER, WINTER IN RJUKAN, 1922', { cutW: 'For' })]);
   beats('A018', [V(K.arbeider, 'WORKERS\' HOUSES, RJUKAN'), V(K.birkGate, 'ENGINEERS\' HOUSES, HIGHER UP', { cutW: 'And', over: [low('BOSSES: HIGHER UP', 'bosses')] }), V(K.tronstad, 'HOUSES, RJUKAN', { cutW: 'The', n: 3, over: [low('WORKERS: LOWER DOWN', 'workers')] })]);
-  beats('A019', [V(K.panoView, 'RJUKAN FROM GVEPSEBORG', { over: [head('SUN DEPENDED ON YOUR JOB', 'job', 200, 64)] })]);
+  beats('A019', [V(K.birkGate, 'ENGINEERS\' HOUSES, RJUKAN', { over: [head('SUN DEPENDED ON YOUR JOB', 'job', 200, 64)] })]);
   beats('A020', [A(K.street1913, 'RJUKAN, 1913', { over: [low('1913: A BOOKKEEPER\'S IDEA', 'bookkeeper')] }), V(K.pxSunPeaks, 'SUN ON THE PEAKS · ' + IL, { cutW: 'Why', over: [low('MIRRORS ON THE MOUNTAIN?', 'mirrors')] })]);
   beats('A021', [A(K.eyde, 'SAM EYDE'), A(K.gausta1880, 'THE VALLEY, 1880s', { cutW: 'But' })]);
   beats('A022', [A(K.cableWide, 'KROSSOBANEN, RJUKAN', { over: [low('PLAN B: 1928', 'twenty-eight.')] }), S('sunvalley', { mode: 'cable', at: 0.2, cutW: 'the' })]);
   beats('A023', [A(K.cableBW, 'KROSSOBANEN, BEFORE 1961', { over: [low('A GIFT FROM NORSK HYDRO', 'gift')] }), A(K.cableWoman, 'WATCHING KROSSOBANEN, 1954', { cutW: 'It', over: [low('FIRST IN NORTHERN EUROPE', 'Northern')] }), V(K.gvepseborg, 'GVEPSEBORG, THE TOP STATION', { cutW: 'In', over: [low('UP TO 886 M · ~5 MIN', 'minutes')] })]);
   beats('A024', [V(K.pxCable, 'CABLE CAR · ' + IL), V(K.flKrossView, 'VIEWPOINT AT KROSSOBANEN', { cutW: 'Then' })]);
-  beats('A025', [V(K.cabin, 'KROSSOBANEN, 2004'), V(K.panoView, 'RJUKAN FROM GVEPSEBORG', { cutW: 'Right', over: [low('CLOSED FOR REPAIRS', 'closed')] })]);
+  beats('A025', [V(K.cableWide, 'KROSSOBANEN, RJUKAN'), V(K.cabin, 'A KROSSOBANEN CABIN, 2004', { cutW: 'Right', over: [low('CLOSED FOR REPAIRS', 'closed')] })]);
 
   // ===== CH3 =====
   chapter('A026', 3, 'The night the world needed Rjukan');
   beats('A026', [V(K.vemork1940, 'VEMORK, 1940s')]);
   beats('A027', [V(K.vemorkPipes, 'VEMORK, 1968'), V(K.hwCellar, 'THE HEAVY WATER CELLAR, VEMORK', { cutW: 'It', over: [low('HEAVY WATER', 'heavy')] }), V(K.pxHeavyWater, 'HEAVY WATER EXHIBIT, VEMORK', { cutW: 'And' })]);
-  beats('A028', [V(K.pxSnowyClimb, 'SNOW AND MOUNTAINS · ' + IL, { over: [low('FEBRUARY 1943', 'forty-three,')] }), V(K.ronneberg, 'STATUE OF JOACHIM RØNNEBERG', { cutW: 'led', over: [low('JOACHIM RØNNEBERG, 23', 'Rønneberg')] }), V(K.flWinterValley, 'HARDANGERVIDDA SIDE OF THE VALLEY', { cutW: 'skied' })]);
+  beats('A028', [V('px_norway_river_snow', 'WINTER · ' + IL, { over: [low('FEBRUARY 1943', 'forty-three,')] }), V(K.ronneberg, 'STATUE OF JOACHIM RØNNEBERG', { cutW: 'led', over: [low('JOACHIM RØNNEBERG, 23', 'Rønneberg')] }), V('px_ski_resort_aerial', 'MOUNTAIN PLATEAU IN WINTER · ' + IL, { cutW: 'skied' })]);
   beats('A029', [V(K.flVemorkW, 'VEMORK IN WINTER', { over: [low('27–28 FEB 1943', 'February')] }), V(K.hwMemorial, 'HEAVY WATER SABOTAGE MEMORIAL', { cutW: 'And', over: [low('NOT A SHOT FIRED', 'fight')] })]);
   beats('A030', [V(K.flVemorkSnow, 'VEMORK'), V(K.pxVemork, 'VEMORK TODAY: A MUSEUM', { cutW: 'Today' }), V(K.turb1, 'TURBINE HALL, VEMORK', { cutW: 'and' })]);
 
   // ===== CH4 =====
   chapter('A031', 4, 'Here comes the sun');
-  beats('A031', [V(K.squareStreet, 'RJUKAN', { over: [low('2002: MARTIN ANDERSEN', 'Andersen')] })]);
+  beats('A031', [V('pxp_rjukan_panorama_1', 'THE RJUKAN VALLEY', { over: [low('2002: MARTIN ANDERSEN', 'Andersen')] })]);
   beats('A032', [V(K.pxWinterWalk, 'WINTER WALK · ' + IL), V(K.tveito, 'TVEITOPARKEN, RJUKAN', { cutW: 'And', n: 2 }), V(K.fromGaustaW, 'THE VALLEY IN LATE AUTUMN SHADE', { cutW: 'Until', over: [low('~28 SEPTEMBER: GONE', 'gone')] })]);
-  beats('A033', [A(K.street1913, 'RJUKAN, 1913', { over: [low('THE 1913 IDEA', 'nineteen')] }), Q('Viganella', 'VIGANELLA, ITALY (2006)', 'A MIRROR', 'ON A MOUNTAIN', 'IF THEY CAN DO IT…', 'Source: Wikipedia; Reuters')]);
-  beats('A034', [V(K.library, 'RJUKAN, ON THE SQUARE'), Q('final', 'THE BILL', '~5 MILLION KRONER', null, '≈ $850,000', 'Sources: Wikipedia; UPI')]);
-  beats('A035', [S('sunvalley', { mode: 'mirror', at: 0.1 }), Q('seventeen', 'SOLSPEILET', '3 MIRRORS', '17 M² EACH', '742 M · ~450 M ABOVE THE SQUARE', 'Source: Visit Rjukan')]);
-  beats('A036', [V(K.pxSnowSun, 'SUN AND SNOW · ' + IL, { over: [low('SOLAR-POWERED', 'powered')] }), V(K.pxFogSun, 'WINTER SUN · ' + IL, { cutW: 'Every', over: [low('ADJUSTS EVERY ~10 SECONDS', 'adjust')] })]);
+  beats('A033', [A(K.valleyAuto1, 'THE RJUKAN VALLEY, 1910', { over: [low('THE 1913 IDEA', 'nineteen')] }), Q('Viganella', 'VIGANELLA, ITALY (2006)', 'A MIRROR', 'ON A MOUNTAIN', null, 'Source: Wikipedia; Reuters'), V('cm_gausta_spring', 'GAUSTATOPPEN ABOVE THE VALLEY', { cutW: 'So', over: [low('IF THEY CAN DO IT…', 'so')] })]);
+  beats('A034', [V(K.library, 'RJUKAN, ON THE SQUARE', { over: [low('YEARS OF MEETINGS', 'meetings')] }), V('cm_tveito_school', 'TVEITO SCHOOL, RJUKAN', { cutW: 'final', over: [low('THE BILL: ~5 MILLION KRONER ≈ $850,000', 'final')] })]);
+  beats('A035', [Q(null, 'SOLSPEILET', '3 MIRRORS', '17 M² EACH', '742 M · ~450 M ABOVE THE SQUARE', 'Source: Visit Rjukan'), S('sunvalley', { mode: 'mirror', at: 0.1, cutW: 'square' })]);
+  beats('A036', [V(K.pxSnowSun, 'SUN AND SNOW · ' + IL, { over: [low('SOLAR-POWERED', 'powered')] }), V(K.pxFogSun, 'WINTER SUN · ' + IL, { cutW: 'Every', over: [low('ADJUSTS EVERY FEW SECONDS', 'adjust')] })]);
   beats('A037', [V(K.square, 'RJUKAN TOWN SQUARE', { over: [low('30 OCTOBER 2013', 'thirtieth')] })]);
-  beats('A038', [V(K.pxSunbeam, 'WINTER SUN · ' + IL, { over: [low('~1,000 PEOPLE CAME', 'whole')] }), V(K.squareStreet, 'RJUKAN TOWN SQUARE', { cutW: 'People' }), V(K.square, 'RJUKAN TOWN SQUARE', { cutW: 'In' })]);
+  beats('A038', [V(K.squareStreet, 'RJUKAN TOWN SQUARE', { over: [low('~1,000 PEOPLE CAME', 'whole')] }), V(K.pxSunbeam, 'WINTER SUN · ' + IL, { cutW: 'In' })]);
   beats('A039', [S('sunvalley', { mode: 'mirror', at: 0 }), Q('six', 'THE SUN SPOT', '~600 M²', null, '≈ 2 TENNIS COURTS', 'Sources: NPR; Atlas Obscura')]);
-  beats('A040', [V(K.squareStreet, 'RJUKAN TOWN SQUARE'), V(K.pano2, 'RJUKAN', { cutW: 'Three', over: [low('~3,000 PEOPLE', 'thousand')] })]);
-  beats('A041', [V(K.pxSunbeam, 'WINTER SUN · ' + IL), V(K.pxWinterPeople, 'A WINTER WALK · ' + IL, { cutW: 'close' })]);
+  beats('A040', [V(K.library, 'RJUKAN, ON THE SQUARE'), V(K.pano2, 'RJUKAN', { cutW: 'Three', over: [low('~3,000 PEOPLE', 'thousand')] })]);
+  beats('A041', [V(K.pxFogSun, 'WINTER SUN · ' + IL), V(K.pxWinterPeople, 'A WINTER WALK · ' + IL, { cutW: 'close' })]);
 
   // ===== CH5 =====
   chapter('A042', 5, 'The town in the shade, today');
   beats('A042', [V(K.admin, 'NORSK HYDRO OFFICES, RJUKAN', { over: [low('FACTORY CLOSED 1991', 'ninety-one,')] }), V(K.mana, 'RJUKAN TODAY', { cutW: 'and' })]);
   beats('A043', [V(K.vemorkTurb2, 'VEMORK, TODAY'), Q('UNESCO', '5 JULY 2015', 'UNESCO', 'WORLD HERITAGE', 'RJUKAN–NOTODDEN', 'Source: UNESCO')]);
-  beats('A044', [V(K.iceClimb, 'ICE CLIMBING, JUVSØYLA, RJUKAN', { over: [low('FROZEN WATERFALLS', 'frozen')] }), V(K.flIce2, 'ICE CLIMBING, RJUKAN', { cutW: 'Skiers' }), V(K.pxSki, 'SKI SLOPES · ' + IL, { cutW: 'History' }), V(K.turb3, 'VEMORK MUSEUM', { cutW: 'And' })]);
-  beats('A044B', [V(K.gaustaWinter, 'GAUSTATOPPEN'), V(K.pxGausta, 'BELOW GAUSTATOPPEN', { cutW: 'During', over: [low('A SECRET RAILWAY INSIDE', 'railway')] }), V(K.summit, 'GAUSTATOPPEN SUMMIT', { cutW: 'Today' }), V(K.flGaustaView, 'VIEW FROM GAUSTATOPPEN', { cutW: 'And', over: [low('≈ 1/6 OF NORWAY', 'sixth')] })]);
-  beats('A045', [V(K.fallsOld, 'RJUKANFOSSEN AND THE FIRST POWER PLANT'), V(K.fromGaustaW, 'THE VALLEY IN WINTER', { cutW: 'The' }), S('sunvalley', { mode: 'all', at: 0, cutW: 'And' })]);
+  beats('A044', [V(K.iceClimb, 'ICE CLIMBING, JUVSØYLA, RJUKAN', { over: [low('FROZEN WATERFALLS', 'frozen')] }), V(K.flIce2, 'ICE CLIMBING, RJUKAN', { cutW: 'Skiers' }), V(K.pxSnowyClimb, 'SKI TOURING · ' + IL, { cutW: 'History' }), V(K.turb3, 'VEMORK MUSEUM', { cutW: 'And' })]);
+  beats('A044B', [V(K.gaustaWinter, 'GAUSTATOPPEN'), V(K.pxGausta, 'BELOW GAUSTATOPPEN', { cutW: 'During', over: [low('COLD WAR: A TUNNEL RAILWAY INSIDE', 'railway')] }), V(K.summit, 'GAUSTATOPPEN SUMMIT', { cutW: 'Today' }), V(K.flGaustaView, 'VIEW FROM GAUSTATOPPEN', { cutW: 'And', over: [low('≈ 1/6 OF NORWAY', 'sixth')] })]);
+  beats('A045', [V(K.fallsOld, 'RJUKANFOSSEN AND THE FIRST POWER PLANT'), V('cm_gaustafjeld_lake_1880s', 'THE VALLEY, 1880s', { cutW: 'The' }), S('sunvalley', { mode: 'all', at: 0, cutW: 'And' })]);
 
   // ===== END =====
-  beats('A046', [V(K.winterValley, 'RJUKAN IN WINTER'), V(K.pxSunPeaks, 'SUN ON THE PEAKS · ' + IL, { cutW: 'And' }), V(K.square, 'RJUKAN TOWN SQUARE', { cutW: 'send' })]);
-  beats('A047', [V(K.pano1, 'RJUKAN', { over: [head('SUNNY SQUARE OR CABLE CAR?', 'cable', 200, 64, Yc)] }), V(K.flValley, 'RJUKAN AND GAUSTATOPPEN', { cutW: 'Tell' })]);
+  beats('A046', [V(K.winterValley, 'RJUKAN IN WINTER'), V(K.pxSunPeaks, 'SUN ON THE PEAKS · ' + IL, { cutW: 'And' }), S('sunvalley', { mode: 'mirror', at: 0, cutW: 'send' })]);
+  beats('A047', [V(K.pano1, 'RJUKAN', { over: [{ ...head('SUNNY SQUARE OR CABLE CAR?', 'cable', 200, 64, Yc), scrim: true }] }), V(K.flValley, 'RJUKAN AND GAUSTATOPPEN', { cutW: 'Tell' })]);
   add(T.tl.voiceEnd + 0.4, S('endscreen', {}), 'fade');
   return out;
 }

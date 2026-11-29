@@ -3,9 +3,8 @@ A001,0,60,"Okay, picture this. A city of about half a million people. Traffic ja
 A002,0,60,Now try to drive there. From anywhere. You can't.
 A003,0,60,"No highway goes in, and no highway goes out. Every car you see on its streets, every fridge, every bag of cement, arrived on a boat. Or squeezed into the belly of a plane."
 A004,0,60,"Welcome to Iquitos, in the Peruvian Amazon. Guinness calls it the largest city in the world with no road connection."
-A005,0,60,"So it's a tiny jungle outpost, right? Nope. It's a real, busy city, bigger than Pittsburgh, and bigger than St. Louis."
-A006,0,60,"Then it must be on an island? Also no. Iquitos sits on the mainland of South America. It's just that the mainland around it is the Amazon rainforest, and three rivers wrap around the city like a moat."
-A007,0,60,"So how did a big city end up here? And how does it actually work, when everything has to float in? We'll start with the rubber rush that built it, then follow the river that feeds it, visit the neighborhood that floats, and end with the road that still goes nowhere. Let's go!"
+A006,0,60,"So is it on an island? Nope. Iquitos sits on the mainland of South America. It's just that the mainland around it is the Amazon rainforest, and three rivers wrap around the city like a moat."
+A007,0,60,"So how did a big city end up here? And how does it actually work, when everything has to float in? Let's go!"
 A007C,0,60,"But first, a quick question. How do you even start a city in the middle of the jungle? You need a reason. A really, really good one."
 A008,0,60,"Back in nineteen oh three, Iquitos was a river town of about nine and a half thousand people. Then the world went crazy for one thing: rubber."
 A009,0,60,"Bicycles needed tires. Then cars needed tires. And the best rubber came from trees that grew wild in the Amazon. So money poured up the river, and Iquitos boomed."
@@ -39,7 +38,7 @@ A031,0,60,The mototaxi. Basically a motorcycle with a little covered bench on th
 A032,0,60,"They buzz everywhere, like a swarm of very loud, very friendly bees. A ride across town costs about as much as a cup of coffee. It's the sound of Iquitos."
 A032B,0,60,But the real star of Iquitos isn't on the streets. It's the water. And the water here has a schedule.
 A033,0,60,"Okay, now the river does something wild. Every year it rises, and every year it falls. A lot."
-A034,0,60,"At the main port gauge in Iquitos, the Amazon can swing by around twelve meters between the dry season and the flood season. That's about forty feet. A four-story building of water, coming and going."
+A034,0,60,"At the main port gauge in Iquitos, the gap between the lowest river on record and the highest is around twelve meters. That's about forty feet. A four-story building of water."
 A035,0,60,"So how do you live next to that? Meet Belén, the neighborhood people call the Venice of the jungle."
 A036,0,60,"Some houses here stand on tall wooden stilts. Others simply float, sitting on big logs tied to posts, so the whole house rises and falls with the water."
 A037,0,60,"In the dry months, you walk. In the wet months, from roughly February to July, the streets turn into canals, and you go to school, or to the shop, by canoe."
@@ -48,7 +47,7 @@ A038B,0,60,"Try the aguaje, a dark red palm fruit that people here eat by the ba
 A039,0,60,"Life here isn't easy. Floods, poverty, and not enough sewers or clean water. But people have adapted to the river in ways a city on dry land never had to."
 A039B,0,60,"And when Belén throws a party, it really throws a party. Music, face paint and clown noses, right next to the water."
 A040,0,60,So why not just build a road? People have been asking that for decades.
-A041,0,60,"The latest big idea is a highway north from Iquitos toward a town called Saramiriza, around two hundred miles of road through the forest, to finally plug the city into the rest of the country."
+A041,0,60,"The latest big idea is a highway west from Iquitos toward a town called Saramiriza, around two hundred miles of road through the forest, to finally plug the city into the rest of the country."
 A042,0,60,"Supporters say it would make life cheaper. Fuel, food, cars, all of it."
 A043,0,60,But scientists warn that the route crosses some of the Amazon's biggest peat swamps and protected forests. And Indigenous groups along the way say they were barely asked.
 A044,0,60,"There's a reason they worry. In the Amazon, a new road usually means new loggers, new farms and new fires spreading out from both sides of it."

@@ -15,7 +15,7 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A004** A flood? Nope. A war? No. The problem isn't on the map at all. It's under it. [3]
 
-**A005** This is Kiruna, the northernmost town in Sweden, about ninety miles above the Arctic Circle. Around twenty-three thousand people, long snowy winters, and a sun that doesn't set in early summer. [4][5]
+**A005** This is Kiruna, the northernmost town in Sweden, about ninety miles above the Arctic Circle. Around seventeen thousand people in town, long snowy winters, and a sun that doesn't set in early summer. [4][5]
 
 **A006** We'll dig into the mountain that pays for everything, see how you actually move a town, ride along with that church, and find out why the moving isn't over yet. Let's go!
 
@@ -27,7 +27,7 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A008** But the town is here because of the mountain right next door. Kiirunavaara is basically a giant slab of iron ore, tilted down into the ground. [7]
 
-**A009** In nineteen hundred, a mining boss named Hjalmar Lundbohm drew up a plan for a brand-new town beside it. Soon a railway linked it to the port of Narvik in Norway. Ore out, money in. [6][8]
+**A009** In nineteen hundred, a mining boss named Hjalmar Lundbohm had a plan drawn up for a brand-new town beside it. Soon a railway linked it to the port of Narvik in Norway. Ore out, money in. [6][8]
 
 **A009B** And Kiruna still loves a big project. About twenty-five miles out of town there's even a space center, Esrange, where scientists have launched well over a thousand research rockets and balloons. Iron underground, rockets overhead. [23]
 
@@ -133,6 +133,6 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A048** Think about it. A town that was built because of a mine is now being rebuilt, because of the very same mine. Same people. Same snow. Same northern lights. Just two miles down the road.
 
-**A049** And on the new side of town, a dark-red wooden church stands on fresh foundations, getting ready for its first winter in a new spot. [1]
+**A049** And on the new side of town, a dark-red wooden church stands on fresh foundations. It has already made it through its first winter in its new home. [1]
 
 **A050** Now I'm curious. If a company offered you a brand-new house, but you had to leave your old street forever, would you take the deal? Tell me in the comments. And tell me which strange town we should explain next.

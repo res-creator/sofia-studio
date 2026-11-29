@@ -57,7 +57,7 @@ function build(T) {
   // ===== COLD OPEN (fast, ≤20 s) =====
   beats('A001', [
     V('cm_key_west_aerial_ne', 'KEY WEST, FLORIDA', { over: [head('NO RIVERS', 'rivers', 200, 96)] }),
-    V('cm_sunset_key_aerial', 'KEY WEST FROM THE AIR', { cutW: 'No', over: [head('NO LAKES', 'lakes', 200, 96)] }),
+    V('cm_keys_aster', 'THE FLORIDA KEYS FROM SPACE', { cutW: 'No', over: [head('NO LAKES', 'lakes', 200, 96)] }),
   ], { start: 0 });
   beats('A002', [
     V('cm_duval_street', 'DUVAL STREET, KEY WEST', { over: [low('~25,000 PEOPLE', 'twenty-five')] }),
@@ -77,9 +77,9 @@ function build(T) {
     V('cm_key_west_shoreline', 'KEY WEST SHORELINE', { cutW: 'But', over: [low('MOST DAYS: SWITCHED OFF', 'switched')] }),
   ]);
   beats('A007', [
-    V('cm_1909_hurricane_tank', 'KEY WEST, c. 1909', { over: [low('1 · RAIN BARRELS', 'rain')] }),
+    V('cm_1909_hurricane_tank', 'KEY WEST, c. 1909: A WATER TANK', { over: [low('1 · RAIN BARRELS', 'rain')] }),
     A('cm_train_long_key_postcard', 'OVERSEAS RAILROAD, LONG KEY VIADUCT', { cutW: 'ride', over: [low('2 · A RAILROAD ACROSS THE SEA', 'railroad')] }),
-    V('cm_donna_pipeline_1', 'THE WATER PIPELINE, 1960', { cutW: 'follow', over: [low('3 · THE PIPE', 'pipe')] }),
+    S('globe', GL({ cutW: 'follow', pins: [{ ...G.fc, label: 'FLORIDA CITY', at: 0.1 }, { ...G.kw, label: 'KEY WEST', at: 1.2 }], routes: [{ pts: PIPE, at: 0.1, dur: 1.8 }], over: [low('3 · THE PIPE', 'pipe')] })),
     V('gov_irma_geocolor', 'HURRICANE IRMA FROM SPACE', { cutW: 'survive', over: [low('4 · HURRICANES', 'hurricanes')] }),
   ]);
   add(T.e('A007') + 0.15, S('title', { lines: ['THE ISLAND THAT DRINKS', 'THROUGH A STRAW'], hl: 1, img: 'cm_seven_mile_aerial_b', credit: '', brand: true, sfx: 'riser' }), 'cut');
@@ -98,10 +98,14 @@ function build(T) {
     I('px_tap_hands', 'FRESH WATER', { cutW: 'Fresh' }),
   ]);
   beats('A011B', [
-    S('stats', { head: 'A 1,000 SQ FT ROOF IN THE KEYS', items: [{ v: 22200, pre: '~', label: 'GALLONS OF RAIN A YEAR', at: 0.4, color: Yc, size: 150 }], source: 'Source: J. Wilkinson, History of the FKAA (keyshistory.org)' }),
-    V('cm_old_town_bakery', 'OLD TOWN KEY WEST', { cutW: 'So' }),
+    V('cm_solares_hill_aerial', 'KEY WEST ROOFTOPS FROM THE AIR, 1999'),
+    S('stats', { cutW: 'catches', head: 'A 1,000 SQ FT ROOF IN THE KEYS', items: [{ v: 22200, pre: '~', label: 'GALLONS OF RAIN A YEAR', w: 'twenty-two', color: Yc, size: 150 }], source: 'Source: J. Wilkinson, History of the FKAA (keyshistory.org)' }),
+    V('cm_old_town_bakery', 'OLD TOWN KEY WEST', { cutW: 'Even' }),
   ]);
-  beats('A012', [V('cm_key_west_downtown', 'KEY WEST TODAY', { over: [low('1860s: 7,000 GALLONS A DAY', 'seven')] })]);
+  beats('A012', [
+    V('cm_key_west_downtown', 'KEY WEST TODAY'),
+    V('cm_key_west_shoreline', 'KEY WEST SHORELINE FROM FORT ZACHARY TAYLOR', { cutW: 'It', over: [low('1860s: 7,000 GALLONS A DAY', 'seven')] }),
+  ]);
   beats('A013', [Q(null, 'ONE SEAWATER STILL, 1860s', '≈ 20 HOMES', null, 'FOR A WHOLE FORT', 'Sources: keyshistory.org; US EPA WaterSense (~300 gal/day per family)')]);
   beats('A014', [
     V('px_keys_boat', 'FLORIDA KEYS WATERS'),
@@ -134,7 +138,7 @@ function build(T) {
   ]);
   beats('A021', [
     A('cm_bahia_honda_old_road', 'THE OLD BAHIA HONDA BRIDGE AS A ROAD'),
-    V('cm_overseas_highway', 'OVERSEAS HIGHWAY TODAY', { cutW: 'And', over: [low('113 MILES · 42 BRIDGES', 'Overseas')] }),
+    V('cm_overseas_highway', 'OVERSEAS HIGHWAY TODAY', { cutW: 'And', over: [low('THE OVERSEAS HIGHWAY · 1938', 'Overseas')] }),
   ]);
 
   // ===== CH3 =====
@@ -145,34 +149,46 @@ function build(T) {
     S('bars', { cutW: 'Its', title: 'NAVY BASE, 1939: WATER PER DAY', sub: 'gallons per day', max: 80000, items: [{ label: 'NEEDED', v: 75000, text: '75,000', color: Yc, at: 0.3 }, { label: 'ITS OWN SEAWATER PLANT MADE', v: 35000, text: '35,000', color: C('iceL'), w: 'thirty-five' }], source: 'Source: J. Wilkinson, History of the FKAA (keyshistory.org)' }),
   ]);
   beats('A024', [
-    V('cm_us1_florida_city', 'US 1 SOUTH, FLORIDA CITY', { over: [low('WELLS IN FLORIDA CITY', 'wells')] }),
+    A('cm_naval_station_key_west_old', 'NAVAL STATION KEY WEST, 1939', { over: [low('THE NAVY PAYS TWO-THIRDS', 'two-thirds')] }),
+    S('stats', { cutW: 'hundred', head: 'THE 1942 PIPELINE', items: [{ v: 128, label: 'MILES OF 18-INCH STEEL PIPE', at: 0.3, color: Yc }], source: 'Source: keyshistory.org' }),
+    V('cm_us1_florida_city', 'US 1 SOUTH, FLORIDA CITY', { cutW: 'from', over: [low('WELLS IN FLORIDA CITY', 'wells')] }),
     S('globe', GL({ cutW: 'all', pins: [{ ...G.fc, label: 'FLORIDA CITY', at: 0.1 }, { ...G.kw, label: 'KEY WEST', at: 1.8 }], routes: [{ pts: PIPE, at: 0.2, dur: 2.4 }] })),
   ]);
   beats('A025', [
-    V('cm_donna_pipeline_3', 'THE PIPE ALONG INDIAN KEY CHANNEL BRIDGE (1960)'),
-    V('cm_donna_pipeline_4', 'THE PIPE AT A BRIDGE (1960)', { cutW: 'Everywhere' }),
+    V('cm_donna_pipeline_3', 'THE WATER PIPE ALONG A BRIDGE · PHOTO 1960'),
+    V('cm_donna_pipeline_4', 'THE WATER PIPE AT A BRIDGE · PHOTO 1960', { cutW: 'Everywhere' }),
   ]);
   beats('A026', [A('cm_key_west_1950s_aerial', 'KEY WEST FROM THE AIR', { over: [low('22 SEPTEMBER 1942', 'September')] })]);
   beats('A027', [Q(null, 'FLORIDA CITY → KEY WEST, 1942', '~6 DAYS', null, 'FOR ONE DROP', 'Source: keyshistory.org')]);
-  beats('A027B', [I('px_resort_pool_aerial', 'A POOL', { over: [low('~10 MILLION GALLONS INSIDE THE PIPE', 'ten')] })]);
+  beats('A027B', [
+    I('px_resort_pool_aerial', 'A POOL', { over: [head('~10 MILLION GALLONS IN THE PIPE', 'ten', 200, 64, Yc)] }),
+    Q('Picture', 'THE FIRST PIPE HELD ABOUT', '15 OLYMPIC', 'SWIMMING POOLS', null, 'Sources: keyshistory.org; Olympic pool ≈ 660,000 gal'),
+  ]);
   beats('A028', [
     A('cm_sailors_bar_1940s', 'KEY WEST, 1940s'),
     I('px_shower_slowmo', 'A SHOWER', { cutW: 'If', over: [head('NO PRESSURE ON WEEKENDS', 'second', 200, 64, Yc)] }),
   ]);
-  beats('A028B', [A('cm_army_water_tower_1945', 'ARMY WATER TOWER, KEY WEST, 1945', { over: [low('1976: SOLD FOR $7 MILLION', 'seven')] })]);
-  beats('A029', [V('cm_overseas_highway_aerial', 'OVERSEAS HIGHWAY FROM THE AIR', { over: [low('1982: A 36-INCH PIPE', 'thirty-six')] })]);
+  beats('A028B', [
+    A('cm_army_water_tower_1945', 'ARMY WATER TOWER, KEY WEST, 1945', { over: [low('FLORIDA KEYS AQUEDUCT AUTHORITY', 'Florida')] }),
+    Q('wells', '1976: THE NAVY SELLS THE SYSTEM', '$7 MILLION', null, 'WELLS · PUMPS · PIPE', 'Source: keyshistory.org'),
+  ]);
+  beats('A029', [
+    V('cm_overseas_highway_aerial', 'OVERSEAS HIGHWAY FROM THE AIR', { over: [low('UP TO A 36-INCH PIPE', 'thirty-six')] }),
+    V('cm_keys_from_airplane', 'FLORIDA KEYS FROM A PLANE, NEAR MARATHON', { cutW: 'It', over: [low('FINISHED 1982', 'finished')] }),
+  ]);
   beats('A030', [
-    V('cm_biscayne_aquifer_map', 'BISCAYNE AQUIFER (USGS MAP)', { kb: { z: [1.0, 1.15], x: [0.4, 0.55], y: [0.55, 0.6] } }),
+    V('cm_keys_from_space', 'SOUTH FLORIDA FROM SPACE'),
+    V('cm_biscayne_aquifer_map', 'BISCAYNE AQUIFER (USGS MAP)', { cutW: 'called', kb: { z: [1.0, 1.15], x: [0.4, 0.55], y: [0.55, 0.6] } }),
     I('px_water_pipe_flow', 'WATER FROM A PIPE', { cutW: 'Wells' }),
   ]);
   beats('A031', [
     S('stats', { head: 'THE KEYS\' WATER LINE TODAY', items: [{ v: 130, pre: '~', label: 'MILES OF PIPE', at: 0.3, color: Yc }, { v: 45, label: 'BRIDGE CROSSINGS', w: 'Forty-five' }], source: 'Source: Florida Keys Aqueduct Authority (WaterWorld, 2023)' }),
     V('cm_seven_mile_pigeon_b', 'SEVEN MILE BRIDGE AND PIGEON KEY', { cutW: 'Around', over: [low('~20 MILLION GALLONS A DAY', 'twenty')] }),
   ]);
-  beats('A032', [V('px_keys_backcountry_drone', 'FLORIDA KEYS FROM THE AIR', { over: [head('ONE VERY LONG STRAW', 'straw', 200, 80, Yc)] })]);
+  beats('A032', [V('px_keys_backcountry_drone', 'FLORIDA KEYS FROM THE AIR', { over: [head('ONE VERY LONG STRAW', 'drink', 200, 80, Yc)] })]);
   beats('A032B', [
     V('cm_overseas_highway_dusk', 'OVERSEAS HIGHWAY NEAR DUCK KEY'),
-    V('cm_donna_pipeline_2', 'THE PIPE BESIDE A BRIDGE (1960)', { cutW: 'That' }),
+    V('cm_donna_pipeline_2', 'THE WATER PIPE BESIDE A BRIDGE · PHOTO 1960', { cutW: 'That' }),
   ]);
 
   // ===== CH4 =====
@@ -182,7 +198,10 @@ function build(T) {
     V('cm_donna_pipeline_5', 'PIPELINE DAMAGED BY HURRICANE DONNA, 1960', { over: [low('HURRICANE DONNA · 1960', 'Donna')] }),
     V('cm_donna_pipeline_1', 'INDIAN KEY CHANNEL BRIDGE, 1960', { cutW: 'It' }),
   ]);
-  beats('A035', [V('cm_key_west_kennedy_aerial', 'STOCK ISLAND AND KEY WEST FROM THE AIR', { over: [low('1967: A SEAWATER PLANT', 'nineteen')] })]);
+  beats('A035', [
+    V('cm_key_west_kennedy_aerial', 'STOCK ISLAND AND KEY WEST FROM THE AIR', { over: [low('1967: A SEAWATER PLANT', 'nineteen')] }),
+    V('cm_keys_from_iss', 'THE FLORIDA KEYS FROM THE SPACE STATION', { cutW: 'Stock' }),
+  ]);
   beats('A036', [
     V('gov_irma_jose', 'HURRICANE IRMA FROM SPACE, 2017', { over: [low('IRMA · CATEGORY 4', 'Irma')] }),
     I('px_hurricane_waves', 'STORM SURF', { cutW: 'smashed' }),
@@ -195,12 +214,16 @@ function build(T) {
     V('cm_marathon_after_irma', 'MARATHON AFTER IRMA'),
     I('px_reef_beach_aerial', 'SEAWATER', { cutW: 'Machines', over: [head('SEAWATER → DRINKING WATER', 'turning', 200, 64, Yc)] }),
   ]);
-  beats('A039', [V('cm_irma_blue_roof', 'BLUE ROOFS AFTER IRMA, FLORIDA KEYS', { over: [low('KIRK ZUELCH · FKAA', 'Zuelch')] })]);
+  beats('A039', [
+    Q(null, 'KIRK ZUELCH · HEAD OF THE FKAA', '"A REAL', 'LIFELINE"', null, 'Source: Kirk Zuelch, FKAA, after Hurricane Irma (2017)'),
+    V('cm_irma_summerland_3', 'SUMMERLAND KEY AFTER IRMA', { cutW: 'without' }),
+  ]);
   beats('A040', [
     V('cm_key_west_aerial_ne', 'KEY WEST AND STOCK ISLAND FROM THE AIR', { over: [low('MAY 2025: NEW PLANT, STOCK ISLAND', 'May')] }),
+    V('cm_key_west_kennedy_aerial', 'STOCK ISLAND FROM THE AIR', { cutW: 'built' }),
     Q('about', 'STOCK ISLAND REVERSE OSMOSIS PLANT', '~4 MILLION', 'GALLONS A DAY', null, 'Sources: FKAA; WLRN; Carollo (May 2025)'),
   ]);
-  beats('A041', [V('cm_sunset_key_aerial', 'KEY WEST FROM THE AIR', { over: [head('A SPARE TIRE FOR A CITY', 'spare', 200, 72, Yc)] })]);
+  beats('A041', [V('cm_solares_hill_aerial', 'KEY WEST FROM THE AIR, 1999', { over: [head('A SPARE TIRE FOR A CITY', 'spare', 200, 72, Yc)] })]);
 
   // ===== CH5 =====
   chapter('A042', 5, 'Where it all goes');
@@ -216,6 +239,7 @@ function build(T) {
   beats('A045', [
     V('cm_elkhorn_coral', 'ELKHORN CORAL, FLORIDA KEYS'),
     Q('today', 'MONROE COUNTY HOMES', '~94%', 'ON CENTRAL SEWERS', null, 'Sources: NOAA; Monroe County'),
+    V('cm_restored_staghorn', 'RESTORED STAGHORN CORAL, LOOE KEY', { cutW: 'advanced' }),
   ]);
   beats('A046', [
     V('cm_donna_pipeline_3', 'THE OLD PIPE (1960)'),
@@ -223,6 +247,7 @@ function build(T) {
   ]);
   beats('A047', [
     Q(null, 'REPLACING THE KEYS\' PIPE', '~$10 MILLION', 'A MILE', null, 'Sources: FKAA (WaterWorld 2023); Miami Herald'),
+    V('cm_seven_mile_palm', 'FLORIDA KEYS', { cutW: 'first', over: [low('FIRST 4 MILES, ISLAMORADA: ~$42 MILLION', 'forty-two')] }),
     I('px_road_bridge_sea_drone', 'A BRIDGE OVER THE SEA', { cutW: 'And', over: [low('NEW PIPE UNDER THE SEABED', 'seabed')] }),
   ]);
   beats('A047B', [

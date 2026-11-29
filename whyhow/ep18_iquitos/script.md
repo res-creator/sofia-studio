@@ -15,11 +15,9 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A004** Welcome to Iquitos, in the Peruvian Amazon. Guinness calls it the largest city in the world with no road connection. [1]
 
-**A005** So it's a tiny jungle outpost, right? Nope. It's a real, busy city, bigger than Pittsburgh, and bigger than St. Louis. [2][14]
+**A006** So is it on an island? Nope. Iquitos sits on the mainland of South America. It's just that the mainland around it is the Amazon rainforest, and three rivers wrap around the city like a moat. [1][4]
 
-**A006** Then it must be on an island? Also no. Iquitos sits on the mainland of South America. It's just that the mainland around it is the Amazon rainforest, and three rivers wrap around the city like a moat. [1][4]
-
-**A007** So how did a big city end up here? And how does it actually work, when everything has to float in? We'll start with the rubber rush that built it, then follow the river that feeds it, visit the neighborhood that floats, and end with the road that still goes nowhere. Let's go!
+**A007** So how did a big city end up here? And how does it actually work, when everything has to float in? Let's go!
 
 ---
 
@@ -103,7 +101,7 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A033** Okay, now the river does something wild. Every year it rises, and every year it falls. A lot. [18]
 
-**A034** At the main port gauge in Iquitos, the Amazon can swing by around twelve meters between the dry season and the flood season. That's about forty feet. A four-story building of water, coming and going. [18]
+**A034** At the main port gauge in Iquitos, the gap between the lowest river on record and the highest is around twelve meters. That's about forty feet. A four-story building of water. [18]
 
 **A035** So how do you live next to that? Meet Belén, the neighborhood people call the Venice of the jungle. [19]
 
@@ -117,15 +115,15 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A039** Life here isn't easy. Floods, poverty, and not enough sewers or clean water. But people have adapted to the river in ways a city on dry land never had to. [19]
 
+**A039B** And when Belén throws a party, it really throws a party. Music, face paint and clown noses, right next to the water. [19]
+
 ---
 
 ## CH5 — The road that goes nowhere
 
-**A039B** And when Belén throws a party, it really throws a party. Music, face paint and clown noses, right next to the water. [19]
-
 **A040** So why not just build a road? People have been asking that for decades. [20]
 
-**A041** The latest big idea is a highway north from Iquitos toward a town called Saramiriza, around two hundred miles of road through the forest, to finally plug the city into the rest of the country. [20]
+**A041** The latest big idea is a highway west from Iquitos toward a town called Saramiriza, around two hundred miles of road through the forest, to finally plug the city into the rest of the country. [20]
 
 **A042** Supporters say it would make life cheaper. Fuel, food, cars, all of it. [20]
 

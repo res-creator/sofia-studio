@@ -34,9 +34,16 @@ function sunvalley(ctx, t, d, p) {
   if (mode !== 'mirror' && mode !== 'all') text(ctx, 'RJUKAN', 930, 905, { size: 30, font: F.monoB, align: 'center', color: hexA('#FFFFFF', 0.8), shadow: 8, alpha: u0 });
   if (mode === 'mirror' || mode === 'all') {
     const u1 = E.inOut(clamp(seg(t, at + 1.2, at + 2.4))), u2 = E.inOut(clamp(seg(t, at + 2.4, at + 3.4)));
-    line(ctx, SUN, MIR, u1, Y, 6); line(ctx, MIR, SQ, u2, Y, 6);
-    ctx.save(); ctx.translate(MIR[0], MIR[1] - 14); ctx.rotate(-0.5); ctx.fillStyle = '#E8F1FF'; ctx.fillRect(-26, -9, 52, 18); ctx.restore();
-    text(ctx, 'SUN MIRRORS · 742 M', MIR[0] + 40, MIR[1] - 40, { size: 30, font: F.bold, color: Y, shadow: 10, alpha: E.out(clamp(seg(t, at + 1.4, at + 2))) });
+    // critics Nov 29 2026: bigger, brighter mirrors + beam; label kept inside the frame on a dark plate
+    line(ctx, SUN, MIR, u1, hexA(Y, 0.35), 22); line(ctx, MIR, SQ, u2, hexA(Y, 0.35), 22);
+    line(ctx, SUN, MIR, u1, Y, 9); line(ctx, MIR, SQ, u2, Y, 9);
+    const mg = ctx.createRadialGradient(MIR[0], MIR[1] - 20, 4, MIR[0], MIR[1] - 20, 110); mg.addColorStop(0, hexA('#FFFFFF', 0.85 * u1)); mg.addColorStop(1, hexA('#FFFFFF', 0));
+    ctx.fillStyle = mg; ctx.fillRect(MIR[0] - 110, MIR[1] - 130, 220, 220);
+    ctx.save(); ctx.translate(MIR[0], MIR[1] - 22); ctx.rotate(-0.5); ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#1B2430'; ctx.lineWidth = 3;
+    for (const dx of [-58, 0, 58]) { ctx.fillRect(dx - 26, -16, 52, 32); ctx.strokeRect(dx - 26, -16, 52, 32); } ctx.restore();
+    const la = E.out(clamp(seg(t, at + 1.4, at + 2)));
+    if (la > 0) { ctx.save(); ctx.globalAlpha = 0.75 * la; ctx.fillStyle = '#0E1622'; ctx.beginPath(); ctx.roundRect(MIR[0] - 470, MIR[1] - 152, 400, 56, 10); ctx.fill(); ctx.restore(); }
+    text(ctx, 'SUN MIRRORS · 742 M', MIR[0] - 90, MIR[1] - 112, { size: 34, font: F.bold, align: 'right', color: Y, shadow: 10, alpha: la });
     if (u2 > 0.98) { const pulse = 0.8 + 0.2 * Math.sin(t * 4); const eg = ctx.createRadialGradient(SQ[0], SQ[1] - 4, 4, SQ[0], SQ[1] - 4, 120); eg.addColorStop(0, hexA('#FFF6C7', 0.95 * pulse)); eg.addColorStop(1, hexA(Y, 0));
       ctx.fillStyle = eg; ctx.beginPath(); ctx.ellipse(SQ[0], SQ[1] - 4, 120, 26, 0, 0, 7); ctx.fill();
       text(ctx, 'TOWN SQUARE · ~600 M² OF SUN', SQ[0] - 40, SQ[1] - 80, { size: 30, font: F.bold, align: 'center', color: '#FFFFFF', shadow: 12, alpha: E.out(clamp(seg(t, at + 3.4, at + 4))) }); }

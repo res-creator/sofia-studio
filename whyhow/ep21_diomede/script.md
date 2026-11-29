@@ -99,7 +99,7 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A038** The school is one of the most remote in America. It has only a couple of dozen students, from pre-kindergarten all the way to twelfth grade, and a handful of teachers. [23]
 
-**A039** The laundromat doubles as the health clinic building and the local coffee spot, where people hang out and chat. And the island has been dry since nineteen seventy-eight: no alcohol allowed. [20]
+**A039** The health clinic building also has the laundromat, and that's the local coffee spot, where people hang out and chat. And the island has been dry since nineteen seventy-eight: no alcohol allowed. [20]
 
 **A040** But the real grocery store is the sea. Diomede is a hunting community: walrus, seals, crab, fish, and sometimes even a whale. [20]
 

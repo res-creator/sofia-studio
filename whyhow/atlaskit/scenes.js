@@ -40,6 +40,7 @@ function overlays(ctx, t, d, p) {
     if (o.type === 'kin') { require('./scenes5').kin(ctx, t, o); continue; }
     if (o.type === 'b1m') { require('./scenes6').b1m(ctx, t, o); continue; }
     if (o.type === 'head') { const s = pop(t, at, 0.5); ctx.save(); ctx.translate(o.x || W / 2, o.y || 200); ctx.scale(s, s); ctx.globalAlpha = a;
+      if (o.scrim) { const sz = o.size || 110; ctx.font = `${sz}px ${F.head}`; const tw = Math.min(o.maxW || 1700, ctx.measureText(o.text).width) + sz * 0.9; ctx.save(); ctx.globalAlpha = a * 0.62; ctx.fillStyle = '#0B1220'; ctx.beginPath(); ctx.roundRect(-tw / 2, -sz * 1.0, tw, sz * 1.32, sz * 0.18); ctx.fill(); ctx.restore(); }  // optional dark plate behind a headline (bright backgrounds)
       text(ctx, o.text, 0, 0, { size: o.size || 110, font: F.head, align: o.align || 'center', color: o.color || C.cream, stroke: 10, strokeColor: 'rgba(8,14,28,0.85)', shadow: 20, maxW: o.maxW || 1700 });
       if (o.sub) text(ctx, o.sub, 0, (o.size || 110) * 0.62, { size: o.subSize || 40, font: F.bold, align: o.align || 'center', color: C.yellow, shadow: 12 }); ctx.restore(); }
     else if (o.type === 'chip') { const s = pop(t, at); ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); chip(ctx, o.text, 0, 0, { size: o.size || 46, align: o.align, alpha: a, bg: o.bg, color: o.color }); ctx.restore(); }
