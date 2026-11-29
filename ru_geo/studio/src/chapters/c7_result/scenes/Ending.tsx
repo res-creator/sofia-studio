@@ -58,14 +58,17 @@ export const Almost: React.FC = () => {
 // 7.08 «Она даёт миллионы бегунов в месяц, запасные дни в окне и много месяцев подряд.» — the three worlds of the film side by
 // side: the swarm, the month dial with its window, a long row of months. Each panel rises on its phrase.
 // local: «миллионы бегунов» 20–50 · «запасные дни в окне» 80–112 · «много месяцев подряд» 123–155.
+// editor fix: all three panels rise together at the head of the shot (no 2/3-black void for 4 s); each one lights up and
+// gets its label on its own phrase (inactive panels stay dimmed).
 const Panel: React.FC<{ i: number; start: number; label: React.ReactNode; children: React.ReactNode }> = ({ i, start, label, children }) => {
   const f = useCurrentFrame();
-  const k = ramp(f, start, 16, ease.out);
+  const k = ramp(f, i * 4, 16, ease.out);
+  const on = ramp(f, start, 16, ease.out);
   return (
     <div style={{ position: "absolute", left: i * 640 + 10, top: 0, width: 620, height: 1080, overflow: "hidden", transform: `translateY(${(1 - k) * 1080}px)`, background: "#07090b" }}>
-      {children}
+      <div style={{ position: "absolute", inset: 0, filter: `brightness(${0.32 + 0.68 * on}) saturate(${0.4 + 0.6 * on})` }}>{children}</div>
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 360, background: "linear-gradient(0deg, rgba(5,7,9,.9), rgba(5,7,9,0))" }} />
-      <div style={{ position: "absolute", left: 40, right: 30, bottom: 70, fontFamily: FONT.head, fontWeight: 900, fontSize: 56, lineHeight: 1.05, color: "#fff", textShadow: "0 6px 20px rgba(0,0,0,.8)" }}>{label}</div>
+      <div style={{ position: "absolute", left: 40, right: 30, bottom: 70, opacity: on, transform: `translateY(${(1 - on) * 30}px)`, fontFamily: FONT.head, fontWeight: 900, fontSize: 56, lineHeight: 1.05, color: "#fff", textShadow: "0 6px 20px rgba(0,0,0,.8)" }}>{label}</div>
       <div style={{ position: "absolute", left: 40, bottom: 50, width: 120 * ramp(f, start + 10, 10), height: 8, background: C.lime }} />
     </div>
   );
@@ -126,7 +129,7 @@ export const SixDials: React.FC = () => {
   const cam: Cam = { pos: [0.2, -0.75, 9.0 - f * 0.002], target: [0, -0.4, 0], fov: 34 };
   const pos = (i: number): V3 => [(i % 3) * 2.75 - 2.75, i < 3 ? 0.75 : -1.95, 0];
   const fail = ramp(f, 236, 30, ease.inOut);
-  const appear = (i: number) => ramp(f, 86 + i * 4, 12, ease.back);
+  const appear = (i: number) => ramp(f, 6 + i * 5, 12, ease.back); // editor fix: dials in from the head of the shot (was 86: ~3 s of empty frame)
   const hand = (i: number) => {
     const center = ((WIN[i] + 1.5) / 28) * TAU;
     const final = i === 5 ? center + 0.95 : center;

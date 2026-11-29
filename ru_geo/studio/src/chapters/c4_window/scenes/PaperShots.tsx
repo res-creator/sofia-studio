@@ -1,7 +1,7 @@
 import { AbsoluteFill, Img, interpolate, random, staticFile, useCurrentFrame } from "remotion";
 import { WorldGrade } from "../../../lib/Grade";
 import { project, type Cam } from "../../../lib/three/CameraRig";
-import { C, ease } from "../../../lib/theme";
+import { C, FONT, ease } from "../../../lib/theme";
 import { KeyLight, TableSet } from "../../../lib/b2/Table";
 import { PaperSheet, markerCircle, monthPage } from "../../../lib/b2/Paper";
 import { SceneWord } from "../../../lib/b2/hud";
@@ -37,8 +37,12 @@ export const UnknownDay: React.FC = () => {
   const k = interpolate(f, [0, 164], [0, 1], { ...clamp, easing: ease.inOut });
   const cam: Cam = { pos: lerp3([-1.4, 9.6, 5.2], [-1.9, 8.2, 4.0], k), target: [-2.2, 0, -0.3], fov: 34, roll: 0.03 };
   return (
-    <WorldGrade world="warm" id="c4n" top={<SceneWord text={<>ДЕНЬ ОВУЛЯЦИИ<span style={{ color: C.lime }}>?</span></>} x={110} y={760} size={110} start={10}
-      sub="заранее почти никто не знает наверняка" />}>
+    <WorldGrade world="warm" id="c4n" top={<>
+      {/* editor fix: caption moved to the empty desk (top-left) in two lines, it used to sit on the calendar numbers */}
+      <SceneWord text={<>ДЕНЬ<br />ОВУЛЯЦИИ<span style={{ color: C.lime }}>?</span></>} x={110} y={250} size={100} start={10} />
+      <div style={{ position: "absolute", left: 110, top: 380, fontFamily: FONT.head, fontWeight: 800, fontSize: 40, lineHeight: 1.2, color: "rgba(255,255,255,.88)",
+        textShadow: "0 4px 16px rgba(0,0,0,.8)", opacity: interpolate(f, [18, 28], [0, 1], clamp) }}>заранее почти никто<br />не знает наверняка</div>
+    </>}>
       <TableSet cam={cam} hdriIntensity={0.8} hdriRot={1.4} exposure={1.05}>
         <KeyLight pos={[-7, 10, 4]} intensity={2.6} />
         <PaperSheet paint={paint} paintKey={`u${i}_${Math.round(p * 30)}`} pos={[0, 0.06, 0]} rot={[0, -0.12, 0]} curl={0.18} />
