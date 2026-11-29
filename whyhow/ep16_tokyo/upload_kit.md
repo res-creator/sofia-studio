@@ -62,6 +62,6 @@ Paste `SOURCES.md` and `CREDITS.md`.
 
 ## Honesty notes
 - "40 million" is trips, not people: transfers between companies count twice.
-- We do not claim "zero Shinkansen deaths". We say that only one derailment has ever happened with passengers on board (2004), and nobody was hurt.
+- We do not claim "zero Shinkansen deaths". The video says only one derailment has happened with passengers on board (2004). That is wrong: there was a second one in March 2022 (Tohoku Shinkansen, Fukushima earthquake, nobody hurt). Correction added to the pinned comment (Nov 29 2026).
 - Tessei (the seven-minute cleaning) works on JR East trains. The footage in that part shows JR East E7/E3 trains, not the Tokaido line.
 - Tokyu profit figures come from a secondary aggregator. They are labelled "reported".

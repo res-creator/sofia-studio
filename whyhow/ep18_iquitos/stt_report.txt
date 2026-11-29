@@ -2,16 +2,15 @@ A001 1.000
 A002 1.000 
 A003 1.000 
 A004 0.950 replace: iquitos -> ikitu's
-A005 1.000 
-A006 1.000 
+A006 0.972 replace: iquitos -> ekeez
 A007 1.000 
 A007C 1.000 
 A008 0.885 replace: nineteen oh three iquitos -> 1903 icozos
 A009 0.966 replace: iquitos -> ikitos
 A010 1.000 
 A011 0.961 replace: eighteen ninety -> 1890
-A012 0.946 replace: fitzcarrald -> fitzcar air l d
-A013 0.930 replace: fitzcarraldo -> fits corraldo | replace: iquitos -> ikitas
+A012 0.957 replace: fitzcarrald -> fitzcar air ld
+A013 0.930 replace: fitzcarraldo -> fits corraldo | replace: iquitos -> iketas
 A014 1.000 
 A015 0.835 replace: putumayo -> putu mayo | replace: iquitos -> ikitu's | replace: c sar -> cesar | replace: nineteen twelve -> 1912 | replace: hardenburg -> hardenberg
 A016 0.862 replace: eighteen seventy six -> 1876 | replace: seventy thousand -> 70 000
@@ -23,7 +22,7 @@ A020 1.000
 A020B 1.000 
 A021 1.000 
 A022 1.000 
-A023 1.000 
+A023 0.952 replace: riverboats -> river boats
 A024 0.947 replace: six hundred -> 600
 A024B 0.945 replace: nineteen twenties -> 1920s
 A025 0.909 replace: sixty -> 60 | replace: nauta -> naota | replace: nauta -> naota
@@ -38,16 +37,16 @@ A031 0.920 replace: thirty thousand -> 30 000
 A032 0.967 replace: iquitos -> ikitos
 A032B 0.950 replace: iquitos -> eks
 A033 1.000 
-A034 0.944 replace: twelve -> 12 | replace: forty -> 40
+A034 0.938 replace: twelve -> 12 | replace: forty -> 40
 A035 0.872 replace: bel n -> baelin | replace: call -> called
 A036 1.000 
 A037 1.000 
-A038 0.949 replace: bel n -> beilen
-A038B 0.877 replace: aguaje -> ahe | replace: bagful -> bag full | replace: iquitos -> ikitos
+A038 0.933 replace: bel n -> bay len
+A038B 0.929 replace: aguaje -> ahe | replace: iquitos -> ikitos
 A039 1.000 
 A039B 0.933 replace: bel n -> balen
 A040 1.000 
-A041 0.928 replace: saramiriza -> saramirisa | replace: two hundred -> 200
+A041 0.899 replace: iquitos -> ikisids | replace: saramiriza -> saramirisa | replace: two hundred -> 200
 A042 1.000 
 A043 0.964 replace: warn -> warned
 A044 1.000 

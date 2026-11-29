@@ -21,7 +21,7 @@ Photos (Wikimedia Commons; licences as listed):
 - Hohokam Canal.jpg — MWyattB — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AHohokam_Canal.jpg
 - Hohokam Reconstructed Canal.jpg — MWyattB — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AHohokam_Reconstructed_Canal.jpg
 - Mesa-Park of the Canals-prehistoric Hohokam canal.JPG — Marine 69-71 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AMesa-Park_of_the_Canals-prehistoric_Hohokam_canal.JPG
-- Hanging Canal Study Area.jpg — Don Lancaster and Dr. James A.Neely — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AHanging_Canal_Study_Area.jpg
+- Mesa-Park of the Canals-1875 Mormon Canal.JPG — Marine 69-71 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AMesa-Park_of_the_Canals-1875_Mormon_Canal.JPG
 - Phoenix-Pueblo Grande Ruin Crosscut Canal-1888-2.jpg — Marine 69-71 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3APhoenix-Pueblo_Grande_Ruin_Crosscut_Canal-1888-2.jpg
 - Arizona Pueblo Grande 279.JPG — Offworlder — Public domain — https://commons.wikimedia.org/wiki/File%3AArizona_Pueblo_Grande_279.JPG
 - Phoenix-Pueblo Grande Ruin-National Historic Landmark Marker.jpg — Marine 69-71 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3APhoenix-Pueblo_Grande_Ruin-National_Historic_Landmark_Marker.jpg

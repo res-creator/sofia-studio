@@ -14,7 +14,7 @@ const SC = { ...S, ...S2, ...S3, ...S4, flatmap: S6.flatmap, wcard: S6.wcard, pa
 // scenes that do not draw overlays themselves get them drawn on top when p.over is set
 for (const n of ['stats', 'split', 'bars', 'ratio', 'calendar', 'thermo', 'countdown', 'mythq', 'compare', 'ring', 'river', 'district', 'shaft', 'frost', 'vapour', 'ladder', 'yearbar', 'stove', 'firemap']) if (SC[n]) { const f = SC[n]; SC[n] = (ctx, t, d, p) => { f(ctx, t, d, p); if (p.over) S.overlays(ctx, t, d, p); }; }
 const ACC = process.env.ACCENT || '#FFD60A';  // house accent: owner chose yellow like the thumbnails (Nov 26 2026); was coral #E4572E
-const RECOL = { '#FFC857': ACC, '#E63946': '#B5462E', '#9CC3FF': '#8FA3B3', '#4D8DFF': '#5B7A8C', '#FF8A3D': ACC, '#E4572E': ACC };
+const RECOL = { '#FFC857': ACC, '#E63946': '#8A9099', '#9CC3FF': '#8FA3B3', '#4D8DFF': '#5B7A8C', '#FF8A3D': ACC, '#E4572E': ACC };
 const recolor = o => Array.isArray(o) ? o.map(recolor) : (o && typeof o === 'object') ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'string' && RECOL[v] ? RECOL[v] : recolor(v)])) : o;
 if (HOUSE) { K.HOUSE.on = true; K.C.yellow = ACC;
   const S5 = require('./scenes5');
