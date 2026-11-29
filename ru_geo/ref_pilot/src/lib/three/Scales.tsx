@@ -64,6 +64,7 @@ export const RopeCoil: React.FC<{ turns: number; radius?: number; layers?: numbe
   const geo = useMemo(() => {
     const n = Math.max(0.3, turns);
     class Coil extends THREE.Curve<THREE.Vector3> {
+      constructor() { super(); }
       getPoint(t: number, out = new THREE.Vector3()) {
         const a = t * n * Math.PI * 2;
         const layer = Math.floor((t * n) / Math.max(1, n / layers));

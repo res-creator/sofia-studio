@@ -63,7 +63,7 @@ export const useFacadeTexture = (floors = 160, color = "#e9eef3", line = "#c3ccd
 export function useTowerGeometry(o: TowerOpts = {}) {
   return useMemo(() => {
     const { tiers, body, H, W } = towerTiers(o);
-    const geos = tiers.map((t) => {
+    const geos: { g: THREE.BufferGeometry; y0: number; y1: number }[] = tiers.map((t) => {
       const g = new THREE.ExtrudeGeometry(yShape(t.l, W), { depth: t.h, bevelEnabled: false, curveSegments: 10 });
       g.rotateX(-Math.PI / 2); g.translate(0, t.y, 0);
       // UV: v along height in world units so floor lines are continuous

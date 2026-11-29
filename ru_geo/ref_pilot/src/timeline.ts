@@ -18,8 +18,8 @@ export const SHOTS = [
   { id: "0.15", from: 696, to: 738, name: "dubai" },             // 23.2–24.6 «Самая высокая стоит в Дубае,…»
   { id: "0.16", from: 738, to: 798, name: "map" },               // 24.6–26.6 «…а в Саудовской Аравии строят ещё выше.»
   { id: "0.17", from: 798, to: 888, name: "ghostTower" },        // 26.6–29.6 «Я выяснил… километр…» + 0.18 «…и дальше.» (one 3D plan)
-  { id: "0.19", from: 888, to: 930, name: "crane" },             // 29.6–31.0
+  { id: "0.19", from: 888, to: 942, name: "crane" },             // 29.6–31.4 (VO «…и дальше» ends at 31.3 s)
 ] as const;
-export const TOTAL = 930;
+export const TOTAL = 942;
 export const shot = (id: string) => SHOTS.find((s) => s.id === id)!;
 export const len = (id: string) => shot(id).to - shot(id).from;
