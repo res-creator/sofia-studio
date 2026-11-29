@@ -19,5 +19,5 @@ for c in man['clips']:
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(c['ss']), '-t', str(c['dur'] + 0.1), '-i', src, '-loop', '1', '-t', str(c['dur'] + 0.1), '-i', bg,
                         '-filter_complex', fc, '-an', '-c:v', 'libx264', '-crf', '15', '-g', '10', '-pix_fmt', 'yuv420p', '-t', str(c['dur']), out], check=True)
     else:
-        subprocess.run([os.path.join(ROOT, 'tools', 'prep_footage.sh'), c['name'], src, str(c['ss']), str(c['dur'])], check=True)
+        subprocess.run([os.path.join(ROOT, 'tools', 'prep_footage.sh'), c['name'], src, str(c['ss']), str(c['dur']), str(c.get('speed', 1)), c.get('vf', '')], check=True)
     print('ok', c['name'])

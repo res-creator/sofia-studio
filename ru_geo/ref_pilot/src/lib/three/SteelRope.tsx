@@ -132,3 +132,30 @@ export const SteelRope: React.FC<RopeProps> = ({
     </group>
   );
 };
+
+/**
+ * Cut face of the rope at height `y` (rope axis +Y, radius 1 like SteelRope): one bright disc per wire (fresh-cut steel)
+ * over a dark backing disc, so an end-on view shows the 7 strands × 19 wires (Г1 «срез показывает пряди и проволоки»).
+ * `flip` = face pointing down (bottom end).
+ */
+export const RopeEndCaps: React.FC<{ y: number; lay?: number; flip?: boolean; color?: string; glow?: string; glowIntensity?: number }> = ({ y, lay = 10, flip = false, color = "#e3e7eb", glow, glowIntensity = 0 }) => {
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ color, metalness: 0.9, roughness: 0.22, emissive: glow ? new THREE.Color(glow) : new THREE.Color(0), emissiveIntensity: glowIntensity }), [color, glow, glowIntensity]);
+  const inst = useMemo(() => {
+    const g = new THREE.CircleGeometry(WR * 0.97, 14);
+    g.rotateX(flip ? Math.PI / 2 : -Math.PI / 2);
+    const m = new THREE.InstancedMesh(g, mat, 7 * WIRES);
+    const v = new THREE.Vector3(), t = new THREE.Matrix4();
+    let k = 0;
+    for (let s = 0; s < 7; s++) for (let w = 0; w < WIRES; w++) { wirePoint(s, w, y, lay, v); t.makeTranslation(v.x, y + (flip ? -0.004 : 0.004), v.z); m.setMatrixAt(k++, t); }
+    m.frustumCulled = false;
+    return m;
+  }, [y, lay, flip, mat]);
+  return (
+    <group>
+      <mesh position={[0, y, 0]} rotation={[flip ? Math.PI / 2 : -Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[1.0, 48]} /><meshStandardMaterial color="#14171b" roughness={0.8} />
+      </mesh>
+      <primitive object={inst} />
+    </group>
+  );
+};

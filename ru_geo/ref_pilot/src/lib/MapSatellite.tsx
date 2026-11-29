@@ -27,9 +27,13 @@ export const MapSatellite: React.FC<{
   );
 };
 
-/** Г9 country "pushed out" of the map: flag texture clipped to the outline, raised with side faces and a shadow. */
-export const CountryPop: React.FC<{ id: string; d: string; bbox: number[]; flag: string; start: number; height?: number; flagFit?: "cover" | "fill" }> = ({
-  id, d, bbox, flag, start, height = 26,
+/**
+ * Г9/Г10 country "pushed out" of the map, raised with side faces and a shadow. Top face = `fill` (flat accent colour,
+ * §2 map fills — preferred) or a `flag` texture. Do NOT use a whole-country flag fill for flags that carry religious
+ * script (e.g. Saudi Arabia): use `fill` + a small <FlagPin/> instead (PRODUCTION_BRIEF).
+ */
+export const CountryPop: React.FC<{ id: string; d: string; bbox: number[]; flag?: string; fill?: string; start: number; height?: number; flagFit?: "cover" | "fill" }> = ({
+  id, d, bbox, flag, fill, start, height = 26,
 }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [start, start + 9], [0, 1], { ...clamp, easing: ease.back });
@@ -53,8 +57,12 @@ export const CountryPop: React.FC<{ id: string; d: string; bbox: number[]; flag:
       {/* top face: the flag */}
       <g transform={`translate(0, ${-lift})`}>
         <g clipPath={`url(#cp-${id})`}>
-          <image href={staticFile(flag)} x={x0} y={y0} width={bw} height={bh} preserveAspectRatio="xMidYMid slice" />
-          <rect x={x0} y={y0} width={bw} height={bh} fill="url(#none)" />
+          {flag && !fill && <image href={staticFile(flag)} x={x0} y={y0} width={bw} height={bh} preserveAspectRatio="xMidYMid slice" />}
+          {fill && <>
+            <defs><linearGradient id={`fg-${id}`} x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.28} /><stop offset="0.55" stopColor="#fff" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.22} /></linearGradient></defs>
+            <rect x={x0} y={y0} width={bw} height={bh} fill={fill} opacity={0.92} />
+            <rect x={x0} y={y0} width={bw} height={bh} fill={`url(#fg-${id})`} />
+          </>}
         </g>
         <path d={d} fill="none" stroke="rgba(255,255,255,.85)" strokeWidth={3} />
       </g>
@@ -86,3 +94,24 @@ export const MapPin: React.FC<{ x: number; y: number; text: string; start: numbe
     <PinLabel text={text} x={0} y={0} start={start} size={44} side={side} />
   </div>
 );
+
+/**
+ * Small round flag badge on a stem (Г10 «круглая эмблема» / Antarctica-style flag pins), counter-scaled like MapPin.
+ * Pops with a bounce at `start`. Use with a flat-colour CountryPop instead of a whole-country flag fill.
+ */
+export const FlagPin: React.FC<{ x: number; y: number; flag: string; start: number; screenScale: number; size?: number }> = ({ x, y, flag, start, screenScale, size = 74 }) => {
+  const f = useCurrentFrame();
+  const k = interpolate(f, [start, start + 9], [0, 1], { ...clamp, easing: ease.back });
+  if (k <= 0) return null;
+  const stem = size * 0.55;
+  return (
+    <div style={{ position: "absolute", left: x, top: y, transform: `scale(${1 / screenScale})`, transformOrigin: "0 0" }}>
+      <div style={{ position: "absolute", left: -2, top: -stem * k, width: 4, height: stem * k, background: "#fff", boxShadow: "0 2px 6px rgba(0,0,0,.6)" }} />
+      <div style={{ position: "absolute", left: -size / 2, top: -stem * k - size, width: size, height: size, borderRadius: "50%", overflow: "hidden",
+        border: `${size * 0.07}px solid #fff`, boxShadow: "0 6px 16px rgba(0,0,0,.6)", transform: `scale(${k})`, transformOrigin: "50% 100%", background: "#fff" }}>
+        <img src={staticFile(flag)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      </div>
+      <div style={{ position: "absolute", left: -6, top: -6, width: 12, height: 12, borderRadius: "50%", background: "#fff", boxShadow: "0 2px 5px rgba(0,0,0,.6)", transform: `scale(${k})` }} />
+    </div>
+  );
+};
