@@ -1,12 +1,9 @@
-import { useMemo } from "react";
-import * as THREE from "three";
-import { interpolate, random, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, interpolate, random, staticFile, useCurrentFrame } from "remotion";
 import { WorldGrade } from "../../../lib/Grade";
 import { project, type Cam } from "../../../lib/three/CameraRig";
 import { C, ease } from "../../../lib/theme";
 import { KeyLight, TableSet } from "../../../lib/b2/Table";
 import { PaperSheet, markerCircle, monthPage } from "../../../lib/b2/Paper";
-import { useTex } from "../../../lib/b2/assets";
 import { SceneWord } from "../../../lib/b2/hud";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -75,34 +72,33 @@ export const Drift: React.FC = () => {
   );
 };
 
-// 4.17 «А теперь сложим всё вместе.» — prints of this chapter's moments drop onto the table and stack up; silence; flash.
+// 4.17 «А теперь сложим всё вместе.» — prints of this chapter's moments drop onto the wooden table and stack up; silence; flash.
+// (CSS 3D over the same CC0 wood texture: photos are plain images, so no GL texture uploads to wait for.)
 const PRINTS = ["img/b2/p_egg.jpg", "img/b2/p_leader.jpg", "img/b2/p_dial.jpg", "img/b2/p_waiting.jpg", "img/b2/p_tube.jpg", "img/b2/p_coin.jpg", "img/b2/p_couple.jpg"];
-const Print: React.FC<{ src: string; i: number; f: number }> = ({ src, i, f }) => {
-  const tex = useTex(src, { srgb: true });
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45 }), [tex]);
-  const border = useMemo(() => new THREE.MeshStandardMaterial({ color: "#f4efe6", roughness: 0.8 }), []);
-  const t0 = 6 + i * 9;
-  const k = interpolate(f, [t0, t0 + 12], [0, 1], { ...clamp, easing: ease.out });
-  if (f < t0) return null;
-  const rz = (random(`pr${i}`) - 0.5) * 0.7, x = (random(`px${i}`) - 0.5) * 1.6, z = (random(`pz${i}`) - 0.5) * 1.0;
-  const y = 0.03 + i * 0.012 + (1 - k) * 3.5;
-  return (
-    <group position={[x, y, z]} rotation={[-Math.PI / 2 + (1 - k) * 0.5, 0, rz + (1 - k) * 0.8]}>
-      <mesh material={border} castShadow receiveShadow position={[0, 0, -0.002]}><planeGeometry args={[3.36, 1.98]} /></mesh>
-      <mesh material={mat} receiveShadow><planeGeometry args={[3.2, 1.8]} /></mesh>
-    </group>
-  );
-};
 export const Together: React.FC = () => {
   const f = useCurrentFrame();
-  const k = interpolate(f, [0, 125], [0, 1], { ...clamp, easing: ease.inOut });
-  const cam: Cam = { pos: lerp3([0.6, 8.6, 3.4], [0.3, 5.6, 1.6], k), target: [0, 0, 0], fov: 36, roll: 0.05 };
+  const push = interpolate(f, [0, 125], [1, 1.18], { ...clamp, easing: ease.inOut });
   return (
-    <WorldGrade world="warm" id="c4q" top={<SceneWord text={<>СЛОЖИМ <span style={{ color: C.lime }}>ВСЁ ВМЕСТЕ</span></>} x={960} y={900} size={110} start={10} align="center" />}>
-      <TableSet cam={cam} hdriIntensity={0.85} hdriRot={1.0} exposure={1.05}>
-        <KeyLight pos={[-6, 10, 4]} intensity={2.4} size={6} />
-        {PRINTS.map((s, i) => <Print key={s} src={s} i={i} f={f} />)}
-      </TableSet>
+    <WorldGrade world="warm" id="c4q" top={<SceneWord text={<>СЛОЖИМ <span style={{ color: C.lime }}>ВСЁ ВМЕСТЕ</span></>} x={960} y={930} size={110} start={10} align="center" />}>
+      <AbsoluteFill style={{ background: "#120c07", perspective: 1800, overflow: "hidden" }}>
+        <AbsoluteFill style={{ transform: `scale(${push}) rotateX(28deg) rotateZ(${-4 + f * 0.03}deg)`, transformOrigin: "50% 55%" }}>
+          <Img src={staticFile("models/b2/tex/wood_table_worn_diff_2k.jpg")} style={{ position: "absolute", left: -900, top: -1300, width: 3700, height: 3700, objectFit: "cover", filter: "brightness(0.8) saturate(1.1)" }} />
+          <AbsoluteFill style={{ background: "radial-gradient(ellipse 50% 45% at 50% 50%, rgba(255,210,150,.18) 0%, rgba(0,0,0,.55) 100%)" }} />
+          {PRINTS.map((src, i) => {
+            const t0 = 6 + i * 9;
+            const k = interpolate(f, [t0, t0 + 12], [0, 1], { ...clamp, easing: ease.out });
+            if (f < t0) return null;
+            const rz = (random(`pr${i}`) - 0.5) * 34, x = 960 + (random(`px${i}`) - 0.5) * 240, y = 520 + (random(`pz${i}`) - 0.5) * 160;
+            return (
+              <div key={src} style={{ position: "absolute", left: x, top: y, width: 760, height: 428, padding: 18, background: "#f4efe6",
+                transform: `translate(-50%,-50%) translateZ(${(1 - k) * 600}px) rotate(${rz + (1 - k) * 25}deg)`, opacity: Math.min(1, k * 4),
+                boxShadow: `0 ${8 + 30 * (1 - k)}px ${14 + 40 * (1 - k)}px rgba(0,0,0,${0.55 - 0.25 * (1 - k)})` }}>
+                <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              </div>
+            );
+          })}
+        </AbsoluteFill>
+      </AbsoluteFill>
     </WorldGrade>
   );
 };

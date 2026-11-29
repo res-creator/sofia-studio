@@ -163,7 +163,7 @@ const Tape: React.FC<{ f: number }> = ({ f }) => {
         const bow = press * Math.exp(-Math.pow(a / 0.18, 2)) * 0.18;           // tape stretches in front of the head
         const c = v.clone().multiplyScalar(R + lift).add(axis.clone().multiplyScalar(bow));
         const tw = axis.clone().applyAxisAngle(v, fl * 4);
-        for (const sgn of [-1, 1]) { const q = c.clone().add(tw.clone().multiplyScalar((sgn * W) / 2)).add(n.clone().multiplyScalar(fl * sgn * 0.3)); P.push(q.x, q.y, q.z); UV.push((-a * R) / 2.2, sgn < 0 ? 0 : 1); }
+        for (const sgn of [-1, 1]) { const q = c.clone().add(tw.clone().multiplyScalar((sgn * W) / 2)).add(n.clone().multiplyScalar(fl * sgn * 0.3)); P.push(q.x, q.y, q.z); UV.push((a * R) / 2.2, sgn < 0 ? 1 : 0); }
         if (i < SEG) { const k = i * 2; I.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
       }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(I);

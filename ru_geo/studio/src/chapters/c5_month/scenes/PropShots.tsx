@@ -98,6 +98,10 @@ const gridDice = (() => {
   }
   return out;
 })();
+const RANK = (() => {
+  const d = gridDice.map((g, j) => ({ j, d: Math.hypot(cellPos(g.r, g.c)[0] - HERO[0], cellPos(g.r, g.c)[2] - HERO[2]) }));
+  d.sort((a, b) => a.d - b.d); const r: number[] = []; d.forEach((x, i) => (r[x.j] = i)); return r;
+})();
 export const DiceShot: React.FC = () => {
   const f = useCurrentFrame();
   const A = throwDie(f, { start: 2, land: 78, from: [HERO[0] - 5.5, 3.2, HERO[2] + 1.2], to: [HERO[0] - 0.62, 0.5, HERO[2]], value: 3, yaw: 0.18, axis: [0.4, 0.3, 1], spins: 2.6 });
@@ -106,7 +110,14 @@ export const DiceShot: React.FC = () => {
   if (f >= 108) dice.push(B);
   const crane = kf(f, 184, 62, ease.inOut);
   const show = crane > 0.02;
-  if (show) gridDice.forEach((g) => dice.push(g.a, g.b));
+  // the other 35 pairs rain down onto the table during the crane (nearest to the hero pair first)
+  gridDice.forEach((g, j) => {
+    const t0 = 188 + RANK[j] * 1.15, u = Math.min(1, Math.max(0, (f - t0) / 11));
+    if (f < t0 - 11) return;
+    const lift = 16 * (1 - u) * (1 - u), bounce = u >= 1 ? 0.12 * Math.max(0, 1 - (f - t0 - 11) / 6) * Math.abs(Math.sin((f - t0 - 11) * 0.9)) : 0;
+    const spin = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0.4, 0.2, 1).normalize(), 2.4 * (1 - u));
+    for (const d of [g.a, g.b]) dice.push({ pos: [d.pos[0], d.pos[1] + lift + bounce, d.pos[2]], q: spin.clone().multiply(d.q) });
+  });
   // camera: low beauty dolly on throw 1 → reframe on the pair → crane up to the table
   const cA: Cam = { pos: [HERO[0] - 2.4, 1.45, HERO[2] + 3.6], target: [HERO[0] - 0.9, 0.55, HERO[2]], fov: 30 };
   const cB: Cam = { pos: [HERO[0] + 1.6, 2.2, HERO[2] + 4.4], target: [HERO[0] + 0.1, 0.45, HERO[2]], fov: 30 };
@@ -116,7 +127,7 @@ export const DiceShot: React.FC = () => {
   const ring = kf(f, 168, 10, ease.back);
   const hp = project([HERO[0] + 0.62, 0.5, HERO[2]], cam);
   const pxu = 1080 / (2 * Math.hypot(cam.pos[0] - HERO[0], cam.pos[1], cam.pos[2] - HERO[2]) * Math.tan(((cam.fov ?? 30) * Math.PI) / 360));
-  const lit = kf(f, 214, 30);
+  const lit = kf(f, 230, 26);
   const t1 = kf(f, 84, 10), t2 = kf(f, 168, 10), t3 = kf(f, 196, 12);
   return (
     <WorldGrade world="warm" id="c5d" amount={0.35} top={<>

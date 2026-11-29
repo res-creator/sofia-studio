@@ -40,13 +40,13 @@ function base(f: number, shot: string): Dots {
 
 // 2.01 card «2 ТРАССА» over the course map
 export const Card: React.FC = () => (
-  <ChapterCardV2 number="2" title="Трасса" bg={<CourseMap cam={{ x: 1800, y: 1900, zoom: 0.36, tilt: 42, rot: 0 }} dof={0} />} />
+  <ChapterCardV2 number="2" title="Трасса" bg={<CourseMap cam={{ x: 1800, y: 1800, zoom: 0.62, tilt: 44, rot: 0 }} dof={0} />} />
 );
 
 // 2.02 «…преграда начинается сразу.» — low swoop from the start line along the road; the first gate lights up: КИСЛОТА.
 export const MapStart: React.FC = () => {
   const f = useCurrentFrame();
-  const cam = mixCam({ x: 1800, y: 2980, zoom: 0.95, tilt: 60, rot: -10 }, { x: 1795, y: 2700, zoom: 1.15, tilt: 63, rot: -2 }, interpolate(f, [0, 47], [0, 1], { ...clamp, easing: ease.inOut }));
+  const cam = mixCam({ x: 1800, y: 2880, zoom: 1.2, tilt: 57, rot: -10 }, { x: 1795, y: 2730, zoom: 1.45, tilt: 59, rot: -2 }, interpolate(f, [0, 47], [0, 1], { ...clamp, easing: ease.inOut }));
   const d = base(f, "mapStart");
   return (
     <WorldGrade world="none" id="c22" top={<>

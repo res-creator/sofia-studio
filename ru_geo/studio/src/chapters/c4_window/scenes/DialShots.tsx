@@ -18,7 +18,7 @@ const orbit = (c: V3, r: number, yaw: number, pitch: number): V3 => {
 
 // Cycle model (textbook 28-day picture): ovulation = day 14; window = days 9–14 (six days); runners wait up to 5 days.
 export const OVU = 14;
-const TEAL = "#2fd3d6", AMBER = "#FFB547", LIME = C.lime;
+const TEAL = "#14b8c4", AMBER = "#F09A1A", LIME = C.lime;
 const CHANCE = [0.10, 0.16, 0.14, 0.27, 0.31, 0.33]; // days −5…0 (Wilcox-type curve; on screen only «≈10 %» and «до 1/3», as narrated)
 const COL_H = 3.6; // world height of chance 1.0
 
@@ -74,7 +74,7 @@ export const DialScene: React.FC<{ cam: Cam; st: DialState; f: number; children?
     const r = st.runners ?? 0, e = st.egg ?? 0, w = st.win ?? 0;
     if (w > 0) arc(g, S, 8, 8 + 6 * Math.min(1, w), 0.27, 0.395, LIME, 0.75 * a);
     if (r > 0) arc(g, S, 13 - 5 * r, 13, 0.30, 0.36, TEAL, a);
-    if (e > 0) arc(g, S, 13, 13 + e, 0.30, 0.375, AMBER, a);
+    if (e > 0) arc(g, S, 13, 13 + e, 0.27, 0.40, AMBER, a);
     if ((st.ovuGlow ?? 0) > 0) arc(g, S, 13, 14, 0.405, 0.47, AMBER, (st.ovuGlow ?? 0) * a);
   };
   const paint = useMemo(() => (g: CanvasRenderingContext2D, S: number) => {
@@ -130,7 +130,7 @@ export const DialEgg: React.FC = () => {
   const egg = interpolate(f, [70, 96], [0, 1], { ...clamp, easing: ease.inOut });
   const k = interpolate(f, [0, 147], [0, 1], { ...clamp, easing: ease.inOut });
   const cam: Cam = { pos: lerp3([0.3, 1.9, 0.9], [1.25, 2.6, 1.5], k), target: lerp3([0, DIAL_TOP, -0.4], [0.15, DIAL_TOP, 0.05], k), fov: 34 };
-  const ep = P(cam, dialPoint(13.5, 0.34));
+  const ep = P(cam, dialPoint(13.5, 0.68));
   return (
     <WorldGrade world="warm" id="c4c" top={<>
       <SceneWord text="ЦИКЛ" x={110} y={170} size={90} start={20} out={66} sub="один оборот — один месяц" />
