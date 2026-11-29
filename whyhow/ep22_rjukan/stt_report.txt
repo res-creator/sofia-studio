@@ -1,0 +1,49 @@
+A001 1.000 
+A002 1.000 
+A003 1.000 
+A004 1.000 
+A005 0.900 replace: rjukan -> riocon | replace: three thousand -> 3 000
+A006 1.000 
+A007 0.933 replace: eyde -> aiden
+A008 0.822 replace: nineteen oh three -> 1903 | replace: rjukan -> ryukon | replace: a hundred and four -> 104 | replace: thirty -> 30
+A009 0.903 replace: eyde -> eday | replace: kristian birkeland -> christian birkelon
+A010 0.973 replace: disc -> disk
+A011 0.931 replace: nineteen oh five -> 1905
+A011B 0.976 replace: sacks -> sax
+A012 0.880 replace: nineteen eleven -> 1911 | replace: vemork -> vh mork
+A013 1.000 
+A014 0.696 replace: nineteen twenty -> 1920 | replace: eight thousand -> 8 000
+A015 1.000 
+A016 1.000 
+A017 1.000 
+A018 1.000 
+A019 0.929 replace: rjukan -> reucon
+A020 0.902 replace: nineteen thirteen -> 1913 | replace: kittelsen -> kittelson
+A021 0.915 replace: eyde -> eide | replace: nineteen thirteen -> 1913
+A022 0.913 replace: nineteen twenty eight -> 1928
+A023 0.900 replace: norsk hydro -> norskeidro | replace: rjukan -> rukon | replace: nine hundred -> 900
+A024 1.000 
+A025 0.919 replace: krossobanen -> cross obanen
+A026 0.941 replace: two -> ii
+A027 0.939 replace: vemork -> vh mork
+A028 0.778 replace: nineteen forty three -> 1943 | replace: twenty three -> 23 | replace: joachim r nneberg -> joakim runneberg
+A029 0.949 replace: twenty seventh -> 27th
+A030 0.953 replace: vemork -> venmork | replace: saboteurs' -> saboteurs
+A031 0.778 replace: two thousand two -> 2002 | replace: andersen -> anderson | replace: rjukan -> rucon
+A032 1.000 
+A033 0.894 replace: nineteen thirteen -> 1913 | replace: viganella -> vigonella | replace: two thousand six -> 2006
+A034 0.735 replace: five -> 5 | replace: kroner -> kr ochner | replace: eight hundred and fifty thousand dollars -> 850 000
+A035 0.821 replace: solspeilet -> sul spela | replace: seventeen -> 17 | replace: four hundred and fifty -> 450
+A036 1.000 
+A037 0.783 replace: thirtieth twenty thirteen -> 30th 2013
+A038 1.000 
+A039 0.952 replace: six hundred -> 600
+A040 0.933 replace: three thousand -> 3 000
+A041 1.000 
+A042 0.783 replace: rjukan -> rukon | replace: nineteen ninety one -> 1991 | replace: three thousand -> 3 000
+A043 0.821 replace: twenty fifteen -> 2015 | replace: hydro towns -> hydrotowns | replace: rjukan -> ruyukan | replace: notodden -> newtutten
+A044 0.940 replace: the -> a | replace: vemork -> vh morke
+A044B 0.962 replace: gaustatoppen -> gauss top pen
+A045 0.966 replace: rjukan -> rucon
+A046 1.000 
+A047 1.000 

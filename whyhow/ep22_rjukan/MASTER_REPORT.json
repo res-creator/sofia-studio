@@ -1,0 +1,307 @@
+{
+ "before": {
+  "lufs_range": 5.6,
+  "tone_dev_rms_db": 1.92
+ },
+ "after": {
+  "lufs_range": 0.3,
+  "tone_dev_rms_db": 0.79
+ },
+ "chain": "highpass=f=75:poles=2,afftdn=nr=8:nf=-42:tn=1,equalizer=f=300:t=q:w=1.1:g=-2.5,equalizer=f=4000:t=q:w=1.0:g=2.0,highshelf=f=11000:g=1.5,deesser=i=0.35:m=0.5:f=0.5:s=o,acompressor=threshold=-21dB:ratio=2.5:attack=12:release=180:knee=4:makeup=2,asoftclip=type=tanh:threshold=0.95:output=1,alimiter=limit=0.89:attack=5:release=60:level=false",
+ "takes": {
+  "A001": {
+   "lufs_before": -19.1,
+   "lufs_after": -16.0,
+   "centroid_before": 1024,
+   "centroid_after": 1383
+  },
+  "A002": {
+   "lufs_before": -21.0,
+   "lufs_after": -15.9,
+   "centroid_before": 847,
+   "centroid_after": 1208
+  },
+  "A003": {
+   "lufs_before": -16.2,
+   "lufs_after": -15.9,
+   "centroid_before": 751,
+   "centroid_after": 1172
+  },
+  "A004": {
+   "lufs_before": -19.2,
+   "lufs_after": -15.9,
+   "centroid_before": 840,
+   "centroid_after": 1129
+  },
+  "A005": {
+   "lufs_before": -19.3,
+   "lufs_after": -16.0,
+   "centroid_before": 808,
+   "centroid_after": 1089
+  },
+  "A006": {
+   "lufs_before": -20.8,
+   "lufs_after": -16.0,
+   "centroid_before": 962,
+   "centroid_after": 1190
+  },
+  "A007": {
+   "lufs_before": -18.5,
+   "lufs_after": -16.0,
+   "centroid_before": 990,
+   "centroid_after": 1213
+  },
+  "A008": {
+   "lufs_before": -20.6,
+   "lufs_after": -16.1,
+   "centroid_before": 797,
+   "centroid_after": 1306
+  },
+  "A009": {
+   "lufs_before": -18.8,
+   "lufs_after": -16.0,
+   "centroid_before": 812,
+   "centroid_after": 1161
+  },
+  "A010": {
+   "lufs_before": -19.1,
+   "lufs_after": -16.0,
+   "centroid_before": 732,
+   "centroid_after": 1131
+  },
+  "A011": {
+   "lufs_before": -19.1,
+   "lufs_after": -16.0,
+   "centroid_before": 843,
+   "centroid_after": 1171
+  },
+  "A011B": {
+   "lufs_before": -17.8,
+   "lufs_after": -16.0,
+   "centroid_before": 786,
+   "centroid_after": 1161
+  },
+  "A012": {
+   "lufs_before": -20.1,
+   "lufs_after": -16.0,
+   "centroid_before": 698,
+   "centroid_after": 1088
+  },
+  "A013": {
+   "lufs_before": -20.9,
+   "lufs_after": -16.0,
+   "centroid_before": 867,
+   "centroid_after": 1348
+  },
+  "A014": {
+   "lufs_before": -16.8,
+   "lufs_after": -16.0,
+   "centroid_before": 662,
+   "centroid_after": 1083
+  },
+  "A015": {
+   "lufs_before": -17.6,
+   "lufs_after": -15.9,
+   "centroid_before": 829,
+   "centroid_after": 1103
+  },
+  "A016": {
+   "lufs_before": -18.7,
+   "lufs_after": -15.9,
+   "centroid_before": 942,
+   "centroid_after": 1318
+  },
+  "A017": {
+   "lufs_before": -19.8,
+   "lufs_after": -15.9,
+   "centroid_before": 963,
+   "centroid_after": 1324
+  },
+  "A018": {
+   "lufs_before": -17.3,
+   "lufs_after": -16.0,
+   "centroid_before": 790,
+   "centroid_after": 1231
+  },
+  "A019": {
+   "lufs_before": -15.4,
+   "lufs_after": -16.0,
+   "centroid_before": 855,
+   "centroid_after": 1117
+  },
+  "A020": {
+   "lufs_before": -19.0,
+   "lufs_after": -15.9,
+   "centroid_before": 683,
+   "centroid_after": 1180
+  },
+  "A021": {
+   "lufs_before": -19.1,
+   "lufs_after": -16.0,
+   "centroid_before": 767,
+   "centroid_after": 1178
+  },
+  "A022": {
+   "lufs_before": -19.2,
+   "lufs_after": -16.0,
+   "centroid_before": 864,
+   "centroid_after": 1216
+  },
+  "A023": {
+   "lufs_before": -19.6,
+   "lufs_after": -16.0,
+   "centroid_before": 840,
+   "centroid_after": 1112
+  },
+  "A024": {
+   "lufs_before": -19.0,
+   "lufs_after": -16.0,
+   "centroid_before": 1126,
+   "centroid_after": 1240
+  },
+  "A025": {
+   "lufs_before": -20.6,
+   "lufs_after": -16.0,
+   "centroid_before": 800,
+   "centroid_after": 1197
+  },
+  "A026": {
+   "lufs_before": -18.2,
+   "lufs_after": -15.9,
+   "centroid_before": 891,
+   "centroid_after": 1116
+  },
+  "A027": {
+   "lufs_before": -18.3,
+   "lufs_after": -16.0,
+   "centroid_before": 780,
+   "centroid_after": 1213
+  },
+  "A028": {
+   "lufs_before": -17.7,
+   "lufs_after": -15.8,
+   "centroid_before": 854,
+   "centroid_after": 1187
+  },
+  "A029": {
+   "lufs_before": -18.7,
+   "lufs_after": -16.1,
+   "centroid_before": 937,
+   "centroid_after": 1268
+  },
+  "A030": {
+   "lufs_before": -20.3,
+   "lufs_after": -16.0,
+   "centroid_before": 718,
+   "centroid_after": 1236
+  },
+  "A031": {
+   "lufs_before": -17.7,
+   "lufs_after": -16.0,
+   "centroid_before": 892,
+   "centroid_after": 1214
+  },
+  "A032": {
+   "lufs_before": -19.8,
+   "lufs_after": -16.0,
+   "centroid_before": 781,
+   "centroid_after": 1279
+  },
+  "A033": {
+   "lufs_before": -19.4,
+   "lufs_after": -16.0,
+   "centroid_before": 754,
+   "centroid_after": 1293
+  },
+  "A034": {
+   "lufs_before": -19.8,
+   "lufs_after": -16.0,
+   "centroid_before": 754,
+   "centroid_after": 1219
+  },
+  "A035": {
+   "lufs_before": -17.6,
+   "lufs_after": -16.0,
+   "centroid_before": 916,
+   "centroid_after": 1413
+  },
+  "A036": {
+   "lufs_before": -18.8,
+   "lufs_after": -16.0,
+   "centroid_before": 844,
+   "centroid_after": 1383
+  },
+  "A037": {
+   "lufs_before": -18.8,
+   "lufs_after": -15.9,
+   "centroid_before": 842,
+   "centroid_after": 1247
+  },
+  "A038": {
+   "lufs_before": -19.8,
+   "lufs_after": -16.0,
+   "centroid_before": 985,
+   "centroid_after": 1338
+  },
+  "A039": {
+   "lufs_before": -18.5,
+   "lufs_after": -16.0,
+   "centroid_before": 920,
+   "centroid_after": 1247
+  },
+  "A040": {
+   "lufs_before": -20.5,
+   "lufs_after": -16.0,
+   "centroid_before": 1015,
+   "centroid_after": 1222
+  },
+  "A041": {
+   "lufs_before": -21.0,
+   "lufs_after": -16.0,
+   "centroid_before": 914,
+   "centroid_after": 1287
+  },
+  "A042": {
+   "lufs_before": -19.6,
+   "lufs_after": -16.0,
+   "centroid_before": 754,
+   "centroid_after": 1183
+  },
+  "A043": {
+   "lufs_before": -18.8,
+   "lufs_after": -16.0,
+   "centroid_before": 767,
+   "centroid_after": 1152
+  },
+  "A044": {
+   "lufs_before": -20.8,
+   "lufs_after": -16.0,
+   "centroid_before": 912,
+   "centroid_after": 1254
+  },
+  "A044B": {
+   "lufs_before": -19.0,
+   "lufs_after": -16.0,
+   "centroid_before": 872,
+   "centroid_after": 1280
+  },
+  "A045": {
+   "lufs_before": -18.6,
+   "lufs_after": -16.0,
+   "centroid_before": 759,
+   "centroid_after": 1194
+  },
+  "A046": {
+   "lufs_before": -20.1,
+   "lufs_after": -16.0,
+   "centroid_before": 934,
+   "centroid_after": 1216
+  },
+  "A047": {
+   "lufs_before": -18.2,
+   "lufs_after": -16.0,
+   "centroid_before": 851,
+   "centroid_after": 1280
+  }
+ }
+}

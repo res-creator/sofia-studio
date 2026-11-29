@@ -29,7 +29,7 @@ const A = (k, label, o = {}) => V(k, label, { sfx: 'click', ...o });
 const Q = (cutW, top, l1, l2, chipT, source) => S('stats', { cutW, head: top, items: [], sfx: 'boom', over: [at(head(l1, null, l2 ? 470 : 520, 88, Yc), 0.05), ...(l2 ? [at(head(l2, null, 590, 88, Yc), 0.25)] : []), ...(chipT ? [{ ...chipC(chipT, null, l2 ? 740 : 700, 44), at: 0.6 }] : [])], source });
 
 const K = { winterValley: 'fl_winter_valley', fromGaustaW: 'cm_rjukan_from_gausta_winter', pxSunPeaks: 'px_sun_over_peaks', square: 'cm_square', squareStreet: 'cm_square_from_street',
-  pano1: 'pxp_rjukan_panorama_1', pano2: 'cm_panorama_1', fallsAuto: 'cm_rjukanfossen_autochrome', pxLightning: 'px_lightning_storm', mana: 'cm_mana_river_town', gaustaWinter: 'cm_gausta_winter_2014',
+  pano1: 'cm_panorama_2', pano2: 'cm_panorama_1', fallsAuto: 'cm_rjukanfossen_autochrome', pxLightning: 'px_lightning_storm', mana: 'cm_mana_river_town', gaustaWinter: 'cm_gausta_winter_2014',
   vemorkAuto: 'cm_vemork_autochrome_1910', cableBW: 'cm_cablecar_valley_bw', cableWide: 'cm_cablecar_wide_bw', cableWoman: 'cm_cablecar_woman_1954', hwCellar: 'cm_heavy_water_cellar', pxSunbeam: 'px_winter_walk_sunbeam',
   eyde: 'cm_sam_eyde_1910', eydeStatue: 'cm_sam_eyde_statue', fos1890: 'cm_rjukanfos_1890', fos1880: 'cm_rjukanfos_1880s', pxWaterfall: 'px_twin_waterfall_norway', birkeland: 'cm_birkeland', birkLab: 'cm_birkeland_lab',
   arc: 'cm_arc_flame', arcFurnace: 'cm_arc_furnace_rjukan', pxWheat: 'px_wheat_golden', rjukanLine: 'cm_rjukan_line', ferry1942: 'cm_ferry_ammonia_1942', ferry: 'cm_ferry_ammonia',
@@ -77,7 +77,7 @@ function build(T) {
   beats('A003', [V(K.pano1, 'RJUKAN, NORWAY', { over: [head('WHY BUILD IT HERE?', 'Why', 200, 80)] })]);
   beats('A004', [V(K.pano2, 'RJUKAN'), V(K.fallsAuto, 'RJUKANFOSSEN, 1910', { cutW: 'The', over: [low('A WATERFALL', 'waterfall')] }), V(K.pxLightning, 'LIGHTNING · ' + IL, { cutW: 'homemade', over: [low('HOMEMADE LIGHTNING', 'lightning')] }), V(K.squareStreet, 'RJUKAN TODAY', { cutW: 'very' })]);
   beats('A005', [
-    S('globe', GL({ lon: [[0, 12], [3, 8.6]], lat: [[0, 61], [3, 59.88]], R: [[0, 900], [3, 5200]], pins: [{ ...G.rju, label: 'RJUKAN', at: 1.2 }, { ...G.osl, label: 'OSLO', at: 0.6 }] })),
+    S('globe', GL({ lon: [[0, 12], [3, 8.6]], lat: [[0, 61], [3, 59.88]], R: [[0, 900], [3, 5200]], pins: [{ ...G.rju, label: 'RJUKAN', at: 1.2, align: 'right', dx: -22 }, { ...G.osl, label: 'OSLO', at: 0.6 }] })),
     V(K.mana, 'RJUKAN AND THE MÅNA RIVER', { cutW: 'deep', over: [low('~3,000 PEOPLE', 'thousand')] }),
     V(K.gaustaWinter, 'GAUSTATOPPEN, 1,883 M', { cutW: 'Right', over: [low('~1 MILE ABOVE THE ROOFS', 'mile')] }),
   ]);
@@ -94,7 +94,7 @@ function build(T) {
   beats('A007', [A(K.eyde, 'SAM EYDE, 1910', { over: [low('SAM EYDE', 'Eyde')] }), V(K.eydeStatue, 'STATUE OF SAM EYDE, RJUKAN', { cutW: 'An' })]);
   beats('A008', [A(K.fos1890, 'RJUKANFOSSEN, 1890', { over: [low('1903: HE BUYS THE FALLS', 'three')] }), A(K.fos1880, 'RJUKANFOSSEN, 1880s', { cutW: 'Tourists' }), Q('drops', 'RJUKANFOSSEN', '~104 METERS', null, '≈ A 30-STORY BUILDING', 'Source: Store norske leksikon; Wikipedia')]);
   beats('A009', [V(K.pxWaterfall, 'WATERFALL · ' + IL), A(K.birkeland, 'KRISTIAN BIRKELAND', { cutW: 'Because', over: [low('KRISTIAN BIRKELAND', 'Birkeland')] }), A(K.birkLab, 'BIRKELAND\'S LABORATORY', { cutW: 'fertilizer' })]);
-  beats('A010', [A(K.arc, 'THE BIRKELAND–EYDE ELECTRIC ARC', { over: [low('A DISC OF ELECTRIC FIRE', 'disc')] }), V(K.pxLightning, 'LIGHTNING · ' + IL, { cutW: 'It' }), V(K.pxWheat, 'FARM FIELD · ' + IL, { cutW: 'turned', over: [low('NITROGEN → FERTILIZER', 'fertilizer')] })]);
+  beats('A010', [A(K.arc, 'AN EARLY ARC FURNACE (MUSEUM PIECE)', { over: [low('A DISC OF ELECTRIC FIRE', 'disc')] }), V(K.pxLightning, 'LIGHTNING · ' + IL, { cutW: 'It' }), V(K.pxWheat, 'FARM FIELD · ' + IL, { cutW: 'turned', over: [low('NITROGEN → FERTILIZER', 'fertilizer')] })]);
   beats('A011', [A(K.arcFurnace, 'ELECTRIC ARC FURNACE, RJUKAN'), Q('started', 'DECEMBER 1905', 'NORSK HYDRO', null, 'FOUNDED BY EYDE & BIRKELAND', 'Source: Hydro company history')]);
   beats('A011B', [A(K.rjukanLine, 'THE RJUKAN LINE'), A(K.ferry1942, 'RAIL FERRY "AMMONIA", 1942', { cutW: 'then', over: [low('TRAINS ON A FERRY', 'ferry')] }), V(K.ferry, 'THE FERRY AMMONIA TODAY', { cutW: 'all' })]);
   beats('A012', [A(K.falls1912, 'RJUKAN FALLS POWER HOUSE, 1912'), A(K.vemorkAuto, 'VEMORK POWER STATION, 1910', { cutW: 'When' }), Q('biggest', 'VEMORK, 1911', 'WORLD\'S BIGGEST', 'POWER PLANT', null, 'Sources: Store norske leksikon; Wikipedia')]);
@@ -110,7 +110,7 @@ function build(T) {
   beats('A019', [V(K.panoView, 'RJUKAN FROM GVEPSEBORG', { over: [head('SUN DEPENDED ON YOUR JOB', 'job', 200, 64)] })]);
   beats('A020', [A(K.street1913, 'RJUKAN, 1913', { over: [low('1913: A BOOKKEEPER\'S IDEA', 'bookkeeper')] }), V(K.pxSunPeaks, 'SUN ON THE PEAKS · ' + IL, { cutW: 'Why', over: [low('MIRRORS ON THE MOUNTAIN?', 'mirrors')] })]);
   beats('A021', [A(K.eyde, 'SAM EYDE'), A(K.gausta1880, 'THE VALLEY, 1880s', { cutW: 'But' })]);
-  beats('A022', [A(K.cableWide, 'KROSSOBANEN, RJUKAN', { over: [low('PLAN B: 1928', 'twenty')] }), S('sunvalley', { mode: 'cable', at: 0.2, cutW: 'the' })]);
+  beats('A022', [A(K.cableWide, 'KROSSOBANEN, RJUKAN', { over: [low('PLAN B: 1928', 'twenty-eight.')] }), S('sunvalley', { mode: 'cable', at: 0.2, cutW: 'the' })]);
   beats('A023', [A(K.cableBW, 'KROSSOBANEN, BEFORE 1961', { over: [low('A GIFT FROM NORSK HYDRO', 'gift')] }), A(K.cableWoman, 'WATCHING KROSSOBANEN, 1954', { cutW: 'It', over: [low('FIRST IN NORTHERN EUROPE', 'Northern')] }), V(K.gvepseborg, 'GVEPSEBORG, THE TOP STATION', { cutW: 'In', over: [low('UP TO 886 M · ~5 MIN', 'minutes')] })]);
   beats('A024', [V(K.pxCable, 'CABLE CAR · ' + IL), V(K.flKrossView, 'VIEWPOINT AT KROSSOBANEN', { cutW: 'Then' })]);
   beats('A025', [V(K.cabin, 'KROSSOBANEN, 2004'), V(K.panoView, 'RJUKAN FROM GVEPSEBORG', { cutW: 'Right', over: [low('CLOSED FOR REPAIRS', 'closed')] })]);
@@ -119,7 +119,7 @@ function build(T) {
   chapter('A026', 3, 'The night the world needed Rjukan');
   beats('A026', [V(K.vemork1940, 'VEMORK, 1940s')]);
   beats('A027', [V(K.vemorkPipes, 'VEMORK, 1968'), V(K.hwCellar, 'THE HEAVY WATER CELLAR, VEMORK', { cutW: 'It', over: [low('HEAVY WATER', 'heavy')] }), V(K.pxHeavyWater, 'HEAVY WATER EXHIBIT, VEMORK', { cutW: 'And' })]);
-  beats('A028', [V(K.pxSnowyClimb, 'SNOW AND MOUNTAINS · ' + IL, { over: [low('FEBRUARY 1943', 'forty')] }), V(K.ronneberg, 'STATUE OF JOACHIM RØNNEBERG', { cutW: 'led', over: [low('JOACHIM RØNNEBERG, 23', 'Rønneberg')] }), V(K.flWinterValley, 'HARDANGERVIDDA SIDE OF THE VALLEY', { cutW: 'skied' })]);
+  beats('A028', [V(K.pxSnowyClimb, 'SNOW AND MOUNTAINS · ' + IL, { over: [low('FEBRUARY 1943', 'forty-three,')] }), V(K.ronneberg, 'STATUE OF JOACHIM RØNNEBERG', { cutW: 'led', over: [low('JOACHIM RØNNEBERG, 23', 'Rønneberg')] }), V(K.flWinterValley, 'HARDANGERVIDDA SIDE OF THE VALLEY', { cutW: 'skied' })]);
   beats('A029', [V(K.flVemorkW, 'VEMORK IN WINTER', { over: [low('27–28 FEB 1943', 'February')] }), V(K.hwMemorial, 'HEAVY WATER SABOTAGE MEMORIAL', { cutW: 'And', over: [low('NOT A SHOT FIRED', 'fight')] })]);
   beats('A030', [V(K.flVemorkSnow, 'VEMORK'), V(K.pxVemork, 'VEMORK TODAY: A MUSEUM', { cutW: 'Today' }), V(K.turb1, 'TURBINE HALL, VEMORK', { cutW: 'and' })]);
 
@@ -139,10 +139,10 @@ function build(T) {
 
   // ===== CH5 =====
   chapter('A042', 5, 'The town in the shade, today');
-  beats('A042', [V(K.admin, 'NORSK HYDRO OFFICES, RJUKAN', { over: [low('FACTORY CLOSED 1991', 'ninety')] }), V(K.mana, 'RJUKAN TODAY', { cutW: 'and' })]);
+  beats('A042', [V(K.admin, 'NORSK HYDRO OFFICES, RJUKAN', { over: [low('FACTORY CLOSED 1991', 'ninety-one,')] }), V(K.mana, 'RJUKAN TODAY', { cutW: 'and' })]);
   beats('A043', [V(K.vemorkTurb2, 'VEMORK, TODAY'), Q('UNESCO', '5 JULY 2015', 'UNESCO', 'WORLD HERITAGE', 'RJUKAN–NOTODDEN', 'Source: UNESCO')]);
   beats('A044', [V(K.iceClimb, 'ICE CLIMBING, JUVSØYLA, RJUKAN', { over: [low('FROZEN WATERFALLS', 'frozen')] }), V(K.flIce2, 'ICE CLIMBING, RJUKAN', { cutW: 'Skiers' }), V(K.pxSki, 'SKI SLOPES · ' + IL, { cutW: 'History' }), V(K.turb3, 'VEMORK MUSEUM', { cutW: 'And' })]);
-  beats('A044B', [V(K.gaustaWinter, 'GAUSTATOPPEN'), V(K.pxGausta, 'GAUSTATOPPEN', { cutW: 'During', over: [low('A SECRET RAILWAY INSIDE', 'railway')] }), V(K.summit, 'GAUSTATOPPEN SUMMIT', { cutW: 'Today' }), V(K.flGaustaView, 'VIEW FROM GAUSTATOPPEN', { cutW: 'And', over: [low('≈ 1/6 OF NORWAY', 'sixth')] })]);
+  beats('A044B', [V(K.gaustaWinter, 'GAUSTATOPPEN'), V(K.pxGausta, 'BELOW GAUSTATOPPEN', { cutW: 'During', over: [low('A SECRET RAILWAY INSIDE', 'railway')] }), V(K.summit, 'GAUSTATOPPEN SUMMIT', { cutW: 'Today' }), V(K.flGaustaView, 'VIEW FROM GAUSTATOPPEN', { cutW: 'And', over: [low('≈ 1/6 OF NORWAY', 'sixth')] })]);
   beats('A045', [V(K.fallsOld, 'RJUKANFOSSEN AND THE FIRST POWER PLANT'), V(K.fromGaustaW, 'THE VALLEY IN WINTER', { cutW: 'The' }), S('sunvalley', { mode: 'all', at: 0, cutW: 'And' })]);
 
   // ===== END =====
