@@ -1,6 +1,6 @@
 # EP22 upload kit — How It's Run
 
-**File:** `rjukan_mirrors.mp4` (1920×1080, 30 fps, ~8:49, −14 LUFS). Not in git (GitHub large-file quota is full); delivered as a file. Delivered copy: `This Town Gets No Sun Half the Year. So It Built Giant Mirrors.mp4`.
+**File:** `rjukan_mirrors.mp4` (1920×1080, 30 fps, 8:49, −14.1 LUFS). Not in git (GitHub large-file quota is full); delivered as a file. Delivered copy: `This Town Gets No Sun Half the Year. So It Built Giant Mirrors.mp4` (203 MB, the render itself; no separate master kept).
 
 **Mid-roll ads:** over 8 minutes, so one mid-roll is allowed; put it on the chapter break at about 5:00.
 
