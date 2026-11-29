@@ -60,10 +60,10 @@ const lerp3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] +
 const closeCam = (fi: number, f: number): Cam => {
   const x = reelX(0) + fi * REEL.pitch;
   const bob = 0.05 * Math.sin(f / 23);
-  return { pos: [x + 1.25, 0.62 + bob, 4.3 - 0.1 * Math.sin(f / 31)], target: [x - 0.1, 0.12, 0], fov: 31 };
+  return { pos: [x + 1.7, 0.95 + bob, 5.6 - 0.12 * Math.sin(f / 31)], target: [x + 0.2, 0.3, 0], fov: 31 };
 };
-const WIDE: Cam = { pos: [2.6, 2.1, 17.2], target: [0.2, 0.9, 0], fov: 33 };
-const WIDE2: Cam = { pos: [3.4, 2.3, 16.2], target: [0.2, 0.85, 0], fov: 33 };
+const WIDE: Cam = { pos: [10.5, 3.4, 11.5], target: [-0.6, 0.2, 0], fov: 33 };
+const WIDE2: Cam = { pos: [9.6, 3.0, 12.4], target: [-0.9, 0.25, 0], fov: 33 };
 
 // 5.01 card «5 ЦЕНА МЕСЯЦА» over the machine → «Бегун должен пережить кислоту и слизь. Дойти до трубы. … Минимум шесть событий, и все в одном месяце.»
 export const Locks: React.FC = () => {
@@ -80,7 +80,7 @@ export const Locks: React.FC = () => {
   const mo = interpolate(f, [442, 452], [0, 1], { ...clamp, easing: ease.out });
   // lime bracket under all six reels (projected), «в одном месяце»
   const pa = project([reelX(0) - REEL.W / 2, -REEL.R * 1.25, 0.6], cam), pbb = project([reelX(5) + REEL.W / 2, -REEL.R * 1.25, 0.6], cam);
-  const bw = (pbb.x - pa.x) * mo;
+  const ex = pa.x + (pbb.x - pa.x) * mo, ey = pa.y + (pbb.y - pa.y) * mo;
   return (
     <AbsoluteFill>
       <CardBlur outAt={36}>
@@ -90,9 +90,9 @@ export const Locks: React.FC = () => {
             <div style={{ fontWeight: 900, fontSize: 118, lineHeight: 1, color: "#fff" }}>6 СОБЫТИЙ</div>
           </div>
           <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: mo, filter: "drop-shadow(0 0 8px rgba(215,224,18,.5))" }}>
-            <path d={`M${pa.x} ${pa.y - 26}V${pa.y}H${pa.x + bw}V${pa.y - 26 * (bw > 0.98 * (pbb.x - pa.x) ? 1 : 0)}`} fill="none" stroke={C.lime} strokeWidth={7} />
+            <path d={`M${pa.x} ${pa.y - 30}L${pa.x} ${pa.y}L${ex} ${ey}${mo > 0.98 ? `L${pbb.x} ${pbb.y - 30}` : ""}`} fill="none" stroke={C.lime} strokeWidth={7} strokeLinejoin="round" />
           </svg>
-          <div style={{ position: "absolute", left: (pa.x + pbb.x) / 2, top: pa.y + 26, transform: `translate(-50%,0) translateY(${(1 - mo) * 16}px)`, opacity: mo,
+          <div style={{ position: "absolute", left: (pa.x + pbb.x) / 2, top: (pa.y + pbb.y) / 2 + 40, transform: `translate(-50%,0) rotate(${Math.atan2(pbb.y - pa.y, pbb.x - pa.x)}rad) translateY(${(1 - mo) * 16}px)`, opacity: mo,
             fontFamily: FONT.head, fontWeight: 900, fontSize: 76, color: "#fff", whiteSpace: "nowrap", textShadow: "0 6px 20px rgba(0,0,0,.8)" }}>
             ВСЕ — В ОДНОМ <span style={{ color: C.lime }}>МЕСЯЦЕ</span>
           </div>

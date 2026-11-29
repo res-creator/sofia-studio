@@ -90,7 +90,7 @@ export const Reel: React.FC<{ faces: ReelFace[]; angle: number; speed: number; x
     const brass = new THREE.MeshPhysicalMaterial({ color: "#C9A060", metalness: 1, roughness: 0.28, clearcoat: 0.4 });
     const steel = new THREE.MeshStandardMaterial({ color: "#B9BEC4", metalness: 1, roughness: 0.22 });
     const lampOff = new THREE.MeshStandardMaterial({ color: "#2A2C22", roughness: 0.3, metalness: 0.2 });
-    const lampOn = new THREE.MeshStandardMaterial({ color: C.lime, emissive: new THREE.Color(C.lime), emissiveIntensity: 2.2, roughness: 0.3 });
+    const lampOn = new THREE.MeshStandardMaterial({ color: C.lime, emissive: new THREE.Color(C.lime), emissiveIntensity: 0.85, roughness: 0.3 });
     return { geo, mSharp, mBlur, brass, steel, lampOff, lampOn };
   }, [faces.map((f) => f.lines.join("/")).join("|")]);
   const blur = Math.min(1, Math.max(0, (speed - 0.05) / 0.12));

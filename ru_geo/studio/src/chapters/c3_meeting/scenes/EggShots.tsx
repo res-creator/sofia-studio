@@ -31,7 +31,7 @@ const orbit = (center: V3, r: number, yawDeg: number, pitchDeg: number): V3 => {
 const T = (name: string, f: number) => (FILM_FROM + from(name) + f) / 30;
 
 // The warm micro world near the egg (fix-forward of the «all teal» cold open: amber key, golden haze, teal only in the deep).
-export const WARM_FLUID = { deep: "#030807", fluid: "#16302d", haze: "#8a6a3c" };
+export const WARM_FLUID = { deep: "#071311", fluid: "#28463f", haze: "#c0904e" };
 const R = 6; // zona outer radius = 60 µm (egg ≈ 120 µm)
 const EGG: V3 = [0, 0, 0];
 
@@ -62,7 +62,7 @@ export const EggWaits: React.FC = () => {
   const f = useCurrentFrame();
   const t = T("eggWaits", f);
   const yaw = interpolate(f, [0, 109], [-34, -12], { ...clamp, easing: ease.inOut });
-  const cam: Cam = { pos: orbit(EGG, 31 - f * 0.02, yaw, 9), target: [-3.2, 0.6, 0], fov: 34 };
+  const cam: Cam = { pos: orbit(EGG, 30 - f * 0.02, yaw, 9), target: [-5.2, 0.4, 0], fov: 34 };
   const top = project([-R * 0.62, R * 0.62, R * 0.3], cam);
   const s = pxPerUnit(cam, EGG);
   return (
@@ -102,7 +102,7 @@ const gatherCell = (i: number, t: number, t0: number) => {
 export const Gathering: React.FC = () => {
   const f = useCurrentFrame();
   const t = T("gathering", f), t0 = T("gathering", 0);
-  const cam: Cam = { pos: orbit([0, 0, 0], 33 - f * 0.025, interpolate(f, [0, 162], [-58, -46], clamp), 6), target: [-6.5, 0.4, 0], fov: 34 };
+  const cam: Cam = { pos: orbit([0, 0, 0], 21 - f * 0.02, interpolate(f, [0, 162], [-50, -40], clamp), 5), target: [-7.5, 0.2, 0], fov: 34 };
   const win = gatherCell(WIN, t, t0).p;
   const wp = project(win, cam);
   const ring = interpolate(f, [100, 112], [0, 1], { ...clamp, easing: ease.back });
@@ -136,58 +136,68 @@ const tapeTex = (() => {
     return tex;
   };
 })();
-/** Tape along the great circle through the impact point (perpendicular to the approach), split at the hit, ends recoiling. */
+/** Finish tape = a printed ribbon lying ON the zona along the great circle through the impact point; at contact it snaps
+ *  at the hit and both halves recoil with a damped flutter (and lift off the surface a little). */
+const tapeFrame = () => {
+  const n = new THREE.Vector3(...N_TAPE);
+  const axis = new THREE.Vector3(0, 1, 0).cross(n).normalize(); // across the tape = the cell's approach direction
+  const tang = new THREE.Vector3().crossVectors(n, axis).normalize(); // along the tape
+  return { n, axis, tang };
+};
 const Tape: React.FC<{ f: number }> = ({ f }) => {
   const geos = useMemo(() => {
-    const n = new THREE.Vector3(...N_TAPE);
-    const axis = new THREE.Vector3(0, 1, 0).cross(n).normalize(); // circle plane contains n and the vertical-ish tangent
-    const tang = new THREE.Vector3().crossVectors(axis, n).normalize();
-    const snap = f >= TAPE_HIT;
-    const ft = Math.max(0, f - TAPE_HIT);
-    const gap = snap ? 0.02 + 0.55 * (1 - Math.exp(-ft / 5)) : 0;
-    const press = !snap ? interpolate(f, [TAPE_HIT - 10, TAPE_HIT], [0, 0.35], clamp) : 0;
+    const { n, axis, tang } = tapeFrame();
+    const snap = f >= TAPE_HIT, ft = Math.max(0, f - TAPE_HIT);
+    const gap = snap ? 0.015 + 0.5 * (1 - Math.exp(-ft / 4)) : 0;
+    const press = !snap ? interpolate(f, [TAPE_HIT - 8, TAPE_HIT], [0, 1], clamp) : 0;
+    const W = 0.42, SEG = 90;
     const mk = (s0: number, s1: number, side: number) => {
-      const pts: THREE.Vector3[] = [];
-      for (let i = 0; i <= 60; i++) {
-        const a = s0 + (s1 - s0) * (i / 60);
+      const P: number[] = [], UV: number[] = [], I: number[] = [];
+      for (let i = 0; i <= SEG; i++) {
+        const a = s0 + (s1 - s0) * (i / SEG);
         const v = n.clone().multiplyScalar(Math.cos(a)).add(tang.clone().multiplyScalar(Math.sin(a)));
-        const near = Math.exp(-Math.pow(a / 0.25, 2));
-        const flutter = snap ? Math.sin(a * 30 - ft * 1.4) * 0.07 * Math.exp(-ft / 14) * Math.exp(-Math.abs(a - side * gap) * 3) : 0;
-        v.multiplyScalar(R * 1.012 - press * near + flutter);
-        pts.push(v);
+        const end = snap ? Math.exp(-Math.abs(a - side * gap) * 6) : 0;           // near the torn end
+        const lift = end * (0.25 * Math.exp(-ft / 10) + 0.05) + 0.02;
+        const fl = snap ? Math.sin(a * 26 - ft * 1.6) * 0.12 * end * Math.exp(-ft / 16) : 0;
+        const bow = press * Math.exp(-Math.pow(a / 0.18, 2)) * 0.18;           // tape stretches in front of the head
+        const c = v.clone().multiplyScalar(R + lift).add(axis.clone().multiplyScalar(bow));
+        const tw = axis.clone().applyAxisAngle(v, fl * 4);
+        for (const sgn of [-1, 1]) { const q = c.clone().add(tw.clone().multiplyScalar((sgn * W) / 2)).add(n.clone().multiplyScalar(fl * sgn * 0.3)); P.push(q.x, q.y, q.z); UV.push((a * R) / 2.2, sgn < 0 ? 0 : 1); }
+        if (i < SEG) { const k = i * 2; I.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
       }
-      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 0.05, 6, false);
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(UV, 2)); g.setIndex(I);
+      g.computeVertexNormals(); return g;
     };
-    return snap ? [mk(-1.1, -gap, -1), mk(gap, 1.1, 1)] : [mk(-1.1, 1.1, 0)];
+    return snap ? [mk(-0.9, -gap, -1), mk(gap, 0.9, 1)] : [mk(-0.9, 0.9, 0)];
   }, [f]);
   useLayoutEffect(() => () => geos.forEach((g) => g.dispose()), [geos]);
-  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tapeTex(), toneMapped: false }), []);
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tapeTex(), toneMapped: false, side: THREE.DoubleSide, transparent: true, opacity: 0.96 }), []);
   return <>{geos.map((g, i) => <mesh key={i} geometry={g} material={mat} renderOrder={6} />)}</>;
 };
 export const TapeShot: React.FC = () => {
   const f = useCurrentFrame();
   const t = T("tape", f);
-  const hit = mul(N_TAPE, R);
-  // approach direction: from the camera-left, slightly above, towards -n
-  const appr = norm([0.85, -0.18, 0.15]);
+  const { n, axis, tang } = tapeFrame();
+  const N: V3 = [n.x, n.y, n.z], AX: V3 = [axis.x, axis.y, axis.z], TG: V3 = [tang.x, tang.y, tang.z];
+  const hit = mul(N, R);
   const k = interpolate(f, [0, TAPE_HIT], [0, 1], { ...clamp, easing: ease.out });
-  const sink = interpolate(f, [TAPE_HIT, 81], [0, 0.55], { ...clamp, easing: ease.inOut });
-  const head = add(add(hit, mul(N_TAPE, 0.32 + 7 * (1 - k))), mul(appr, -9 * (1 - k)));
-  const winner = add(head, mul(N_TAPE, -sink));
-  const dir = norm(add(mul(N_TAPE, -1), mul(appr, 0.4 * (1 - k))));
-  const side = norm([N_TAPE[2], 0.15, -N_TAPE[0]]);
-  const cam: Cam = { pos: add(add(hit, mul(N_TAPE, 4.2)), mul(side, 3.6 - f * 0.012)), target: add(hit, mul(N_TAPE, 0.6)), fov: 36 };
+  const sink = interpolate(f, [TAPE_HIT, 81], [0, 0.6], { ...clamp, easing: ease.inOut });
+  // the head skims in across the surface (along +axis) and dives through the tape into the shell
+  const head = add(add(hit, mul(AX, -8.5 * (1 - k))), mul(N, 0.28 + 1.4 * (1 - k)));
+  const winner = add(add(head, mul(N, -sink)), mul(AX, 0.25));
+  const dir = norm(add(mul(AX, 1 - 0.55 * k), mul(N, -0.35 - 0.6 * k)));
+  const cam: Cam = { pos: add(add(add(hit, mul(N, 3.1)), mul(TG, -3.4 + f * 0.006)), mul(AX, -1.6)), target: add(add(hit, mul(AX, -0.4)), mul(TG, 0.6)), fov: 38 };
   const flash = f >= TAPE_HIT ? Math.exp(-(f - TAPE_HIT) / 6) : 0;
   const hp = project(hit, cam);
   return (
     <WorldGrade world="micro" id="c3e" top={<>
       <LabFrame start={-20} mag="×1000" readouts={["37 °C"]} />
-      {flash > 0.02 && <AbsoluteFill style={{ background: `radial-gradient(circle 360px at ${hp.x}px ${hp.y}px, rgba(255,240,200,${0.75 * flash}) 0%, rgba(255,200,120,0) 100%)`, mixBlendMode: "screen" }} />}
+      {flash > 0.02 && <AbsoluteFill style={{ background: `radial-gradient(circle 420px at ${hp.x}px ${hp.y}px, rgba(255,240,200,${0.8 * flash}) 0%, rgba(255,200,120,0) 100%)`, mixBlendMode: "screen" }} />}
     </>}>
-      <EggStage cam={cam} t={t} focus={dist(cam.pos, hit)} egg={{ ripDir: N_TAPE, ripT: f >= TAPE_HIT ? (f - TAPE_HIT) / 30 : -1, glow: 1 + 1.5 * flash, corona: 0.55 }}
+      <EggStage cam={cam} t={t} focus={dist(cam.pos, hit)} egg={{ ripDir: N_TAPE, ripT: f >= TAPE_HIT ? (f - TAPE_HIT) / 30 : -1, glow: 1 + 1.5 * flash, corona: 0.35 }}
         front={<>
           <Tape f={f} />
-          <Cells n={1} t={t} seed="win" opacity={1 - 0.35 * sink} cell={() => ({ p: winner, d: dir, hi: 0.25 })} />
+          <Cells n={1} t={t} seed="win" opacity={1 - 0.4 * sink} cell={() => ({ p: winner, d: dir, hi: 0.25 })} />
         </>} farSwarm={0.2} backBlur={8} />
     </WorldGrade>
   );
@@ -231,9 +241,10 @@ export const ShellCloses: React.FC = () => {
 export const Subscribe: React.FC = () => {
   const f = useCurrentFrame();
   const t = T("subscribe", f);
-  const G: V3 = [-12, -1.5, 9];
+  const G: V3 = [-13, -1.2, 8];
   const gp: V3 = add(G, [-f * 0.012, Math.sin(f / 20) * 0.08, 0]);
-  const cam: Cam = { pos: add(G, [2.6 + f * 0.004, 1.3, 6.2]), target: add(G, [-1.6, 0.2, -2]), fov: 34 };
+  const toEgg = norm(mul(G, -1)), perp = norm([-toEgg[2], 0, toEgg[0]]);
+  const cam: Cam = { pos: add(add(add(G, mul(toEgg, -1.6)), mul(perp, -3.3 - f * 0.004)), [0, 0.7, 0]), target: add(G, mul(toEgg, 1.9)), fov: 34 };
   const hp = project(add(gp, [0.05, 0, 0]), cam), s = pxPerUnit(cam, gp);
   const tilt = interpolate(f, [8, 30], [0, -6], { ...clamp, easing: ease.out });
   return (

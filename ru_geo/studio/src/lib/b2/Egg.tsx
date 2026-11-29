@@ -66,8 +66,8 @@ uniform vec3 uRim; uniform vec3 uCore; uniform vec3 uWarm; uniform float uOpacit
 void main(){
   vec3 N = normalize(vN); vec3 V = normalize(vV); float fr = pow(1. - abs(dot(N, V)), 2.2);
   float lam = max(dot(N, normalize(vec3(-0.5, 0.75, 0.45))), 0.);
-  vec3 col = mix(uCore * (0.5 + 0.7 * lam), uRim, fr) + uWarm * pow(lam, 3.) * 0.4;
-  gl_FragColor = vec4(col, clamp((0.32 + 0.6 * fr) * uOpacity * (0.7 + 0.3 * vSeed), 0., 1.));
+  vec3 col = mix(uCore * (0.45 + 0.9 * lam), uRim * (0.6 + 0.4 * lam), fr * 0.7) + uWarm * pow(lam, 2.) * 0.35;
+  gl_FragColor = vec4(col, clamp((0.62 + 0.3 * fr) * uOpacity * (0.75 + 0.25 * vSeed), 0., 1.));
 }`;
 const c = (h: string) => new THREE.Color(h);
 
@@ -93,7 +93,7 @@ export const Egg: React.FC<{
   );
 };
 
-const Corona: React.FC<{ t: number; r: number; opacity: number; n?: number }> = ({ t, r, opacity, n = 520 }) => {
+const Corona: React.FC<{ t: number; r: number; opacity: number; n?: number }> = ({ t, r, opacity, n = 1300 }) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   const { geo, mat } = useMemo(() => {
     const g = new THREE.IcosahedronGeometry(1, 2);
@@ -101,7 +101,7 @@ const Corona: React.FC<{ t: number; r: number; opacity: number; n?: number }> = 
     ig.setAttribute("aSeed", new THREE.InstancedBufferAttribute(new Float32Array(Array.from({ length: n }, (_, i) => random(`cs${i}`))), 1));
     ig.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4);
     const m = new THREE.ShaderMaterial({ vertexShader: CORONA_VERT, fragmentShader: CORONA_FRAG, transparent: true, depthWrite: false,
-      uniforms: { uRim: { value: c("#FFE9C4") }, uCore: { value: c("#7A5B3A") }, uWarm: { value: c("#FFB547") }, uOpacity: { value: 1 }, uTime: { value: 0 } } });
+      uniforms: { uRim: { value: c("#FFE9C4") }, uCore: { value: c("#9C7447") }, uWarm: { value: c("#FFB547") }, uOpacity: { value: 1 }, uTime: { value: 0 } } });
     return { geo: ig, mat: m };
   }, [n]);
   mat.uniforms.uTime.value = t; mat.uniforms.uOpacity.value = opacity;
@@ -109,11 +109,11 @@ const Corona: React.FC<{ t: number; r: number; opacity: number; n?: number }> = 
     const m = ref.current!; const M = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
     for (let i = 0; i < n; i++) {
       const R = (k: string) => random(`co${k}${i}`);
-      const u = R("u") * 2 - 1, th = R("t") * Math.PI * 2, rr = r * (1.05 + 0.42 * Math.pow(R("r"), 1.6));
+      const u = R("u") * 2 - 1, th = R("t") * Math.PI * 2, rr = r * (1.03 + 0.3 * Math.pow(R("r"), 2.2));
       const sq = Math.sqrt(1 - u * u);
       p.set(sq * Math.cos(th) * rr, u * rr, sq * Math.sin(th) * rr);
       p.multiplyScalar(1 + 0.012 * Math.sin(t * 0.5 + i));
-      const sc = 0.32 + 0.3 * R("s"); s.set(sc * 1.25, sc, sc * 0.9);
+      const sc = 0.17 + 0.17 * R("s"); s.set(sc * 1.3, sc, sc * 0.95);
       q.setFromEuler(new THREE.Euler(R("a") * 6, R("b") * 6, 0));
       M.compose(p, q, s); m.setMatrixAt(i, M);
     }
