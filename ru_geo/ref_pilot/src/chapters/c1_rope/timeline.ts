@@ -1,9 +1,9 @@
 import type { Shot } from "../../lib/Edit";
 
-// Chapter 1 «Трос» — STORYBOARD_REF.md shots 1.01–1.55, film 54.1–181.9 s (FILM_FROM = film frame 1623).
+// Chapter 1 «Трос» — STORYBOARD_REF.md shots 1.01–1.55, film 54.1–180.0 s (FILM_FROM = film frame 1623).
 // Cuts follow the real voice pauses in vo.mp3 (silencedetect -38 dB / 0.12 s), not film.json captions.
-// Shot 1.56 (card «2 ЧТО ДЕРЖИТ ВЕС», film 180.0–182.9) belongs to chapter 2's window (film.json chapter mark 181.86):
-// here 1.55 (Burj tilt-down) runs to the end of the window and ends on the П2 flash.
+// Shot 1.56 (card «2 ЧТО ДЕРЖИТ ВЕС», film 180.0–182.9) is in c2_weight's window (c2 = film 180.0–258.0, opens with
+// its own П2 flash), so this chapter ends at film 180.0 on a hard cut.
 export const FILM_FROM = 1623;
 export const SHOTS: Shot[] = [
   { id: "1.01", from: 0, to: 48, name: "ropeTurn" },            // 54.10 «Возьмём стальной канат.»
@@ -54,6 +54,6 @@ export const SHOTS: Shot[] = [
   { id: "1.52", from: 3543, to: 3597, name: "walkLobby" },      // 172.20 «Тимур пересаживается…»
   { id: "1.53", from: 3597, to: 3645, name: "lookdown" },       // 174.00 «…и замечает, что под ним…»
   { id: "1.54", from: 3645, to: 3699, name: "void" },           // 175.60 «…больше полукилометра пустоты.»
-  { id: "1.55", from: 3699, to: 3834, name: "burjTilt" },       // 177.40 «На чём вообще стоит такая громада?» → П2 at the end
+  { id: "1.55", from: 3699, to: 3777, name: "burjTilt" },       // 177.40–180.00 «На чём вообще стоит такая громада?» (hard cut into c2's flash)
 ];
-export const TOTAL = 3834;
+export const TOTAL = 3777;

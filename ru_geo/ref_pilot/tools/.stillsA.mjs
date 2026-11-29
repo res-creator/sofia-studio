@@ -1,1 +1,0 @@
-/tmp/claude-0/-home-user-sofia-studio/24c15af6-1f18-59ef-a680-971b83cb24ee/scratchpad/agA/stillsA.mjs

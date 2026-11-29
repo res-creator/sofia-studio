@@ -34,18 +34,23 @@ export const ChapterCard: React.FC<{
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <GraphiteBackground />
       <AbsoluteFill style={{ transform: `scale(${push})` }}>
-        {/* giant outline number: soft dark halo, white stroke with glow, silver shading (darker lower-right) */}
+        {/* giant outline number. The outline (agent C's fix) is made from the FILLED glyph with an SVG morphology filter
+            (dilate − original), so variable-font glyphs with overlapping contours (e.g. Montserrat «4») show no inner lines. */}
+        <svg width="0" height="0" style={{ position: "absolute" }}>
+          <filter id={`ccout${number}`} x="-10%" y="-10%" width="120%" height="120%">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="6" result="d" />
+            <feMorphology in="SourceAlpha" operator="erode" radius="6" result="e" />
+            <feComposite in="d" in2="e" operator="out" result="ring" />
+            <feFlood floodColor="#ffffff" />
+            <feComposite in2="ring" operator="in" result="w" />
+            <feGaussianBlur in="w" stdDeviation="9" result="g" />
+            <feMerge><feMergeNode in="g" /><feMergeNode in="w" /></feMerge>
+          </filter>
+        </svg>
         <div style={{ position: "absolute", left: 960 + numberX, top: 540, transform: `translate(-50%,-50%) scale(${1.06 - 0.06 * numIn})`, opacity: numIn }}>
-          {[0, 1, 2].map((layer) => (
-            <div key={layer} style={{
-              position: layer ? "absolute" : "relative", left: 0, top: 0, fontFamily: FONT.head, fontWeight: 700, fontSize: numSize, lineHeight: 1,
-              color: layer === 0 ? "rgba(255,255,255,0.03)" : "transparent",
-              WebkitTextStroke: layer === 0 ? "13px rgba(0,0,0,.45)" : layer === 1 ? "12px #ffffff" : "12px #7f8892",
-              filter: layer === 0 ? "blur(9px)" : layer === 1 ? "drop-shadow(0 0 16px rgba(255,255,255,.45)) drop-shadow(0 0 4px rgba(255,255,255,.7))" : undefined,
-              WebkitMaskImage: layer === 2 ? "linear-gradient(160deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.75) 75%, rgba(0,0,0,.9) 100%)" : undefined,
-              transform: layer === 0 ? "translate(10px, 14px)" : undefined, whiteSpace: "pre",
-            }}>{number}</div>
-          ))}
+          <div style={{ position: "absolute", inset: 0, fontFamily: FONT.head, fontWeight: 800, fontSize: numSize, lineHeight: 1, color: "transparent", WebkitTextStroke: "16px rgba(0,0,0,.45)", filter: "blur(10px)", transform: "translate(10px, 14px)", whiteSpace: "pre" }}>{number}</div>
+          <div style={{ position: "relative", fontFamily: FONT.head, fontWeight: 800, fontSize: numSize, lineHeight: 1, color: "#fff", filter: `url(#ccout${number})`, whiteSpace: "pre" }}>{number}</div>
+          <div style={{ position: "absolute", inset: 0, fontFamily: FONT.head, fontWeight: 800, fontSize: numSize, lineHeight: 1, color: "rgba(255,255,255,0.03)", whiteSpace: "pre" }}>{number}</div>
         </div>
         {/* 3D icon in front of the number */}
         {icon && (
