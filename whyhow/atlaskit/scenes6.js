@@ -14,11 +14,19 @@ function geo() { if (LAND) return; const rd = f => { const g = JSON.parse(fs.rea
   LAND = rd('ne_50m_land.geojson'); CTRY = rd('ne_50m_admin_0_countries.geojson'); }
 // local mercator-ish projection: centre lon/lat, scale = px per degree
 const projF = (lon0, lat0, s) => (lon, lat) => [W / 2 + (lon - lon0) * s * Math.cos(lat0 * rad), H / 2 - (lat - lat0) * s];
+const OFFS = [0, -360, 360]; // draw the world three times so land across the antimeridian (Chukotka) shows on maps centred near 180°
 function polys(ctx, P, list, jitter) {
   ctx.beginPath();
-  for (const poly of list) for (const ring of poly) { let first = true, k = 0;
-    for (const [lo, la] of ring) { let [x, y] = P(lo, la); if (jitter) { x += Math.sin(k * 1.7) * jitter; y += Math.cos(k * 2.3) * jitter; } k++;
+  for (const off of OFFS) for (const poly of list) for (const ring of poly) { let first = true, k = 0;
+    for (const [lo, la] of ring) { let [x, y] = P(lo + off, la); if (jitter) { x += Math.sin(k * 1.7) * jitter; y += Math.cos(k * 2.3) * jitter; } k++;
       if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y); } ctx.closePath(); }
+}
+// outline only: skips the artificial cut edges at the antimeridian (Natural Earth splits Chukotka at 180°), so no vertical seam is drawn
+function outline(ctx, P, list) {
+  ctx.beginPath();
+  for (const off of OFFS) for (const poly of list) for (const ring of poly) { let prev = null;
+    for (const [lo, la] of ring) { const [x, y] = P(lo + off, la); const seam = prev && Math.abs(lo) > 179.99 && Math.abs(prev) > 179.99;
+      if (prev === null || seam) ctx.moveTo(x, y); else ctx.lineTo(x, y); prev = lo; } }
 }
 const kf = (v, t) => Array.isArray(v) ? K.key(v, t) : v;
 
@@ -39,8 +47,9 @@ function flatmap(ctx, t, d, p) {
   geo(); const P = projF(kf(p.lon, t), kf(p.lat, t), kf(p.s, t));
   ctx.fillStyle = p.water || '#BCD6E0'; ctx.fillRect(0, 0, W, H);
   polys(ctx, P, LAND); ctx.fillStyle = p.land || '#F3EBDA'; ctx.fill('evenodd');
-  polys(ctx, P, CTRY); ctx.strokeStyle = p.dark ? 'rgba(255,255,255,0.12)' : 'rgba(120,105,80,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
-  polys(ctx, P, LAND); ctx.strokeStyle = p.dark ? 'rgba(255,255,255,0.35)' : 'rgba(90,120,135,0.55)'; ctx.lineWidth = 2; ctx.stroke();
+  for (const il of p.islets || []) { const [x, y] = P(il.lon, il.lat), sc = kf(p.s, t); ctx.fillStyle = p.land || '#F3EBDA'; ctx.beginPath(); ctx.ellipse(x, y, Math.max(3, il.rx * sc), Math.max(2, il.ry * sc), 0, 0, 7); ctx.fill(); } // tiny islands missing from 1:50m data
+  outline(ctx, P, CTRY); ctx.strokeStyle = p.dark ? 'rgba(255,255,255,0.12)' : 'rgba(120,105,80,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+  outline(ctx, P, LAND); ctx.strokeStyle = p.dark ? 'rgba(255,255,255,0.35)' : 'rgba(90,120,135,0.55)'; ctx.lineWidth = 2; ctx.stroke();
   for (const r of p.routes || []) drawRoute(ctx, P, r, t, { color: r.color || C.yellow, w: 7, glow: false, dash: false, dark: p.dark });
   for (const pin of p.pins || []) { const a = eout(clamp(seg(t, pin.at || 0, (pin.at || 0) + 0.5))); if (a <= 0) continue; const [x, y] = P(pin.lon, pin.lat);
     ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = p.dark ? C.yellow : '#2B2D33'; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.stroke();

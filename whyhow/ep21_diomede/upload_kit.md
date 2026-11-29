@@ -5,8 +5,8 @@
 **Mid-roll ads:** over 8 minutes, so one mid-roll is allowed; put it on the chapter break at about 3:58.
 
 **Thumbnails** (1280×720), owner's Hong Kong look (white line, yellow hook, yellow arrow, real photo):
-- `diomede_cover_A.jpg` (main): the real village of Diomede on Little Diomede from a drone (Walter Holt Rose, CC BY-SA 4.0; mirrored landscape). Text: "THIS IS ALASKA / RUSSIA IS / 2.4 MILES AWAY", arrow to the village.
-- `diomede_cover_B.jpg` (Test & compare): the real view of Big Diomede from a webcam on Little Diomede (Anant Kamath, CC BY-SA 2.5 IN; a low-resolution original, so it looks soft). Text: "ALASKA / THAT'S RUSSIA / OVER THERE", arrow to Big Diomede.
+- `diomede_cover_B.jpg` (**main** since the critic pass, Nov 29 2026): the real view of Big Diomede (Russia) from a webcam on Little Diomede (Anant Kamath, CC BY-SA 2.5 IN; a low-resolution original, so it looks soft). It shows the paradox in one photo. Text "ALASKA / THAT'S RUSSIA / OVER THERE" sits in the sky, off the island; the arrow points at Big Diomede.
+- `diomede_cover_A.jpg` (Test & compare): the real village of Diomede on Little Diomede from a drone (Walter Holt Rose, CC BY-SA 4.0; mirrored landscape). Text: "THIS IS ALASKA / RUSSIA IS / 2.4 MILES AWAY", arrow to the village. Russia is not in this photo, so the paradox reads weaker.
 
 ChatGPT prompt (attach the Hong Kong thumbnail as the style reference):
 ```

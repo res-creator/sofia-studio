@@ -14,5 +14,6 @@ const make = async (base, out, lines, arr) => { const cv = K.createCanvas(W, H),
 const D = __dirname + '/';
 (async () => {
   await make(D + 'cover_base_village.jpg', D + 'diomede_cover_A.jpg', [['THIS IS ALASKA', 175, 112, '#FFFFFF'], ['RUSSIA IS', 310, 120, Y], ['2.4 MILES AWAY', 470, 150, Y]], [560, 520, 700, 620, 860, 560]);
-  await make(D + 'cover_base_window.jpg', D + 'diomede_cover_B.jpg', [['ALASKA', 190, 124, '#FFFFFF'], ["THAT'S RUSSIA", 330, 120, Y], ['OVER THERE', 490, 150, Y]], [640, 380, 760, 300, 860, 400]);
+  // B is the main cover since the critic pass (Nov 29 2026): it shows the paradox (Russia seen from Alaska); text sits in the sky, off the island.
+  await make(D + 'cover_base_window.jpg', D + 'diomede_cover_B.jpg', [['ALASKA', 108, 92, '#FFFFFF'], ["THAT'S RUSSIA", 226, 116, Y], ['OVER THERE', 348, 116, Y]], [620, 290, 760, 220, 860, 310]);
 })();

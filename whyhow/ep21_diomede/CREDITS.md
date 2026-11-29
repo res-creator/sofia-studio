@@ -29,23 +29,27 @@ Photos (Wikimedia Commons; licences as listed):
 - Sea Ice Moving through the Bering Sea (MODIS 2020-01-31).jpg — MODIS Land Rapid Response Team, NASA GSFC — Public domain — https://commons.wikimedia.org/wiki/File:Sea_Ice_Moving_through_the_Bering_Sea_%28MODIS_2020-01-31%29.jpg
 - Bering Sea Appears Largely Ice-Free from NOAA-20 (NESDIS 2019-04-01).jpg — NOAA — Public domain — https://commons.wikimedia.org/wiki/File:Bering_Sea_Appears_Largely_Ice-Free_from_NOAA-20_%28NESDIS_2019-04-01%29.jpg
 - Nome Alaska aerial 2006.jpg — ra64 from nome, usa — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Nome_Alaska_aerial_2006.jpg
+- Diomedevillage big.jpg — US National Science Foundation — Public domain — https://commons.wikimedia.org/wiki/File:Diomedevillage_big.jpg
+- Nome Alaska bering sea.jpg — ra64 from nome, usa — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Nome_Alaska_bering_sea.jpg
+- Figure MET DP23086.jpg — The Metropolitan Museum of Art — CC0 — https://commons.wikimedia.org/wiki/File:Figure_MET_DP23086.jpg
+- Video: "Life Changed Little on a Tiny Island Between Alaska and Russia" (22 Jan 2019) — Voice of America — Public domain — https://commons.wikimedia.org/wiki/File:Life_Changed_Little_on_a_Tiny_Island_Between_Alaska_and_Russia.webm
 - Nome Airport.jpg — Office of Rep. Don Young — Public domain — https://commons.wikimedia.org/wiki/File:Nome_Airport.jpg
 - Walrus on bering sea ice.jpg — Liz Labunski, U.S. Fish and Wildlife Service — Public domain — https://commons.wikimedia.org/wiki/File:Walrus_on_bering_sea_ice.jpg
 - Noaa-walrus17.jpg — Captain Budd Christman, NOAA Corps — Public domain — https://commons.wikimedia.org/wiki/File:Noaa-walrus17.jpg
 - Walrus giving pup a ride.jpg — U.S. Fish and Wildlife Service — Public domain — https://commons.wikimedia.org/wiki/File:Walrus_giving_pup_a_ride.jpg
 
 Stock video and photos (Pixabay Content License, free for commercial use):
-- Nils_Vega via Pixabay — https://pixabay.com/videos/id-198462/
 - Peggychoucair via Pixabay — https://pixabay.com/videos/id-65293/
-- RainMeditateHub via Pixabay — https://pixabay.com/videos/id-292842/
-- kwon053 via Pixabay — https://pixabay.com/videos/id-255033/
 - juwelfahim480 via Pixabay — https://pixabay.com/videos/id-85787/
 - tbilly123 via Pixabay — https://pixabay.com/videos/id-123143/
-- RoyBuri via Pixabay — https://pixabay.com/videos/id-50656/
 - Gylfi via Pixabay — https://pixabay.com/videos/id-140080/
 - Cristian-Manieri via Pixabay — https://pixabay.com/videos/id-236893/
-- Roystreet via Pixabay — https://pixabay.com/videos/id-348361/
-- cmallard via Pixabay — https://pixabay.com/photos/helicopter-flight-alaska-aviation-784280/
+- 10871402 via Pixabay — https://pixabay.com/photos/helicopter-antarctica-landing-3883208/
+- Kanenori via Pixabay — https://pixabay.com/videos/id-197439/
+- 6696758 via Pixabay — https://pixabay.com/videos/id-90877/
+- Macb3t via Pixabay — https://pixabay.com/videos/id-16160/
+- AkyiaMediaPro via Pixabay — https://pixabay.com/videos/id-153692/
+- Vacampbe via Pixabay — https://pixabay.com/videos/id-215470/ (classroom)
 
 Maps, charts and animation: How It's Run (own work). Map data: Natural Earth (public domain).
 Music by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: "Life of Riley", "Carefree", "Investigations", "Daily Beetle", "Wallpaper", "Airport Lounge".
