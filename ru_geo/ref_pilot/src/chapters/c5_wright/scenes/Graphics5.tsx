@@ -4,12 +4,13 @@ import { interpolate, staticFile, useCurrentFrame } from "remotion";
 import { useImage, useImageTexture } from "../../../lib/b/Models";
 import { Stage3D } from "../../../lib/b/Stage";
 import { BurjB, Needle, PetalTower, satin } from "../../../lib/b/Models";
-import { ChapterCardB, Arrow2D, Label } from "../../../lib/b/Overlays";
+import { Arrow2D, Label } from "../../../lib/b/Overlays";
 import { Cam, project } from "../../../lib/three/CameraRig";
 import { GroundShadow } from "../../../lib/three/GroundShadow";
 import { SteelRope } from "../../../lib/three/SteelRope";
 import { Bracket, LimeNumber, OutlineGlyphs, Pill, SourceCredit } from "../../../lib/Type";
 import { C, ease } from "../../../lib/theme";
+import { ChapterCard } from "../../../lib/ChapterCard";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -19,7 +20,7 @@ const S2_CREDIT = "Снимок Земли: Sentinel-2 cloudless 2016, EOX, CC B
 
 /* ---------------- chapter card «5 миля райта» (Г7), icon = 3D drafting compass ---------------- */
 const CompassIcon: React.FC<{ f: number }> = ({ f }) => {
-  const k = interpolate(f, [6, 15], [0, 1], { ...clamp, easing: ease.back });
+  // pop + slow turn come from the shared ChapterCard; the legs still open on the icon's own clock
   const open = interpolate(f, [10, 24], [0.05, 0.36], { ...clamp, easing: ease.out });
   const chrome = useMemo(() => satin({ color: "#dfe3e7", metalness: 0.92, roughness: 0.22, envMapIntensity: 1.4 }), []);
   const dark = useMemo(() => satin({ color: "#2b2f34", metalness: 0.4, roughness: 0.4 }), []);
@@ -30,14 +31,14 @@ const CompassIcon: React.FC<{ f: number }> = ({ f }) => {
     </group>
   );
   return (
-    <group position={[0, 1.15, 0]} scale={0.66 * k} rotation={[0.15, -0.35 + f * 0.01, 0.12]}>
+    <group position={[0, 0.6, 0]} scale={0.66} rotation={[0.05, 0, 0.12]}>
       <mesh material={chrome} position={[0, 0.25, 0]}><cylinderGeometry args={[0.055, 0.055, 0.42, 16]} /></mesh>
       <mesh material={chrome} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.2, 0.2, 0.16, 32]} /></mesh>
       <Leg s={1} /><Leg s={-1} />
     </group>
   );
 };
-export const S5Card: React.FC = () => <ChapterCardB num="5" word="миля райта" id="c5card" dur={81} icon={(f) => <CompassIcon f={f} />} />;
+export const S5Card: React.FC = () => <ChapterCard number="5" word="Миля Райта" icon={(f) => <CompassIcon f={f} />} iconScale={1} />;
 
 /* ---------------- atom badge (2D) for «лифты на ядерной тяге» ---------------- */
 const Atom: React.FC<{ x: number; y: number; start: number; size?: number }> = ({ x, y, start, size = 64 }) => {

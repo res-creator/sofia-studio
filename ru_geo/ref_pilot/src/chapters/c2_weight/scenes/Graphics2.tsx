@@ -4,25 +4,26 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Stage3D } from "../../../lib/b/Stage";
 import { BurjB, satin, taperGeo, triLobe, yShape } from "../../../lib/b/Models";
 import { Foundation, frontPile } from "../../../lib/b/Foundation";
-import { ChapterCardB, SilverPlaque, SubscribePill, Arrow2D, Label } from "../../../lib/b/Overlays";
+import { SilverPlaque, SubscribePill, Arrow2D, Label } from "../../../lib/b/Overlays";
 import { Cam, project } from "../../../lib/three/CameraRig";
 import { GroundShadow } from "../../../lib/three/GroundShadow";
 import { GhostTower } from "../../../lib/three/TowerModel";
 import { RopeCoil } from "../../../lib/three/Scales";
 import { Bracket, LimeNumber, Pill } from "../../../lib/Type";
 import { C, ease } from "../../../lib/theme";
+import { ChapterCard } from "../../../lib/ChapterCard";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const v3 = (a: number[], b: number[], t: number) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)] as [number, number, number];
 
 /* ---------------- 1.56 chapter card «2 что держит вес» (Г7), icon = 3D bored pile with rebar ---------------- */
-const PileIcon: React.FC<{ f: number }> = ({ f }) => {
-  const k = interpolate(f, [6, 15], [0, 1], { ...clamp, easing: ease.back });
+// pop + slow turn come from the shared ChapterCard (same timing on every card)
+const PileIcon: React.FC = () => {
   const conc = useMemo(() => satin({ color: "#cfd1d2", roughness: 0.78, metalness: 0.02 }), []);
   const steel = useMemo(() => satin({ color: "#9b7a5c", roughness: 0.45, metalness: 0.7 }), []);
   return (
-    <group position={[0, 0.62, 0]} scale={0.4 * k} rotation={[0.18, 0.5 + f * 0.012, -0.22]}>
+    <group scale={0.4} rotation={[0.06, 0.5, -0.22]}>
       <mesh material={conc}><cylinderGeometry args={[0.46, 0.46, 2.3, 48]} /></mesh>
       <mesh material={conc} position={[0, -1.15, 0]}><sphereGeometry args={[0.46, 32, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} /></mesh>
       {Array.from({ length: 10 }, (_, i) => {
@@ -33,7 +34,7 @@ const PileIcon: React.FC<{ f: number }> = ({ f }) => {
     </group>
   );
 };
-export const S2Card: React.FC = () => <ChapterCardB num="2" word="что держит вес" id="c2card" dur={87} icon={(f) => <PileIcon f={f} />} />;
+export const S2Card: React.FC = () => <ChapterCard number="2" word="Что держит вес" icon={<PileIcon />} iconScale={1.1} />;
 
 /* ---------------- 2.01 floor slabs fall one on another (Г3 + Г1), the bottom one reddens on every impact ---------------- */
 export const S2Slabs: React.FC = () => {

@@ -9,7 +9,7 @@ import { Cam } from "../../../lib/three/CameraRig";
 import { SpaceWorld, SpaceState, tetherPoint, proj } from "../../../lib/d/SpaceWorld";
 import { GEO, Earth, Tether, Satellite, Cabin, SpaceLights, useTexturesReady } from "../../../lib/d/space";
 import { DimLine, TagPill, TypedWord, Mark } from "../../../lib/d/overlays";
-import { ChapterCard } from "../../../lib/d/ChapterCard";
+import { ChapterCard } from "../../../lib/ChapterCard";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -51,8 +51,12 @@ const CardIcon: React.FC = () => {
     </group>
   );
 };
-// c5_wright ends on its own П2 flash, so the card is entered 6 frames into its flash decay (Sequence offset).
-export const S600Card: React.FC = () => <Sequence from={-6}><ChapterCard n="6" word="предел" icon={<CardIcon />} /></Sequence>;
+// Shared card layout (same flash/timing as every chapter). The icon brings its own space lights and waits for the Earth textures.
+export const S600Card: React.FC = () => {
+  const ready = useTexturesReady();
+  return <ChapterCard number="6" word="Предел" icon={ready ? <CardIcon /> : undefined} iconLights={false} exposure={1.0}
+    iconScale={1.75} iconSpinFrom={0} iconSpin={0} iconTilt={0} />;
+};
 
 /**
  * 6.02–6.04 one continuous 3D scene (8.9 s, an event every ~1–1.5 s):

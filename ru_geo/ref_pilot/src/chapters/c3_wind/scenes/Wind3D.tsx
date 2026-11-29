@@ -37,12 +37,7 @@ const VortexIcon: React.FC = () => {
   const mats = useMemo(() => [satinMaterial({ color: "#f2f6f8" }), satinMaterial({ color: "#7fd9d6" }), satinMaterial({ color: "#c9d4dc" })], []);
   return <group>{geos.map((g, k) => <mesh key={k} geometry={g} material={mats[k]} />)}</group>;
 };
-export const S300Card: React.FC = () => (
-  <AbsoluteFill>
-    <ChapterCard number="3" word="ВЕТЕР" icon={<VortexIcon />} iconScale={0.6} iconY={-60} iconSpin={1.4} />
-    <WhiteFlash at={-1} hold={2} decay={7} />
-  </AbsoluteFill>
-);
+export const S300Card: React.FC = () => <ChapterCard number="3" word="Ветер" icon={<VortexIcon />} iconScale={0.6} iconSpin={1.4} />;
 
 /** 3.04 «Если вихри бьют в такт качанию башни,…» — side view, pencil tower; vortices hit left/right in rhythm
  * (lime «такт» tick each hit), the sway grows with every hit. */

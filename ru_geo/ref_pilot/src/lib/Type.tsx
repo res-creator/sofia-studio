@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { interpolate, random, useCurrentFrame } from "remotion";
 import { C, FONT, ease } from "./theme";
 
@@ -39,19 +40,46 @@ export const LimeNumber: React.FC<{
 };
 
 /**
+ * Clean outline filter (Г6 / Г7): the outline is built from the FILLED glyph shape (SVG morphology: dilate − erode of the
+ * glyph alpha), never from the font's contours. Montserrat is a variable font whose glyphs are made of overlapping
+ * contours; a plain stroke (WebkitTextStroke / SVG stroke) draws every contour, so extra lines appear inside «Д», across
+ * «4», inside «%», on the «1»… With this filter every glyph gets exactly one outer outline plus clean outlines of its holes.
+ * Render the text FILLED (any opaque colour) and apply `filter: url(#id)`; `width` = full outline width in px.
+ */
+export const OutlineFilter: React.FC<{ id: string; width: number; color?: string }> = ({ id, width, color = "#fff" }) => {
+  const r = Math.max(1, width / 2);
+  return (
+    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
+      <filter id={id} x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius={r} result="d" />
+        <feMorphology in="SourceAlpha" operator="erode" radius={r} result="e" />
+        <feComposite in="d" in2="e" operator="out" result="ring" />
+        <feFlood floodColor={color} />
+        <feComposite in2="ring" operator="in" />
+      </filter>
+    </svg>
+  );
+};
+
+/** Stable, CSS-safe id for SVG filters (one per component instance). */
+export const useSafeId = (prefix: string) => `${prefix}${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+
+/**
  * Г6 «контурное число/знак»: white outline only, soft glow, glyphs pop in random order (scale 120% → 100%).
- * Ref 17:04 "$2700".
+ * Ref 17:04 "$2700". Outline = OutlineFilter (one clean contour per glyph, no inner overlap lines).
  */
 export const OutlineGlyphs: React.FC<{
   text: string; size?: number; start?: number; step?: number; x?: number; y?: number; strokeW?: number; glow?: number;
   seed?: string; style?: React.CSSProperties; color?: string;
 }> = ({ text, size = 300, start = 0, step = 2.7, x = 960, y = 540, strokeW, glow = 1, seed = "o", style, color = "#fff" }) => {
   const f = useCurrentFrame();
+  const fid = useSafeId("og");
   const chars = [...text];
   const order = chars.map((_, i) => ({ i, r: random(`${seed}${i}`) })).sort((a, b) => a.r - b.r).map((o) => o.i);
   const sw = strokeW ?? Math.max(3, size * 0.022);
   return (
     <div style={{ position: "absolute", left: x, top: y, transform: "translate(-50%,-50%)", whiteSpace: "pre", ...style }}>
+      <OutlineFilter id={fid} width={sw} color={color} />
       {chars.map((ch, i) => {
         const t0 = start + order.indexOf(i) * step;
         const k = interpolate(f, [t0, t0 + 5], [0, 1], { ...clamp, easing: ease.out });
@@ -59,10 +87,10 @@ export const OutlineGlyphs: React.FC<{
         return (
           <span key={i} style={{
             display: "inline-block", fontFamily: FONT.head, fontWeight: 700, fontSize: size, lineHeight: 1,
-            color: "transparent", WebkitTextStroke: `${sw}px ${color}`, opacity: o,
-            filter: `drop-shadow(0 0 ${size * 0.035 * glow}px rgba(255,255,255,.55)) drop-shadow(0 0 ${size * 0.012 * glow}px rgba(255,255,255,.8))`,
+            color: "#fff", opacity: o,
+            filter: `url(#${fid}) drop-shadow(0 0 ${size * 0.035 * glow}px rgba(255,255,255,.55)) drop-shadow(0 0 ${size * 0.012 * glow}px rgba(255,255,255,.8))`,
             transform: `scale(${1.2 - 0.2 * k})`,
-          }}>{ch === " " ? " " : ch}</span>
+          }}>{ch === " " ? " " : ch}</span>
         );
       })}
     </div>

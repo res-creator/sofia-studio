@@ -1,0 +1,15 @@
+node_modules/
+out/
+*.mp4
+*.wav
+public/footage/
+frames/
+out/
+*.png
+public/footage/
+public/img/
+public/audio/
+*.jpg
+*.mp3
+raw/
+node_modules

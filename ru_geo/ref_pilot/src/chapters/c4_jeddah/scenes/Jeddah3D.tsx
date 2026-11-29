@@ -6,7 +6,7 @@ import { Ground, Piles } from "../../../lib/c/Underground";
 import { TowerModel, GhostTower, satinMaterial } from "../../../lib/three/TowerModel";
 import { GroundShadow } from "../../../lib/three/GroundShadow";
 import { Cam, project } from "../../../lib/three/CameraRig";
-import { ChapterCardC as ChapterCard } from "../../../lib/c/ChapterCardC";
+import { ChapterCard } from "../../../lib/ChapterCard";
 import { Bracket3D, EdgeDash3D } from "../../../lib/Callout3D";
 import { CounterPlate } from "../../../lib/CounterPlate";
 import { WhiteFlash, MotionSmear } from "../../../lib/Transitions";
@@ -19,10 +19,7 @@ const JH = 10, JBODY = 9.3, floorY = (n: number) => (JBODY * n) / 167;
 
 /** 4.00 chapter card «4 ДЖИДДА: КИЛОМЕТР», icon = small Jeddah Tower model. */
 export const S400Card: React.FC = () => (
-  <AbsoluteFill>
-    <ChapterCard number="4" word="ДЖИДДА: КИЛОМЕТР" wordSize={92} icon={<group position={[0, -1.15, 0]} scale={0.23}><TowerModel variant="jeddah" /></group>} iconScale={1.35} iconY={-40} iconSpin={1.2} />
-    <WhiteFlash at={-1} hold={2} decay={7} />
-  </AbsoluteFill>
+  <ChapterCard number="4" word="Джидда: километр" icon={<group position={[0, -1.15, 0]} scale={0.23}><TowerModel variant="jeddah" /></group>} iconScale={0.72} iconSpin={1.2} />
 );
 
 /** 4.04–4.05 «…восемьсот двадцать восемь метров, заметно выше прежнего рекордсмена из Тайбэя.» — Г4: Burj model, bracket

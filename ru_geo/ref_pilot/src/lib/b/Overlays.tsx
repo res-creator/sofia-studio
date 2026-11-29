@@ -1,61 +1,10 @@
-import { ThreeCanvas } from "@remotion/three";
-import { AbsoluteFill, interpolate, random, useCurrentFrame } from "remotion";
+import { interpolate, random, useCurrentFrame } from "remotion";
 import { C, FONT, ease } from "../theme";
-import { GraphiteBackground, Grain, Vignette } from "../Backgrounds";
-import { CameraRig } from "../three/CameraRig";
-import { GLSetup, StudioEnv } from "../three/env";
 import { typed } from "../Type";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-/**
- * Г7 «Карточка главы» (ref 8:11–8:13): white flash 2–3 frames, graphite, huge OUTLINE chapter digit (~60% of frame height,
- * silver-gradient stroke + soft glow), a 3D icon pops in front of it (0.3 s, ease-out-back), the chapter word (white, bold,
- * shadow, 7%) types over the lower part of the digit in 0.6 s; slow 3% push-in over the whole card.
- */
-export const ChapterCardB: React.FC<{ num: string; word: string; icon: (f: number) => React.ReactNode; dur: number; id: string; iconCam?: { pos: [number, number, number]; target: [number, number, number]; fov?: number } }> = ({
-  num, word, icon, dur, id, iconCam = { pos: [0, 0.4, 7], target: [0, 0.2, 0], fov: 30 } }) => {
-  const f = useCurrentFrame();
-  const push = interpolate(f, [0, dur], [1, 1.035], clamp);
-  const flash = f < 3 ? 1 : interpolate(f, [3, 10], [1, 0], clamp);
-  const numIn = interpolate(f, [1, 9], [0, 1], { ...clamp, easing: ease.out });
-  const wordStart = 10;
-  const n = typed(f, wordStart, word.length, 18 / Math.max(1, word.length));
-  return (
-    <AbsoluteFill style={{ overflow: "hidden" }}>
-      <GraphiteBackground />
-      <AbsoluteFill style={{ transform: `scale(${push})` }}>
-        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: numIn }}>
-          <defs>
-            <linearGradient id={`cg-${id}`} x1="0" y1="0" x2="0.4" y2="1">
-              <stop offset="0" stopColor="#ffffff" /><stop offset="0.45" stopColor="#b9bec4" /><stop offset="0.7" stopColor="#eef1f3" /><stop offset="1" stopColor="#8d949b" />
-            </linearGradient>
-            <filter id={`cgl-${id}`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-          </defs>
-          <text x={960} y={540 + 250} textAnchor="middle" fontFamily={FONT.head} fontWeight={800} fontSize={880}
-            fill="none" stroke={`url(#cg-${id})`} strokeWidth={13} filter={`url(#cgl-${id})`} opacity={0.92}
-            style={{ transform: `scale(${1.06 - 0.06 * numIn})`, transformOrigin: "960px 540px" }}>{num}</text>
-        </svg>
-        <ThreeCanvas width={1920} height={1080} gl={{ antialias: true, alpha: true }} style={{ position: "absolute", inset: 0 }}>
-          <CameraRig {...iconCam} />
-          <GLSetup exposure={1.0} />
-          <StudioEnv intensity={1.1} />
-          <directionalLight position={[-5, 8, 7]} intensity={3} color="#fff4e6" />
-          <directionalLight position={[6, 3, -5]} intensity={2} color="#a9cbff" />
-          <ambientLight intensity={0.35} />
-          {icon(f)}
-        </ThreeCanvas>
-        <div style={{
-          position: "absolute", left: 0, right: 0, top: 735, textAlign: "center", fontFamily: FONT.head, fontWeight: 800, fontSize: 84,
-          color: "#fff", textShadow: "0 6px 18px rgba(0,0,0,.75), 0 2px 4px rgba(0,0,0,.6)", letterSpacing: -1, whiteSpace: "pre",
-        }}>{word.slice(0, n)}<span style={{ opacity: 0 }}>{word.slice(n)}</span></div>
-      </AbsoluteFill>
-      <Vignette strength={0.5} />
-      <Grain id={id} />
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, #fff 0%, #fff 60%, #d8eef6 100%)", opacity: flash, pointerEvents: "none" }} />
-    </AbsoluteFill>
-  );
-};
+// Г7 chapter card: use the shared src/lib/ChapterCard.tsx (one layout for every chapter).
 
 /**
  * Г11 «Счётчик в серебряной плашке»: silver metal pill opens from a thin strip (0.3 s), digits roll like a counter (0.8 s)
