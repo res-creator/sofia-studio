@@ -1,0 +1,54 @@
+// atlaskit scenes, set 7: sunvalley — cross-section of a deep east-west valley in winter (Rjukan, EP22).
+// sunvalley(ctx, t, d, p): p.mode 'shadow' | 'mirror' | 'cable' | 'all'; p.at (s) when the lines start drawing. Not to scale.
+const K = require('./core');
+const { W, H, C, F, clamp, seg, E, hexA, text } = K;
+const SUN = [130, 40], PEAK = [420, 170], FLOOR = 860, R0 = [1150, 860], R1 = [1920, 330];
+const slopeY = x => R0[1] + (R1[1] - R0[1]) * (x - R0[0]) / (R1[0] - R0[0]);
+const rayY = x => SUN[1] + (PEAK[1] - SUN[1]) * (x - SUN[0]) / (PEAK[0] - SUN[0]);
+const MIR = [1560, slopeY(1560)], SQ = [900, FLOOR], CAB0 = [1180, slopeY(1180) - 8], CAB1 = [1760, slopeY(1760) - 8];
+function terrain(ctx) {
+  ctx.beginPath(); ctx.moveTo(-10, H); ctx.lineTo(-10, 420); ctx.lineTo(PEAK[0], PEAK[1]); ctx.lineTo(560, 300); ctx.lineTo(700, FLOOR); ctx.lineTo(R0[0], R0[1]); ctx.lineTo(R1[0], R1[1]); ctx.lineTo(W + 10, H); ctx.closePath();
+}
+function houses(ctx, xs) { for (const [x, s] of xs) { const y = x < R0[0] ? FLOOR : slopeY(x); ctx.fillStyle = '#C7B79A'; ctx.fillRect(x - 14 * s, y - 22 * s, 28 * s, 22 * s); ctx.fillStyle = '#8E3B2E';
+  ctx.beginPath(); ctx.moveTo(x - 18 * s, y - 22 * s); ctx.lineTo(x, y - 36 * s); ctx.lineTo(x + 18 * s, y - 22 * s); ctx.fill(); } }
+function line(ctx, a, b, u, col, w) { if (u <= 0) return; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u); ctx.stroke(); }
+function sunvalley(ctx, t, d, p) {
+  const mode = p.mode || 'all', at = p.at || 0.3, Y = C.yellow;
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1E3557'); g.addColorStop(1, '#0D1A2E'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // sun + glow
+  const sg = ctx.createRadialGradient(SUN[0], SUN[1], 10, SUN[0], SUN[1], 260); sg.addColorStop(0, hexA(Y, 0.9)); sg.addColorStop(0.25, hexA(Y, 0.35)); sg.addColorStop(1, hexA(Y, 0)); ctx.fillStyle = sg; ctx.fillRect(0, 0, 500, 400);
+  ctx.fillStyle = '#FFF2B3'; ctx.beginPath(); ctx.arc(SUN[0], SUN[1], 46, 0, 7); ctx.fill();
+  // sunlit sky wedge above the ray
+  const u0 = E.out(clamp(seg(t, at, at + 1.2)));
+  ctx.save(); ctx.globalAlpha = 0.18 * u0; ctx.fillStyle = Y; ctx.beginPath(); ctx.moveTo(SUN[0], SUN[1]); ctx.lineTo(W, rayY(W)); ctx.lineTo(W, 0); ctx.lineTo(SUN[0], 0); ctx.fill(); ctx.restore();
+  // terrain
+  const tg = ctx.createLinearGradient(0, 160, 0, H); tg.addColorStop(0, '#E9EEF4'); tg.addColorStop(0.25, '#5C6F66'); tg.addColorStop(1, '#2C3A33'); ctx.fillStyle = tg; terrain(ctx); ctx.fill();
+  // lit upper north slope (above the ray)
+  ctx.save(); terrain(ctx); ctx.clip(); ctx.fillStyle = hexA(Y, 0.30 * u0); ctx.beginPath(); ctx.moveTo(SUN[0], SUN[1]); ctx.lineTo(W, rayY(W)); ctx.lineTo(W, 0); ctx.lineTo(SUN[0], 0); ctx.fill();
+  // shadow below the ray
+  ctx.fillStyle = `rgba(6,12,26,${0.45 * u0})`; ctx.beginPath(); ctx.moveTo(PEAK[0], PEAK[1]); ctx.lineTo(W, rayY(W)); ctx.lineTo(W, H); ctx.lineTo(PEAK[0], H); ctx.fill(); ctx.restore();
+  houses(ctx, [[760, 1], [820, 1.1], [880, 1], [960, 1.2], [1030, 1], [1100, 1.1], [1200, 1], [1260, 1.1], [1330, 1], [1400, 0.9]]);
+  // the last sun ray over the peak
+  line(ctx, SUN, [W, rayY(W)], u0, hexA(Y, 0.85), 4);
+  text(ctx, 'GAUSTATOPPEN · 1,883 M', PEAK[0], PEAK[1] - 26, { size: 30, font: F.bold, align: 'center', color: '#FFFFFF', shadow: 10, alpha: u0 });
+  text(ctx, 'NO DIRECT SUN · LATE SEPT – MID-MARCH', 930, 960, { size: 34, font: F.bold, align: 'center', color: '#FFFFFF', shadow: 12, alpha: E.out(clamp(seg(t, at + 0.6, at + 1.3))) });
+  text(ctx, 'RJUKAN', 930, 905, { size: 30, font: F.monoB, align: 'center', color: hexA('#FFFFFF', 0.8), shadow: 8, alpha: u0 });
+  if (mode === 'mirror' || mode === 'all') {
+    const u1 = E.inOut(clamp(seg(t, at + 1.2, at + 2.4))), u2 = E.inOut(clamp(seg(t, at + 2.4, at + 3.4)));
+    line(ctx, SUN, MIR, u1, Y, 6); line(ctx, MIR, SQ, u2, Y, 6);
+    ctx.save(); ctx.translate(MIR[0], MIR[1] - 14); ctx.rotate(-0.5); ctx.fillStyle = '#E8F1FF'; ctx.fillRect(-26, -9, 52, 18); ctx.restore();
+    text(ctx, 'SUN MIRRORS · 742 M', MIR[0] + 40, MIR[1] - 40, { size: 30, font: F.bold, color: Y, shadow: 10, alpha: E.out(clamp(seg(t, at + 1.4, at + 2))) });
+    if (u2 > 0.98) { const pulse = 0.8 + 0.2 * Math.sin(t * 4); const eg = ctx.createRadialGradient(SQ[0], SQ[1] - 4, 4, SQ[0], SQ[1] - 4, 120); eg.addColorStop(0, hexA('#FFF6C7', 0.95 * pulse)); eg.addColorStop(1, hexA(Y, 0));
+      ctx.fillStyle = eg; ctx.beginPath(); ctx.ellipse(SQ[0], SQ[1] - 4, 120, 26, 0, 0, 7); ctx.fill();
+      text(ctx, 'TOWN SQUARE · ~600 M² OF SUN', SQ[0], SQ[1] - 60, { size: 30, font: F.bold, align: 'center', color: '#FFFFFF', shadow: 12, alpha: E.out(clamp(seg(t, at + 3.4, at + 4))) }); }
+  }
+  if (mode === 'cable' || mode === 'all') {
+    const u = E.out(clamp(seg(t, at + 1.0, at + 2.0))), c = E.inOut(clamp(seg(t, at + 2.0, at + 5.0)));
+    line(ctx, CAB0, CAB1, u, '#FFFFFF', 3);
+    if (u > 0.99) { const x = CAB0[0] + (CAB1[0] - CAB0[0]) * c, y = CAB0[1] + (CAB1[1] - CAB0[1]) * c; ctx.fillStyle = '#D9342B'; ctx.fillRect(x - 18, y + 4, 36, 26); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x - 12, y + 9, 24, 8);
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 4); ctx.stroke(); }
+    text(ctx, 'KROSSOBANEN · UP TO 886 M', CAB1[0] - 30, CAB1[1] - 50, { size: 30, font: F.bold, align: 'right', color: Y, shadow: 10, alpha: E.out(clamp(seg(t, at + 1.6, at + 2.2))) });
+  }
+  text(ctx, 'NOT TO SCALE', W - 40, H - 24, { size: 18, font: F.monoB, align: 'right', color: hexA('#FFFFFF', 0.5) });
+}
+module.exports = { sunvalley };
