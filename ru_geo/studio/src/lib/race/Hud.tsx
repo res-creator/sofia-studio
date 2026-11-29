@@ -15,7 +15,7 @@ export const HudBug: React.FC<{ title: string; start?: number; clockFrom?: numbe
 }) => {
   const f = useCurrentFrame();
   const w = k(f, start, 10);
-  const t = Math.max(0, clockFrom + (f - start) / 30);
+  const t = Math.max(0, clockFrom + f / 30); // clock = film time of the shot start + local time (continuous across cuts)
   const hh = Math.floor(t / 3600), mm = Math.floor((t % 3600) / 60), ss = Math.floor(t % 60), ds = Math.floor((t * 10) % 10);
   const p2 = (n: number) => String(n).padStart(2, "0");
   return (

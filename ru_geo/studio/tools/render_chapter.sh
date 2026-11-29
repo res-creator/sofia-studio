@@ -32,7 +32,7 @@ ffmpeg -v error -y -f concat -safe 0 -i $D/chunks/list.txt -c copy $D/${slug}_si
 python3 tools/mix_audio.py $D/sfx.wav $(python3 -c "print($FROM/30)") $(python3 -c "print($TOTAL/30)") $D/mix.wav
 # final encode: H.264 high, ~9 Mb/s (pilot stays < 45 MB), AAC 192k
 ffmpeg -v error -y -i $D/${slug}_silent.mp4 -i $D/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 18 -maxrate 11M -bufsize 22M \
-  -pix_fmt yuv420p -profile:v high -c:a aac -b:a 192k -movflags +faststart -shortest $D/$slug.mp4
+  -pix_fmt yuv420p -profile:v high -af apad -c:a aac -b:a 192k -movflags +faststart -t $(python3 -c "print($TOTAL/30)") $D/$slug.mp4
 cp $D/$slug.mp4 out/chapters/$slug.mp4
 mkdir -p out/episodes/becoming_dad && cp $D/$slug.mp4 out/episodes/becoming_dad/$slug.mp4
 rm -rf "$B"   # bundle is rebuilt on the next run (code may have changed)

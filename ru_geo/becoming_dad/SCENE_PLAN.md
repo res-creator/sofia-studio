@@ -190,3 +190,15 @@ Tools: `pixabay_search.py`, `track.py` (object / global), `depth.py` (image / fg
 ## 6. Render budget (measured on the cold open, software WebGL, 4 CPUs shared)
 Footage + HUD shots ≈ 1–2 s/frame; micro-world shots ≈ 5–7 s/frame per still (two 1080p canvases), PBR + HDRI ≈ 3 s.
 Plan ≈ 2–3 h per 70 s chapter with CONC=2. Look-dev with stills, render each chapter once.
+
+## 7. Known gaps after the cold open (fix forward, don't copy)
+- Wide swarm shots (300 МЛН, «единицы») read as fine noise at 1080p: for wide micro shots use fewer, larger cells close to the
+  camera + the far layer as glow, and always give the eye one sharp hero in the foreground.
+- The micro world is still a little dark/monotone teal: vary it per chapter (amber key light near the egg, cooler in the tube,
+  denser haze in «слизь»), and keep 1–2 warm accents per frame.
+- Medal ribbon is a flat plane: for hero PBR props use real CC0 models (Poly Haven models API) or a proper cloth curve.
+- HUD panels (StatusCard/HudStat) are clean but generic; don't use them more than once per minute; prefer in-scene graphics.
+- No real microscopy footage yet (Pixabay has little usable): search NIH/Wellcome/Commons for PD/CC phase-contrast video for
+  1–2 inserts per chapter (credit on frame), so the 3D world is anchored to reality.
+- Motion blur is CSS directional smear on camera moves only; for fast object motion render sub-frames with
+  @remotion/motion-blur <CameraMotionBlur samples=5> on that shot only (×5 render time).

@@ -4,7 +4,7 @@ import { Eyepiece } from "../../../lib/Eyepiece";
 import { Footage } from "../../../lib/Footage";
 import { WorldGrade } from "../../../lib/Grade";
 import { OutlineText } from "../../../lib/OutlineText";
-import { HudBug, HudStat, fmt, rollValue } from "../../../lib/race/Hud";
+import { HudBug, HudStat } from "../../../lib/race/Hud";
 import { TrackedLabel } from "../../../lib/race/TrackedLabel";
 import { LabFrame, ScaleBar, StatusCard } from "../../../lib/micro/LabHud";
 import { Bokeh, Sperm, SpermSwarm, makeSwarm, swarmPos } from "../../../lib/micro/MicroScene";
@@ -78,11 +78,10 @@ export const EyepieceShot: React.FC = () => {
   const swFar = useMemo(() => makeSwarm(1800, "eyef", { x: [-110, 110], y: 90, z: [-200, -60], heading: [1, 0.12, -0.3], spread: 0.25, speed: [0.6, 1.8] }), []);
   // swarms swim along +x and wrap in x; the group is turned +90° so the stream flows UP the screen like the street below
   const cam: Cam = { pos: [0, -4, 23 - f * 0.025], target: [0, 3, 0], fov: 34 };
-  const count = rollValue(f, 0, 40, 0, 300000000, ease.out);
   const a = (
     <WorldGrade world="race" id="g" top={<>
       <HudBug title="ЗАБЕГ · ПРЯМОЙ ЭФИР" start={-30} clockFrom={from("eyepiece") / 30} />
-      <HudStat label="участников" value={fmt(count)} x={1856} y={760} align="right" size={84} start={0} />
+      <HudStat label="участников" value="миллионы" x={1856} y={760} align="right" size={84} start={-30} />
     </>}>
       <Footage src="c0_medellin.mp4" scale={[1.05, 1.2]} pan={[[0, 0], [0, 40]]} vignette={0} />
     </WorldGrade>
