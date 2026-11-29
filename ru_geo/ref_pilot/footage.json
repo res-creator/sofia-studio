@@ -1,0 +1,158 @@
+{
+ "note": "Footage manifest: every real clip/photo with trim and licence. tools/prep_all.py rebuilds public/footage from it; CREDITS.md is generated from it.",
+ "clips": [
+  {
+   "name": "c02_concrete",
+   "shot": "0.02",
+   "ss": 0.8,
+   "dur": 1.6,
+   "source": "Pixabay",
+   "author": "Joko_Narimo",
+   "licence": "Pixabay Content License",
+   "page": "https://pixabay.com/videos/id-148541/",
+   "download": "https://cdn.pixabay.com/video/2023/01/30/148541-794355632_large.mp4"
+  },
+  {
+   "name": "c03_crowd",
+   "shot": "0.03",
+   "ss": 0.6,
+   "dur": 1.8,
+   "source": "Pixabay",
+   "author": "LaDoncella",
+   "licence": "Pixabay Content License",
+   "page": "https://pixabay.com/videos/id-273582/",
+   "download": "https://cdn.pixabay.com/video/2025/04/22/273582_large.mp4"
+  },
+  {
+   "name": "c05_shaft",
+   "shot": "0.05",
+   "ss": 0.5,
+   "dur": 2.0,
+   "local": "../building_height/archive/broll/shaft_pov_a.mp4",
+   "source": "Wikimedia Commons",
+   "author": "Sebastian Wallroth",
+   "licence": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:View_upwards_the_Fernsehturm_Berlin_elevator_shaft.webm",
+   "onscreen": "Видео: Sebastian Wallroth, CC BY 3.0"
+  },
+  {
+   "name": "c06_burj_up",
+   "shot": "0.06",
+   "ss": 0.0,
+   "dur": 2.0,
+   "source": "Pixabay",
+   "author": "maksoy",
+   "licence": "Pixabay Content License",
+   "page": "https://pixabay.com/videos/id-203952/",
+   "download": "https://cdn.pixabay.com/video/2024/03/12/203952-922734726_large.mp4"
+  },
+  {
+   "name": "c08_doors",
+   "shot": "0.08",
+   "ss": 4.1,
+   "dur": 2.4,
+   "special": "doors_reverse_key",
+   "bg_local": "../building_height/archive/broll/sky_lobby.jpg",
+   "bg_credit": "sky_lobby.jpg: Wikimedia Commons, Baycrest, CC BY-SA 2.5, https://commons.wikimedia.org/wiki/File:One_Island_East_37F_Sky_Lobby.jpg",
+   "source": "Pixabay",
+   "author": "AliceTrinh22",
+   "licence": "Pixabay Content License",
+   "page": "https://pixabay.com/videos/id-171138/",
+   "download": "https://cdn.pixabay.com/video/2023/07/11/171138-844787930_large.mp4"
+  },
+  {
+   "name": "c10_atrium",
+   "shot": "0.10",
+   "ss": 0.6,
+   "dur": 2.8,
+   "local": "../building_height/archive/broll/lift_cabins_atrium.mp4",
+   "source": "Pixabay",
+   "author": "Skylent",
+   "licence": "Pixabay Content License",
+   "page": "https://pixabay.com/videos/id-3735/"
+  },
+  {
+   "name": "c14_clouds",
+   "shot": "0.14",
+   "ss": 0.5,
+   "dur": 3.0,
+   "source": "Pixabay",
+   "author": "conghuynh8",
+   "licence": "Pixabay Content License",
+   "page": "https://pixabay.com/videos/id-265261/",
+   "download": "https://cdn.pixabay.com/video/2025/03/16/265261_large.mp4"
+  },
+  {
+   "name": "c15_sunset",
+   "shot": "0.15",
+   "ss": 0.0,
+   "dur": 2.0,
+   "source": "Pixabay",
+   "author": "engrahmad2653",
+   "licence": "Pixabay Content License",
+   "page": "https://pixabay.com/videos/id-296958/",
+   "download": "https://cdn.pixabay.com/video/2025/08/12/296958_large.mp4"
+  },
+  {
+   "name": "c19_crane",
+   "shot": "0.19",
+   "ss": 2.0,
+   "dur": 2.0,
+   "source": "Pixabay",
+   "author": "fokus_media",
+   "licence": "Pixabay Content License",
+   "page": "https://pixabay.com/videos/id-206315/",
+   "download": "https://cdn.pixabay.com/video/2024/03/31/206315_large.mp4"
+  }
+ ],
+ "stills": [
+  {
+   "name": "img/hoist_ropes.jpg",
+   "shot": "0.04",
+   "local": "../building_height/archive/broll/hoist_ropes.jpg",
+   "source": "Wikimedia Commons",
+   "author": "Harrihealey02",
+   "licence": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Elevator_hoist_ropes_on_top_of_Lift_car.jpg",
+   "onscreen": "Фото: Harrihealey02, CC BY-SA 3.0"
+  },
+  {
+   "name": "img/arabia_s2.jpg",
+   "shot": "0.16",
+   "local": "../lemo/bh_map/assets/wide_albedo.jpg",
+   "made_by": "tools/make_map.py",
+   "source": "Sentinel-2 cloudless 2016 (s2maps.eu)",
+   "author": "EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017)",
+   "licence": "CC BY 4.0",
+   "page": "https://s2maps.eu",
+   "onscreen": "Снимок: Sentinel-2 cloudless 2016, EOX, CC BY 4.0"
+  },
+  {
+   "name": "data/arabia_map.json",
+   "shot": "0.16",
+   "source": "Natural Earth 1:50m admin-0 countries",
+   "author": "Natural Earth",
+   "licence": "Public domain",
+   "page": "https://www.naturalearthdata.com/",
+   "download": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson"
+  },
+  {
+   "name": "img/flag_sa.png",
+   "shot": "0.16",
+   "source": "Flagpedia (flagcdn.com)",
+   "author": "national flag of Saudi Arabia",
+   "licence": "Public domain (national flag)",
+   "page": "https://flagpedia.net/saudi-arabia",
+   "download": "https://flagcdn.com/w2560/sa.png"
+  },
+  {
+   "name": "img/flag_ae.png",
+   "shot": "0.16",
+   "source": "Flagpedia (flagcdn.com)",
+   "author": "national flag of the UAE",
+   "licence": "Public domain (national flag)",
+   "page": "https://flagpedia.net/united-arab-emirates",
+   "download": "https://flagcdn.com/w2560/ae.png"
+  }
+ ]
+}

@@ -1,11 +1,11 @@
 import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { SteelRope } from "../lib/three/SteelRope";
-import { SparksOverlay } from "../lib/SparksOverlay";
-import { StudioEnv, GLSetup } from "../lib/three/env";
-import { CameraRig } from "../lib/three/CameraRig";
-import { TechBackground, Grain, Vignette } from "../lib/Backgrounds";
-import { ease } from "../lib/theme";
+import { SteelRope } from "../../../lib/three/SteelRope";
+import { SparksOverlay } from "../../../lib/SparksOverlay";
+import { StudioEnv, GLSetup } from "../../../lib/three/env";
+import { CameraRig } from "../../../lib/three/CameraRig";
+import { TechBackground, Grain, Vignette } from "../../../lib/Backgrounds";
+import { ease } from "../../../lib/theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 

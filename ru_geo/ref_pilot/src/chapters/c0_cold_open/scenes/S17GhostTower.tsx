@@ -1,12 +1,12 @@
 import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { TowerModel, GhostTower } from "../lib/three/TowerModel";
-import { GroundShadow } from "../lib/three/GroundShadow";
-import { StudioEnv, GLSetup } from "../lib/three/env";
-import { CameraRig, Cam, project } from "../lib/three/CameraRig";
-import { TechBackground, Grain, Vignette } from "../lib/Backgrounds";
-import { Bracket, LimeNumber, OutlineGlyphs } from "../lib/Type";
-import { ease } from "../lib/theme";
+import { TowerModel, GhostTower } from "../../../lib/three/TowerModel";
+import { GroundShadow } from "../../../lib/three/GroundShadow";
+import { StudioEnv, GLSetup } from "../../../lib/three/env";
+import { CameraRig, Cam, project } from "../../../lib/three/CameraRig";
+import { TechBackground, Grain, Vignette } from "../../../lib/Backgrounds";
+import { Bracket, LimeNumber, OutlineGlyphs } from "../../../lib/Type";
+import { ease } from "../../../lib/theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -17,10 +17,10 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
  */
 export const S17GhostTower: React.FC = () => {
   const f = useCurrentFrame();
-  const B = 48; // start of 0.18 inside this plan (film 28.2 s)
-  const rise = interpolate(f, [4, 30], [0, 1], { ...clamp, easing: ease.inOut });
+  const B = 42; // start of 0.18 «…и дальше.» inside this plan (film 30.4 s)
+  const rise = interpolate(f, [0, 20], [0, 1], { ...clamp, easing: ease.inOut });
   const tilt = interpolate(f, [B, B + 15], [0, 1], { ...clamp, easing: ease.inOut });
-  const pull = interpolate(f, [0, 90], [0, 1], clamp);
+  const pull = interpolate(f, [0, 75], [0, 1], clamp);
   const cam: Cam = { pos: [0.3, 4.4 + tilt * 2.2, 18.6 + pull * 1.2], target: [0.3, 5.0 + tilt * 2.6, 0], fov: 34 };
   const ghostH = 10.0; // 1 km at 828 m ↔ 8.28 units
   const bx = 2.75;
@@ -43,9 +43,9 @@ export const S17GhostTower: React.FC = () => {
         <GroundShadow position={[-1.4, 0.01, 0]} size={[4.5, 3]} opacity={0.75} />
         <GhostTower position={[1.2, 0, 0]} rotationY={0.5 + pull * 0.12} height={ghostH} reveal={rise} opacity={Math.min(1, rise * 3)} />
       </ThreeCanvas>
-      {f >= 12 && <Bracket x={pt.x + 0} yTop={pt.y} yBottom={pb.y} start={12} tick={30} />}
+      {f >= 8 && <Bracket x={pt.x + 0} yTop={pt.y} yBottom={pb.y} start={8} tick={30} />}
       <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${pb.x + 26}px, ${labelY + 40}px)` }}>
-        <LimeNumber text="1 км" size={92} start={22} />
+        <LimeNumber text="1 км" size={92} start={18} />
       </div>
       {f >= B + 6 && <OutlineGlyphs text="?" size={300} x={q.x} y={q.y} start={B + 6} seed="q" />}
       <Vignette strength={0.35} />

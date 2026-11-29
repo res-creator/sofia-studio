@@ -1,12 +1,12 @@
 import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { MotionSmear } from "../lib/Transitions";
-import { SteelRope, SteelRopeLite } from "../lib/three/SteelRope";
-import { Shaft } from "../lib/three/Shaft";
-import { StudioEnv, GLSetup } from "../lib/three/env";
-import { CameraRig } from "../lib/three/CameraRig";
-import { TechBackground, Grain, Vignette } from "../lib/Backgrounds";
-import { ease } from "../lib/theme";
+import { MotionSmear } from "../../../lib/Transitions";
+import { SteelRope, SteelRopeLite } from "../../../lib/three/SteelRope";
+import { Shaft } from "../../../lib/three/Shaft";
+import { StudioEnv, GLSetup } from "../../../lib/three/env";
+import { CameraRig } from "../../../lib/three/CameraRig";
+import { TechBackground, Grain, Vignette } from "../../../lib/Backgrounds";
+import { ease } from "../../../lib/theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -15,12 +15,13 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
  * the rope turns out to hang down an endless dark shaft; then the camera slowly sinks along it.
  */
 export const RopeShaftWorld: React.FC<{ frame: number }> = ({ frame }) => {
-  const pull = interpolate(frame, [5, 41], [0, 1], { ...clamp, easing: ease.snap });
-  const sink = interpolate(frame, [26, 66], [0, 1], clamp);
+  const pull = interpolate(frame, [16, 52], [0, 1], { ...clamp, easing: ease.inOut });
+  const sink = interpolate(frame, [40, 75], [0, 1], clamp);
   // macro: 0.55 units off the rope surface, looking straight at it -> high in the shaft, looking down along the rope
   const lerp = (a: number, b: number) => a + (b - a) * pull;
-  const pos: [number, number, number] = [lerp(0.2, 2.2), lerp(3, 16) - sink * 5, lerp(1.95, 3.2)];
-  const target: [number, number, number] = [lerp(0, 0.2), lerp(3, -90) - sink * 5, lerp(0, 0.3)];
+  const creep = interpolate(frame, [0, 16], [0, 0.35], clamp); // slow drift along the wires while in macro
+  const pos: [number, number, number] = [lerp(0.2, 2.2), lerp(3 + creep, 16) - sink * 5, lerp(1.95, 3.2)];
+  const target: [number, number, number] = [lerp(0, 0.2), lerp(3 + creep, -90) - sink * 5, lerp(0, 0.3)];
   return (
     <>
       <CameraRig pos={pos} target={target} fov={lerp(26, 52)} roll={lerp(0.1, -0.04)} />
@@ -41,7 +42,7 @@ export const RopeShaftWorld: React.FC<{ frame: number }> = ({ frame }) => {
 export const S01RopePullback: React.FC = () => {
   const f = useCurrentFrame();
   // camera speed -> vertical smear (cheap 2D motion blur; the move is mostly a downward tilt)
-  const smear = interpolate(f, [6, 12, 22, 36], [0, 14, 8, 0], clamp);
+  const smear = interpolate(f, [18, 28, 40, 52], [0, 16, 9, 0], clamp);
   const world = (
     <ThreeCanvas width={1920} height={1080} gl={{ antialias: true, alpha: true }} style={{ position: "absolute", inset: 0 }}>
       <RopeShaftWorld frame={f} />

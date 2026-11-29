@@ -2,13 +2,13 @@ import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { TowerModel, towerTiers } from "../lib/three/TowerModel";
-import { GroundShadow } from "../lib/three/GroundShadow";
-import { StudioEnv, GLSetup } from "../lib/three/env";
-import { CameraRig, Cam, project } from "../lib/three/CameraRig";
-import { TechBackground, Grain, Vignette } from "../lib/Backgrounds";
-import { Pill } from "../lib/Type";
-import { C, ease } from "../lib/theme";
+import { TowerModel, towerTiers } from "../../../lib/three/TowerModel";
+import { GroundShadow } from "../../../lib/three/GroundShadow";
+import { StudioEnv, GLSetup } from "../../../lib/three/env";
+import { CameraRig, Cam, project } from "../../../lib/three/CameraRig";
+import { TechBackground, Grain, Vignette } from "../../../lib/Backgrounds";
+import { Pill } from "../../../lib/Type";
+import { C, ease } from "../../../lib/theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -19,10 +19,10 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const S11Cutaway: React.FC = () => {
   const f = useCurrentFrame();
   const { body } = towerTiers();
-  const cabY = interpolate(f, [0, 51], [1.6, 3.6], { ...clamp, easing: ease.inOut });
+  const cabY = interpolate(f, [0, 42], [1.6, 3.4], { ...clamp, easing: ease.inOut });
   const glow = interpolate(f, [8, 20], [0, 1], { ...clamp, easing: ease.out });
   const ropeLen = body - (cabY + 0.2);
-  const cam: Cam = { pos: [2.2, cabY + 1.3, 4.6], target: [0.35, cabY + 1.55, 0], fov: 44, roll: -0.03 };
+  const cam: Cam = { pos: [3.4, cabY + 1.0, 5.6], target: [0.1, cabY + 1.2, -0.3], fov: 42, roll: -0.02 };
   const pill = project([0.18, cabY + 0.1, 0], cam);
   const lime = new THREE.Color(C.lime);
   return (

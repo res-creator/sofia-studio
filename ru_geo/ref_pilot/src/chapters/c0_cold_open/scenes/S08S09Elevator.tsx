@@ -1,15 +1,15 @@
 import { AbsoluteFill, interpolate, random, useCurrentFrame } from "remotion";
-import { Footage } from "../lib/Footage";
-import { Pill } from "../lib/Type";
-import { Grain, Vignette } from "../lib/Backgrounds";
-import { ease } from "../lib/theme";
+import { Footage } from "../../../lib/Footage";
+import { Pill } from "../../../lib/Type";
+import { Grain, Vignette } from "../../../lib/Backgrounds";
+import { ease } from "../../../lib/theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /** 0.08 «Тимур, выдуманный лифтёр,…» — lift doors close in front of us (POV from the cabin), label pill. */
 export const S08Doors: React.FC = () => (
-  <Footage src="c08_doors.mp4" startFrom={8} scale={[1.04, 1.08]} shake={1.5}
-    overlay={<Pill text="Тимур, выдуманный лифтёр" x={150} y={880} start={5} size={50} />} />
+  <Footage src="c08_doors.mp4" startFrom={0} scale={[1.04, 1.08]} shake={1.5} credit="Фон: Baycrest, CC BY-SA 2.5"
+    overlay={<Pill text="Тимур, выдуманный лифтёр" x={150} y={880} start={9} size={50} />} />
 );
 
 // 5×7 dot-matrix font for the floor display (digits + up arrow)
@@ -39,11 +39,11 @@ export const S09Indicator: React.FC = () => {
   const roll = (f % 7) < 2 ? interpolate(f % 7, [0, 2], [-40, 0]) : 0;
   const arrowShift = ((f * 3) % 60) - 30;
   const pitch = 26;
-  const drift = { x: Math.sin(f / 9) * 6 + interpolate(f, [0, 42], [0, -20]), y: Math.cos(f / 11) * 4 };
+  const drift = { x: Math.sin(f / 9) * 6 + interpolate(f, [0, 54], [0, -20]), y: Math.cos(f / 11) * 4 };
   const col = "#ff5a2a";
   return (
     <AbsoluteFill style={{ background: "#0d0f12", overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `translate(${drift.x}px, ${drift.y}px) scale(${interpolate(f, [0, 42], [1.06, 1.12])}) rotate(-2deg)` }}>
+      <AbsoluteFill style={{ transform: `translate(${drift.x}px, ${drift.y}px) scale(${interpolate(f, [0, 54], [1.06, 1.13])}) rotate(-2deg)` }}>
         {/* brushed steel panel */}
         <AbsoluteFill style={{
           background: "repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, rgba(0,0,0,.03) 2px 5px), linear-gradient(100deg, #5b6168 0%, #9aa1a8 38%, #6c7279 60%, #a6adb4 82%, #5d636a 100%)",

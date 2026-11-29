@@ -1,8 +1,8 @@
 import { AbsoluteFill, OffthreadVideo, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { Footage, Plate } from "../lib/Footage";
-import { Word3D } from "../lib/Word3D";
-import { PinLabel } from "../lib/Type";
-import { ease } from "../lib/theme";
+import { Footage, Plate } from "../../../lib/Footage";
+import { Word3D } from "../../../lib/Word3D";
+import { PinLabel } from "../../../lib/Type";
+import { ease } from "../../../lib/theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -26,7 +26,7 @@ export const S04Hoist: React.FC = () => {
 // 0.05 shaft looking up + Г5 big extruded word «ВЕРЁВКА» lying on the shaft wall in perspective, moving with the camera.
 export const S05ShaftWord: React.FC = () => (
   <Footage src="c05_shaft.mp4" scale={[1.07, 1.13]} pan={[[0, 30], [0, -20]]} credit="Видео: Sebastian Wallroth, CC BY 3.0">
-    <Word3D text="ВЕРЁВКА" x={1010} y={600} size={205} start={3} revealDur={12} rotX={0} rotY={38} rotZ={-4} perspective={1100}
+    <Word3D text="ВЕРЁВКА" x={1090} y={600} size={205} start={3} revealDur={12} rotX={0} rotY={38} rotZ={-4} perspective={1100}
       depth={0.08} extrudeDir={[-1, 0.35]} shadow={{ dx: -30, dy: 30, blur: 18, opacity: 0.6 }} />
   </Footage>
 );
@@ -64,7 +64,7 @@ export const S14Title: React.FC = () => {
 // 0.15 «Самая высокая стоит в Дубае,…» — Burj Khalifa at sunset + map-style label «Дубай».
 export const S15Dubai: React.FC = () => (
   <Footage src="c15_sunset.mp4" scale={[1.2, 1.26]} pan={[[160, 40], [150, 20]]}>
-    <PinLabel text="Дубай" x={905} y={520} start={6} size={46} />
+    <PinLabel text="Дубай" x={905} y={520} start={26} size={46} />
   </Footage>
 );
 

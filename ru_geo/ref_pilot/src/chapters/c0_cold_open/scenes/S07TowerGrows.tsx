@@ -1,12 +1,12 @@
 import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import * as THREE from "three";
-import { TowerModel, towerTiers } from "../lib/three/TowerModel";
-import { GroundShadow } from "../lib/three/GroundShadow";
-import { StudioEnv, GLSetup } from "../lib/three/env";
-import { CameraRig, Cam } from "../lib/three/CameraRig";
-import { TechBackground, Grain, Vignette } from "../lib/Backgrounds";
-import { C, ease } from "../lib/theme";
+import { TowerModel, towerTiers } from "../../../lib/three/TowerModel";
+import { GroundShadow } from "../../../lib/three/GroundShadow";
+import { StudioEnv, GLSetup } from "../../../lib/three/env";
+import { CameraRig, Cam } from "../../../lib/three/CameraRig";
+import { TechBackground, Grain, Vignette } from "../../../lib/Backgrounds";
+import { C, ease } from "../../../lib/theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -31,7 +31,7 @@ export const S07TowerGrows: React.FC = () => {
   const k = interpolate(g, [0.32, 1], [0, 1], clamp);
   const ropeColor = new THREE.Color(C.teal).lerp(new THREE.Color(C.crimson), k);
   const r = 0.035 + k * 0.075;
-  const cam: Cam = { pos: [0, 3.0 + g * 1.6, 9.5 + g * 4.2], target: [0, 1.9 + g * 2.5, 0], fov: 36 };
+  const cam: Cam = { pos: [0.4, 2.2 + g * 1.9, 5.2 + g * 4.4], target: [0, 1.6 + g * 2.6, 0], fov: 38 };
   return (
     <AbsoluteFill>
       <TechBackground seed={7} />
@@ -42,7 +42,7 @@ export const S07TowerGrows: React.FC = () => {
         <directionalLight position={[-6, 10, 8]} intensity={2.6} color="#fff4e8" />
         <directionalLight position={[7, 4, -6]} intensity={2.0} color="#9fc6ff" />
         <ambientLight intensity={0.35} color="#9db4d6" />
-        <TowerModel opacity={0.32} rotationY={0.5} reveal={g} />
+        <TowerModel opacity={0.45} rotationY={0.5} reveal={g} />
         {/* the rope in the core, from the machine room at the top down to the base */}
         <mesh position={[0, top / 2, 0]}>
           <cylinderGeometry args={[r, r, top, 16]} />
