@@ -9,7 +9,8 @@ finished ranges are skipped on a re-run. The splice decodes the current chapter 
 exists — the lossless-ish CRF-13 master — else out/chapters/<slug>.mp4), swaps in the new frames, re-encodes with the same
 settings as render_chapter.sh (x264 high, preset slow, CRF 18, maxrate 11M) and copies the chapter's mixed audio unchanged.
 The frame count is checked against TOTAL in timeline.ts. Result: out/chapters/<slug>.mp4 (the previous one is kept as
-out/<slug>/<slug>_prev.mp4). Delete out/<slug>/patch after checking the result.
+out/<slug>/<slug>_prev.mp4; a later patch replaces it). Delete out/<slug>/patch after checking the result.
+Used for v2 (Nov 29 2026: clean outline text + one shared chapter-card layout), see out/fix_v2/run_all.sh for the ranges.
 """
 import json, os, re, subprocess, sys, time
 
@@ -45,7 +46,10 @@ prev = f"{D}/{slug}_prev.mp4"
 if not os.path.exists(prev):
     os.replace(final, prev)
 silent = f"{D}/{slug}_silent.mp4"
-src = silent if os.path.exists(silent) and nframes(silent) == TOTAL else prev
+# the CRF-13 silent master is used only if it belongs to the current chapter file (made by render_chapter.sh a few
+# minutes before it); after a patch it is stale (older than the patched chapter) and the chapter mp4 itself is the source
+fresh = os.path.exists(silent) and os.path.getmtime(silent) > os.path.getmtime(prev) - 1800
+src = silent if fresh and nframes(silent) == TOTAL else prev
 assert nframes(src) == TOTAL, src
 
 # filter graph: original pieces between the ranges + the new ranges, concatenated in order
