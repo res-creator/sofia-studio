@@ -56,9 +56,9 @@ export const SplitFlapShot: React.FC = () => {
         <div style={{ position: "absolute", left: 210, top: 170, width: 1500, height: 740, transform: "rotateY(-14deg) rotateX(4deg)", transformStyle: "preserve-3d",
           background: "linear-gradient(180deg,#1a1d21,#0c0e10)", borderRadius: 26, boxShadow: "0 60px 120px rgba(0,0,0,.7), inset 0 2px 0 rgba(255,255,255,.08), inset 0 -3px 0 rgba(0,0,0,.6)",
           border: "6px solid #2a2e33" }}>
-          <div style={{ position: "absolute", left: 70, top: 56, fontFamily: FONT.head, fontWeight: 800, fontSize: 34, color: C.lime, letterSpacing: 6 }}>ТАБЛО · ФИНИШ</div>
-          <SplitFlap text="ГЛАВНОЕ ЧИСЛО" x={70} y={120} cellW={84} cellH={124} gap={9} start={0} every={3} settle={14} stagger={2} seed="h" />
-          <SplitFlap text="?????????" charset="0123456789" x={70} y={300} cellW={136} cellH={206} gap={14} start={4} every={4} seed="n" />
+          <div style={{ position: "absolute", left: 70, top: 56, fontFamily: FONT.head, fontWeight: 800, fontSize: 40, color: C.lime, letterSpacing: 6 }}>ТАБЛО · ФИНИШ</div>
+          <SplitFlap text="ГЛАВНОЕ ЧИСЛО" x={70} y={120} cellW={84} cellH={124} gap={9} start={0} every={3} settle={8} stagger={1} seed="h" />
+          <SplitFlap text="?????????" charset="0123456789" x={70} y={300} cellW={136} cellH={206} gap={14} start={6} every={3} settle={14} stagger={2} flips={4} seed="n" />
           <div style={{ position: "absolute", left: 70, bottom: 60, fontFamily: FONT.head, fontWeight: 800, fontSize: 40, color: "#fff", opacity: interpolate(f, [24, 34], [0, 1], clamp) }}>
             ПОКАЖЕМ <span style={{ color: C.lime }}>В КОНЦЕ ВЫПУСКА</span>
           </div>

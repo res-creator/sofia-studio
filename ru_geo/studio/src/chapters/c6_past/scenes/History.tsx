@@ -20,7 +20,7 @@ export const HistCaption: React.FC<{ kicker?: string; text: string; x: number; y
       <div style={{ position: "absolute", left: -90, top: -60, width: Math.min(width, text.length * size * 0.62) + 180, height: size * 1.2 + 170, opacity: 0.75 * k,
         background: "radial-gradient(ellipse 50% 50% at 50% 50%, rgba(12,7,3,.85) 0%, rgba(12,7,3,.5) 55%, rgba(12,7,3,0) 100%)", filter: "blur(8px)" }} />
       <div style={{ position: "relative" }}>
-      {kicker && <div style={{ fontWeight: 800, fontSize: 32, letterSpacing: 5, color: PAPER.warm, opacity: k, marginBottom: 10 }}>{kicker}</div>}
+      {kicker && <div style={{ fontWeight: 800, fontSize: 38, letterSpacing: 5, color: PAPER.warm, opacity: k, marginBottom: 10 }}>{kicker}</div>}
       <div style={{ display: "inline-block", height: 8, width: 160 * k, background: C.lime, marginBottom: 16 }} />
       <div style={{ fontWeight: 900, fontSize: size, lineHeight: 1.02, color: "#fff", clipPath: align === "left" ? `inset(-20% ${(1 - r) * 100}% -20% 0)` : `inset(-20% 0 -20% ${(1 - r) * 100}%)` }}>{text}</div>
       </div>

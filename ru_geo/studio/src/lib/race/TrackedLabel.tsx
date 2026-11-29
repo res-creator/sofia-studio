@@ -29,7 +29,13 @@ export const TrackedLabel: React.FC<{
   const l = interpolate(f, [start + 4, start + 12], [0, 1], { ...clamp, easing: ease.out });
   const pl = interpolate(f, [start + 9, start + 17], [0, 1], { ...clamp, easing: ease.out });
   const sx = side === "right" ? 1 : -1;
-  const ex = p.x + sx * (bw / 2 + 10) + sx * Math.abs(lead[0]), ey = p.y - bh / 2 + lead[1];
+  // keep the whole plate inside the frame (60 px safe margin): estimate its size from the text and clamp the leader end
+  const subSize = Math.max(38, size * 0.44);
+  const plateW = Math.max(name.length * size * 0.74 + size * 0.64 + (chip ? chip.length * size * 0.4 + size * 0.44 : 0), sub ? sub.length * subSize * 0.6 + size * 0.64 : 0);
+  const plateH = size * 1.28 + (sub ? subSize * 1.25 + size * 0.2 : 0);
+  let ex = p.x + sx * (bw / 2 + 10) + sx * Math.abs(lead[0]), ey = p.y - bh / 2 + lead[1];
+  ey = Math.min(1080 - 60, Math.max(60 + plateH, ey));
+  ex = side === "right" ? Math.max(60, Math.min(1920 - 60 - plateW, ex)) : Math.min(1920 - 60, Math.max(60 + plateW, ex));
   const cx0 = p.x + sx * (bw / 2 + 10), cy0 = p.y - bh / 2;
   const corner = (dx: number, dy: number) => {
     const L = Math.min(bw, bh) * 0.28;
@@ -53,7 +59,7 @@ export const TrackedLabel: React.FC<{
           <div style={{ background: "#fff", color: "#0B0F14", fontFamily: FONT.head, fontWeight: 900, fontSize: size, lineHeight: 1, padding: `${size * 0.16}px ${size * 0.32}px ${size * 0.12}px`, letterSpacing: 1 }}>{name}</div>
           {chip && <div style={{ background: color, color: "#0B0F14", fontFamily: FONT.head, fontWeight: 900, fontSize: size * 0.5, display: "flex", alignItems: "center", padding: `0 ${size * 0.22}px` }}>{chip}</div>}
         </div>
-        {sub && <div style={{ background: "rgba(8,12,18,.82)", color: "#fff", whiteSpace: "nowrap", fontFamily: FONT.head, fontWeight: 700, fontSize: Math.max(28, size * 0.44), padding: `${size * 0.1}px ${size * 0.32}px` }}>{sub}</div>}
+        {sub && <div style={{ background: "rgba(8,12,18,.82)", color: "#fff", whiteSpace: "nowrap", fontFamily: FONT.head, fontWeight: 700, fontSize: subSize, padding: `${size * 0.1}px ${size * 0.32}px` }}>{sub}</div>}
       </div>
     </>
   );

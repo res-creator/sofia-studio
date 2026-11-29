@@ -13,7 +13,7 @@ export const SubscribeBug: React.FC<{ start?: number; press?: number; x?: number
   return (
     <div style={{ position: "absolute", left: x, top: y, filter: "drop-shadow(0 10px 22px rgba(0,0,0,.5))" }}>
       <div style={{ display: "flex", alignItems: "stretch", height: 78, clipPath: `inset(0 ${100 - w * 100}% 0 0)`, fontFamily: FONT.head }}>
-        <div style={{ background: RACE.live, color: "#fff", display: "flex", alignItems: "center", gap: 10, padding: "0 20px", fontWeight: 900, fontSize: 30 }}>
+        <div style={{ background: RACE.live, color: "#fff", display: "flex", alignItems: "center", gap: 10, padding: "0 20px", fontWeight: 900, fontSize: 34 }}>
           <div style={{ width: 14, height: 14, borderRadius: 7, background: "#fff", opacity: 0.55 + 0.45 * Math.sin(f / 5) ** 2 }} />LIVE
         </div>
         <div style={{ background: RACE.panel, color: "#fff", display: "flex", alignItems: "center", padding: "0 28px", fontWeight: 900, fontSize: 40, letterSpacing: 1,
@@ -21,7 +21,7 @@ export const SubscribeBug: React.FC<{ start?: number; press?: number; x?: number
         <div style={{ background: lit > 0.5 ? C.lime : "#fff", color: "#0B0F14", width: 78, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 56,
           transform: `scale(${1 - 0.12 * p})` }}>{lit > 0.5 ? "✓" : "+"}</div>
       </div>
-      {sub && <div style={{ marginTop: 10, display: "inline-block", background: "rgba(8,12,18,.82)", color: "#fff", fontFamily: FONT.head, fontWeight: 700, fontSize: 32,
+      {sub && <div style={{ marginTop: 10, display: "inline-block", background: "rgba(8,12,18,.82)", color: "#fff", fontFamily: FONT.head, fontWeight: 700, fontSize: 38,
         padding: "8px 18px", clipPath: `inset(0 ${100 - kk(f, start + 8, 12) * 100}% 0 0)` }}>{sub}</div>}
     </div>
   );
@@ -55,7 +55,7 @@ export const SceneWord: React.FC<{ text: React.ReactNode; x: number; y: number; 
     <div style={{ position: "absolute", left: x, top: y, transform: `translate(${tx}, -50%)`, opacity: o, textAlign: align }}>
       <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: size, color: "#fff", lineHeight: 1, whiteSpace: "nowrap", textShadow: "0 8px 30px rgba(0,0,0,.7)",
         clipPath: `inset(-20% ${(1 - w) * 100}% -20% 0)`, transform: `translateX(${(1 - w) * -24}px)` }}>{text}</div>
-      {sub && <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: Math.max(32, size * 0.36), color: "rgba(255,255,255,.85)", marginTop: size * 0.16, whiteSpace: "nowrap",
+      {sub && <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: Math.max(38, size * 0.36), color: "rgba(255,255,255,.85)", marginTop: size * 0.16, whiteSpace: "nowrap",
         textShadow: "0 4px 16px rgba(0,0,0,.8)", opacity: kk(f, start + 8, 10) }}>{sub}</div>}
     </div>
   );

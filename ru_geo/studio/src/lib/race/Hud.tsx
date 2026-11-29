@@ -19,14 +19,14 @@ export const HudBug: React.FC<{ title: string; start?: number; clockFrom?: numbe
   const hh = Math.floor(t / 3600), mm = Math.floor((t % 3600) / 60), ss = Math.floor(t % 60), ds = Math.floor((t * 10) % 10);
   const p2 = (n: number) => String(n).padStart(2, "0");
   return (
-    <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "stretch", height: 66, clipPath: `inset(0 ${100 - w * 100}% 0 0)`,
+    <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "stretch", height: 72, clipPath: `inset(0 ${100 - w * 100}% 0 0)`,
       fontFamily: FONT.head, filter: "drop-shadow(0 8px 18px rgba(0,0,0,.45))" }}>
-      <div style={{ background: RACE.live, color: "#fff", display: "flex", alignItems: "center", gap: 10, padding: "0 18px", fontWeight: 900, fontSize: 28, letterSpacing: 1 }}>
+      <div style={{ background: RACE.live, color: "#fff", display: "flex", alignItems: "center", gap: 10, padding: "0 18px", fontWeight: 900, fontSize: 34, letterSpacing: 1 }}>
         <div style={{ width: 14, height: 14, borderRadius: 7, background: "#fff", opacity: 0.55 + 0.45 * Math.sin(f / 5) ** 2 }} />LIVE
       </div>
-      <div style={{ background: RACE.panel, color: "#fff", display: "flex", alignItems: "center", padding: "0 24px", fontWeight: 800, fontSize: 30, letterSpacing: 0.5,
+      <div style={{ background: RACE.panel, color: "#fff", display: "flex", alignItems: "center", padding: "0 24px", fontWeight: 800, fontSize: 36, letterSpacing: 0.5,
         borderTop: `1px solid ${RACE.panelEdge}`, borderBottom: `1px solid ${RACE.panelEdge}`, backdropFilter: "blur(6px)" }}>{title}</div>
-      {clock && <div style={{ background: "rgba(255,255,255,0.94)", color: "#0B0F14", display: "flex", alignItems: "center", padding: "0 22px", fontWeight: 800, fontSize: 32,
+      {clock && <div style={{ background: "rgba(255,255,255,0.94)", color: "#0B0F14", display: "flex", alignItems: "center", padding: "0 22px", fontWeight: 800, fontSize: 36,
         fontVariantNumeric: "tabular-nums" }}>{`${p2(hh)}:${p2(mm)}:${p2(ss)}.${ds}`}</div>}
     </div>
   );
@@ -50,10 +50,10 @@ export const HudStat: React.FC<{ label: string; value: string; sub?: string; x: 
       <div style={{ display: "flex", background: RACE.panel, backdropFilter: "blur(8px)", borderTop: `1px solid ${RACE.panelEdge}` }}>
         <div style={{ width: 12, background: accent }} />
         <div style={{ padding: "16px 30px 18px 24px" }}>
-          <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 30, color: RACE.dim, letterSpacing: 2, textTransform: "uppercase" }}>{label}</div>
+          <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 36, color: RACE.dim, letterSpacing: 2, textTransform: "uppercase" }}>{label}</div>
           <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: size, lineHeight: 1, color: "#fff", fontVariantNumeric: "tabular-nums", marginTop: 6,
             opacity: v, transform: `translateY(${(1 - v) * 18}px)`, whiteSpace: "nowrap" }}>{value}</div>
-          {sub && <div style={{ fontFamily: FONT.small, fontWeight: 600, fontSize: 28, color: RACE.dim, marginTop: 8 }}>{sub}</div>}
+          {sub && <div style={{ fontFamily: FONT.small, fontWeight: 600, fontSize: 36, color: RACE.dim, marginTop: 8 }}>{sub}</div>}
         </div>
       </div>
     </div>
@@ -79,21 +79,21 @@ export const HudProgress: React.FC<{
           background: "rgba(255,255,255,.7)", opacity: draw > i / 20 ? 1 : 0 }} />
       ))}
       {[[0, from], [1, to]].map(([p, l]) => (
-        <div key={String(l)} style={{ position: "absolute", left: w * (p as number), top: 92, transform: "translateX(-50%)", fontFamily: FONT.head, fontWeight: 900, fontSize: 30, color: "#fff",
+        <div key={String(l)} style={{ position: "absolute", left: w * (p as number), top: 92, transform: "translateX(-50%)", fontFamily: FONT.head, fontWeight: 900, fontSize: 40, color: "#fff",
           opacity: draw > (p as number) * 0.98 ? 1 : 0, letterSpacing: 1 }}>{l as string}</div>
       ))}
       {waypoints.map((wp, i) => {
         const a = k(f, wp.start, 10, ease.back);
         return (
-          <div key={i} style={{ position: "absolute", left: w * wp.at, top: -46, transform: `translateX(-50%) translateY(${(1 - a) * -30}px)`, opacity: a, textAlign: "center" }}>
-            <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 34, color: "#0B0F14", background: wp.color ?? C.lime, padding: "6px 16px", borderRadius: 6 }}>{wp.label}</div>
+          <div key={i} style={{ position: "absolute", left: w * wp.at, top: -64, transform: `translateX(-50%) translateY(${(1 - a) * -30}px)`, opacity: a, textAlign: "center" }}>
+            <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 46, color: "#0B0F14", background: wp.color ?? C.lime, padding: "6px 16px", borderRadius: 6 }}>{wp.label}</div>
             <div style={{ width: 4, height: 50, background: wp.color ?? C.lime, margin: "0 auto" }} />
           </div>
         );
       })}
       <div style={{ position: "absolute", left: w * Math.min(draw, pos), top: 61, transform: "translate(-50%,-50%)", opacity: draw > 0.05 ? 1 : 0 }}>
         <div style={{ width: 34, height: 34, borderRadius: 17, background: "#fff", border: `6px solid ${C.lime}`, boxShadow: `0 0 0 ${6 + 4 * Math.sin(f / 4)}px rgba(215,224,18,.25)` }} />
-        {runner && <div style={{ position: "absolute", left: "50%", top: -58, transform: "translateX(-50%)", fontFamily: FONT.head, fontWeight: 900, fontSize: 30, color: "#fff", whiteSpace: "nowrap" }}>{runner}</div>}
+        {runner && <div style={{ position: "absolute", left: "50%", top: -70, transform: "translateX(-50%)", fontFamily: FONT.head, fontWeight: 900, fontSize: 42, color: "#fff", whiteSpace: "nowrap" }}>{runner}</div>}
       </div>
     </div>
   );

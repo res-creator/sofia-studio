@@ -16,7 +16,7 @@ export const ScaleBar: React.FC<{ x: number; y: number; px: number; label: strin
         <path d={`M0 10V30M${px * k} 10V30M0 20H${px * k}`} stroke={color} strokeWidth={4} fill="none" />
         {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${(px * (i + 1)) / 10} 15V25`} stroke={color} strokeWidth={2} opacity={k > (i + 1) / 10 ? 0.8 : 0} />)}
       </svg>
-      <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 32, color, opacity: k, marginTop: 4 }}>{label}</div>
+      <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 38, color, opacity: k, marginTop: 4 }}>{label}</div>
     </div>
   );
 };
@@ -34,7 +34,7 @@ export const LabFrame: React.FC<{ start?: number; readouts?: string[]; mag?: str
       </svg>
       <div style={{ position: "absolute", right: inset + 26, top: inset + 18, textAlign: "right", fontFamily: FONT.head, color, filter: "drop-shadow(0 2px 6px rgba(0,0,0,.7))" }}>
         <div style={{ fontWeight: 900, fontSize: 40, opacity: k }}>{mag}</div>
-        {readouts.map((r, i) => <div key={i} style={{ fontWeight: 700, fontSize: 30, opacity: kk(f, start + 6 + i * 4), color: MICRO.hudDim }}>{r}</div>)}
+        {readouts.map((r, i) => <div key={i} style={{ fontWeight: 700, fontSize: 36, opacity: kk(f, start + 6 + i * 4), color: MICRO.hudDim }}>{r}</div>)}
       </div>
     </>
   );
@@ -50,7 +50,7 @@ export const StatusCard: React.FC<{ x: number; y: number; title: string; rows: {
       border: `2px solid rgba(143,243,255,.35)`, fontFamily: FONT.head, color: "#fff", filter: "drop-shadow(0 14px 30px rgba(0,0,0,.5))" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 22px", borderBottom: "2px solid rgba(143,243,255,.25)" }}>
         <div style={{ width: 14, height: 14, background: accent }} />
-        <div style={{ fontWeight: 900, fontSize: 32, letterSpacing: 2 }}>{title}</div>
+        <div style={{ fontWeight: 900, fontSize: 38, letterSpacing: 2 }}>{title}</div>
       </div>
       {rows.map((r, i) => {
         const a = kk(f, r.at, 8); const s = kk(f, r.at + 8, 7);

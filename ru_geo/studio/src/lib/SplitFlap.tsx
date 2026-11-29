@@ -1,4 +1,4 @@
-import { interpolate, random, useCurrentFrame } from "remotion";
+import { random, useCurrentFrame } from "remotion";
 import { FONT } from "./theme";
 
 /**
@@ -32,24 +32,36 @@ const Cell: React.FC<{ ch: string; next: string; t: number; w: number; h: number
     </div>
   );
 };
-export const SplitFlap: React.FC<{ charset?: string; text: string; x: number; y: number; cellW?: number; cellH?: number; gap?: number; start?: number; every?: number; settle?: number; stagger?: number; seed?: string }> = ({
-  text, x, y, cellW = 120, cellH = 180, gap = 14, start = 0, every = 4, settle, stagger = 3, seed = "sf", charset = CH,
+/**
+ * Editor round 2: every held frame is readable. A cell shows its `from` character (blank by default), then makes at most
+ * `flips` quick flips through random characters of `charset` and lands on its target at `settle + i*stagger`. A flip is a
+ * single in-between frame (the falling flap); every other frame shows ONE whole character, never two half-glyphs.
+ * Without `settle` the board settles 12 frames after `start` (no endless scramble).
+ */
+export const SplitFlap: React.FC<{ charset?: string; text: string; from?: string; x: number; y: number; cellW?: number; cellH?: number; gap?: number; start?: number; every?: number; settle?: number; stagger?: number; seed?: string; flips?: number }> = ({
+  text, from, x, y, cellW = 120, cellH = 180, gap = 14, start = 0, every = 3, settle, stagger = 2, seed = "sf", charset = CH, flips = 3,
 }) => {
   const f = useCurrentFrame();
   const chars = [...text];
+  const init = [...(from ?? "")];
+  const S = settle ?? start + 12;
+  const ev = Math.max(2, every);
   return (
     <div style={{ position: "absolute", left: x, top: y, display: "flex", gap }}>
       {chars.map((target, i) => {
-        if (target === " ") return <div key={i} style={{ width: cellW * 0.4 }} />;
-        const lf = f - start - i * 1.3;
-        const stop = settle !== undefined ? settle + i * stagger - start - i * 1.3 : Infinity;
-        const n = Math.floor(Math.max(0, Math.min(lf, stop)) / every);
-        const pick = (k: number) => (settle !== undefined && k * every >= stop ? target : charset[Math.floor(random(`${seed}${i}_${k}`) * charset.length)]);
-        const done = lf >= stop + every;
-        const t = done || lf < 0 ? 0 : ((Math.max(0, lf) % every) / every);
-        const cur = lf < 0 ? " " : done ? target : pick(n);
-        const nxt = done ? target : pick(n + 1);
-        return <Cell key={i} ch={cur} next={nxt} t={interpolate(t, [0, 1], [0, 1])} w={cellW} h={cellH} />;
+        const c0 = init[i] ?? " ";
+        if (target === " " && c0 === " ") return <div key={i} style={{ width: cellW * 0.4 }} />;
+        const stop = S + i * stagger;
+        const begin = Math.max(start + i, stop - flips * ev);
+        const K = c0 === target ? 0 : Math.max(1, Math.round((stop - begin) / ev));
+        const seq = [c0];
+        for (let k = 1; k < K; k++) seq.push(charset[Math.floor(random(`${seed}${i}_${k}`) * charset.length)]);
+        seq.push(target);
+        if (K === 0 || f < begin) return <Cell key={i} ch={c0} next={c0} t={0} w={cellW} h={cellH} />;
+        const k = Math.floor((f - begin) / ev);
+        if (k >= K) return <Cell key={i} ch={target} next={target} t={0} w={cellW} h={cellH} />;
+        const p = f - begin - k * ev; // p = 0: the flap is falling (one in-between frame); p >= 1: the next character, whole
+        return p === 0 ? <Cell key={i} ch={seq[k]} next={seq[k + 1]} t={0.5} w={cellW} h={cellH} /> : <Cell key={i} ch={seq[k + 1]} next={seq[k + 1]} t={0} w={cellW} h={cellH} />;
       })}
     </div>
   );
