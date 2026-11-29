@@ -25,7 +25,7 @@ export const Leader: React.FC = () => {
       <WorldGrade world="race" id="c4a" top={<>
         <Bug shot="leader" />
         {p.x > 60 && <TrackedLabel track={tr} box={[130, 250]} name={flip ? "НЕ ЕМУ" : "САМЫЙ БЫСТРЫЙ"} chip={flip ? "✕" : "1"} sub={flip ? "приз получает не самый быстрый" : undefined}
-          side="right" lead={[140, -60]} start={flip ? 60 : 40} size={66} color={flip ? C.crimsonBright : C.lime} />}
+          side="right" lead={[200, 640 - (p.y - 125 * p.s)]} start={flip ? 60 : 40} size={66} color={flip ? C.crimsonBright : C.lime} />}
       </>}>
         <Footage src="b2_leader.mp4" scale={[1.02, 1.08]} vignette={0} />
       </WorldGrade>
