@@ -191,7 +191,7 @@ export const Tent: React.FC = () => {
       <Kicker text="ЧАСТЬ БЕГУНОВ" x={70} y={160} start={2} size={60} />
       <Kicker text="ОТДЫХАЕТ" x={70} y={230} start={at("tent", 158.1)} size={110} color={C.lime} />
     </>}>
-      <Footage src="b2_tent.mp4" scale={[1.04, 1.1]} pan={[[-40, -40], [-90, -60]]} vignette={0.3}>
+      <Footage src="b2_tent.mp4" scale={[1.1, 1.16]} pan={[[-40, -40], [-90, -60]]} vignette={0.3}>
         <TrackedLabel at={{ x: 1700, y: 985, s: 1 }} box={[300, 150]} name="ПРИЮТ" side="left" lead={[140, -200]} start={at("tent", 158.4)} size={60} />
       </Footage>
       <div style={{ display: "none" }}>{f}</div>

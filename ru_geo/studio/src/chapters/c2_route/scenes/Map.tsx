@@ -88,7 +88,7 @@ export const MapFork: React.FC = () => {
   return (
     <WorldGrade world="none" id="c28" top={<>
       <Bug shot="mapFork" />
-      <Kicker text="ВХОД В УЗКУЮ ТРУБУ" x={70} y={880} start={at("mapFork", 141.1)} size={64} />
+      <Kicker text="ВХОД В УЗКУЮ ТРУБУ" x={70} y={150} start={at("mapFork", 141.1)} size={64} />
     </>}>
       <CourseMap cam={cam} branches={br} dots={[{ ...d, survive: (i) => (br < 1 ? Math.min(d.survive(i), COURSE_LEN.main) : d.survive(i)) }]} overlay={<>
         <MapGate cam={cam} mx={GATES.sieve.x} my={GATES.sieve.y} label={GATES.sieve.label} n={2} lit={0} width={300} />

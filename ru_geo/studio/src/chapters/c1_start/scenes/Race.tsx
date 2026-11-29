@@ -49,7 +49,7 @@ export const CorralBoard: React.FC = () => {
       <Bug shot="corralBoard" />
       <Kicker text="СКОЛЬКО НА СТАРТЕ?" x={70} y={880} start={-4} size={64} out={at("corralBoard", 53.3)} />
     </>}>
-      <Footage src="b1_corral.mp4" scale={[1.12, 1.42]} pan={[[180, 80], [330, 190]]} vignette={0}>
+      <Footage src="b1_corral.mp4" scale={[1.22, 1.46]} pan={[[150, 70], [300, 170]]} vignette={0}>
         <div style={{ position: "absolute", left: p.x - W / 2, top: p.y - H / 2 - 4, width: W, height: H, perspective: 600 }}>
           <div style={{ width: W, height: H, background: "linear-gradient(180deg,#ffffff,#e4e6e3)", border: "4px solid #1b1d20", borderRadius: 4, boxShadow: "0 6px 16px rgba(0,0,0,.45)",
             transform: `rotateX(${(1 - flip) * 90}deg)`, transformOrigin: "50% 0", display: "flex", alignItems: "center", justifyContent: "center",
@@ -141,12 +141,12 @@ export const Track39: React.FC = () => {
         <div>в одной порции —</div><div><span style={{ color: C.lime }}>нижняя граница</span> обычного диапазона</div>
       </div>
     </>}>
-      <Plate src="img/b1/pi_1201014.jpg" scale={[1.0, 1.1]} pan={[[0, 30], [0, 60]]}>
+      <Plate src="img/b1/pi_1201014.jpg" scale={[1.08, 1.16]} pan={[[0, 30], [0, 60]]}>
         <PaintFilter id="paint15" seed={8} />
         {/* the painted line across all lanes */}
-        <OnGround w={1920} h={60} quad={[[-40, 618], [1960 * line - 40, 618], [1960 * line - 40, 646], [-40, 646]]} blend="hard-light">
-          <div style={{ width: 1920, height: 60, background: C.lime, filter: "url(#paint15)" }} />
-        </OnGround>
+        <div style={{ position: "absolute", left: -40, top: 618, width: 2000, height: 28, clipPath: `inset(0 ${(1 - line) * 100}% 0 0)`, mixBlendMode: "hard-light" }}>
+          <div style={{ width: 2000, height: 28, background: C.lime, filter: "url(#paint15)" }} />
+        </div>
         <OnGround w={1400} h={420} quad={[[600, 690], [1320, 690], [1640, 960], [280, 960]]} blend="hard-light" opacity={num}>
           <div style={{ width: 1400, height: 420, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT.head, fontWeight: 900, fontSize: 330,
             color: "#fff", letterSpacing: -6, filter: "url(#paint15)", transform: `scaleY(${0.6 + 0.4 * num})` }}>39 МЛН</div>
@@ -221,7 +221,7 @@ export const WhyMany: React.FC = () => {
         <OutlineText text="ЕДИНОГО ОТВЕТА НЕТ" size={130} x={960} y={880} start={noAns} dur={12} mode="fade" stroke={7} glow={0.5} />
       </div>
     </>}>
-      <Footage src="b1_corral2.mp4" scale={[1.05, 1.16]} pan={[[0, 30], [-40, 40]]} vignette={0}>
+      <Footage src="b1_corral2.mp4" scale={[1.08, 1.16]} pan={[[0, 30], [-40, 40]]} vignette={0}>
         <TrackedLabel track={one as Track} name="НУЖЕН ОДИН" box={[150, 170]} side="left" lead={[120, -40]} start={oneAt} size={52} dimOthers={1} />
       </Footage>
     </WorldGrade>
@@ -282,7 +282,7 @@ export const Debate: React.FC = () => {
       <Kicker text="ДРУГИЕ ОБЪЯСНЕНИЯ" x={70} y={800} start={0} size={66} />
       <Kicker text="обсуждают до сих пор" x={70} y={880} start={at("debate", 100.3)} size={52} color={C.lime} />
     </>}>
-      <Plate src="img/b1/pi_1834859_c.jpg" scale={[1.18, 1.42]} pan={[[200, -120], [275, -175]]}>
+      <Plate src="img/b1/pi_1834859_c.jpg" scale={[1.3, 1.5]} pan={[[200, -120], [275, -175]]}>
         {[[-1, 830, 598], [1, 1112, 598]].map(([s, x, y], i) => {
           const k = ramp(f, at("debate", 99.8) + i * 8, 10, ease.back);
           return <div key={i} style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) scale(${k})`, width: 54, height: 54, borderRadius: 27, background: C.lime,

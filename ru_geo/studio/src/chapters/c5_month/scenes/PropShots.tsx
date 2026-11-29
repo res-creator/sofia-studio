@@ -24,7 +24,7 @@ const kf = (f: number, a: number, d: number, e = ease.out) => interpolate(f, [a,
 // «от одной пятой» 175–200 · «до трети» 200–237.
 const LEN = 10; // 100 % = 10 units; tip (0 %) at x = 0, housing at x = 10 when fully out
 const Clamp: React.FC<{ x: number; k: number }> = ({ x, k }) => (
-  <group position={[x, 0.03 + (1 - k) * 0.6, 0]} scale={[1, Math.max(0.001, k), 1]}>
+  <group position={[x, 0.03 + (1 - k) * 0.6, 0]} scale={[1, Math.max(0.001, k), 1]} visible={k > 0.02}>
     <mesh castShadow><boxGeometry args={[0.07, 0.34, 0.56]} /><meshStandardMaterial color={C.lime} emissive={C.lime} emissiveIntensity={0.35} roughness={0.35} /></mesh>
     <mesh position={[0, 0.17, 0]} castShadow><boxGeometry args={[0.16, 0.05, 0.6]} /><meshStandardMaterial color="#20220a" roughness={0.4} metalness={0.6} /></mesh>
   </group>

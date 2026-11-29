@@ -39,16 +39,17 @@ export const CraneGraph: React.FC = () => {
       <AbsoluteFill style={{ background: "#0d0f10" }} />
       {/* the track plane, craning up to top-down */}
       <AbsoluteFill style={{ perspective: 1300, perspectiveOrigin: "960px 300px" }}>
-        <div style={{ position: "absolute", left: -240, top: -380, width: 2400, height: 1840, transformOrigin: `1200px ${380 + LY}px`,
+        <div style={{ position: "absolute", left: -1200, top: -1400, width: 4320, height: 2860, transformOrigin: `2160px ${1400 + LY}px`,
           transform: `rotateX(${tilt}deg) scale(${1 + 0.35 * (1 - crane)})` }}>
-          <Img src={staticFile("img/b1/pi_1867053.jpg")} style={{ position: "absolute", inset: 0, width: 2400, height: 1840, objectFit: "cover", opacity: 1 - toPaper, filter: "saturate(1.1) contrast(1.05)" }} />
+          <Img src={staticFile("img/b1/pi_1867053.jpg")} style={{ position: "absolute", width: 4, height: 4, opacity: 0 }} />
+          <div style={{ position: "absolute", inset: 0, backgroundImage: `url(${staticFile("img/b1/pi_1867053.jpg")})`, backgroundSize: "2400px 1840px", backgroundPosition: "960px 1020px", backgroundRepeat: "repeat", opacity: 1 - toPaper, filter: "saturate(1.1) contrast(1.05)" }} />
           {/* paper sheet that replaces the track */}
           <div style={{ position: "absolute", inset: 0, opacity: toPaper, background: `${PAPER.light}`,
             backgroundImage: "linear-gradient(rgba(58,42,26,.10) 2px, transparent 2px), linear-gradient(90deg, rgba(58,42,26,.10) 2px, transparent 2px), linear-gradient(rgba(58,42,26,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(58,42,26,.05) 1px, transparent 1px)",
             backgroundSize: "200px 200px, 200px 200px, 40px 40px, 40px 40px" }} />
           <PaintFilter id="paint17" seed={5} />
           {/* the lime line: paint on the track → ink on the paper */}
-          <div style={{ position: "absolute", left: 0, right: 0, top: 380 + LY - 13, height: 26, background: C.lime, borderTop: toPaper > 0.5 ? `3px solid ${PAPER.ink}` : undefined, borderBottom: toPaper > 0.5 ? `3px solid ${PAPER.ink}` : undefined, filter: toPaper < 0.5 ? "url(#paint17)" : undefined,
+          <div style={{ position: "absolute", left: 0, right: 0, top: 1400 + LY - 13, height: 26, background: C.lime, borderTop: toPaper > 0.5 ? `3px solid ${PAPER.ink}` : undefined, borderBottom: toPaper > 0.5 ? `3px solid ${PAPER.ink}` : undefined, filter: toPaper < 0.5 ? "url(#paint17)" : undefined,
             boxShadow: toPaper > 0.5 ? "0 2px 0 rgba(0,0,0,.25)" : undefined }} />
         </div>
       </AbsoluteFill>

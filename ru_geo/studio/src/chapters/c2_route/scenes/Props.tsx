@@ -64,7 +64,7 @@ const roll = (f: number, a: number, d: number, from: [number, number, number], t
 };
 export const DiceShot: React.FC = () => {
   const f = useCurrentFrame();
-  const a = roll(f, 0, 36, [-6, 0.5, 2], [-1.1, 0.5, 0.2], [9, 4, 6], 6);
+  const a = roll(f, -6, 40, [-5.2, 0.5, 1.8], [-1.1, 0.5, 0.2], [9, 4, 6], 6);
   const b = roll(f, at("dice", 179.6), 36, [6, 0.5, 2.5], [1.2, 0.5, 0.6], [-8, 5, -7], 3);
   const smear = Math.min(14, Math.max(a.v, b.v) * 300);
   return (

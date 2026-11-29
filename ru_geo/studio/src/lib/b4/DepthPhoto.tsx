@@ -20,7 +20,7 @@ const Plane: React.FC<{ src: string; depth: string; amount: number; aspect: numb
   const map = useTex(src), dep = useTex(depth, false);
   const mat = useMemo(() => map && dep && new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { uMap: { value: map }, uDepth: { value: dep }, uAmt: { value: amount } } }), [map, dep, amount]);
   if (!mat) return null;
-  return <mesh material={mat}><planeGeometry args={[2 * aspect, 2, 320, Math.round(320 / aspect)]} /></mesh>;
+  return <mesh material={mat}><planeGeometry args={[2 * aspect * 1.12, 2 * 1.12, 320, Math.round(320 / aspect)]} /></mesh>;
 };
 export const DepthPhoto: React.FC<{ src: string; depth: string; aspect?: number; amount?: number; move?: { from: [number, number, number]; to: [number, number, number] }; fov?: number; children?: React.ReactNode }> = ({
   src, depth, aspect = 16 / 9, amount = 0.35, move = { from: [0, 0, 0], to: [0.2, 0.05, -0.4] }, fov = 30, children,

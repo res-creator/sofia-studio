@@ -77,11 +77,12 @@ export const JarHeap: React.FC = () => {
   const f = useCurrentFrame();
   const all = useMemo(() => jarFill(300, 1.45, 0.08, 0.16, "jf"), []);
   // beads fall in: count rises over the lifetime line, each new bead drops from above
-  const count = Math.round(interpolate(f, [0, 92], [0, 300], { ...clamp, easing: ease.inOut }));
+  const cf = interpolate(f, [0, 100], [0, 316], { ...clamp, easing: ease.inOut });
+  const count = Math.min(300, Math.round(cf));
   const pts = useMemo(() => {
-    const p = new Float32Array(all); for (let i = Math.max(0, count - 14); i < count; i++) { const age = (count - i) / 14; p[i * 4 + 1] += (1 - age) * 3.0; }
+    const p = new Float32Array(all); for (let i = Math.max(0, count - 16); i < count; i++) { const age = Math.min(1, (cf - i) / 16); p[i * 4 + 1] += (1 - age) * 3.0; }
     return p;
-  }, [count, all]);
+  }, [cf, all]);
   const pull = interpolate(f, [100, 196], [0, 1], { ...clamp, easing: ease.inOut });
   const cam: Cam = {
     pos: lerp3([3.0, 5.4, 6.4], [6.5, 5.2, 14.5], pull),
@@ -95,7 +96,7 @@ export const JarHeap: React.FC = () => {
         opacity: interpolate(f, [150, 162], [0, 1], clamp) }}>← за всю жизнь</div>}
       <SceneWord text={<>В ТЫСЯЧИ РАЗ <span style={{ color: C.lime }}>БОЛЬШЕ</span></>} x={960} y={170} size={110} start={176} align="center" sub="запас к рождению" />
     </>}>
-      <TableSet cam={cam} hdriIntensity={0.85} hdriRot={0.8} exposure={1.05}>
+      <TableSet cam={cam} hdriIntensity={0.85} hdriRot={0.8} exposure={1.05} tableSize={260}>
         <KeyLight pos={[-14, 26, 6]} intensity={2.5} size={45} target={[0, 0, -26]} />
         <Jar />
         <Beads pts={pts} r={0.16} count={count} />

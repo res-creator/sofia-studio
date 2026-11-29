@@ -33,8 +33,8 @@ export const KeyLight: React.FC<{ pos?: [number, number, number]; intensity?: nu
   return <directionalLight ref={ref} position={pos} intensity={intensity} color={color} castShadow />;
 };
 
-export const TableSet: React.FC<{ cam: Cam; hdri?: string; hdriIntensity?: number; hdriRot?: number; exposure?: number; children?: React.ReactNode; bg?: string; table?: boolean; tint?: string }> = ({
-  cam, hdri = "brown_photostudio_02_1k.hdr", hdriIntensity = 0.9, hdriRot = 0, exposure = 1, children, bg = "#120c07", table = true, tint,
+export const TableSet: React.FC<{ cam: Cam; hdri?: string; hdriIntensity?: number; hdriRot?: number; exposure?: number; children?: React.ReactNode; bg?: string; table?: boolean; tint?: string; tableSize?: number }> = ({
+  cam, hdri = "brown_photostudio_02_1k.hdr", hdriIntensity = 0.9, hdriRot = 0, exposure = 1, children, bg = "#120c07", table = true, tint, tableSize = 60,
 }) => (
   <AbsoluteFill style={{ background: bg }}>
     <ThreeCanvas width={1920} height={1080} gl={{ antialias: true }}>
@@ -43,7 +43,7 @@ export const TableSet: React.FC<{ cam: Cam; hdri?: string; hdriIntensity?: numbe
       <color attach="background" args={[bg]} />
       <fog attach="fog" args={[bg, 40, 160]} />
       <Hdri file={hdri} intensity={hdriIntensity} rotation={hdriRot} />
-      {table && <Wood tint={tint} />}
+      {table && <Wood tint={tint} size={tableSize} repeat={Math.round(tableSize / 12)} />}
       {children}
     </ThreeCanvas>
   </AbsoluteFill>

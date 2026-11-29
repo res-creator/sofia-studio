@@ -85,11 +85,12 @@ export const Mucus: React.FC = () => {
   const iStuck = useMemo(() => pick(true, T("mucus", 30)), []);
   const iPass = useMemo(() => pick(false, T("mucus", 112)), []);
   const kS = ramp(f, at("mucus", 134.6), 8), kP = ramp(f, at("mucus", 137.2), 8);
+  const passer: V3 = [interpolate(f, [40, 153], [-8, 6]), -2.3 + 0.25 * Math.sin(f / 20), 2.5];
   return (
     <WorldGrade world="micro" id="c27" top={<>
       <LabFrame start={-20} mag="×200" readouts={["37 °C", "СЛИЗЬ"]} />
       {iStuck >= 0 && <CellTag cam={cam} p={swarmPos(sw, iStuck, t)} text="ЗАДЕРЖАН" color="#fff" k={kS} dark />}
-      {iPass >= 0 && <CellTag cam={cam} p={swarmPos(sw, iPass, t)} text="ПРОПУСК" color={C.lime} k={kP * interpolate(f, [150, 153], [1, 1], clamp)} />}
+      <CellTag cam={cam} p={passer} text="ПРОПУСК" color={C.lime} k={kP} />
       <Kicker text="ВЯЛЫХ — ЗАДЕРЖИВАЕТ" x={110} y={110} start={at("mucus", 134.6)} size={54} />
       <Kicker text="ПОДВИЖНЫХ — ПРОПУСКАЕТ" x={110} y={180} start={at("mucus", 137.2)} size={54} color={C.lime} />
     </>}>
@@ -97,7 +98,8 @@ export const Mucus: React.FC = () => {
         back={<FiberMesh t={t} n={120} seed="fbB" box={[90, 40, 30]} center={[0, 0, -40]} r={0.14} opacity={0.45} fogR={[30, 110]} />}
         front={<>
           <FiberMesh t={t} n={170} seed="fbF" box={[50, 22, 10]} center={[0, 0, -2]} r={0.05} core="#24666b" rim="#8fd3d8" opacity={0.5} />
-          <SpermSwarm swarm={sw} t={t} fade={(i) => (stuck(i) ? 0.7 : 1)} hi={(i) => (i === iPass ? kP : 0)} />
+          <SpermSwarm swarm={sw} t={t} fade={(i) => (stuck(i) ? 0.7 : 1)} />
+          {f >= 40 && <Sperm t={t} pos={passer} dir={[1, 0.02, 0]} roll={0.3} hi={kP} />}
           <Bokeh t={t} focus={14} blur={0.5} n={420} box={[40, 20, 30]} center={[0, 0, 0]} size={1.0} amber={0.2} />
         </>} />
     </WorldGrade>

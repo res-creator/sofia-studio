@@ -333,7 +333,7 @@
    "author": "Matthias_Groeneveld",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / Matthias_Groeneveld",
-   "special": "slowmo 0.45 minterpolate (see tools/b1/README note in timeline); bib tracks src/data/b1/bib*.json"
+   "special": "slow-motion 0.45x with ffmpeg minterpolate (mci) from ss 20.9 s, 2.6 s of source; bib tracks src/data/b1/bib*.json"
   },
   {
    "name": "b1_corral2",
@@ -426,7 +426,73 @@
    "author": "aerofotografialincoln",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / aerofotografialincoln",
-   "special": "slowmo 0.5 minterpolate; arch track src/data/b1/arch.json"
+   "special": "slow-motion 0.5x with ffmpeg minterpolate (mci) from ss 4.4 s; arch track src/data/b1/arch.json (global)"
+  },
+  {
+   "name": "b2_steps",
+   "chapter": "c3_meeting",
+   "source": "Pixabay",
+   "author": "Matthias_Groeneveld",
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "page": "https://pixabay.com/videos/id-120448/",
+   "download": "https://cdn.pixabay.com/video/2022/06/15/120448-720880548_large.mp4",
+   "local": "raw/px120448.mp4",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "ss": 31.3,
+   "dur": 2.3
+  },
+  {
+   "name": "b2_leader",
+   "chapter": "c4_window",
+   "source": "Pixabay",
+   "author": "Matthias_Groeneveld",
+   "credit": "Pixabay / Matthias_Groeneveld",
+   "page": "https://pixabay.com/videos/id-120448/",
+   "download": "https://cdn.pixabay.com/video/2022/06/15/120448-720880548_large.mp4",
+   "local": "raw/px120448.mp4",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "ss": 0.2,
+   "dur": 3.2
+  },
+  {
+   "name": "b2_waiting",
+   "chapter": "c4_window",
+   "source": "Pixabay",
+   "author": "Activedia",
+   "credit": "Pixabay / Activedia",
+   "page": "https://pixabay.com/videos/id-1383/",
+   "download": "https://cdn.pixabay.com/video/2015/11/26/1383-147055496_large.mp4",
+   "local": "raw/b2/px1383.mp4",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "ss": 0.8,
+   "dur": 3.6
+  },
+  {
+   "name": "b2_coin",
+   "chapter": "c4_window",
+   "source": "Pixabay",
+   "author": "ARTXROOM",
+   "credit": "Pixabay / ARTXROOM",
+   "page": "https://pixabay.com/videos/id-12564/",
+   "download": "https://cdn.pixabay.com/video/2017/10/22/12564-240358890_large.mp4",
+   "local": "raw/b2/px12564.mp4",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "ss": 9,
+   "dur": 4.0,
+   "speed": 2
+  },
+  {
+   "name": "b2_couple",
+   "chapter": "c4_window",
+   "source": "Pixabay",
+   "author": "quocvuong",
+   "credit": "Pixabay / quocvuong",
+   "page": "https://pixabay.com/videos/id-156902/",
+   "download": "https://cdn.pixabay.com/video/2023/03/31/156902-813735393_large.mp4",
+   "local": "raw/b2/px156902.mp4",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "ss": 4,
+   "dur": 6.7
   }
  ],
  "photos": [
@@ -703,6 +769,27 @@
    "use": "7.01 card bg",
    "source": "own render (cold open frame 18.9 s)",
    "license": "own"
+  }
+ ],
+ "assets": [
+  {
+   "name": "b2_pocket_watch",
+   "kind": "3d model",
+   "source": "Poly Haven",
+   "author": "PierreB3D",
+   "page": "https://polyhaven.com/a/pocket_watch",
+   "license": "CC0",
+   "local": "public/models/b2/pocket_watch/",
+   "chapter": "c3_meeting, c4_window"
+  },
+  {
+   "name": "b2_wood_table_worn",
+   "kind": "PBR texture",
+   "source": "Poly Haven",
+   "page": "https://polyhaven.com/a/wood_table_worn",
+   "license": "CC0",
+   "local": "public/models/b2/tex/",
+   "chapter": "c3_meeting, c4_window"
   }
  ]
 }
