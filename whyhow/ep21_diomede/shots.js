@@ -72,7 +72,7 @@ function build(T) {
   ]);
   beats('A006', [
     V('cm_little_diomede_2014_2', 'LITTLE DIOMEDE ISLAND', { over: [head('EMPTY MOST OF THE YEAR?', 'Second', 200, 64)] }),
-    I('px_classroom', 'A CLASSROOM', { cutW: 'school', over: [low('SCHOOL · STORE · POST OFFICE · CHURCH', 'school')] }),
+    V('cm_little_diomede_2014_1', 'DIOMEDE VILLAGE', { cutW: 'school', over: [low('SCHOOL · STORE · POST OFFICE · CHURCH', 'school')] }),
   ]);
   beats('A007', [
     V('nasa_aster_diomedes', 'THE DIOMEDE ISLANDS (NASA)', { kb: { z: [1.1, 1.2] }, over: [low('1 · YESTERDAY ISLAND', 'Yesterday')] }),
@@ -132,22 +132,22 @@ function build(T) {
   beats('A023', [S('stats', { head: 'MIKHAIL GORBACHEV, WASHINGTON, DEC 1987', items: [], sfx: 'boom', over: [head('"HOW CLOSE TO EACH OTHER', 'close', 480, 84), head('OUR PEOPLES LIVE"', 'peoples', 600, 84, Yc)], source: 'Sources: NPS; Wikipedia ("Diomede, Alaska")' })]);
   beats('A024', [
     A('cm_mi8_1989', 'SOVIET HELICOPTER IN ALASKA, BERING BRIDGE EXPEDITION, 1989', { over: [low('1989: THE BORDER OPENS A LITTLE', 'opened')] }),
-    V('cm_big_diomede_from_little', 'BIG DIOMEDE FROM LITTLE DIOMEDE', { cutW: 'group', over: [low('2017: A FAMILY VISIT', 'seventeen')] }),
+    V('nasa_ice_clouds_bering', 'THE BERING STRAIT (NASA)', { cutW: 'group', over: [low('2017: A FAMILY VISIT', 'seventeen')] }),
   ]);
 
   // ===== CH3 =====
   chapter('A025', 3, 'The mail comes by helicopter');
-  beats('A025', [V('cm_little_diomede_2014_2', 'LITTLE DIOMEDE')]);
+  beats('A025', [I('px_fog_cliff_ocean', 'A ROCK IN THE SEA')]);
   beats('A026', [I('px_helicopter_alaska', 'A HELICOPTER IN ALASKA', { over: [low('MAIL BY HELICOPTER SINCE 1982', 'eighty-two')] })]);
   beats('A027', [Q(null, 'DIOMEDE MAIL CONTRACT', '$300,000+', 'A YEAR', 'MOST EXPENSIVE IN ALASKA', 'Source: USPS contract, as reported (Wikipedia, "Diomede, Alaska")')]);
-  beats('A028', [V('cm_nome_airport', 'NOME AIRPORT', { over: [low('THE ONLY US AIR-SERVICE TOWN SERVED BY HELICOPTER', 'only')] })]);
+  beats('A028', [V('cm_nome_aerial_2006', 'NOME, ALASKA, FROM THE AIR', { over: [low('THE ONLY US AIR-SERVICE TOWN SERVED BY HELICOPTER', 'only')] })]);
   beats('A029', [
     A('cm_islands_ice_1900s', 'THE DIOMEDES IN WINTER ICE', { over: [head('A RUNWAY ON THE SEA ICE', 'runway', 200, 64, Yc)] }),
     V('nasa_spring_ice_bering', 'SEA ICE IN THE BERING STRAIT (NASA)', { cutW: 'so' }),
   ]);
   beats('A030', [
     V('nasa_sea_ice_2020', 'SEA ICE, BERING SEA, 2020 (NASA)'),
-    V('cm_little_diomede_2016', 'LITTLE DIOMEDE', { cutW: 'The', over: [low('LAST ICE LANDING: 2013', 'thirteen')] }),
+    V('cm_nome_airport', 'BERING AIR AT NOME', { cutW: 'The', over: [low('LAST ICE LANDING: 2013', 'thirteen')] }),
   ]);
   beats('A031', [I('px_barge_drone', 'A BARGE AT SEA', { over: [low('ONE BARGE A YEAR', 'once')] })]);
   beats('A032', [V('cm_uscg_village', 'THE SHORE AT DIOMEDE', { over: [head('EVERYBODY HELPS', 'everybody', 200, 80, Yc)] })]);
@@ -159,29 +159,28 @@ function build(T) {
 
   // ===== CH4 =====
   chapter('A035', 4, "What's for dinner?");
-  beats('A035', [V('cm_little_diomede_2014_1', 'LITTLE DIOMEDE')]);
+  beats('A035', [V('cm_little_diomede_1987', 'LITTLE DIOMEDE, 1987')]);
   beats('A036', [
     V('cm_little_diomede_2016', 'LITTLE DIOMEDE', { over: [low('SPRING WATER → BIG TANKS', 'spring')] }),
     I('px_alaska_snow_walk', 'WALKING IN SNOW', { cutW: 'Many' }),
   ]);
   beats('A037', [V('cm_airscape_1941_b', 'LITTLE DIOMEDE FROM THE AIR, 1941', { over: [low('DIESEL GENERATORS', 'diesel')] })]);
-  beats('A038', [I('px_classroom', 'A CLASSROOM', { over: [low('~2 DOZEN STUDENTS · PRE-K TO 12', 'couple')] })]);
-  beats('A039', [V('cm_uscg_village', 'DIOMEDE', { over: [head('DRY SINCE 1978', 'dry', 200, 80, Yc)] })]);
+  beats('A038', [V('cm_uscg_village', 'DIOMEDE VILLAGE', { over: [low('~2 DOZEN STUDENTS · PRE-K TO 12', 'couple')] })]);
+  beats('A039', [A('cm_airscape_1941_a', 'LITTLE DIOMEDE FROM THE AIR, 1941', { over: [head('DRY SINCE 1978', 'dry', 200, 80, Yc)] })]);
   beats('A040', [
     V('cm_walrus_ice_2', 'WALRUS ON BERING SEA ICE (NOAA)', { over: [low('WALRUS · SEALS · CRAB · FISH', 'walrus')] }),
     I('px_seal_coast', 'A SEAL', { cutW: 'crab' }),
   ]);
   beats('A041', [
-    V('cm_walrus_ice_3', 'WALRUS IN THE BERING SEA (NOAA)', { over: [low('SPRING WALRUS HUNT', 'spring')] }),
+    V('cm_walrus_ice_1', 'WALRUS ON BERING SEA ICE (USFWS)', { over: [low('SPRING WALRUS HUNT', 'spring')] }),
     V('cm_walrus_pup', 'WALRUS AND PUP, NORTH BERING SEA (USFWS)', { cutW: 'teachers' }),
   ]);
   beats('A042', [
     I('px_puffin_rocks', 'A PUFFIN ON THE ROCKS', { over: [head('~2 MILLION SEABIRDS', 'two', 200, 80, Yc)] }),
-    V('cm_little_diomede_2014_2', 'LITTLE DIOMEDE', { cutW: 'Plants' }),
+    V('cm_big_diomede_2', 'GREEN SLOPES OF THE DIOMEDES', { cutW: 'Plants' }),
   ]);
   beats('A043', [
     A('cm_man_walrus_ivory', 'A DIOMEDE MAN WITH WALRUS IVORY, 1910s'),
-    V('cm_ivory_figure_met', 'OLD BERING SEA IVORY CARVING (MET MUSEUM)', { cutW: 'Diomede' }),
   ]);
   beats('A044', [V('cm_little_diomede_2014_1', 'LITTLE DIOMEDE', { over: [low('GRAVES UNDER STONES', 'stones')] })]);
 
