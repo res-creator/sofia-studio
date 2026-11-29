@@ -82,7 +82,7 @@ export const Together: React.FC = () => {
     <WorldGrade world="warm" id="c4q" top={<SceneWord text={<>СЛОЖИМ <span style={{ color: C.lime }}>ВСЁ ВМЕСТЕ</span></>} x={960} y={930} size={110} start={10} align="center" />}>
       <AbsoluteFill style={{ background: "#120c07", perspective: 1800, overflow: "hidden" }}>
         <AbsoluteFill style={{ transform: `scale(${push}) rotateX(28deg) rotateZ(${-4 + f * 0.03}deg)`, transformOrigin: "50% 55%" }}>
-          <Img src={staticFile("models/b2/tex/wood_table_worn_diff_2k.jpg")} style={{ position: "absolute", left: -900, top: -1300, width: 3700, height: 3700, objectFit: "cover", filter: "brightness(0.8) saturate(1.1)" }} />
+          <Img src={staticFile("models/b2/tex/wood_table_worn_diff_2k.jpg")} style={{ position: "absolute", left: -2200, top: -2600, width: 6300, height: 6300, objectFit: "cover", filter: "brightness(0.8) saturate(1.1)" }} />
           <AbsoluteFill style={{ background: "radial-gradient(ellipse 50% 45% at 50% 50%, rgba(255,210,150,.18) 0%, rgba(0,0,0,.55) 100%)" }} />
           {PRINTS.map((src, i) => {
             const t0 = 6 + i * 9;

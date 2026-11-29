@@ -204,7 +204,7 @@ export const ChanceLabels: React.FC = () => {
   const hi9 = interpolate(f, [60, 70], [0, 1], clamp), hi13 = interpolate(f, [150, 160], [0, 1], clamp);
   return (
     <WorldGrade world="warm" id="c4k" top={<>
-      <TrackedLabel at={{ x: p9.x, y: p9.y, s: 1 }} box={[50, 50]} name="≈10%" sub="за 5 дней до овуляции" side="right" lead={[120, -120]} start={62} size={90} />
+      <TrackedLabel at={{ x: p9.x, y: p9.y, s: 1 }} box={[50, 50]} name="≈10%" sub="за 5 дней до овуляции" side="left" lead={[60, -300]} start={62} size={90} />
       {f > 150 && <TrackedLabel at={{ x: p13.x, y: p13.y, s: 1 }} box={[50, 50]} name="до 1/3" sub="в последние дни" side="left" lead={[120, -120]} start={154} size={90} />}
     </>}>
       <DialScene cam={cam} f={f} st={{ morph: 1, hands: 0, egg: 1, win: 1, ovuGlow: 1, cols: 1, colK: [hi9, 0, 0, hi13 * 0.6, hi13, hi13] }} />
