@@ -1,0 +1,67 @@
+CHINA — English version — YouTube upload kit
+=============================================
+
+VIDEO: FINAL_EN_4K.mp4 (build on the owner's computer: PICTURE_EN_4K.mp4 6.3 GB + MUSIC_AND_EFFECTS.wav, 39:04)
+VOICE: voices/buckle_up_narrator (same as Japan), Fish Audio; china/voice/*.mp3
+SUBTITLES: china/SUBTITLES_EN.srt (timed to the final English voice; upload as English)
+COVER: china/COVER_EN.jpg (team) + poster-style covers to be made (prompts in china/CHINA_NOTES.md)
+
+TITLE (recommended, concrete, number early — guide 12.5):
+China: A Grave Costs More Than an Apartment, and Pensions Start at $24 a Month (4K Documentary)
+Title test options:
+2. What Life in China Really Costs: 24 Hours, Every Price, From $7 Hugs to $100,000 Graves (4K)
+3. China Is Not What You Think: Rent-a-Hug, a Poet Courier and the Girl Who Came Home After 26 Years (4K)
+
+CATEGORY: Travel & Events. Language: English. Made for kids: No.
+ALTERED OR SYNTHETIC CONTENT: YES — 65 photorealistic AI-generated reconstruction stills + AI narration voice.
+PUBLISH: one week after Japan (Japan 2 Dec) -> Wed 9 Dec 2026, 22:00 Moldova (15:00 New York). Playlist: Countries of the World | 4K Travel Documentaries.
+
+DESCRIPTION (paste as is; replace or delete the [LINK] lines):
+----------------------------------------------------------------
+What does life in China really cost? One day in the country, from dawn to dawn, and everything has a price. Five minutes of hugs from a stranger, a square meter of Shanghai cemetery that costs more than a square meter of apartment, village pensions from $24 a month, soup dumplings in Kaifeng for $8, and a delivery courier who won a literary prize. Why people here ask "Have you eaten?" instead of "How are you?", how the world's most digital country really works, why a 56-year-old woman left her husband in a small car with a rooftop tent and drove 80,000 km, and what scrap of paper a small shop owner carries in his pocket every morning.
+
+▶ Watch next - Countries of the World | 4K Travel Documentaries: [PLAYLIST LINK]
+Japan: [JAPAN LINK]
+Vietnam: [VIETNAM LINK]
+
+0:00 Cold open: what does life in China cost?
+2:07 Eaten? The courier who writes poems
+3:41 Hurt: a boss who pays for hurt feelings
+5:46 Meter: rent, wages and the priciest graves
+8:21 Pyramid: the 1947 mystery
+10:01 Plate: food, height and one bowl of soup
+12:29 Fidelity: love, divorce and the bride price
+16:07 Home: the girl who found her way back
+18:49 Bones: myths about Chinese history
+20:46 Desk: one city, two worlds
+23:38 Desire: dating moves into the phone
+24:51 Dumplings: 50 km at night
+27:26 Code: health codes and the court blacklist
+29:52 Laowai: foreigners, triads and Jackie Chan
+33:34 Ashes: why China won't open its tombs
+35:03 Price: what life in China really costs
+
+Some shots are reconstructions or similar places; the stories of the people come from Chinese and international press reports.
+Next: Turkey. Subscribe so you don't miss it.
+
+Narration created with AI. Facts checked against sources.
+
+Footage under free licences (authors):
+YouTube, CC BY: Roger Lo (CIA film, public domain), Chen KK, China Urban Fox, Claudiu Oroian, Daily Walk Record 街景散步, Daniel Bos, Danny Rest, David Veksler, Far Traveler, HARLEYWOOD, I'm Eat Too Much, In Wander, J W (Joe Wong), LOVE SHANGHAI, Latte Nomad, Maciek Roszkowski, My daily Flight, Peter Pan, ScenseMe, Sekaiscape, Shanghai Walk Explorer, StreetLife Explore 4K, Terry's WanderLens, UrbanWalk, Walk China, Walking China, Wandering with Ye Jun, Way Real World, Xin Ge vision, cam in pocket, eSchwizer uf Reise TravelVlog, howchou, yanghaiying, 中国新闻社 (China News Service), 台灣阿周 A Chou, 行走中国WALK IN CHINA, Chard Collecting Moments.
+Wikimedia Commons (CC BY, CC BY-SA, public domain): Abasaa, Acstar, Werner Bischof, Bjoertvedt, Brücke-Osteuropa, CEphoto Uwe Aranas, Connie Ma, Cotopaxi5897, Ctny, Dltl2010, Filipe Fortes, Fouar Tudou Hpoorm 1, Gary Lee Todd (WorldHistoryPics.com), Gmbsfd, Ideophagous, Jackmjtj, Kcx36, LN9267, Luis Villa del Campo, Mark Nan Tu, Menghongyu, Nihaopaul, Nikolaj Potanin, ProjectManhattan, Victor Segalen, Gilbert de Voisins, U.S. Navy, Windmemories, caoyuan, chenyingphoto, 忒有钱, 清華匿名學生, 猫猫的日记本, 호고호.
+Licences: https://creativecommons.org/licenses/ (versions as listed in the full credits). Footage was cropped, colour-graded and captioned.
+Maps: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0; NASA Earth Observatory, Blue Marble Next Generation; AWS Terrain Tiles / SRTM.
+Other footage: Pexels License, Pixabay License. Some stills are AI-generated reconstructions.
+Music: "Lau Tzu Ehru" - Doug Maxwell; "Dusty Road Magic", "Mind Stream", "Journey Home" - Chris Haugen; "Sunrise", "Searching", "Finding", "Hopeful", "Wandering", "Foggy", "Yearning" - Nat Keefe; "In the Temple Garden" - Aaron Kenny (all YouTube Audio Library); "Dreamer", "Comfortable Mystery", "Ascending the Vale", "Touching Moments Two - Higher", "At Rest", "Meditation Impromptu 02", "Unanswered Questions", "Night on the Docks - Sax", "Echoes of Time", "Infinite Perspective", "Ossuary 6 - Air" - Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/
+
+#china #traveldocumentary #lifeinchina
+----------------------------------------------------------------
+
+TAGS:
+China, China documentary, travel documentary, China 4K, life in China, cost of living in China, Shanghai, Beijing, Xi'an, Kaifeng, Zhengzhou, Chinese food, soup dumplings, Su Min, Wang Jibing, Jackie Chan, health code, social credit myth, Great Wall, Maoling, Chinese pyramids, Pang Dong Lai, countries of the world, 4K film
+
+SETTINGS:
+- Subtitles: SUBTITLES_EN.srt (English).
+- End screen: one video (Japan or playlist) + subscribe, last 20 s (film ends on 5.5 s black; last word on screen is TURKEY).
+- Pinned comment: In China, people greet you with "Have you eaten?" instead of "How are you?". How do people say hello where you live? Tell us which country you're from.
+- F110 says "Next time, we're flying to Turkey" and TURKEY is on screen: keep only if Turkey follows on this channel.

@@ -40,6 +40,9 @@ def tts(text, out):
             msg = e.read()[:300]
             if e.code in (429, 500, 502, 503) and k < 3: time.sleep(5 * (k + 1)); continue
             sys.exit('Fish Audio error %s: %s' % (e.code, msg))
+        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as e:
+            if k < 3: time.sleep(5 * (k + 1)); continue
+            sys.exit('Fish Audio connection error: %s' % e)
 def dur(p):
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
     i = np.where(np.abs(x) > 10 ** (-50 / 20))[0]; return (i[-1] - i[0]) / 48000 + 0.15 if len(i) else 0
