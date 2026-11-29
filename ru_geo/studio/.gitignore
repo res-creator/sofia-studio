@@ -14,3 +14,7 @@ public/audio/
 raw/
 node_modules
 models/
+*.hdr
+public/hdri/
+*.exr
+*.glb
