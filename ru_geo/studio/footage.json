@@ -1,0 +1,122 @@
+{
+ "note": "Every clip/photo used in the episode: source page, author, licence, trim. Rebuild with python3 tools/prep_all.py [--only name].",
+ "clips": [
+  {
+   "name": "c0_feet",
+   "chapter": "c0_cold_open",
+   "local": "raw/px15748.mp4",
+   "download": "https://cdn.pixabay.com/video/2018/04/22/15748-266043652_large.mp4",
+   "ss": 8.4,
+   "dur": 2.6,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-15748/",
+   "author": "anncapictures",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / anncapictures"
+  },
+  {
+   "name": "c0_corral",
+   "chapter": "c0_cold_open",
+   "local": "raw/px15741.mp4",
+   "download": "https://cdn.pixabay.com/video/2018/04/22/15741-266043634_large.mp4",
+   "ss": 1.6,
+   "dur": 2.4,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-15741/",
+   "author": "needvid",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / needvid"
+  },
+  {
+   "name": "c0_finish_aerial",
+   "chapter": "c0_cold_open",
+   "local": "raw/px138443.mp4",
+   "download": "https://cdn.pixabay.com/video/2022/11/10/138443-769724615_large.mp4",
+   "ss": 0.0,
+   "dur": 4.4,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-138443/",
+   "author": "aerofotografialincoln",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / aerofotografialincoln"
+  },
+  {
+   "name": "c0_road_low",
+   "chapter": "c0_cold_open",
+   "local": "raw/px120683.mp4",
+   "download": "https://cdn.pixabay.com/video/2022/06/18/120683-721759770_large.mp4",
+   "ss": 19.0,
+   "dur": 2.2,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120683/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld"
+  },
+  {
+   "name": "c0_dresden",
+   "chapter": "c0_cold_open",
+   "local": "raw/px8025.mp4",
+   "download": "https://cdn.pixabay.com/video/2017/03/01/8025-206210289_large.mp4",
+   "ss": 1.0,
+   "dur": 3.5,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-8025/",
+   "author": "glorydays2012pro",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / glorydays2012pro"
+  },
+  {
+   "name": "c0_medellin",
+   "chapter": "c0_cold_open",
+   "local": "raw/px19822.mp4",
+   "download": "https://cdn.pixabay.com/video/2018/12/07/19822-305283574_large.mp4",
+   "ss": 1.5,
+   "dur": 3.4,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-19822/",
+   "author": "julianmolina",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / julianmolina"
+  },
+  {
+   "name": "c0_gosha_runner",
+   "chapter": "c0_cold_open",
+   "local": "raw/px120448.mp4",
+   "download": "https://cdn.pixabay.com/video/2022/06/15/120448-720880548_large.mp4",
+   "ss": 32.5,
+   "dur": 1.6,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120448/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld"
+  },
+  {
+   "name": "c0_listener",
+   "chapter": "c0_cold_open",
+   "local": "raw/px71458.mp4",
+   "download": "https://cdn.pixabay.com/video/2021/04/18/71458-538476148_large.mp4",
+   "ss": 9.0,
+   "dur": 2.5,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-71458/",
+   "author": "dhrubo0",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / dhrubo0"
+  },
+  {
+   "name": "c0_behind",
+   "chapter": "c0_cold_open",
+   "local": "raw/px120679.mp4",
+   "download": "https://cdn.pixabay.com/video/2022/06/18/120679-721759754_large.mp4",
+   "ss": 9.5,
+   "dur": 4.6,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-120679/",
+   "author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Matthias_Groeneveld"
+  }
+ ]
+}

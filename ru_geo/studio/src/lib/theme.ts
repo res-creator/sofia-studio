@@ -41,3 +41,18 @@ export const ease = {
 };
 
 export const sec = (s: number) => Math.round(s * FPS);
+
+// ---- «Почему почти невозможно стать папой?» (studio kit): three worlds, each with its own palette ----
+/** Race world (real, human scale, daylight): broadcast-HUD colours. */
+export const RACE = {
+  panel: "rgba(8,12,18,0.78)", panelEdge: "rgba(255,255,255,0.16)", accent: C.lime, live: "#FF3B3B", text: "#FFFFFF", dim: "rgba(255,255,255,0.62)",
+};
+/** Micro world (scientific macro): deep teal fluid, cyan rims, warm amber accents, lab-instrument HUD. */
+export const MICRO = {
+  deep: "#01090D", fluid: "#05323C", haze: "#14707C", rim: "#A6F6FF", core: "#2E95A3", amber: "#FFB547", amberDeep: "#C8741E",
+  hud: "#BFF6FF", hudDim: "rgba(191,246,255,0.55)", tag: C.lime,
+};
+/** Data / history world: warm paper, sepia ink, soft daylight. */
+export const PAPER = {
+  light: "#EFE4CF", mid: "#D8C6A3", dark: "#3A2A1A", ink: "#2B1D10", warm: "#F3B25F", red: "#B4432F",
+};

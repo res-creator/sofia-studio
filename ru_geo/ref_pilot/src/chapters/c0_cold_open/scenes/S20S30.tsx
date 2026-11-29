@@ -162,7 +162,7 @@ export const S26Halfway: React.FC = () => {
 };
 
 /** 0.30 Г7 chapter card «1 ТРОС» with a 3D hank of steel rope. */
-export const S30Card: React.FC = () => <ChapterCard number="1" word="Трос" icon={<RopeHank />} iconScale={0.5} />;
+export const S30Card: React.FC = () => <ChapterCard number="1" word="Трос" icon={<RopeHank />} iconScale={0.56} />;
 
 // ---- real footage shots of the second half of the cold open ----
 export const S20Tensile: React.FC = () => <Footage src="c20_tensile.mp4" scale={[1.04, 1.1]} credit="Видео: Cristian V., CC BY 4.0" />;

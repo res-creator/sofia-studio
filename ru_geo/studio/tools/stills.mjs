@@ -19,7 +19,7 @@ for (const spec of specs) {
   const composition = await selectComposition({ serveUrl, id, browserExecutable, chromiumOptions });
   for (const fr of frames.split(",")) {
     const t0 = Date.now();
-    await renderStill({ composition, serveUrl, frame: Number(fr), output: path.join(outDir, `${id}_${fr}.jpg`), imageFormat: "jpeg", jpegQuality: 90, browserExecutable, chromiumOptions, timeoutInMilliseconds: 240000 });
+    await renderStill({ composition, serveUrl, frame: Number(fr), output: path.join(outDir, `${id}_${fr}.jpg`), imageFormat: "jpeg", jpegQuality: 90, browserExecutable, chromiumOptions, timeoutInMilliseconds: 240000, onBrowserLog: (l) => { if (l.type === "error" || l.type === "warning") console.log("[browser]", l.type, l.text.slice(0, 300)); } });
     console.log(`${id}:${fr} ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   }
 }

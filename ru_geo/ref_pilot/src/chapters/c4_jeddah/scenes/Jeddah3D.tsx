@@ -19,7 +19,7 @@ const JH = 10, JBODY = 9.3, floorY = (n: number) => (JBODY * n) / 167;
 
 /** 4.00 chapter card «4 ДЖИДДА: КИЛОМЕТР», icon = small Jeddah Tower model. */
 export const S400Card: React.FC = () => (
-  <ChapterCard number="4" word="Джидда: километр" icon={<group position={[0, -1.15, 0]} scale={0.23}><TowerModel variant="jeddah" /></group>} iconScale={0.72} iconSpin={1.2} />
+  <ChapterCard number="4" word="Джидда: километр" icon={<group position={[0, -1.15, 0]} scale={0.23}><TowerModel variant="jeddah" /></group>} iconScale={0.85} iconSpin={1.2} />
 );
 
 /** 4.04–4.05 «…восемьсот двадцать восемь метров, заметно выше прежнего рекордсмена из Тайбэя.» — Г4: Burj model, bracket
