@@ -2,7 +2,7 @@
 
 **File:** `kiruna_town_moving.mp4` (1920×1080, 30 fps, 9:10, −14.1 LUFS; master deleted after the compressed copy was made — re-render with rend.sh if needed). Not in git (GitHub large-file storage is full); the compressed copy for sending is named exactly like the title.
 
-**Mid-roll ads:** over 8 minutes, so mid-rolls are allowed. Put one on the chapter break at about 5:06.
+**Mid-roll ads:** over 8 minutes, so mid-rolls are allowed. Put one on the chapter break at about 5:07.
 
 **Thumbnails** (1280×720), owner's Hong Kong look (white place name, yellow hook, yellow arrow, real photo):
 - `kiruna_cover_A.jpg` (main): the real Kiruna Church on its trailers, 19 Aug 2025 (TorbjørnS, CC BY 4.0). Text: "SWEDEN / THEY MOVED / A CHURCH", arrow to the trailers.
@@ -45,9 +45,9 @@ This is Kiruna, home of the world's largest underground iron ore mine. The deepe
 Chapters
 0:00 A church on 224 wheels
 0:48 1. A mountain made of iron
-3:13 2. How do you move a town?
-5:06 3. The church on wheels
-6:42 4. Not done yet
+3:14 2. How do you move a town?
+5:07 3. The church on wheels
+6:43 4. Not done yet
 
 Main sources
 - LKAB: updated impact area (29 Aug 2025), homeowner compensation, "From mine to port"

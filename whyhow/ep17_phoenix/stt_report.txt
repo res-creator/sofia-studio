@@ -1,7 +1,7 @@
 A001 0.738 replace: twenty twenty three -> 2023 | replace: a hundred and ten -> 110 | replace: a hundred and ten -> 110 | replace: thirty one -> 31
 A002 1.000 
 A003 0.973 replace: five -> 5
-A004 1.000 
+A004 0.966 replace: seven -> 7
 A005 0.954 replace: two percent -> 2
 A006 0.909 replace: thirty percent -> 30 | replace: nineteen ninety -> 1990
 A007 1.000 
@@ -38,7 +38,7 @@ A033 1.000
 A034 0.872 replace: twenty twenty six -> 2026 | replace: twenty twenty seven -> 2027 | replace: twenty twenty eight -> 2028
 A035 0.897 replace: twenty twenty three -> 2023 | replace: four point eight -> 4 8
 A036 1.000 
-A036B 0.919 replace: nineteen nineties -> 1990s | replace: one hundred -> 100
+A036B 0.960 replace: nineteen nineties -> 1990s
 A037 1.000 
 A038 0.977 replace: fifty -> 50
 A039 1.000 

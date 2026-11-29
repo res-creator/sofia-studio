@@ -4,11 +4,11 @@ This little rock in the ocean
 is part of the United States.
 
 2
-00:00:04,260 --> 00:00:05,930
+00:00:04,280 --> 00:00:05,950
 That big island right behind it?
 
 3
-00:00:06,020 --> 00:00:06,950
+00:00:06,000 --> 00:00:06,950
 That's Russia.
 
 4
@@ -30,11 +30,11 @@ already living in tomorrow.
 About eighty people live on this side.
 
 8
-00:00:19,077 --> 00:00:19,727
+00:00:19,057 --> 00:00:19,727
 No roads.
 
 9
-00:00:19,957 --> 00:00:20,687
+00:00:19,937 --> 00:00:20,687
 No airport.
 
 10
@@ -70,12 +70,12 @@ be: it's a military base.
 Nope.
 
 17
-00:00:38,027 --> 00:00:42,747
+00:00:38,087 --> 00:00:42,787
 It's a small Iñupiat village, and people
 have lived on this rock for at least three
 
 18
-00:00:42,787 --> 00:00:43,717
+00:00:42,827 --> 00:00:43,737
 thousand years.
 
 19
@@ -93,7 +93,7 @@ There's a school, a store,
 a post office and a church,
 
 22
-00:00:53,078 --> 00:00:55,208
+00:00:53,078 --> 00:00:55,188
 and kids running up
 and down wooden stairs.
 
@@ -112,7 +112,7 @@ cross the Ice Curtain,
 follow the mail helicopter,
 
 26
-00:01:02,357 --> 00:01:06,447
+00:01:02,357 --> 00:01:06,427
 see what's for dinner, and find out what
 happens when the sea forgets to freeze.
 
@@ -130,7 +130,7 @@ Little Diomede is a block of granite,
 less than three square miles,
 
 30
-00:01:17,937 --> 00:01:21,267
+00:01:17,937 --> 00:01:21,287
 with cliffs dropping straight
 into the sea almost everywhere.
 
@@ -143,7 +143,7 @@ Almost.
 On the west side there's one steep slope,
 
 33
-00:01:25,357 --> 00:01:27,047
+00:01:25,377 --> 00:01:27,047
 and that's where the whole village sits.
 
 34
@@ -164,11 +164,11 @@ There are no roads on the island at all.
 Not one.
 
 38
-00:01:36,425 --> 00:01:39,995
+00:01:36,425 --> 00:01:39,815
 The Iñupiaq name of the village is Inalik,
 
 39
-00:01:40,085 --> 00:01:43,655
+00:01:40,105 --> 00:01:43,655
 which means "the other one",
 or "the one over there".
 
@@ -191,12 +191,12 @@ The border between the two countries
 is also the International Date Line.
 
 44
-00:01:55,460 --> 00:01:57,640
+00:01:55,460 --> 00:01:57,600
 So when it's Monday
 morning on Little Diomede,
 
 45
-00:01:57,680 --> 00:02:00,070
+00:01:57,640 --> 00:02:00,070
 it's already Tuesday on Big Diomede.
 
 46
@@ -220,12 +220,12 @@ A European explorer, Vitus Bering,
 sailed past in seventeen twenty-eight,
 
 50
-00:02:16,347 --> 00:02:20,517
+00:02:16,347 --> 00:02:20,537
 on the feast day of Saint Diomede, and
 that's how the islands got their name.
 
 51
-00:02:20,867 --> 00:02:23,917
+00:02:20,907 --> 00:02:23,917
 But for the people living here,
 these were never two worlds.
 
@@ -239,7 +239,7 @@ For thousands of years, families
 moved freely between the two islands.
 
 54
-00:02:32,176 --> 00:02:35,266
+00:02:32,216 --> 00:02:35,266
 Hunting together, trading,
 marrying, visiting cousins.
 
@@ -368,12 +368,12 @@ seventeen, the first visit
 like that in decades.
 
 82
-00:04:00,399 --> 00:04:03,729
+00:04:00,399 --> 00:04:03,749
 Okay, so you live on a rock
 in the middle of the ocean.
 
 83
-00:04:04,059 --> 00:04:05,189
+00:04:03,979 --> 00:04:05,189
 How do you get your stuff?
 
 84
@@ -381,7 +381,7 @@ How do you get your stuff?
 The answer is: by helicopter.
 
 85
-00:04:08,767 --> 00:04:12,257
+00:04:08,727 --> 00:04:12,257
 Mail has come to Little Diomede by
 helicopter since nineteen eighty-two,
 
@@ -400,7 +400,7 @@ and it costs more than three
 hundred thousand dollars a year,
 
 89
-00:04:22,063 --> 00:04:24,293
+00:04:22,083 --> 00:04:24,293
 the most expensive mail
 contract in Alaska.
 
@@ -424,7 +424,7 @@ But for a long time,
 winter had a better trick.
 
 94
-00:04:38,983 --> 00:04:43,543
+00:04:38,963 --> 00:04:43,543
 When the Bering Strait froze solid, the
 people of Diomede carved a runway right into
 
@@ -439,7 +439,7 @@ Every year, the runway moved, because
 every year the ice was different.
 
 97
-00:04:52,219 --> 00:04:53,709
+00:04:52,219 --> 00:04:53,729
 Then the ice got too thin.
 
 98
@@ -452,20 +452,20 @@ Diomede's ice in twenty thirteen.
 For the heavy stuff, there's the barge.
 
 100
-00:05:00,537 --> 00:05:02,487
+00:05:00,557 --> 00:05:02,487
 It comes once a year, in summer.
 
 101
-00:05:02,977 --> 00:05:05,547
+00:05:02,937 --> 00:05:05,547
 Fuel, building materials, everything big.
 
 102
-00:05:06,082 --> 00:05:08,552
+00:05:06,082 --> 00:05:08,572
 And when the barge
 arrives, everybody helps.
 
 103
-00:05:08,942 --> 00:05:12,672
+00:05:08,942 --> 00:05:12,692
 The men rush down to the shore and
 carry it all up the hill by hand.
 
@@ -475,7 +475,7 @@ The island has exactly one
 shop, a small grocery store,
 
 105
-00:05:17,077 --> 00:05:20,187
+00:05:17,097 --> 00:05:20,187
 and what's on the shelves depends
 on what the last delivery brought.
 
@@ -534,223 +534,224 @@ The school is one of the
 most remote in America.
 
 118
-00:06:02,968 --> 00:06:07,148
+00:06:02,968 --> 00:06:07,168
 It has only a couple of dozen students,
 from pre-kindergarten all the way to twelfth
 
 119
-00:06:07,188 --> 00:06:08,998
+00:06:07,208 --> 00:06:08,998
 grade, and a handful of teachers.
 
 120
-00:06:09,659 --> 00:06:13,579
-The laundromat doubles as the health
-clinic building and the local coffee spot,
+00:06:09,659 --> 00:06:12,289
+The health clinic building
+also has the laundromat,
 
 121
-00:06:13,619 --> 00:06:15,409
+00:06:12,479 --> 00:06:15,709
+and that's the local coffee spot,
 where people hang out and chat.
 
 122
-00:06:15,919 --> 00:06:18,389
+00:06:16,239 --> 00:06:18,709
 And the island has been dry
 since nineteen seventy-eight:
 
 123
-00:06:18,879 --> 00:06:19,909
+00:06:19,159 --> 00:06:20,189
 no alcohol allowed.
 
 124
-00:06:20,494 --> 00:06:23,024
+00:06:20,770 --> 00:06:23,300
 But the real grocery store is the sea.
 
 125
-00:06:23,774 --> 00:06:26,964
+00:06:24,050 --> 00:06:27,240
 Diomede is a hunting
 community: walrus, seals,
 
 126
-00:06:27,174 --> 00:06:29,744
+00:06:27,450 --> 00:06:30,020
 crab, fish, and sometimes even a whale.
 
 127
-00:06:30,364 --> 00:06:33,144
+00:06:30,639 --> 00:06:33,459
 In spring the walrus hunt
 is so important that,
 
 128
-00:06:33,184 --> 00:06:36,964
+00:06:33,499 --> 00:06:37,239
 back in the nineteen fifties, the teachers
 kept classes going through the holidays
 
 129
-00:06:37,004 --> 00:06:41,024
+00:06:37,279 --> 00:06:41,299
 and even on weekends, just so the school
 year would be done before the walrus
 
 130
-00:06:41,064 --> 00:06:41,594
+00:06:41,339 --> 00:06:41,869
 arrived.
 
 131
-00:06:42,138 --> 00:06:45,568
+00:06:42,413 --> 00:06:45,843
 In summer, nearly two million
 seabirds nest on the cliffs,
 
 132
-00:06:45,838 --> 00:06:47,608
+00:06:46,113 --> 00:06:47,883
 and their eggs are a seasonal treat.
 
 133
-00:06:48,118 --> 00:06:50,868
+00:06:48,393 --> 00:06:51,143
 Plants picked in the fall are
 stored in seal oil for winter.
 
 134
-00:06:51,450 --> 00:06:54,620
+00:06:51,726 --> 00:06:54,896
 And many people here are
 master ivory carvers.
 
 135
-00:06:55,090 --> 00:06:57,280
+00:06:55,366 --> 00:06:57,596
 Diomede carvings are famous across Alaska,
 
 136
-00:06:57,670 --> 00:07:01,200
+00:06:57,946 --> 00:07:01,476
 and the city even acts as a
 wholesale agent for raw ivory.
 
 137
-00:07:01,779 --> 00:07:03,469
+00:07:02,055 --> 00:07:03,745
 Even the cemetery is different.
 
 138
-00:07:03,839 --> 00:07:06,209
+00:07:04,115 --> 00:07:06,485
 The ground is too rocky and frozen to dig,
 
 139
-00:07:06,399 --> 00:07:08,789
+00:07:06,675 --> 00:07:09,065
 so graves are covered
 with piles of stones.
 
 140
-00:07:11,493 --> 00:07:14,703
+00:07:11,769 --> 00:07:14,979
 For most of history, winter
 was actually the easy season.
 
 141
-00:07:15,073 --> 00:07:18,523
+00:07:15,369 --> 00:07:18,799
 From December to June, the Bering
 Strait used to freeze solid,
 
 142
-00:07:18,673 --> 00:07:20,823
+00:07:18,949 --> 00:07:21,099
 and the ice protected
 the island from storms.
 
 143
-00:07:21,462 --> 00:07:24,072
+00:07:21,738 --> 00:07:24,348
 But in the winter of twenty
 seventeen to twenty eighteen,
 
 144
-00:07:24,422 --> 00:07:28,412
+00:07:24,698 --> 00:07:28,688
 for the first time in modern history,
 the strait didn't freeze over.
 
 145
-00:07:28,917 --> 00:07:33,957
+00:07:29,193 --> 00:07:34,233
 In February twenty eighteen, a storm with
 gusts up to eighty-six miles an hour broke
 
 146
-00:07:33,997 --> 00:07:38,007
+00:07:34,273 --> 00:07:38,283
 up what little ice there was and threw
 the chunks right onto the village,
 
 147
-00:07:38,197 --> 00:07:39,047
+00:07:38,453 --> 00:07:39,323
 damaging homes.
 
 148
-00:07:39,650 --> 00:07:44,520
+00:07:39,926 --> 00:07:44,796
 No ice also means no ice runway,
 and no shield from winter waves.
 
 149
-00:07:45,096 --> 00:07:46,926
+00:07:45,372 --> 00:07:47,202
 The village has been shrinking too.
 
 150
-00:07:47,516 --> 00:07:51,026
+00:07:47,792 --> 00:07:51,302
 In nineteen ninety, a hundred and
 seventy-eight people lived here.
 
 151
-00:07:51,296 --> 00:07:53,086
+00:07:51,592 --> 00:07:53,342
 In twenty twenty, eighty-three.
 
 152
-00:07:53,756 --> 00:07:56,486
+00:07:54,032 --> 00:07:56,762
 There's been talk of moving the
 whole village to the mainland,
 
 153
-00:07:56,736 --> 00:07:59,806
+00:07:57,012 --> 00:08:00,082
 but leaving a three-thousand-year-old
 home isn't simple.
 
 154
-00:08:00,353 --> 00:08:01,483
+00:08:00,628 --> 00:08:01,778
 So picture this.
 
 155
-00:08:01,713 --> 00:08:04,003
+00:08:01,988 --> 00:08:04,278
 It's Monday evening on Yesterday Island.
 
 156
-00:08:04,413 --> 00:08:07,103
+00:08:04,688 --> 00:08:07,378
 The helicopter is late
 again, the wind is howling,
 
 157
-00:08:07,213 --> 00:08:11,023
+00:08:07,468 --> 00:08:11,298
 and across the water, the lights
 of Tomorrow Island are already on.
 
 158
-00:08:11,562 --> 00:08:15,152
+00:08:11,838 --> 00:08:15,428
 Eighty-something people, a
 school, a store and a church,
 
 159
-00:08:15,222 --> 00:08:17,752
+00:08:15,518 --> 00:08:18,028
 on a rock that shouldn't
 hold a town at all.
 
 160
-00:08:17,922 --> 00:08:20,232
+00:08:18,198 --> 00:08:20,508
 And they've made it work
 for three thousand years.
 
 161
-00:08:20,851 --> 00:08:24,321
+00:08:21,126 --> 00:08:24,596
 Would you live on Yesterday Island,
 knowing your mail comes once a week,
 
 162
-00:08:24,471 --> 00:08:25,661
+00:08:24,746 --> 00:08:25,936
 if the weather lets it?
 
 163
-00:08:25,791 --> 00:08:26,821
+00:08:26,066 --> 00:08:27,096
 Tell me in the comments.
 
 164
-00:08:27,311 --> 00:08:31,051
+00:08:27,586 --> 00:08:31,326
 And if you liked this, there are more
 strange places on this channel that really
 
 165
-00:08:31,091 --> 00:08:32,641
+00:08:31,366 --> 00:08:32,916
 shouldn't work, but do.

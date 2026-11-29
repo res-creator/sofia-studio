@@ -23,3 +23,30 @@ A022 0.877 replace: thirty eight -> 38 | replace: i upiat -> inipiat | replace: 
 A023 1.000 
 A024 0.955 replace: twenty seventeen -> 2017
 A025 1.000 
+A026 0.909 replace: nineteen eighty two -> 1982
+A027 0.897 replace: three hundred thousand dollars -> 300 000
+A028 0.967 replace: diomede -> dmaid
+A029 1.000 
+A030 0.909 replace: diomede's -> diomedes | replace: twenty thirteen -> 2013
+A031 1.000 
+A032 1.000 
+A033 0.853 replace: twenty seventeen -> 2017 | replace: six dollars and fifty cents -> 6 50
+A034 0.947 replace: twenty fifteen -> 2015
+A035 1.000 
+A036 1.000 
+A037 1.000 
+A038 0.969 replace: twelfth -> 12th
+A039 0.938 replace: nineteen seventy eight -> 1978
+A040 1.000 
+A041 0.960 replace: nineteen fifties -> 1950s
+A042 1.000 
+A043 1.000 
+A044 1.000 
+A045 1.000 
+A046 0.857 replace: twenty seventeen -> 2017 | replace: twenty eighteen -> 2018
+A047 0.903 replace: twenty eighteen -> 2018 | replace: eighty six -> 86
+A048 1.000 
+A049 0.759 replace: nineteen ninety a hundred and seventy eight -> 1990 178 | replace: twenty twenty eighty three -> 2020 83 | replace: three thousand -> 3 000
+A050 1.000 
+A051 0.897 replace: eighty -> 80 | replace: three thousand -> 3 000
+A052 1.000 
