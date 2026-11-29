@@ -117,7 +117,7 @@ export const Shelter: React.FC = () => {
     p: [-7 + i * 2.3 + random(`sh${i}`) * 0.8, -1.5 + random(`shy${i}`) * 0.3, -1 + random(`shz${i}`) * 2.5] as V3,
     d: [Math.cos(0.4 + random(`sd${i}`) * 0.8), -0.25, Math.sin(random(`sdz${i}`) * 1.2 - 0.6)] as V3, ph: random(`sp${i}`) * 6,
   })), []);
-  const cam: Cam = { pos: [-1 + f * 0.012, 1.0, 9.0 - f * 0.008], target: [0, -1.0, -1.0], fov: 34 };
+  const cam: Cam = { pos: [-1 + f * 0.012, 0.1, 8.2 - f * 0.008], target: [0, -1.5, -1.5], fov: 34 };
   const ban = { x: 960, y: 220 };
   const k = ramp(f, at("shelter", 160.9), 12, ease.back);
   return (
@@ -130,7 +130,7 @@ export const Shelter: React.FC = () => {
       </div>
     </>}>
       <MicroStage cam={cam} t={t} warm={2.0} caustic={0.6} palette={{ haze: "#3c7a74", fluid: "#0c3a3c" }} backBlur={7}
-        back={<FoldWall t={t} y0={-6} span={[-60, 60]} z={[-40, -20]} n={40} seed="fwB" core="#2d4a4a" rim="#bfe9e6" warm="#6aa39c" />}
+        back={<FoldWall t={t} y0={4} span={[-60, 60]} z={[-36, -22]} n={46} seed="fwB" core="#2d4a4a" rim="#bfe9e6" warm="#6aa39c" />}
         front={<>
           <FoldWall t={t} y0={-2.0} span={[-22, 22]} z={[-8, 1]} n={44} seed="fwF" core="#35514f" rim="#f3dcc0" warm="#a88a62" />
           {cells.map((c, i) => <Sperm key={i} t={t * 0.25 + c.ph} pos={c.p} dir={c.d} roll={1.2 + i} hi={0.05} freq={4} />)}

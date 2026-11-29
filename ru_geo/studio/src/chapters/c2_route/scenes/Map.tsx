@@ -108,7 +108,7 @@ export const MapCounts: React.FC = () => {
   return (
     <WorldGrade world="none" id="c210" top={<>
       <Bug shot="mapCounts" />
-      <Kicker text="ПО РАЗНЫМ ОЦЕНКАМ" x={70} y={900} start={at("mapCounts", 146.8)} size={60} color={C.lime} />
+      <Kicker text="ПО РАЗНЫМ ОЦЕНКАМ" x={70} y={150} start={at("mapCounts", 146.8)} size={60} color={C.lime} />
     </>}>
       <CourseMap cam={cam} dots={[d]} overlay={<>
         <MapGate cam={cam} mx={GATES.tubeR.x} my={GATES.tubeR.y} label="ТРУБА" n={3} lit={1} width={260} />
