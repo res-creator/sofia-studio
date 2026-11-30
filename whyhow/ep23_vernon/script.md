@@ -1,7 +1,9 @@
-# EP23 — This LA City Has About 200 Residents and 1,800 Businesses. Who Runs It? (Vernon, California)
+# EP23 — This LA City Has 200 Residents and 50,000 Jobs. Who Runs It? (Vernon, California)
 
-Format: How It's Run, English, owner's cloned voice (lively reference), target ~10 min. Light, curious, a little cheeky; fair and legally careful (only "pleaded guilty" / "was convicted" where the sources say so).
+Format: How It's Run, English, owner's cloned Fish voice (lively reference, speed 1.0), target ~10 min. Light, curious, a little cheeky; fair and legally careful (only "pleaded guilty" / "was found guilty" where the sources say so).
 Numbers in [brackets] point to SOURCES.md.
+
+Pronunciation (Fish takes; use phonetic spelling in the TTS text if a take is wrong): Leonis = lee-OH-niss · Malburg = MAL-burg · Malkenhorst = MAL-ken-horst · Exide = EX-ide · O'Callaghan = oh-CAL-uh-han · Cantella = can-TELL-uh.
 
 ---
 
@@ -13,25 +15,21 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A003** So who actually runs a city where almost nobody lives?
 
-**A004** This is Vernon, California. It looks like any other piece of LA. Warehouses, rail yards, trucks. But it's a real city, with a mayor, a city council, its own police, its own fire department, and even its own power company. [1][4]
+**A004** This is Vernon, California. It looks like any other piece of LA. Warehouses, rail yards, trucks. But it's a real city, with a mayor, a city council, its own police, and even its own power company. [1][4][29]
 
-**A005** And for decades, even its own mayor didn't really live there. [7][8]
+**A005** And a court later found that even its own mayor didn't really live there. [7][8]
 
 ---
 
 ## CH1 — A city made for factories
 
-**A005B** And Vernon is not tiny. It covers about five square miles. That's almost the size of Beverly Hills, a city of more than thirty thousand people. [1][28]
-
 **A006** Let's go back to nineteen oh five. Los Angeles is booming, and a Basque immigrant named John Leonis has a plan. [5]
 
 **A007** Together with a few partners, he turns a patch of farmland south of the city into its own town. Not for homes. For railroads and factories. [5][6]
 
-**A007B** Railroad tracks were laid right into the factory yards, so a train could pull up to a loading dock and load straight into a boxcar. A city designed like a machine. [6]
+**A007B** Railroad tracks run right into the factory yards. Two giant stockyards open, and cattle and hogs arrive by train and leave as ham, bacon and hot dogs. A city designed like a machine. [5][6]
 
 **A008** The motto, to this day? "Exclusively Industrial." [1]
-
-**A009** Two giant stockyards open, and meatpacking takes over. Cattle and hogs arrive by train, and leave as ham, bacon and hot dogs. [5]
 
 **A010** But early Vernon wasn't boring at all. Los Angeles was dry on Sundays, and Vernon was not. [9]
 
@@ -39,11 +37,13 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A012** Right next to it, there was a boxing arena that hosted world championship fights. And a pro baseball team, the Vernon Tigers. [9][10]
 
-**A013** So for a while, the city with no residents was where all of LA came to party.
+**A013** So for a while, the city with almost no residents was where all of LA came to party.
 
-**A013B** Then Prohibition came in nineteen twenty, the saloons closed, the arena burned down a few years later, and the Tigers left town. Vernon went back to doing what it was built for. Work. [9][10]
+**A013B** Then Prohibition closed the saloons in nineteen twenty. The Tigers left after nineteen twenty-five, and the arena burned down in nineteen twenty-seven. Vernon went back to doing what it was built for. Work. [9][10]
 
-**A014** But it was John Leonis who really ran the place. He sat on the city council for forty-five years, and he also ran the local bank. [5][7]
+**A014** And it was John Leonis who really ran the place. He sat on the city council for forty-five years, and he also ran the local bank. [5][7]
+
+**A014B** His family would sit at the top of Vernon for almost the whole next century. [7]
 
 ---
 
@@ -73,21 +73,21 @@ Numbers in [brackets] point to SOURCES.md.
 
 ## CH3 — Salaries from another planet
 
-**A024** Now, a city full of factories makes a lot of money. Business taxes, permits, and electricity. And with so few voters watching, some of that money went to the people at the top. [12][13]
+**A024** Now, a city full of factories makes a lot of money. Business taxes, permits, and electricity. And with so few voters watching, a lot of that money went to the people at the top. [12][13]
 
 **A025** One city administrator, Bruce Malkenhorst, was called the highest-paid government official in California, at around half a million dollars a year. [12]
 
-**A026** In two thousand eleven, he pleaded guilty to misusing about sixty thousand dollars of public money, on things like golf, massages and a personal trainer. [12]
+**A026** In two thousand eleven, he pleaded guilty to misusing about sixty thousand dollars of public money, on things like golf, massages and political donations. [12]
 
-**A027** And his pension? Over five hundred and fifty thousand dollars a year. Until the state pension fund cut it to about a hundred and sixteen thousand. [12][14]
+**A027** And his pension? Over five hundred thousand dollars a year. In two thousand twelve, the state pension fund moved to cut it to about a hundred and sixteen thousand, and later asked him to pay back millions. [12][14]
 
-**A028** Another top official was paid almost one point six five million dollars in a single year, two thousand eight, as city administrator and city lawyer at the same time. [13]
+**A028** Another administrator was paid close to eight hundred thousand dollars in one year. In two thousand eleven he pleaded guilty to one felony count of conflict of interest, over two city contracts with his wife. [13][15]
 
-**A029** And a third official was paid close to eight hundred thousand dollars a year. In twenty eleven he pleaded guilty to a felony conflict of interest, over city contracts given to his wife. [13][15]
+**A029** And one more top official was paid more than one and a half million dollars in a single year, two thousand eight, as city administrator and city lawyer at the same time. [13]
 
-**A030** For comparison, the governor of California was paid about a hundred and seventy-four thousand dollars a year. [27]
+**A030** For comparison, that same year, the governor of California was paid about two hundred and twelve thousand dollars. [27]
 
-**A030B** And remember, the city council job in Vernon was part-time. It still paid about seventy thousand dollars a year. [16]
+**A030B** And the city council job in Vernon was part-time. It still paid about seventy thousand dollars a year. [16]
 
 ---
 
@@ -119,19 +119,19 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A041** For decades, one of its most famous sights was the Farmer John pork plant, covered in a giant painted mural of happy pigs. The painting started in nineteen fifty-seven. [20]
 
-**A042** The plant made the hot dogs sold at Dodger Stadium. It closed in twenty twenty-three. About eighteen hundred people lost their jobs. The company blamed the cost of doing business in California. [21]
+**A042** For years, that plant made the Dodger Dogs sold at Dodger Stadium. That deal ended after twenty nineteen, and the plant closed in twenty twenty-three. About eighteen hundred people lost their jobs. [21][30]
 
-**A042B** But food is still a huge part of Vernon. Meat, bakeries, dairies, cold storage. A lot of what Los Angeles eats passes through this one small city before it reaches your plate. [17]
+**A042B** But food is still a huge part of Vernon. Today's Dodger Dog comes from Papa Cantella's, another company based in Vernon. Meat, bakeries, dairies, cold storage. A lot of what Los Angeles eats passes through this one small city. [17][30]
 
-**A043** And there was a much darker neighbor. The Exide battery recycling plant melted down old car batteries in Vernon for about ninety years. [22]
+**A043** And there was a much darker neighbor. A battery recycling plant, last owned by a company called Exide, melted down old car batteries in Vernon for about ninety years. [22]
 
 **A044** Its lead pollution reached as many as ten thousand homes in the working-class neighborhoods around Vernon. Places where people actually live. [22]
 
-**A045** In twenty fifteen, Exide agreed to close the plant for good. The cleanup of yards in nearby neighborhoods is one of the biggest in California's history, and it's still going on. [22][23]
+**A045** In twenty fifteen, Exide agreed to close the plant for good. Since then, California has spent more than five hundred million dollars cleaning up nearly sixty-five hundred homes, plus schools and parks. And it's still not finished. [22][23]
 
-**A046** And then there's Vernon's secret weapon: its own power company. The city runs its own electricity, water, gas, and even fiber internet. [24]
+**A046** And then there's Vernon's secret weapon: its own power company. The city runs its own electricity, water, gas, and even its own fiber network. [24]
 
-**A047** And today, that cheap power is attracting something new. AI data centers. Giant buildings full of computers, one of them uses as much electricity as more than twenty-six thousand homes. [25]
+**A047** And today, that cheap power is attracting something new. AI data centers. Giant buildings full of computers. One of them uses as much electricity as more than twenty-six thousand homes. [25]
 
 **A047B** Vernon can sell that power for much less than most of Southern California. So the city that was built for slaughterhouses is turning into a city of server farms. [25]
 
@@ -141,13 +141,13 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A048** So, back to our question. Who runs a city where almost nobody lives?
 
-**A049** In a recent Vernon election, there were a hundred and nine registered voters. About one in four of them actually voted. [26]
+**A049** In April twenty twenty-six, Vernon held its city council election. There were a hundred and eight registered voters. Fifty-four of them voted. [26]
 
-**A050** And in twenty twenty-five, a city council seat was won with fifty-eight votes. [26]
+**A050** The winner got thirty-eight votes. [26]
 
-**A051** Fifty-eight votes. For a city with eighteen hundred businesses, fifty thousand workers and a power company.
+**A051** Thirty-eight votes. For a city with fifty thousand jobs and its own power company.
 
-**A052** But the businesses themselves can't vote. They pay the taxes, they buy the power, they make the jobs. And the decisions are made by a few dozen neighbors.
+**A052** The businesses themselves can't vote. They pay the taxes, they buy the power, they make the jobs. And the decisions are made by a few dozen neighbors.
 
 **A052B** In a way, Vernon works less like a town and more like a company. The products are electricity, permits and land. And the shareholders are a couple of hundred residents.
 

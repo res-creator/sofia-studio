@@ -45,7 +45,16 @@ Licences: historical photos (pre-1931) are public domain; NPS staff photos are U
 - Memorial: Ka ʻOhana O Kalaupapa material is copyrighted → name-wall style animated card of our own (no real names list).
 - Maui County handover: dark flatmap Molokai with Kalawao merging into Maui County.
 
-## Gaps to solve before production
+## Gap plans (critic pass, Nov 30 2026) — no still held >6 s, no current residents shown
+- **A030B babies / nursery:** no photo of the nursery or of children. Plan: (1) historic settlement view (Clifford 1888 view, 3 s) → (2) blurred-card "TAKEN AT BIRTH · SEEN THROUGH GLASS" (3 s) → (3) empty-window / sea-through-glass Pixabay ILLUSTRATIVE (3 s) → (4) Bishop Home for Boys 1904 photo (3 s). No faces of children.
+- **A037 Punikaʻia:** no free portrait → name card "BERNARD PUNIKAʻIA · ACTIVIST" over blurred cemetery/village frame (3 s), then Fumigation Hall photo (3 s) and Hawaii State Capitol (Commons, CC) for "fighting" (3 s).
+- **A042–A043 patient count / Meli:** no portraits of residents (rule). Use: KALA museum yarn lei close-up (3 s) → card "7 ON THE PATIENT LIST · ALL 80+" (4 s) → Kalaupapa Post Office photo (3 s) → St. Philomena / church on Kalawao side (3 s) for Meli's passing (no name card with photo).
+- **A044–A045 tours / protest:** NPS trailhead photo (3 s) → Pālāʻau State Park trail (Commons/Starr, 3 s) → kinetic text "NO ASK, NO COME" over blurred cliff (3 s) → card "TOURS PAUSED · JULY 2026" (3 s).
+- **A046–A046B evacuation:** airport approach photo (3 s) → small plane N135PB (3 s) → Pixabay hurricane satellite ILLUSTRATIVE (NOAA GOES image of Hurricane Nolo if PD available) (3 s) → pali cliff + power line (Starr aerial crop, 3 s) → lower third "SEPT 11: EVERYONE FLOWN OUT".
+- **A048 Maui handover:** dark flatmap: Maui County outline lights up and absorbs the Kalawao peninsula (animated, 5 s) + lower third "ACT 171 · JUNE 2026".
+- **A049–A050 memorial:** our own animated "wall of names" made of blurred, unreadable placeholder lines (no real names) over the cemetery photo; then Damien's grave and Marianne Cope's grave (3 s each).
+
+## Remaining gaps to solve before production
 1. Bernard Punikaiʻa portrait (ask none; card only).
 2. Modern trail / mule / barge photos — check Flickr CC (NPS Kalaupapa Flickr is PD) once downloads start.
 3. Anything showing current residents is off-limits by park rule; keep to buildings and landscapes.

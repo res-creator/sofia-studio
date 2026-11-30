@@ -3,26 +3,27 @@
 **Status:** script draft, awaiting critic. Chapters below are estimates (~150 wpm + pauses).
 
 ## Title
-This Town Has 1,500 Living People and 1.5 Million Dead. Why?
+This Town Has 1,500 People and 1.5 Million Graves. Who Pays the Bills?
 
 Alternatives (A/B test):
-- The Dead Outnumber the Living 1,000 to 1 in This California Town
-- San Francisco Kicked Out Its Dead. They All Moved Here.
+- San Francisco Evicted Its Dead. Why Did They All End Up Here?
+- 1.5 Million Dead, 1,500 Alive. How Does This Town Even Work?
+(Dropped "1,000 to 1" — the angle of existing big videos.)
 
 ## Description
 ```
 Just south of San Francisco there's a little town with about 1,500 residents, and around one and a half million graves. In Colma, California, the dead outnumber the living about a thousand to one.
 
-So how did that happen, and who runs a town like this? We follow the city that ran out of room and evicted its cemeteries, the funeral streetcars that carried caskets for ten dollars, the hill where 35,000 pioneers lie together, the gutters made of old headstones, Wyatt Earp's stolen tombstone, and the car dealerships and card room that pay the town's bills.
+So how did that happen, and who runs a town like this? We follow the city that ran out of room and evicted its cemeteries, the funeral streetcars that carried caskets for ten dollars, the hill where 35,000 pioneers lie together, the gutters made of old headstones, Wyatt Earp's stolen tombstone, and the car dealerships and card room that pay the town's bills, now caught up in a court fight.
 
 Chapters
 0:00 1,500 living, 1.5 million dead
 0:22 1. The city that ran out of room
-2:18 2. The great move
-4:46 3. A town built by cemeteries
-5:54 4. Who lives here (sort of)
-7:37 5. So who pays for all this?
-9:21 6. It's great to be alive
+2:23 2. The great move
+4:54 3. A town built by cemeteries
+6:05 4. Who lives here (sort of)
+7:34 5. So who pays the bills?
+9:19 6. It's great to be alive
 
 Main sources
 - Town of Colma: history, cemeteries, budget documents (2018-19, 2022-23)
@@ -51,6 +52,8 @@ Narration is a synthetic voice (Fish Audio clone of the channel's designed narra
 ## Honesty notes
 - The number of dead is an estimate (1.5–1.6 million); the film says "about".
 - The burial ban year varies by source (1900–1902); the film says "around nineteen hundred".
-- "Four out of every five dollars" = 81% of revenue from sales + card room taxes in the town's FY 2018-19 budget; recheck the latest adopted budget before render.
+- "Nine out of every ten dollars" = (sales $13.60M + cardroom $4.2M) / General Fund $19.37M in the FY 2023-24 budget at a glance; recheck FY 2025-26 before voicing.
+- Tribal lawsuit vs card rooms (SB 549): dismissed Oct 2025, appeal announced; recheck status before voicing.
+- BART "station right next door": Colma BART is just outside town limits.
 - Space running out: dated reports (CBS SF; SF Chronicle 2018), the film says "a few years ago".
 - Not used: Tina Turner's dog at Pet's Rest (single report).
