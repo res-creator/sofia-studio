@@ -10,11 +10,39 @@ const fadeOut = (t, d, dur = 0.35) => 1 - clamp(seg(t, d - dur, d));
 
 // ---------- photo with Ken Burns + overlays ----------
 function photo(ctx, t, d, p) {
-  const img = IMG[p.img]; ctx.save(); if (p.filter) ctx.filter = p.filter; punch(ctx, p); kenBurns(ctx, img, t, d, p.kb); ctx.restore();
+  const img = IMG[p.img]; ctx.save(); if (p.filter) ctx.filter = p.filter; punch(ctx, p);
+  if (p.motion) photoMotion(ctx, img, t, d, p); else kenBurns(ctx, img, t, d, p.kb); ctx.restore();
   coldGrade(ctx, p.cold == null ? 0.1 : p.cold); if (p.dark) darken(ctx, typeof p.dark === 'number' ? p.dark : key(p.dark, t)); vignette(ctx, 0.5);
   if (p.snow) snow(ctx, t, p.snow, 0.75);
   overlays(ctx, t, d, p);
   if (p.credit) credit(ctx, p.credit);
+}
+// Photo motion (owner-approved Nov 30 2026; reference whyhow/style_research/motion_demo.py). p.motion:
+//  'A' slow centered pull-back 1.18 -> 1.0, ease-out (establishing shots / reveals, sparingly)
+//  'C' spotlight + yellow ring on a detail: p.spot = {x, y, r} in screen px (1920x1080), ring draws in ~1.5 s from p.spot.at (s)
+//  'D' photo card pop-in: framed photo over its own blurred, darkened copy (archive photos, documents); p.fit = 'contain' keeps the whole image
+//  'E' then/now wipe: p.img (then) -> p.img2 (now), thin yellow line, wipe starts at p.wipeAt (s, default 30% of the shot)
+const YEL = '#FFD60A';
+function photoMotion(ctx, img, t, d, p) {
+  const m = p.motion, fx = p.fx != null ? p.fx : 0.5, fy = p.fy != null ? p.fy : 0.5;
+  if (m === 'A') { const u = E.out(clamp(t / Math.max(1, Math.min(d, 6)))); cover(ctx, img, lerp(1.18, 1.0, u), fx, fy); return; }
+  if (m === 'C') { cover(ctx, img, p.z || 1, fx, fy); const sp = p.spot || { x: W / 2, y: H / 2, r: 180 }; const t0 = sp.at || 0.4;
+    const k = clamp((t - t0) / 0.5); if (k <= 0) return;
+    ctx.save(); const g = ctx.createRadialGradient(sp.x, sp.y, sp.r * 0.85, sp.x, sp.y, sp.r * 1.25); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${0.55 * k})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); const ang = 2 * Math.PI * E.inOut(clamp((t - t0) / 1.5));
+    ctx.strokeStyle = YEL; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, -Math.PI / 2, -Math.PI / 2 + ang); ctx.stroke(); ctx.restore(); return; }
+  if (m === 'D') { ctx.save(); ctx.filter = 'blur(28px)'; cover(ctx, img, 1.1, fx, fy); ctx.restore(); ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(0, 0, W, H);
+    const k = E.out(clamp(t / 0.25)), s = 0.9 + 0.1 * k; const maxW = W * 0.8, maxH = H * 0.8;
+    let cw, ch; if (p.fit === 'contain') { const r = Math.min(maxW / img.width, maxH / img.height); cw = img.width * r; ch = img.height * r; } else { cw = maxW; ch = maxH; }
+    ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2, H / 2); ctx.scale(s, s); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14;
+    ctx.fillStyle = '#fff'; ctx.fillRect(-cw / 2 - 10, -ch / 2 - 10, cw + 20, ch + 20); ctx.shadowColor = 'transparent';
+    if (p.fit === 'contain') ctx.drawImage(img, -cw / 2, -ch / 2, cw, ch); else cover(ctx, img, 1, fx, fy, [-cw / 2, -ch / 2, cw, ch]);
+    ctx.restore(); return; }
+  if (m === 'E') { const img2 = IMG[p.img2]; cover(ctx, img, 1, fx, fy); const t0 = p.wipeAt != null ? p.wipeAt : d * 0.3; const k = E.inOut(clamp((t - t0) / 1.2)); const x = W * k;
+    if (x > 0 && img2) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, x, H); ctx.clip(); cover(ctx, img2, 1, p.fx2 != null ? p.fx2 : 0.5, p.fy2 != null ? p.fy2 : 0.5); ctx.restore(); }
+    if (k > 0 && k < 1) { ctx.fillStyle = YEL; ctx.fillRect(x - 3, 0, 6, H); } return; }
+  cover(ctx, img, 1, fx, fy);
 }
 // punch-in for auto-split parts
 function punch(ctx, p) { const z = p._punch || 1; if (z === 1) return; const fx = (p._fx || 0.5) * W, fy = (p._fy || 0.5) * H; ctx.translate(fx, fy); ctx.scale(z, z); ctx.translate(-fx, -fy); }

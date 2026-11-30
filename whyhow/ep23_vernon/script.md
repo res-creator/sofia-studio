@@ -153,6 +153,6 @@ Pronunciation (Fish takes; use phonetic spelling in the TTS text if a take is wr
 
 **A053** Vernon says it has cleaned up its act, and it has changed a lot since twenty eleven. [18]
 
-**A054** But it's still one of the strangest cities in America. A city built not for people, but for factories. [1]
+**A054** But it's still one of the strangest cities in America: a city built not for people, but for factories. [1]
 
 **A055** And that's how it's run.
