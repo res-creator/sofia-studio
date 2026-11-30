@@ -649,6 +649,32 @@
    "credit": "Pixabay / Kost9n4",
    "use": "7.06 doctor→lab microscope with a petri dish",
    "added": "editor round 2 (2026-11-29)"
+  },
+  {
+   "name": "hg/c0_phone_hands",
+   "chapter": "hg_c0",
+   "local": "raw/hg/px174003.mp4",
+   "download": "https://cdn.pixabay.com/video/2023/07/31/174003-850361299_small.mp4",
+   "ss": 0.0,
+   "dur": 0.0,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-174003/",
+   "author": "Amorn_mimi",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Amorn_mimi"
+  },
+  {
+   "name": "hg/c0_feet",
+   "chapter": "hg_c0",
+   "local": "raw/hg/px3627.mp4",
+   "download": "https://cdn.pixabay.com/video/2016/06/27/3627-172488393_large.mp4",
+   "ss": 0.0,
+   "dur": 0.0,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-3627/",
+   "author": "Coverr-Free-Footage",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Coverr-Free-Footage"
   }
  ],
  "photos": [
