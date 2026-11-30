@@ -13,15 +13,15 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A003** So who actually runs a city where almost nobody lives?
 
-**A004** This is Vernon, California. On the map it looks like any other piece of LA. Warehouses, rail yards, trucks, the smell of meat and baking bread. But on paper, it's a real city. With a mayor, a city council, its own police, its own fire department, and even its own power company. [1][4]
-
-**A004B** And it's not tiny. Vernon covers about five square miles. That's almost the size of Beverly Hills, a city of more than thirty thousand people. [1][28]
+**A004** This is Vernon, California. It looks like any other piece of LA. Warehouses, rail yards, trucks. But it's a real city, with a mayor, a city council, its own police, its own fire department, and even its own power company. [1][4]
 
 **A005** And for most of its history, the people who ran it didn't even live there. [7][8]
 
 ---
 
 ## CH1 — A city made for factories
+
+**A004B** And it's not tiny. Vernon covers about five square miles. That's almost the size of Beverly Hills, a city of more than thirty thousand people. [1][28]
 
 **A006** Let's go back to nineteen oh five. Los Angeles is booming, and a Basque immigrant named John Leonis has a plan. [5]
 
@@ -83,7 +83,7 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A028** Another top official was paid almost one point six five million dollars in a single year, two thousand eight, as city administrator and city lawyer at the same time. [13]
 
-**A029** And a third official made close to eight hundred thousand dollars a year, and later pleaded guilty to corruption charges. [13][15]
+**A029** And a third official was paid close to eight hundred thousand dollars a year. In twenty eleven he pleaded guilty to a felony conflict of interest, over city contracts given to his wife. [13][15]
 
 **A030** For comparison, the governor of California was paid about a hundred and seventy-four thousand dollars a year. [27]
 

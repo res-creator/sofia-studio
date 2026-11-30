@@ -7,7 +7,7 @@ Numbers in [brackets] point to SOURCES.md.
 
 ## COLD OPEN
 
-**A001** This island in Miami has eighty-nine residents. And sixteen police officers. [1][2]
+**A001** This island in Miami has eighty-nine residents. And a police department of sixteen people. [1][2]
 
 **A002** Last year, those officers wrote more than thirteen hundred tickets, on the road and on the water. That's about fifteen for every person who lives here. [2]
 
@@ -55,7 +55,7 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A017B** Older reporting describes a typical shift like this: one officer at the bridge, one driving the island's single road, which is only about two miles long, and one circling the island in a boat. [12][14]
 
-**A018** For comparison, an average American town has about two and a half officers for every thousand residents. Indian Creek has about one for every five. [2][13]
+**A018** For comparison, an average American town has about two and a half officers for every thousand residents. Indian Creek has about one police employee for every five or six residents. [2][13]
 
 **A019** So what do they actually do? Not much crime fighting. In twenty twenty-four, the department logged just eighty-eight calls for service. That's fewer than two a week. [2]
 
