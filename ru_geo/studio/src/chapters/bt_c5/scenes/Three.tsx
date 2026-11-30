@@ -35,7 +35,7 @@ export const Denmark: React.FC = () => {
       <Tag text="ДАНИЯ" x={pin.x + 220} y={pin.y - 170} at={18} size={56} dot={BT.fossil} />
       <ClockPlate from="2026" to="2030" at={at("denmark", 396.9)} roll={[at("denmark", 397.1), at("denmark", 397.9)]} x={1500} y={760} size={120} caption="фермеры платят за выбросы скота" />
     </>}>
-      <EarthScene utc={7.2} cam={cam} dayGain={2.0} nightBoost={2.0} inner={farmPuffs(DK, f / 30 + 2, k)} />
+      <EarthScene utc={14.2} cam={cam} dayGain={1.5} nightBoost={2.0} inner={farmPuffs(DK, f / 30 + 2, k)} />
     </BtGrade>
   );
 };
@@ -55,7 +55,7 @@ export const Nz: React.FC = () => {
         <Tag text="НОВАЯ ЗЕЛАНДИЯ" x={pin.x - 240} y={pin.y - 190} at={44} size={52} anchor="right" dot={BT.fossil} /></>}
       <BigNumber n="× 6+" label="коров и овец больше, чем людей" x={110} y={680} at={at("nz", 421.0)} size={170} labelSize={44} labelWidth={900} />
     </>}>
-      <EarthScene utc={19.7} cam={cam} dayGain={1.15} nightBoost={2.0} inner={farmPuffs(NZ, f / 30 + 2, k)} />
+      <EarthScene utc={3.3} cam={cam} dayGain={1.15} nightBoost={2.0} inner={farmPuffs(NZ, f / 30 + 2, k)} />
     </BtGrade>
   );
 };
