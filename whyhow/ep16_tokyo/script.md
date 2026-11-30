@@ -15,13 +15,11 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A004** That story went around the world as proof that Japanese trains are perfect. But here's what the government's own data says. On Tokyo's most famous line, the Yamanote, the railway hands out official late notes on about fifteen of every twenty weekdays, mostly for delays of a few minutes. [13]
 
-**A005** So it's not that the trains are never late. And it's not that the city is empty. At rush hour, some lines are still sixty percent over capacity. [17]
 
 **A006** Every day, Greater Tokyo's railways handle around forty million trips. That's like ten New York City subway systems, running at once. [3]
 
 **A007** So how does a metro area of almost thirty-seven million people move like this, without falling into chaos? The answer isn't one perfect machine. It's a pile of strange, very human tricks. [1]
 
-**A007B** We'll start in the busiest station on Earth, then squeeze into a two-hundred-percent train, meet the railway that sells houses, and end with the day the ground shook under nineteen bullet trains.
 
 ---
 
@@ -105,7 +103,7 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A038** Nineteen bullet trains were carrying passengers in the region. All of them stopped. None of them derailed. Nobody on board was hurt. [30]
 
-**A038B** In fact, bullet trains have derailed only once with passengers on board, in two thousand four. Nobody was hurt then, either. [29]
+**A038B** In fact, bullet trains have derailed only twice with passengers on board, in two thousand four and two thousand twenty-two. Nobody was hurt either time. [29][29b]
 
 **A039** But not every threat comes from the ground. On March twentieth, nineteen ninety-five, members of the Aum Shinrikyo cult released sarin nerve gas on five rush-hour subway trains in central Tokyo. [31]
 

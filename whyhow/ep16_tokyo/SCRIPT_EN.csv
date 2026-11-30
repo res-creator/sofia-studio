@@ -3,10 +3,8 @@ A001,0,60,"Tuesday, November fourteenth, twenty seventeen. Nine forty-four in th
 A002,0,60,Twenty seconds early.
 A003,0,60,"Nobody misses it. Nobody complains. The next train is four minutes behind. But the company posts an official apology anyway: ""We deeply apologize for the severe inconvenience imposed upon our customers."""
 A004,0,60,"That story went around the world as proof that Japanese trains are perfect. But here's what the government's own data says. On Tokyo's most famous line, the Yamanote, the railway hands out official late notes on about fifteen of every twenty weekdays, mostly for delays of a few minutes."
-A005,0,60,"So it's not that the trains are never late. And it's not that the city is empty. At rush hour, some lines are still sixty percent over capacity."
 A006,0,60,"Every day, Greater Tokyo's railways handle around forty million trips. That's like ten New York City subway systems, running at once."
 A007,0,60,"So how does a metro area of almost thirty-seven million people move like this, without falling into chaos? The answer isn't one perfect machine. It's a pile of strange, very human tricks."
-A007B,0,60,"We'll start in the busiest station on Earth, then squeeze into a two-hundred-percent train, meet the railway that sells houses, and end with the day the ground shook under nineteen bullet trains."
 A008,0,60,Start at Shinjuku. Guinness World Records lists it as the busiest railway station in the world.
 A009,0,60,"In twenty twenty-two, about two point seven million people a day passed through it. That's four and a half times New York's Penn Station. Every day, a whole Chicago walks through one station. Before the pandemic, it was over three and a half million."
 A010,0,60,"It's not one station. It's several, run by five different companies, all stitched together underground. It's famous for getting even locals lost."
@@ -38,7 +36,7 @@ A035,0,60,Japan sits on top of some of the most active fault lines in the world.
 A036,0,60,"In the late eighties, a seismologist named Yutaka Nakamura designed a system that detects the first, weaker wave of an earthquake, and cuts power to the trains before the destructive shaking arrives. It went into use on the bullet train in nineteen ninety-two."
 A037,0,60,"On March eleventh, twenty eleven, a newer version of the same idea faced the biggest test imaginable. A magnitude nine earthquake. A seismometer on the coast caught the first wave, and power was cut along the line."
 A038,0,60,Nineteen bullet trains were carrying passengers in the region. All of them stopped. None of them derailed. Nobody on board was hurt.
-A038B,0,60,"In fact, bullet trains have derailed only once with passengers on board, in two thousand four. Nobody was hurt then, either."
+A038B,0,60,"In fact, bullet trains have derailed only twice with passengers on board, in two thousand four and two thousand twenty-two. Nobody was hurt either time."
 A039,0,60,"But not every threat comes from the ground. On March twentieth, nineteen ninety-five, members of the Aum Shinrikyo cult released sarin nerve gas on five rush-hour subway trains in central Tokyo."
 A040,0,60,"At Kasumigaseki station, assistant stationmaster Kazumasa Takahashi picked up a leaking bag with his hands and carried it off the train. He died. In total, the attack killed fourteen people and injured more than six thousand."
 A041,0,60,"That's why, for years, you'd struggle to find a trash can in a Tokyo station. The bins were taken away after the attack. The few that came back are see-through."
