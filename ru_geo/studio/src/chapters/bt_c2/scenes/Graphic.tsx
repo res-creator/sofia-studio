@@ -41,7 +41,7 @@ export const Balance: React.FC = () => {
   return (
     <BtGrade look="data" id="g215" top={<Kicker text="ДОРОЖЕ, ЧЕМ ВСЯ НОЧЬ" x={960} y={110} at={d} size={60} anchor="center" color={C.lime} />}>
       <Footage src="bt/c2_sleep.mp4" startFrom={30} vignette={0} filter="blur(18px) brightness(0.5)" />
-      <Balance2D x={960} y={260} w={1000} tilt={tilt} at={-20} a={{ name: "НОЧЬ СНА", v: "180 г", at: -14, color: BT.breath }} b={{ name: "ЧАС БЕГА", v: "240 г", at: at(196.1, S0), color: BT.courier }} />
+      <Balance2D x={960} y={340} w={1000} tilt={tilt} at={-20} a={{ name: "НОЧЬ СНА", v: "180 г", at: -14, color: BT.breath }} b={{ name: "ЧАС БЕГА", v: "240 г", at: at(196.1, S0), color: BT.courier }} />
     </BtGrade>
   );
 };

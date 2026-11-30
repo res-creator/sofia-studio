@@ -193,7 +193,7 @@ export const LuftSign: React.FC<{ x: number; y: number; at?: number; w?: number 
       <div style={{ position: "absolute", left: w / 2 - 14, top: 150, width: 28, height: 360, background: "linear-gradient(90deg,#8a8f96,#d5d9de,#7d838a)" }} />
       <div style={{ position: "relative", background: "#F7F7F2", border: "14px solid #1F6B3A", borderRadius: 18, padding: "22px 30px", textAlign: "center",
         boxShadow: "0 24px 50px rgba(0,0,0,.5)" }}>
-        <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 96, color: "#1F6B3A", letterSpacing: 3, lineHeight: 1 }}>LUFTKURORT</div>
+        <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 78, color: "#1F6B3A", letterSpacing: 2, lineHeight: 1 }}>LUFTKURORT</div>
       </div>
     </div>
   );

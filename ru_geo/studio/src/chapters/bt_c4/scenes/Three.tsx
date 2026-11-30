@@ -34,7 +34,7 @@ export const Loop: React.FC = () => {
       <Tag text="БУЛКА" x={L.bun.x} y={L.bun.y} at={4} size={40} anchor="center" dot={BT.ruble} />
       <Tag text="МИША" x={L.misha.x} y={L.misha.y} at={6} size={40} anchor="center" dot={BT.courier} />
       <Tag text="ВОЗДУХ" x={L.air.x} y={L.air.y} at={at("loop", 319.8)} size={40} anchor="center" dot={BT.breathTint} />
-      <Kicker text="ДОЛГ ВОЗВРАЩЁН" x={1810} y={900} at={at("loop", 321.8)} size={80} anchor="right" color={C.lime} />
+      <Kicker text="ДОЛГ ВОЗВРАЩЁН" x={110} y={110} at={at("loop", 321.8)} size={80} color={C.lime} />
     </>}>
       <AbsoluteFill style={{ background: SKY }}>
         <Canvas><CarbonLoop t={f / 30} cam={cam} loopP={p} misha={f >= e1 ? 1 : 0} /></Canvas>
@@ -48,14 +48,14 @@ export const Loop: React.FC = () => {
 export const Fossil: React.FC = () => {
   const f = useCurrentFrame();
   const k = interpolate(f, [0, 152], [0, 1], { ...clamp, easing: ease.inOut });
-  const cam: Cam = { pos: lerp3([4.6, 0.3, 5.4], [3.8, 1.9, 6.6], k), target: lerp3([1.5, 0.1, 0.6], [1.2, 1.2, 0.2], k), fov: 40 };
+  const cam: Cam = { pos: lerp3([4.6, 0.9, 6.0], [3.8, 2.2, 7.4], k), target: lerp3([1.4, -0.6, 0.6], [1.0, 1.2, 0.2], k), fov: 40 };
   const n = interpolate(f, [at("fossil", 330.4), 152], [0, 60], clamp);
   const oil = project(CL_POINTS.oil, cam), cloud = project(CL_POINTS.cloud, cam);
   return (
     <BtGrade look="fossil" id="g409" top={<>
-      <Tag text="НЕФТЬ · МИЛЛИОНЫ ЛЕТ" x={Math.min(1700, oil.x + 140)} y={oil.y + 70} at={-10} size={42} anchor="right" dot={BT.fossil} />
+      <Tag text="НЕФТЬ · МИЛЛИОНЫ ЛЕТ" x={Math.min(1810, oil.x + 140)} y={Math.min(980, oil.y + 90)} at={-10} size={42} anchor="right" dot={BT.fossil} />
       <Kicker text="ДОБАВЛЯЕМ В ВОЗДУХ" x={110} y={110} at={at("fossil", 331.7)} size={60} color={BT.fossil} />
-      <Tag text="НЕ ВОЗВРАЩАЕТСЯ" x={Math.max(110, cloud.x - 520)} y={Math.max(220, cloud.y - 170)} at={at("fossil", 334.0)} size={48} dot={BT.bad} />
+      <Tag text="НЕ ВОЗВРАЩАЕТСЯ" x={Math.min(1810, cloud.x + 380)} y={Math.min(700, cloud.y + 200)} at={at("fossil", 334.0)} size={48} anchor="right" dot={BT.bad} />
     </>}>
       <AbsoluteFill style={{ background: "linear-gradient(180deg,#5d6f84 0%,#a9a49a 60%,#c7a98a 100%)" }}>
         <Canvas><CarbonLoop t={f / 30} cam={cam} loopP={P.field + f / 150} fossil={1} fossilN={n} exposure={0.95} /></Canvas>

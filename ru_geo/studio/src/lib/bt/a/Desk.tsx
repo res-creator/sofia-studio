@@ -53,7 +53,7 @@ export const InvoicePair3D: React.FC<{ cam: Cam; sheets?: number; stackK?: numbe
 }) => {
   const pa = useCanvasTex(1000, 1414, `A|${totalA}`, (g, W, H) => drawInvoice(g, W, H, { rows: MISHA_ROWS, total: totalA, name: "МИША" }));
   const pb = useCanvasTex(1000, 1414, `B|${totalB}`, (g, W, H) => drawInvoice(g, W, H, { rows: ACC_ROWS, total: totalB, name: "СОСЕД-БУХГАЛТЕР" }));
-  const h = docW * 1.414, th = 0.012;
+  const h = docW * 1.414, th = 0.014;
   const n = Math.round(sheets * stackK);
   return (
     <>
@@ -70,8 +70,6 @@ export const InvoicePair3D: React.FC<{ cam: Cam; sheets?: number; stackK?: numbe
   );
 };
 
-/** World point above the stack (left) / sheet (right) for 2D tags. */
-export const pairTop = (side: "A" | "B", sheets = 14): [number, number, number] => (side === "A" ? [-1.2, 0.012 * sheets + 0.02, -1.4] : [1.25, 0.02, -1.4]);
 
 // ---------- SP4 brass balance ----------
 const brass = (r = 0.28) => <meshStandardMaterial color="#C89B3C" roughness={r} metalness={0.95} />;

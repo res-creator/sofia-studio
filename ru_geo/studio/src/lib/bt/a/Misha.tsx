@@ -104,7 +104,7 @@ export const MishaSleep: React.FC<{ t: number; cam: Cam; births?: Birth[]; breat
       <mesh position={[0, 0.45, 0]} castShadow receiveShadow><boxGeometry args={[2.2, 0.18, 1.15]} />{Mat("#e9e6df", 0.9)}</mesh>
       <mesh position={[-0.88, 0.6, 0]} castShadow><boxGeometry args={[0.42, 0.14, 0.8]} />{Mat("#f1efe9", 0.9)}</mesh>
       {/* blanket over the body: rises and falls with the breath */}
-      <mesh position={[0.25, 0.62 + 0.02 * breath, 0]} castShadow scale={[1, 1 + 0.12 * breath, 1]}><capsuleGeometry args={[0.2, 1.3, 8, 16]} /><meshStandardMaterial color="#3f5d7a" roughness={0.9} /></mesh>
+      <mesh position={[0.25, 0.62 + 0.02 * breath, 0]} rotation={[0, 0, Math.PI / 2]} castShadow scale={[1 + 0.12 * breath, 1, 1]}><capsuleGeometry args={[0.2, 1.3, 8, 16]} /><meshStandardMaterial color="#3f5d7a" roughness={0.9} /></mesh>
       <mesh position={[0.25, 0.56, 0]} castShadow><boxGeometry args={[1.75, 0.12, 1.12]} />{Mat("#3f5d7a", 0.9)}</mesh>
       {/* orange sleeve over the blanket */}
       <mesh position={[-0.45, 0.8, 0.22]} rotation={[0, 0.3, Math.PI / 2]} castShadow><capsuleGeometry args={[0.055, 0.4, 6, 12]} />{Mat(BT.courier, 0.75)}</mesh>

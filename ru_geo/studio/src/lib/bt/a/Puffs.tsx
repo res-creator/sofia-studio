@@ -75,8 +75,8 @@ export const Wisps2D: React.FC<{ points: [number, number][]; rate?: number; dir?
       const ang = Math.atan2(dir[1], dir[0]) * 180 / Math.PI;
       els.push(<div key={`${i}-${p}`} style={{ position: "absolute", left: x + dir[0] * go + sway - r * 1.3, top: y + dir[1] * go - r * 0.7, width: r * 2.6, height: r * 1.4,
         transform: `rotate(${ang + 90 + (random(`${seed}a${i}${p}`) - 0.5) * 40}deg)`, filter: `blur(${blur + 8 * u}px)`, borderRadius: "50%",
-        background: `radial-gradient(ellipse at 50% 55%, rgba(${color},${a}) 0%, rgba(${color},${a * 0.55}) 35%, rgba(${color},0) 72%)` }} />);
+        background: `radial-gradient(ellipse at 50% 55%, rgba(${color},${Math.min(1, a * 1.6)}) 0%, rgba(${color},${a * 0.9}) 38%, rgba(${color},0) 72%)` }} />);
     }
   });
-  return <div style={{ position: "absolute", inset: 0, pointerEvents: "none", mixBlendMode: "screen" }}>{els}</div>;
+  return <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>{els}</div>;
 };

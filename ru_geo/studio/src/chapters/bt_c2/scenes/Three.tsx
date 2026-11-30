@@ -40,12 +40,12 @@ export const Misha: React.FC = () => {
 export const Stack: React.FC = () => {
   const f = useCurrentFrame(), S0 = 148.1;
   const p = interpolate(f, [0, 132], [0, 1], { ...clamp, easing: ease.inOut });
-  const cam: Cam = { pos: lerp3([0.3, 4.6, 3.3], [-0.2, 3.9, 3.6], p), target: lerp3([0.1, 0, 0.3], [0.0, 0, 0.1], p), fov: 40 };
+  const cam: Cam = { pos: lerp3([1.2, 2.2, 4.6], [-0.4, 2.5, 4.4], p), target: lerp3([0.0, 0.1, -0.6], [0.0, 0.1, -0.7], p), fov: 40 };
   const k = interpolate(f, [0, 40], [0.35, 1], { ...clamp, easing: ease.out });
   return (
     <BtGrade look="paper" id="g204" top={<BigNumber n="≈ × 1,5" label="выдох курьера на велосипеде против офисного дня (наш расчёт)" x={110} y={90} at={at(150.0, S0)} size={130} labelSize={40} labelWidth={1200} />}>
       <AbsoluteFill style={{ background: "#1a120b" }}>
-        <Canvas><InvoicePair3D cam={cam} sheets={16} stackK={k} /></Canvas>
+        <Canvas><InvoicePair3D cam={cam} sheets={34} stackK={k} /></Canvas>
       </AbsoluteFill>
     </BtGrade>
   );
@@ -57,15 +57,15 @@ export const Uphill: React.FC = () => {
   const f = useCurrentFrame(), t = f / 30, S0 = 164.2, hold = (170.0 - S0);
   const slope = 0.13;
   const p = interpolate(f, [0, 240], [0, 1], { ...clamp, easing: ease.inOut });
-  const cam: Cam = { pos: lerp3([0.2, 1.4, 4.4], [1.6, 1.75, 2.6], p), target: lerp3([0.0, 1.1, 0], [0.3, 1.45, 0], p), fov: 36 };
+  const cam: Cam = { pos: lerp3([0.2, 1.4, 4.4], [1.9, 1.6, 3.6], p), target: lerp3([0.0, 1.1, 0], [0.2, 1.3, 0], p), fov: 36 };
   const cheeks = interpolate(t, [hold + 0.1, hold + 0.6], [0, 1], { ...clamp, easing: ease.out });
   const births: Birth[] = breaths(-1.2, hold, 0.45, MOUTH, BACK, { accel: 0.97, size: 1.1 });
   const head = project(mishaHead(slope), cam);
   return (
     <BtGrade look="air" id="g209" top={<>
-      <Kicker text="В ГОРУ: ВЫДОХ ЧАЩЕ" x={110} y={110} at={-10} size={56} />
-      <Leader x1={head.x} y1={head.y - 30} x2={head.x - 200} y2={head.y - 230} at={at(170.0, S0)} color={BT.bad} />
-      <Tag text="ЗАДЕРЖАЛ ДЫХАНИЕ" x={head.x - 200} y={head.y - 230} at={at(170.0, S0) + 4} size={50} dot={BT.bad} anchor="right" />
+      <div style={{ opacity: interpolate(f, [at(169.8, S0), at(170.0, S0)], [1, 0], clamp) }}><Kicker text="В ГОРУ: ВЫДОХ ЧАЩЕ" x={110} y={110} at={-10} size={56} /></div>
+      <Leader x1={head.x} y1={head.y - 30} x2={head.x + 160} y2={Math.max(200, head.y - 200)} at={at(170.0, S0)} color={BT.bad} />
+      <Tag text="ЗАДЕРЖАЛ ДЫХАНИЕ" x={Math.min(head.x + 160, 1810 - 560)} y={Math.max(200, head.y - 200)} at={at(170.0, S0) + 4} size={50} dot={BT.bad} />
       <Kicker text="БЕСПОЛЕЗНО" x={110} y={900} at={at(171.3, S0)} size={72} color={C.lime} />
     </>}>
       <AbsoluteFill style={{ background: SKY }}>

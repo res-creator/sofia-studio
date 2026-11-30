@@ -204,7 +204,7 @@ export const RealBill: React.FC = () => (
   <BtGrade look="fossil" id="g613">
     {BILL.map(([src, word, from], i) => (
       <Sequence key={i} from={from} durationInFrames={(BILL[i + 1]?.[2] ?? 115) - from}>
-        {i === 1 ? <Footage src={src} scale={[1.7, 1.74]} pan={[[0, -370], [0, -376]]} vignette={0} /> : <Footage src={src} scale={[1.05, 1.12]} vignette={0} />}
+        {i === 1 ? <Footage src={src} scale={[1.7, 1.74]} pan={[[-250, -372], [-262, -376]]} vignette={0} /> : <Footage src={src} scale={[1.05, 1.12]} vignette={0} />}
         <AbsoluteFill><Kicker text={word} x={960} y={840} at={2} size={110} anchor="center" color={i === 2 ? "#fff" : BT.fossil} /></AbsoluteFill>
       </Sequence>
     ))}

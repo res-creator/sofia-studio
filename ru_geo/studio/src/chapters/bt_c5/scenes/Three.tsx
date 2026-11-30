@@ -35,7 +35,7 @@ export const Denmark: React.FC = () => {
       <Tag text="ДАНИЯ" x={pin.x + 220} y={pin.y - 170} at={18} size={56} dot={BT.fossil} />
       <ClockPlate from="2026" to="2030" at={at("denmark", 396.9)} roll={[at("denmark", 397.1), at("denmark", 397.9)]} x={1500} y={760} size={120} caption="фермеры платят за выбросы скота" />
     </>}>
-      <EarthScene utc={12.3} cam={cam} dayGain={1.7} nightBoost={2.0} inner={farmPuffs(DK, f / 30 + 2, k)} />
+      <EarthScene utc={7.2} cam={cam} dayGain={2.0} nightBoost={2.0} inner={farmPuffs(DK, f / 30 + 2, k)} />
     </BtGrade>
   );
 };
@@ -45,8 +45,8 @@ export const Nz: React.FC = () => {
   const f = useCurrentFrame();
   const w = interpolate(f, [0, 34], [0, 1], { ...clamp, easing: ease.inOut });
   const s = interpolate(f, [34, 136], [0, 1], { ...clamp, easing: ease.out });
-  const cam: EarthCam = { lat: lerp(lerp(15, -30, w), -36, s), lon: lerp(lerp(105, 160, w), 172, s), dist: lerp(lerp(2.2, 3.2, Math.sin(w * Math.PI)), 1.85, s),
-    tlat: lerp(lerp(12, -35, w), -41, s), tlon: lerp(lerp(105, 165, w), 173, s), tdist: lerp(0.4, 0.8, s), fov: 30 };
+  const cam: EarthCam = { lat: lerp(lerp(-5, -30, w), -36, s), lon: lerp(lerp(135, 160, w), 172, s), dist: lerp(lerp(2.4, 3.2, Math.sin(w * Math.PI)), 2.5, s),
+    tlat: lerp(lerp(-8, -35, w), -41, s), tlon: lerp(lerp(135, 165, w), 173, s), tdist: lerp(0.4, 0.8, s), fov: 30 };
   const pin = earthToScreen(-41.3, 174.0, cam);
   const k = interpolate(f, [30, 70], [0, 1], clamp);
   return (
@@ -55,7 +55,7 @@ export const Nz: React.FC = () => {
         <Tag text="НОВАЯ ЗЕЛАНДИЯ" x={pin.x - 240} y={pin.y - 190} at={44} size={52} anchor="right" dot={BT.fossil} /></>}
       <BigNumber n="× 6+" label="коров и овец больше, чем людей" x={110} y={680} at={at("nz", 421.0)} size={170} labelSize={44} labelWidth={900} />
     </>}>
-      <EarthScene utc={0.6} cam={cam} dayGain={1.15} nightBoost={2.0} inner={farmPuffs(NZ, f / 30 + 2, k)} />
+      <EarthScene utc={19.7} cam={cam} dayGain={1.15} nightBoost={2.0} inner={farmPuffs(NZ, f / 30 + 2, k)} />
     </BtGrade>
   );
 };
@@ -65,7 +65,7 @@ export const Nz: React.FC = () => {
 export const WindowTax: React.FC = () => {
   const f = useCurrentFrame();
   const p = interpolate(f, [0, 205], [0, 1], { ...clamp, easing: ease.inOut });
-  const cam: Cam = { pos: lerp3([-6.4, 2.6, 11.4], [-5.0, 2.8, 10.6], p), target: lerp3([-2.0, 2.5, 0], [-1.8, 2.5, 0], p), fov: 36 };
+  const cam: Cam = { pos: lerp3([-6.4, 2.6, 11.4], [-5.0, 2.8, 10.6], p), target: lerp3([-2.6, 2.5, 0], [-2.4, 2.5, 0], p), fov: 36 };
   const b0 = at("windowTax", 447.0);
   return (
     <BtGrade look="paper" id="g513" top={<>

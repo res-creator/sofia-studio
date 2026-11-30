@@ -41,7 +41,7 @@ export const Cells: React.FC = () => {
   return (
     <BtGrade look="field" id="g206" top={<>
       <Kicker text="НЕ В ЛЁГКИХ" x={110} y={110} at={-10} size={64} />
-      <Strike x={100} y={150} w={470} at={4} rot={-3} thick={18} />
+      <Strike x={100} y={150} w={570} at={4} rot={-3} thick={18} />
       <Kicker text="А В КЛЕТКАХ" x={110} y={210} at={at(157.2, S0)} size={72} color={C.lime} />
       <Tag text="ЕДА СГОРАЕТ → CO2" x={1810} y={900} at={g} size={50} dot={BT.fossil} anchor="right" />
     </>}>
@@ -123,7 +123,7 @@ export const Stadium: React.FC = () => {
       <div style={{ opacity: gk }}><OutlineText text="ГОЛ!" size={200} x={1400} y={420} width={900} start={g} dur={6} stroke={8} glow={1} /></div>
     </>}>
       <Footage src="bt/c2_stadium.mp4" scale={[1.04, 1.1]} vignette={0} filter="brightness(0.9)">
-        <Wisps2D points={STANDS} rate={0.28 + 0.4 * gk} size={200} opacity={0.3} seed="st17" life={3.4} />
+        <Wisps2D points={STANDS} rate={0.28 + 0.4 * gk} size={200} opacity={0.36} seed="st17" life={3.4} />
       </Footage>
     </BtGrade>
   );
@@ -139,7 +139,7 @@ export const Liner: React.FC = () => {
       <BigNumber n="≈ 7,6 т / ч" label="CO2 лайнера типа A320 за час полёта (наш расчёт)" x={110} y={780} at={at(214.6, S0)} size={130} labelSize={40} labelWidth={1100} />
     </>}>
       <Footage src="bt/c2_airliner.mp4" scale={[1.04, 1.1]} vignette={0}>
-        <Wisps2D points={[[1700, 560]]} rate={2.2} dir={[260, 40]} size={150} opacity={0.5} color={FOSSIL} seed="l18" life={1.6} blur={8} />
+        <Wisps2D points={[[1700, 560]]} rate={2.2} dir={[260, 40]} size={170} opacity={0.6} color={FOSSIL} seed="l18" life={1.6} blur={8} />
       </Footage>
     </BtGrade>
   );
