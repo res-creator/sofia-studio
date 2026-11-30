@@ -1,14 +1,14 @@
 """Editor pass (friend_breakup, Nov 30 2026): ONE continuous final mix for the whole film (replaces the 7 per-chapter mixes).
-  python3 tools/fb/mix_full_bt.py <workdir> [music_gain_db=-4] [duck_db=6]      needs <workdir>/sfx_full.wav (tools/fb/sfx_bus_bt.py)
+  python3 tools/fb/mix_full_fb.py <workdir> [music_gain_db=-4] [duck_db=6]      needs <workdir>/sfx_full.wav (tools/fb/sfx_bus_fb.py)
 Voice: ../friend_breakup/vo_clone/vo.mp3 unchanged at 0. Music: ../friend_breakup/music_full.wav (one bed, tools/fb/music_bed.py; crossfades
-132.8–137.8 and 389.7–394.8 under the chapter cards), ducked `duck_db` under speech by a smooth voice envelope (80 ms attack, 0.25 s hold, 0.7 s release: no
+240.8–245.8 and 422.7–427.8 under the chapter cards), ducked `duck_db` under speech by a smooth voice envelope (80 ms attack, 0.25 s hold, 0.7 s release: no
 pumping between words; a sidechain compressor let the bed jump ~15 dB in every pause). SFX: the bus,
 low-passed 4 kHz. Stems are summed here, one master gain sets −14.0 LUFS integrated, then an oversampled limiter (TP ≤ −1.5 dBTP).
 Writes <workdir>/full_mix.wav (48 kHz 24-bit) and prints the loudness report (music under speech / in gaps, SFX vs voice, seams)."""
 import os, subprocess, sys, numpy as np, soundfile as sf, pyloudnorm as pyln
 W = sys.argv[1]; MG_DB = float(sys.argv[2]) if len(sys.argv) > 2 else -4.0; DUCK = float(sys.argv[3]) if len(sys.argv) > 3 else 6.0
 EP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'friend_breakup'))
-SR = 48000; D = 17052 / 30; N = int(round(D * SR))
+SR = 48000; D = 17439 / 30; N = int(round(D * SR))
 def ff(args, out):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *args, '-c:a', 'pcm_f32le', '-ar', str(SR), '-ac', '2', out], check=True); x, _ = sf.read(out); os.remove(out)
     y = np.zeros((N, 2)); y[:min(N, len(x))] = x[:N]; return y
@@ -41,5 +41,5 @@ print(f'voice {meter.integrated_loudness(Vg):.1f} LUFS | music under speech (med
       f'SFX integrated {meter.integrated_loudness(Sg):.1f} (voice − {meter.integrated_loudness(Vg) - meter.integrated_loudness(Sg):.1f} dB), SFX 0.4 s max {ls.max():.1f}')
 x, _ = sf.read(f'{W}/full_mix.wav'); print('sample peak %.2f dBFS, clipped samples %d' % (20 * np.log10(np.abs(x).max()), int((np.abs(x) >= 0.999).sum())))
 M0g = M0 * g
-for a, b in [(128, 142), (385, 399)]:  # un-ducked bed level around the crossfades, 1 s RMS (dBFS): must not jump
+for a, b in [(238, 252), (420, 434)]:  # un-ducked bed level around the crossfades, 1 s RMS (dBFS): must not jump
     print(f'bed {a}–{b} s:', ' '.join('%.1f' % (20 * np.log10(np.sqrt(np.mean(M0g[int(t * SR):int((t + 1) * SR)] ** 2)) + 1e-9)) for t in range(a, b)))

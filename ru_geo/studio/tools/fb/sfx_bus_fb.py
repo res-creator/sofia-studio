@@ -1,15 +1,15 @@
-"""Editor pass (friend_breakup, Nov 30 2026): ONE continuous SFX bus for the whole film from the chapter cue sheets (bt copy of
-tools/ws/sfx_bus_ws.py).   python3 tools/fb/sfx_bus_bt.py <sfx_dir> <vo.mp3> <out.wav> [target_db_under_voice=24] [duck_db=6]
-<sfx_dir>/bt_cN.wav come from tools/fb/sfx_bt_cN.py <dur> (same cue sheets as the chapter renders). Each chapter is first matched
+"""Editor pass (friend_breakup, Nov 30 2026): ONE continuous SFX bus for the whole film from the chapter cue sheets (fb copy of tools/bt/sfx_bus_bt.py / 
+tools/ws/sfx_bus_ws.py).   python3 tools/fb/sfx_bus_fb.py <sfx_dir> <vo.mp3> <out.wav> [target_db_under_voice=24] [duck_db=6]
+<sfx_dir>/fb_cN.wav come from tools/fb/sfx_fb_cN.py <dur> (same cue sheets as the chapter renders). Each chapter is first matched
 like tools/fb/mix_audio.py did (SFX integrated = voice − 18 dB in that window), placed at its frame offset and ducked `duck_db` under
 speech (20 ms RMS envelope, 40 ms attack / 300 ms release). Then ONE global gain sets the whole bus to `target` dB under the voice
 (owner: accents just audible, 22–26 dB under; the chapter mixes had it ~28 dB under = barely audible), and a slow peak guard keeps
 every 0.4 s window of the bus ≥ 14 dB under the voice's integrated level (soft flash hits, no spikes). The bus is low-passed 4 kHz
-in the final mix (tools/fb/assemble_bt.sh). Prints voice vs SFX: integrated and short-term under speech."""
+in the final mix (tools/fb/assemble_fb.sh (to write, copy of tools/bt/assemble_bt.sh)). Prints voice vs SFX: integrated and short-term under speech."""
 import subprocess, sys, wave, numpy as np, pyloudnorm as pyln
-C = [("bt_c0", 0, 1711), ("bt_c1", 1711, 2423), ("bt_c2", 4134, 2804), ("bt_c3", 6938, 2231), ("bt_c4", 9169, 2673),
-     ("bt_c5", 11842, 2727), ("bt_c6", 14569, 2483)]
-SR = 48000; D = 17052 / 30; N = int(D * SR)
+C = [("fb_c0", 0, 1730), ("fb_c1", 1730, 2220), ("fb_c2", 3950, 3422), ("fb_c3", 7372, 2187), ("fb_c4", 9559, 3272),
+     ("fb_c5", 12831, 2872), ("fb_c6", 15703, 1736)]
+SR = 48000; D = 17439 / 30; N = int(D * SR)
 meter = pyln.Meter(SR)
 def load_vo(p):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
