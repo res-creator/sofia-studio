@@ -1,0 +1,62 @@
+A001 0.778 replace: eighteen hundred -> 1 800 | replace: fifty thousand -> 50 000
+A002 0.800 replace: two hundred -> 200
+A003 1.000 
+A004 1.000 
+A005 1.000 
+A006 0.829 replace: nineteen oh five -> 1905 | replace: leonis -> leo niss
+A007 1.000 
+A007B 1.000 
+A008 1.000 
+A010 1.000 
+A011 0.933 replace: thirty seven -> 37
+A012 1.000 
+A013 1.000 
+A013B 0.831 replace: nineteen twenty -> 1920 | replace: nineteen twenty five -> 1925 | replace: nineteen twenty seven -> 1927
+A014 0.889 replace: leonis -> leo niss | replace: forty five -> 45
+A014B 1.000 
+A015 1.000 
+A016 1.000 
+A017 0.833 replace: two thousand eleven -> 2011 | replace: two hundred and forty dollars -> 240
+A018 1.000 
+A019 1.000 
+A019B 1.000 
+A020 1.000 
+A021 0.600 replace: twenty ten -> 2010 | replace: one hundred and twelve -> 112
+A022 0.667 replace: leonis malburg -> leo niss malberg | replace: leonis's -> leo niss's | replace: nineteen fifty six -> 1956 | replace: nineteen seventy four -> 1974
+A023 0.957 replace: two thousand nine -> 2009
+A024 1.000 
+A025 0.933 replace: malkenhorst -> malkin horst
+A026 0.800 replace: two thousand eleven -> 2011 | replace: sixty thousand dollars -> 60 000
+A027 0.746 replace: five hundred thousand dollars -> 500 000 | replace: two thousand twelve -> 2012 | replace: a hundred and sixteen thousand -> 116 000
+A028 0.848 replace: eight hundred thousand dollars -> 800 000 | replace: two thousand eleven -> 2011
+A029 0.935 replace: two thousand eight -> 2008
+A030 0.750 replace: two hundred and twelve thousand dollars -> 212 000
+A030B 0.865 replace: seventy thousand dollars -> 70 000
+A031 0.897 replace: twenty ten -> 2010
+A032 0.867 replace: twenty eleven -> 2011 | replace: a hundred and fifty -> 150
+A033 1.000 
+A034 0.857 replace: sixty two -> 62 | replace: seven -> 7
+A035 1.000 
+A036 1.000 
+A037 0.857 replace: seventy thousand dollars -> 70 000 | replace: twenty five thousand -> 25 000
+A038 0.870 replace: twenty fifteen -> 2015 | replace: forty five -> 45
+A039 0.571 replace: twenty twenty -> 2020 | replace: two hundred and twenty two -> 222
+A040 1.000 
+A041 0.897 replace: sights -> sites | replace: nineteen fifty seven -> 1957
+A042 0.825 replace: twenty nineteen -> 2019 | replace: twenty twenty three -> 2023 | replace: eighteen hundred -> 1 800
+A042B 0.974 replace: cantella's -> cantelas
+A043 0.915 replace: exide -> ex eyed | replace: ninety -> 90
+A044 0.909 replace: ten thousand -> 10 000
+A045 0.833 replace: twenty fifteen -> 2015 | replace: five hundred -> 500 | delete: dollars ->  | replace: sixty five hundred -> 6 500
+A046 1.000 
+A047 0.918 replace: twenty six thousand -> 26 000
+A047B 1.000 
+A048 1.000 
+A049 0.714 replace: twenty twenty six -> 2026 | replace: a hundred and eight -> 108 | replace: fifty four -> 54
+A050 0.727 replace: thirty eight -> 38
+A051 0.759 replace: thirty eight -> 38 | replace: fifty thousand -> 50 000
+A052 1.000 
+A052B 1.000 
+A053 0.909 replace: twenty eleven -> 2011
+A054 1.000 
+A055 1.000 
