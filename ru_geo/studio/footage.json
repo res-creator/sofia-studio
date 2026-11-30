@@ -1366,19 +1366,6 @@
    "credit": "Pixabay / 2427999"
   },
   {
-   "name": "hg/c5_bp",
-   "chapter": "hg_c5",
-   "local": "raw/hg/px49815.mp4",
-   "download": "https://cdn.pixabay.com/video/2020/09/13/49815-458438877_large.mp4",
-   "ss": 0.0,
-   "dur": 0.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-49815/",
-   "author": "Hassas_Arts",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Hassas_Arts"
-  },
-  {
    "name": "hg/c5_phone",
    "chapter": "hg_c5",
    "local": "raw/hg/px3176.mp4",
@@ -1390,19 +1377,6 @@
    "author": "Coverr-Free-Footage",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / Coverr-Free-Footage"
-  },
-  {
-   "name": "hg/h2_commuters",
-   "chapter": "hg_c2",
-   "local": "raw/hg/px36510.mp4",
-   "download": "https://cdn.pixabay.com/video/2020/04/18/36510-411342239_large.mp4",
-   "ss": 0.0,
-   "dur": 0.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-36510/",
-   "author": "Joker911",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Joker911"
   },
   {
    "name": "hg/c5_contract",
@@ -1455,19 +1429,6 @@
    "author": "RafterJr72",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / RafterJr72"
-  },
-  {
-   "name": "hg/h3_alarm",
-   "chapter": "hg_c3",
-   "local": "raw/hg/px19044.mp4",
-   "download": "https://cdn.pixabay.com/video/2018/11/01/19044-298313350_large.mp4",
-   "ss": 0.0,
-   "dur": 0.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-19044/",
-   "author": "MarcusValleCriar",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / MarcusValleCriar"
   },
   {
    "name": "hg/h3_bus",
@@ -1728,6 +1689,45 @@
    "author": "Dx21",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / Dx21"
+  },
+  {
+   "name": "hg/h2_commuters",
+   "chapter": "hg_c2",
+   "local": "raw/hg/px36510.mp4",
+   "download": "https://cdn.pixabay.com/video/2020/04/18/36510-411342239_large.mp4",
+   "ss": 0.5,
+   "dur": 6.5,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-36510/",
+   "author": "Joker911",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Joker911"
+  },
+  {
+   "name": "hg/c5_bp",
+   "chapter": "hg_c5",
+   "local": "raw/hg/px49815.mp4",
+   "download": "https://cdn.pixabay.com/video/2020/09/13/49815-458438877_large.mp4",
+   "ss": 2.0,
+   "dur": 3.65,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-49815/",
+   "author": "Hassas_Arts",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Hassas_Arts"
+  },
+  {
+   "name": "hg/h3_alarm",
+   "chapter": "hg_c3",
+   "local": "raw/hg/px19044.mp4",
+   "download": "https://cdn.pixabay.com/video/2018/11/01/19044-298313350_large.mp4",
+   "ss": 1.0,
+   "dur": 1.8,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-19044/",
+   "author": "MarcusValleCriar",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / MarcusValleCriar"
   }
  ],
  "photos": [
