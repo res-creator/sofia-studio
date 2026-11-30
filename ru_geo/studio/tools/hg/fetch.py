@@ -29,7 +29,7 @@ if not os.path.exists(raw) or os.path.getsize(raw) < 1000:
 info = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=width,height', '-of', 'csv=p=0', raw], capture_output=True, text=True).stdout.split()
 print('raw', raw, info)
 if float(dur) > 0:
-    subprocess.run(['bash', f'{R}/tools/prep_footage.sh', f'hg/{name}', raw, ss, dur, speed], check=True)
+    subprocess.run(['bash', f'{R}/tools/prep_footage.sh', f'hg/{name}', raw, ss, dur, speed], check=True, stdin=subprocess.DEVNULL)
 F = f'{R}/footage.json'; d = json.load(open(F))
 d['clips'] = [c for c in d['clips'] if c.get('name') != rec['name']] + [rec]
 tmp = F + '.tmp'; json.dump(d, open(tmp, 'w'), ensure_ascii=False, indent=1); json.load(open(tmp)); os.replace(tmp, F)
