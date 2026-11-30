@@ -54,3 +54,11 @@ Read before writing or editing any episode.
 - Crop portraits with the face in frame.
 - Fact-check comparisons against SOURCES (ratios like "a third", "half", "only once") and dated phrasing ("first winter", "new").
 - Mix: 3 s end fade + limiter are in mix.py; red chart colour renders grey; only yellow accent.
+
+## Photo motion (owner choice, Nov 30 2026)
+Demo: scratchpad motion_demo.mp4 (options 0/A/B/C/D/E/F). Owner approved **0, A, C, D, E — used by meaning**; B (punch-in cut) and F (3 crops) not chosen.
+- 0 still: default for most photos (keep holds ≤5-6 s, then a new shot).
+- A slow pull-back: centered zoom-out ~1.18→1.0 with ease-out, never sideways; for establishing shots / reveals, sparingly (≈1 in 5 photos).
+- C spotlight + yellow circle: photo dims ~55%, soft spotlight, yellow #FFD60A ring draws in ~1.5 s; when the voice points at a detail ("this house", "that pipe").
+- D photo card pop-in: photo in a white frame with soft shadow over its own blurred, darkened copy; quick 0.25 s scale 0.9→1, then still; for archive/old photos and documents.
+- E then/now wipe: left-to-right wipe with a thin yellow line between two photos of the same place; for before/after comparisons.
