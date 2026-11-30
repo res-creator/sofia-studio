@@ -74,7 +74,7 @@ export const Reflector: React.FC = () => {
   const cam: Cam = { pos: routePoint(s - lerp(2.6, 2.0, p), VARYA_SIDE + lerp(0.9, 0.5, p), lerp(1.35, 1.2, p)), target: routePoint(s + 3, VARYA_SIDE - 0.2, 1.0), fov: 40 };
   const carS = s - 34 + f * 0.36;              // car closes in from behind and passes at the end
   const d = s - carS;                           // metres behind her
-  const refl = d > 0 ? interpolate(d, [3, 9, 26], [0.2, 1.25, 0], clamp) : interpolate(d, [-4, 0], [0, 0.3], clamp);
+  const refl = d > 0 ? interpolate(d, [3, 9, 26], [0.15, 0.75, 0], clamp) : interpolate(d, [-4, 0], [0, 0.3], clamp);
   const r = project(routePoint(s, VARYA_SIDE, 1.08), cam);
   return (
     <WsGrade look="night" id="g04" top={<>
@@ -93,9 +93,9 @@ export const Lamps23: React.FC = () => {
   const t = 16.7 + f / 30, s = S_AT(t);
   const mid = routePoint(70, 0, 0);
   const up = interpolate(f, [0, 40], [0, 1], { ...clamp, easing: ease.inOut });
-  const down = interpolate(f, [78, 124], [0, 1], { ...clamp, easing: ease.inOut });
+  const down = interpolate(f, [72, 108], [0, 1], { ...clamp, easing: ease.inOut });
   const camA = { pos: routePoint(s - 9, 7, 7), target: routePoint(s + 14, 0, 1) };
-  const camB = { pos: [mid[0] - 62, 58, mid[2] + 18], target: [mid[0] + 2, 0, mid[2] - 8] };
+  const camB = { pos: routePoint(s - 6, -16, 24) as number[], target: routePoint(s + 34, 2, 0) as number[] };
   const camC = { pos: routePoint(s + 5.5, -2.8, 2.4), target: routePoint(s, VARYA_SIDE, 1.0) };
   const pos = down > 0 ? lerp3(camB.pos, camC.pos, down) : lerp3(camA.pos, camB.pos, up);
   const tgt = down > 0 ? lerp3(camB.target, camC.target, down) : lerp3(camA.target, camB.target, up);
@@ -105,12 +105,12 @@ export const Lamps23: React.FC = () => {
   const n = Math.min(23, 6 + Math.max(0, counted.filter((c) => c >= 0).length));
   const lastChange = Math.min(11, Math.max(0, f));
   const glowAll = interpolate(f, [26, 34, 60], [1, 1.35, 1], clamp);
-  const wire = interpolate(f, [92, 112], [0, 1], clamp);
+  const wire = interpolate(f, [100, 118], [0, 1], clamp);
   const v = project(routePoint(s, VARYA_SIDE, 1.8), cam);
   return (
     <WsGrade look="night" id="g06" top={<>
       <div style={{ position: "absolute", inset: 0, opacity: interpolate(f, [70, 84], [1, 0], clamp) }}><LampCounter n={n} changedAt={lastChange} f={f} /></div>
-      {f >= 92 && <Tag text="ПЕРСОНАЖ ПРИДУМАН" x={v.x - 60} y={v.y - 110} at={96} size={46} dot={C.crimson} anchor="right" />}
+      {f >= 104 && <Tag text="ПЕРСОНАЖ ПРИДУМАН" x={v.x - 60} y={v.y - 110} at={106} size={46} dot={C.crimson} anchor="right" />}
     </>}>
       <Diorama s={s} t={t} cam={cam} counted={counted.map((c) => (c >= 0 ? c : -1))} lampsOn={glowAll} wire={wire} fog={0.012} />
     </WsGrade>

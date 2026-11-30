@@ -84,26 +84,26 @@ const Buildings: React.FC = () => {
     let s = -16; let k = 0;
     while (s < ROUTE_LEN + 40) {
       const w = 16 + random(`bw${k}`) * 14, h = 15 + random(`bh${k}`) * 9, d = 12;
-      const p = routePoint(s + w / 2, 11 + d / 2, h / 2); const yaw = routeYaw(s + w / 2);
-      blocks.push({ p, s: [w, h, d], yaw, c: ["#18212f", "#1c2534", "#151d2a", "#202838"][k % 4] });
+      const p = routePoint(s + w / 2, 11 + d / 2, h / 2); const yaw = routeYaw(s + w / 2) + Math.PI / 2; // box width runs along the street
+      blocks.push({ p, s: [w, h, d], yaw, c: ["#26314a", "#2b3650", "#222c42", "#303b55"][k % 4] });
       // windows: 4 floors x n cols on the street-facing side
       const cols = Math.floor(w / 3.2), floors = Math.floor((h - 3) / 3.1);
       for (let f = 0; f < floors; f++) for (let c = 0; c < cols; c++) {
         const ss = s + 1.6 + c * 3.2; const q = routePoint(ss, 11 - 0.06, 2.4 + f * 3.1);
-        const m = new THREE.Matrix4().makeRotationY(routeYaw(ss)); m.setPosition(q[0], q[1], q[2]);
-        (random(`wn${k}-${f}-${c}`) < 0.38 ? wins : dark).push(m);
+        const m = new THREE.Matrix4().makeRotationY(routeYaw(ss) + Math.PI / 2); m.setPosition(q[0], q[1], q[2]); // window plane lies on the facade
+        (random(`wn${k}-${f}-${c}`) < 0.45 ? wins : dark).push(m);
       }
       s += w + 1.5; k++;
     }
     return { blocks, wins, dark };
   }, []);
   const inst = useMemo(() => {
-    const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.3, 1.7), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffbf73").multiplyScalar(1.1), side: THREE.DoubleSide }), wins.length);
-    wins.forEach((w, i) => m.setMatrixAt(i, w)); m.instanceMatrix.needsUpdate = true; return m;
+    const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.3, 1.7), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffb56a").multiplyScalar(0.8), side: THREE.DoubleSide }), wins.length);
+    wins.forEach((w, i) => m.setMatrixAt(i, w)); m.instanceMatrix.needsUpdate = true; m.frustumCulled = false; return m;
   }, [wins]);
   const instDark = useMemo(() => {
     const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.3, 1.7), new THREE.MeshStandardMaterial({ color: "#0b1322", metalness: 0.6, roughness: 0.25, side: THREE.DoubleSide }), dark.length);
-    dark.forEach((w, i) => m.setMatrixAt(i, w)); m.instanceMatrix.needsUpdate = true; return m;
+    dark.forEach((w, i) => m.setMatrixAt(i, w)); m.instanceMatrix.needsUpdate = true; m.frustumCulled = false; return m;
   }, [dark]);
   return (
     <group>
@@ -173,8 +173,8 @@ const Varya: React.FC<{ s: number; phase: number; reflector: number; wire: numbe
         <M color={coat} pos={[0, 0.98, 0]}><cylinderGeometry args={[0.16, 0.25, 0.7, 18]} /></M>
         <M color={coat} pos={[0, 1.32, 0]}><sphereGeometry args={[0.165, 16, 10]} /></M>
         {/* arms pivot at shoulders, swing opposite to legs */}
-        <group position={[0.17, 1.3, 0]} rotation={[-sw * 0.8, 0, 0.1]}><M color={coat} pos={[0, -0.23, 0]}><capsuleGeometry args={[0.055, 0.4, 4, 8]} /></M></group>
-        <group position={[-0.17, 1.3, 0]} rotation={[sw * 0.8, 0, -0.1]}><M color={coat} pos={[0, -0.23, 0]}><capsuleGeometry args={[0.055, 0.4, 4, 8]} /></M></group>
+        <group position={[0.19, 1.3, 0]} rotation={[-sw * 0.8, 0, -0.05]}><M color={coat} pos={[0, -0.23, 0]}><capsuleGeometry args={[0.055, 0.4, 4, 8]} /></M></group>
+        <group position={[-0.19, 1.3, 0]} rotation={[sw * 0.8, 0, 0.05]}><M color={coat} pos={[0, -0.23, 0]}><capsuleGeometry args={[0.055, 0.4, 4, 8]} /></M></group>
         {/* head + scarf + knit hat with pompom */}
         <M color="#d9c6b3" rough={0.6} pos={[0, 1.55, 0]}><sphereGeometry args={[0.135, 20, 14]} /></M>
         <M color="#8E2F3A" pos={[0, 1.42, 0]}><torusGeometry args={[0.11, 0.045, 8, 18]} /></M>
@@ -188,7 +188,7 @@ const Varya: React.FC<{ s: number; phase: number; reflector: number; wire: numbe
           <meshBasicMaterial color={new THREE.Color("#cfe9ff").multiplyScalar(0.35 + 3.2 * reflector)} transparent opacity={solid} />
         </mesh>
         {reflector > 0.05 && (
-          <sprite position={[0, 1.08, 0.34]} scale={[0.6 + 2.6 * reflector, 0.6 + 2.6 * reflector, 1]}>
+          <sprite position={[0, 1.08, 0.34]} scale={[0.4 + 1.1 * reflector, 0.4 + 1.1 * reflector, 1]}>
             <spriteMaterial map={glowTex()} color="#e6f4ff" transparent opacity={Math.min(1, reflector) * solid} blending={THREE.AdditiveBlending} depthWrite={false} />
           </sprite>
         )}
