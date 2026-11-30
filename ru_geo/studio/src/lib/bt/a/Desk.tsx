@@ -143,17 +143,17 @@ export const TonneCube3D: React.FC<{ cam: Cam; t: number; grow?: number; exposur
       <hemisphereLight args={["#dbeaff", "#6a6258", 0.7]} />
       <directionalLight position={[-12, 18, 10]} intensity={2.3} color="#fff1dc" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={16} shadow-camera-bottom={-16} shadow-bias={-0.0005} />
       {/* plaza: concrete slabs */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[120, 120]} /><meshStandardMaterial color="#a8a39a" roughness={0.95} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[120, 120]} /><meshStandardMaterial color="#7f7a72" roughness={0.95} /></mesh>
       {Array.from({ length: 25 }, (_, i) => <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-24 + i * 2, 0.003, 0]}><planeGeometry args={[0.03, 60]} /><meshStandardMaterial color="#8d887f" roughness={1} /></mesh>)}
       {/* far city blocks for scale */}
-      {Array.from({ length: 9 }, (_, i) => <mesh key={`b${i}`} position={[-22 + i * 6, 5 + (i % 3) * 3, -26]} castShadow><boxGeometry args={[5, 10 + (i % 3) * 6, 5]} /><meshStandardMaterial color={["#8E7F6E", "#6F7F8F", "#9C8A78"][i % 3]} roughness={0.9} /></mesh>)}
+      {Array.from({ length: 9 }, (_, i) => <mesh key={`b${i}`} position={[-22 + i * 6, 5 + (i % 3) * 3, -26]} castShadow><boxGeometry args={[5, 10 + (i % 3) * 6, 5]} /><meshStandardMaterial color={["#7d7468", "#66717d", "#857a6d"][i % 3]} roughness={0.9} /></mesh>)}
       {/* the cube grows up from the ground (grow 0..1) */}
       <group position={[CUBE.x, (s * grow) / 2, CUBE.z]} scale={[1, Math.max(0.001, grow), 1]}>
-        <mesh renderOrder={2}><boxGeometry args={[s, s, s]} /><meshStandardMaterial color={BT.breathTint} transparent opacity={0.16} roughness={0.2} metalness={0} depthWrite={false} side={THREE.DoubleSide} /></mesh>
+        <mesh renderOrder={2}><boxGeometry args={[s, s, s]} /><meshStandardMaterial color={BT.breathTint} emissive={BT.breathTint} emissiveIntensity={0.25} transparent opacity={0.3} roughness={0.2} metalness={0} depthWrite={false} side={THREE.DoubleSide} /></mesh>
         <lineSegments geometry={edges} renderOrder={3}><lineBasicMaterial color="#ffffff" transparent opacity={0.85} /></lineSegments>
         {motes.map(([x, y, z, r, ph], i) => (
           <mesh key={i} position={[x * s * 0.85 + Math.sin(t * 0.4 + ph) * 0.3, (y - 0.5) * s * 0.85, z * s * 0.85]} renderOrder={1}>
-            <sphereGeometry args={[r, 16, 12]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.07} depthWrite={false} />
+            <sphereGeometry args={[r, 16, 12]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.1} depthWrite={false} />
           </mesh>))}
       </group>
       {/* Миша on his bike for scale, stopped next to the cube */}

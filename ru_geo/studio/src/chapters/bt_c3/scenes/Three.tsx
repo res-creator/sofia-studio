@@ -38,7 +38,7 @@ export const Cube: React.FC = () => {
   const f = useCurrentFrame(), t = f / 30, S0 = 241.45, price = at(246.1, S0);
   const p = interpolate(f, [0, 199], [0, 1], { ...clamp, easing: ease.inOut });
   const cam: Cam = { pos: lerp3([-15, 3.2, 15], [-12, 4.2, 12.5], p), target: lerp3([-0.5, 3.6, -1.5], [0.0, 4.0, -1.8], p), fov: 42 };
-  const grow = interpolate(f, [0, 22], [0.55, 1], { ...clamp, easing: ease.out });
+  const grow = interpolate(f, [0, 22], [0.85, 1], { ...clamp, easing: ease.out });
   const top = project(cubeTop(), cam), misha = project(MISHA_BY_CUBE, cam);
   const side = interpolate(f, [price - 10, price - 2], [1, 0], clamp);
   return (
@@ -48,7 +48,7 @@ export const Cube: React.FC = () => {
       <Kicker text="ОДНА ТОННА CO2" x={110} y={110} at={-12} size={60} />
       <div style={{ opacity: side }}><Kicker text="куб со стороной ≈ 8 м (наш расчёт)" x={110} y={195} at={at(243.3, S0)} size={42} /></div>
       <SwingTag x={top.x} y={top.y} at={price} text="≈ 85 €" />
-      <Kicker text="ЦЕНА ТОННЫ CO2 В СИСТЕМЕ КВОТ ЕС, КОНЕЦ НОЯБРЯ 2026" x={110} y={940} at={price + 6} size={40} color={C.lime} />
+      <Kicker text="ЦЕНА ТОННЫ CO2 В СИСТЕМЕ КВОТ ЕС, КОНЕЦ НОЯБРЯ 2026" x={110} y={195} at={price + 6} size={40} color={C.lime} />
     </>}>
       <AbsoluteFill style={{ background: "linear-gradient(180deg,#6f8fae 0%,#b4c8d8 60%,#d3c6b2 100%)" }}>
         <Canvas><TonneCube3D cam={cam} t={t} grow={grow} /></Canvas>

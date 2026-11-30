@@ -141,7 +141,7 @@ export const ShareStrip: React.FC<{ x: number; y: number; w: number; at: number;
 export const CoinClock: React.FC<{ x: number; y: number; size?: number; at: number; dur: number }> = ({ x, y, size = 520, at, dur }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [at, at + dur], [0, 1], { ...clamp, easing: ease.inOut });
-  const k = interpolate(f, [at - 10, at], [0, 1], { ...clamp, easing: ease.out });
+  const k = interpolate(f, [-10, 0], [0, 1], { ...clamp, easing: ease.out });
   const r = size / 2, a = p * Math.PI * 2 * (4 / 12) - Math.PI / 2; // hour hand sweeps 4 hours = 1/3 turn
   const sweep = (deg: number) => { const t = -Math.PI / 2 + deg; return `${r + Math.cos(t) * r * 0.86} ${r + Math.sin(t) * r * 0.86}`; };
   const end = p * Math.PI * 2 * (4 / 12);

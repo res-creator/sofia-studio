@@ -4168,19 +4168,6 @@
    "credit": "Pixabay / Trek_Jason"
   },
   {
-   "name": "bt/c6_gas",
-   "chapter": "bt_c6",
-   "local": "raw/bt/px159710.mp4",
-   "download": "https://cdn.pixabay.com/video/2023/04/19/159710-819368959_small.mp4",
-   "ss": 2.0,
-   "dur": 1.4,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-159710/",
-   "author": "harshpunnoose123",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / harshpunnoose123"
-  },
-  {
    "name": "bt/c2_clouds",
    "chapter": "bt_c2",
    "local": "raw/bt/cviFDeZ3oyvm.mp4",
@@ -4192,6 +4179,19 @@
    "author": null,
    "license": "Coverr License (free for commercial use, no attribution required)",
    "credit": "Coverr"
+  },
+  {
+   "name": "bt/c6_traffic",
+   "chapter": "bt_c6",
+   "local": "raw/bt/px2165.mp4",
+   "download": "https://cdn.pixabay.com/video/2016/02/14/2165-155327596_large.mp4",
+   "ss": 10.0,
+   "dur": 1.3,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-2165/",
+   "author": "VariousPhotography",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / VariousPhotography"
   }
  ],
  "photos": [

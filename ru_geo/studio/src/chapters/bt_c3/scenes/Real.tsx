@@ -34,7 +34,7 @@ const Permit: React.FC<{ at: number }> = ({ at: a }) => {
   const f = useCurrentFrame();
   const k = interpolate(f, [a, a + 10], [0, 1], clamp);
   return (
-    <div style={{ position: "absolute", left: 1810, top: 700, transform: `translate(-100%,0) translateY(${(1 - k) * 60}px) rotate(-3deg)`, opacity: k, padding: "26px 44px", borderRadius: 18,
+    <div style={{ position: "absolute", left: 1810, top: 650, whiteSpace: "nowrap", transform: `translate(-100%,0) translateY(${(1 - k) * 60}px) rotate(-3deg)`, opacity: k, padding: "26px 44px", borderRadius: 18,
       background: BT.paper, border: `4px dashed ${BT.inkDim}`, boxShadow: "0 20px 50px rgba(0,0,0,.55)", fontFamily: "Montserrat, sans-serif", color: BT.ink }}>
       <div style={{ fontWeight: 800, fontSize: 40, letterSpacing: 3, color: BT.inkDim }}>РАЗРЕШЕНИЕ НА ВЫБРОС</div>
       <div style={{ fontWeight: 900, fontSize: 76, lineHeight: 1.1 }}>= 1 ТОННА CO2</div>
@@ -82,7 +82,7 @@ export const PedalsMore: React.FC = () => (
     <Kicker text="ВЕСЬ ДЕНЬ КРУТИТ ПЕДАЛИ" x={110} y={110} at={-10} size={56} />
     <Kicker text="…А ПЛАТИТ БОЛЬШЕ" x={110} y={880} at={at(270.9, 268.3)} size={72} color={C.lime} />
   </>}>
-    <Footage src="bt/c3_legs.mp4" scale={[1.06, 1.12]} vignette={0} />
+    <Footage src="bt/c3_legs.mp4" startFrom={6} scale={[1.06, 1.12]} vignette={0} />
   </BtGrade>
 );
 
@@ -167,6 +167,6 @@ export const Caveat: React.FC = () => {
 // 3.17 «Почему?» — oak leaves against the sun (real: the plants that take the carbon back, teased) → flash into chapter 4.
 export const Why: React.FC = () => (
   <BtGrade look="field" id="g317" top={<OutlineText text="ПОЧЕМУ?" size={200} x={960} y={520} width={1500} start={2} dur={10} stroke={8} glow={1} />}>
-    <Footage src="bt/c3_leaves.mp4" scale={[1.04, 1.1]} vignette={0} filter="brightness(0.75)" />
+    <Footage src="bt/c3_leaves.mp4" scale={[1.04, 1.1]} vignette={0} filter="brightness(0.6)" />
   </BtGrade>
 );
