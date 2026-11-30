@@ -1,31 +1,36 @@
-# EP24 — You Can't Visit This American County Without an Invitation (Kalaupapa, Hawaii)
+# EP24 — You Need an Invitation to Enter This US County. Why? (Kalaupapa, Hawaii)
 
-Format: How It's Run, English, owner's cloned voice (lively reference, speed 1.0), target ~10 min. Warm, curious, respectful: this is a place of real people, many of them Native Hawaiian, who were sent away from their families. Calm and kind about the hard parts, never dark or sensational. Say "Hansen's disease" first; "leprosy" only where the history needs the old word.
-Numbers in [brackets] point to SOURCES.md.
+Format: How It's Run, English, owner's cloned voice (lively reference, speed 1.0), target ~10 min. Warm, curious, respectful: this is a place of real people, most of them Native Hawaiian, who were sent away from their families. Calm and kind about the hard parts, never dark or sensational. Say "Hansen's disease" first; "leprosy" only where the history needs the old word.
+Numbers in [brackets] point to SOURCES.md. Revised after the critic pass (Nov 30 2026).
+
+**Pronunciation notes for TTS** (put the respelling in SCRIPT_EN.csv if the take is wrong; keep the real spelling in the SRT):
+Kalaupapa = kah-lau-PAH-pah · Kalawao = kah-lah-VAH-oh · Molokai = moh-loh-KAI · Kalawao County = kah-lah-VAH-oh · Punikaʻia = poo-nee-kah-EE-ah · Watanuki = wah-tah-NOO-kee · maʻi hoʻokaʻawale = MAH-ee hoh-oh-kah-ah-VAH-leh · hānai = HAH-nai · Pālāʻau = pah-lah-OW · pali = PAH-lee
 
 ---
 
 ## COLD OPEN
 
-**A001** This is a real county in the United States. It has about eighty people, no mayor, and no road in or out. [1][2]
+**A001** This is a real US county. About eighty people, no mayor, no road in or out. [1][2]
 
-**A002** And if you want to visit, you can't just show up. You need an invitation. [3]
+**A002** And you can't just show up. You need an invitation. [3]
 
-**A003** So who runs a county like that? And why is it locked away behind some of the tallest sea cliffs on Earth?
+**A003** So who runs it? And why is it hidden at the bottom of a giant cliff?
 
-**A004** This is Kalawao County, on the island of Molokai, in Hawaii. Most people just call it by the name of its village: Kalaupapa. [1][4]
+**A004** This is Kalawao County, Hawaii. [1]
 
 ---
 
 ## CH1 — The county with no mayor
 
-**A005** Start with the map. Molokai's north coast is a wall of green cliffs, rising straight out of the ocean. [4]
+**A005** It sits on the island of Molokai. The north coast here is a wall of green cliffs, rising straight out of the ocean. Some of the tallest sea cliffs on Earth. [4]
 
-**A006** At the bottom, one flat little peninsula sticks out into the sea, like a leaf on a pond. That's the whole county. About twelve square miles of land. The smallest county in the fifty states. [2]
+**A006** At the bottom, one flat little peninsula sticks out into the sea, like a leaf on a pond. That's the whole county. About twelve square miles of land. The smallest county in the fifty states. Its one village is called Kalaupapa. [2][4]
 
-**A007** Now here's the strange part. There's no county council. No elections. No mayor. [5]
+**A007** Now here's the strange part. No county council. No elections. No mayor anyone votes for. [5]
 
-**A008** By state law, the whole county is run by the Hawaii Department of Health. Even the sheriff is picked by the health department. [5][6]
+**A008** By state law, the whole county is run by the Hawaii Department of Health. And the only county officer is a sheriff, chosen by the health department. The law even says that sheriff should be one of the patients who live here. [5][6]
+
+**A008B** That's been the setup since nineteen oh five. And the state pays for almost everything down here: the workers, the food, the medical care. [6][34]
 
 **A009** Why a health department? We'll get to that. First, let's just try to get there.
 
@@ -33,11 +38,13 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A011** Option two: walk. A trail zigzags down the cliff. Twenty-six switchbacks, about three and a half miles, and nearly two thousand feet straight down. [8]
 
-**A012** And option three, for everything heavy: the barge. Cars, fuel, building supplies. It comes once a year, in summer. People here call it Barge Day. [9]
+**A011B** For years, there was a third way: a mule. Riders went down that trail on the back of a sure-footed mule. Then a landslide hit the trail, and the mule rides stopped. [8][33]
+
+**A012** And for everything heavy, there's the barge. Cars, fuel, building supplies. It comes once a year, in summer. People here call it Barge Day. [9]
 
 **A013** So if you forgot to order a new fridge? You might be waiting until next July.
 
-**A013B** And when you finally get down there? It looks like a little town from another time. Wooden cottages with porches. White churches. A tiny store, a post office, and a lot of quiet. The only sound is the wind and the waves. [4][16]
+**A013B** And when you finally get down there? It looks like a little town from another time. Wooden cottages with porches. White churches. A tiny store, a post office, and a lot of quiet. Just the wind and the waves. [4][16]
 
 ---
 
@@ -57,13 +64,13 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A019** Over the next hundred years, about eight thousand people were sent here. Most of them were Native Hawaiians. Mothers, fathers, kids, taken from their families, often for the rest of their lives. [11][12]
 
-**A020** In Hawaiian, people called it "ka maʻi hoʻokaʻawale". The separating sickness. Because that's what it did. It separated families. [12]
+**A020** In Hawaiian, people called it "maʻi hoʻokaʻawale". The separating sickness. Because that's what it did. It separated families. [12]
 
 **A021** In the early years, life here was rough. Not enough houses, not enough food, not enough care. [11]
 
-**A021B** The first village was on the east side, at Kalawao, where the wind and rain hit hardest. Around eighteen ninety, it slowly moved to the sunnier, drier west side, where the village of Kalaupapa still stands today. [31]
+**A021B** The first village was on the east side, at Kalawao, where the wind and rain hit hardest. Around eighteen ninety, it slowly moved to the sunnier, drier west side, where Kalaupapa still stands today. [31]
 
-**A022** But then, someone showed up who decided to stay.
+**A022** But before that, someone showed up who changed this place. And he wasn't sick. Not yet.
 
 ---
 
@@ -71,11 +78,11 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A023** In May eighteen seventy-three, a young priest from Belgium stepped off a steamer here. His name was Father Damien. He was thirty-three. [13]
 
-**A024** He wasn't sick. He came by choice. And he didn't just preach. He built. Houses, a church, coffins, and a better water supply for the village. [13]
+**A024** He came by choice. And he didn't just preach. He built. Houses, a church, coffins, and a better water supply for the village. [13]
 
 **A025** He knew everyone by name. He ate with them. He dressed their wounds. [13]
 
-**A026** And after about twelve years, he got the disease himself. In one sermon, instead of saying "you", he started saying "we". [13]
+**A026** And after about eleven years, he got the disease himself. In his sermons, instead of saying "you", he started saying "we". [13]
 
 **A027** Father Damien died here in eighteen eighty-nine. In two thousand nine, the Catholic Church made him a saint. [13][14]
 
@@ -83,9 +90,9 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A029** She ran a home for girls and women, planted gardens, and stayed for thirty years. She became a saint, too, in twenty twelve. [15]
 
-**A030** But here's the thing. The people we remember most from this place weren't the visitors. They were the patients. Thousands of them. They built churches, played music, started families, and turned a place of exile into a real town. [12][16]
+**A030** But here's the thing. The people who made this place a town weren't the visitors. They were the patients. Thousands of them. They built churches, played music, and started families. [12][16]
 
-**A030B** They also fell in love and got married. But there was a painful rule. When a baby was born here, the health officials took it away, usually within days, to be raised on another island. Many of those kids grew up never knowing who their parents were. [11][32]
+**A030B** But families came with a painful rule. When a baby was born here, it was taken to a nursery right after birth. For about a year, the parents could only see their baby through a glass window. Then the child was sent away, to relatives or to be adopted. Many of those kids grew up never knowing their parents. [32]
 
 ---
 
@@ -101,46 +108,48 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A035** And many people said: no thanks. I'm staying. [11]
 
-**A036** Because by then, Kalaupapa was home. Their friends were here. Their churches. Their graves of the people they loved. [16]
+**A035B** One young woman, Meli Watanuki, even chose to come here that same year, after she was diagnosed. She'd become the last patient ever to arrive. [23]
+
+**A036** Because by then, Kalaupapa was home. Their friends were here. Their churches. The graves of the people they loved. [16]
 
 **A036B** And the outside world wasn't always kind to people with the disease, even after the cure. Here, nobody stared. Here, they were just neighbors. [16]
 
-**A037** One of them was Bernard Punikaiʻa. He was sent here as a boy, and he spent his whole life fighting for dignity for people with Hansen's disease. He even got arrested for it. [19]
+**A037** One of them was Bernard Punikaʻia. He came here as a boy, and he spent his whole life fighting for the dignity of people with Hansen's disease. He even got arrested for it. [19]
 
-**A038** In nineteen eighty, Congress turned the peninsula into a national park. But with a rule that's very rare: the park exists to protect the people who live here. [20]
+**A038** In nineteen eighty, Congress turned the peninsula into a national park. But with a rare twist: the park exists to protect the people who live here, and their way of life. [20]
 
-**A039** So the residents got to set the rules. A limit of one hundred visitors a day. Nobody under sixteen. And you can't take a photo of a resident without their written permission. [3][21]
+**A039** So the rules were built around the residents. A limit of one hundred visitors a day. Nobody under sixteen. And no photos of a resident without their written permission. [3][21]
 
 **A040** That's why you need an invitation. It's not a secret. It's privacy. It's their home.
-
-**A040B** For years, the easiest way in was a mule. Riders went down the cliff trail on the back of a sure-footed mule, and a resident-run tour showed them around. Then a landslide hit the trail, and the mule rides stopped. [8][33]
 
 ---
 
 ## CH5 — The last chapter
 
-**A041** So who lives here today? A few dozen state and park workers. And the people this place was built for: the patients. [1][22]
+**A041** So who lives here now? A few dozen state and park workers. And the people this place was built for: the patients. [1][22]
 
-**A042** At the start of twenty twenty-six, there were five of them left. In May, one of them, Meli Watanuki, died at ninety-one. [22][23]
+**A042** At the start of twenty twenty-six, only seven people were left on the patient list, all over eighty. In May, Meli Watanuki died. She was ninety-one. [22][23][35]
 
-**A043** That left four. The youngest is in their eighties. The oldest is over a hundred. [22]
+**A043** For years, Meli ran the last tour company here. When she passed, her tours ended too. [23][36]
 
-**A044** In July twenty twenty-six, the Park Service tried to start public tours again. Rangers led the very first hike down the cliff. [24]
+**A044** So in July, the Park Service tried something new: ranger-led hikes down the cliff. [24]
 
-**A045** And people from Molokai were waiting at the trailhead, to say: you didn't ask us. After that one trip, the tours were paused. [24][25]
+**A045** On the very first morning, people from Molokai were waiting at the trailhead. Their signs said: "No ask, no come." After that one trip, the tours were paused. [24][25]
 
-**A046** Then, in September, the village's water pump failed, and everyone had to be flown out. A hurricane knocked out the power line on the cliff, too. By October, the power was back and the plan was to bring people home. [26][27]
+**A046** Then, in September, the village's drinking water system broke down, and everyone had to be flown out. The water was fixed two weeks later. But then a hurricane knocked out the power line on the cliff. [26][27]
+
+**A046B** By October, the power was back, and the state was working to bring everyone home. Today, only two of the patients still live down here full-time. [22][27]
 
 **A047** So what happens when the last patient is gone?
 
-**A048** The state already has a plan. One year after the last patient on the list passes away, the county stops being run by the health department and becomes part of Maui County. [6]
+**A048** It's already written into law. In June twenty twenty-six, Hawaii decided: one year after the last patient resident passes away, Kalawao County will stop being its own county, and become part of Maui County. [35]
 
 **A049** And the park? It's meant to keep telling their story. A memorial is planned with the names of the first five thousand people who were sent here. [28]
 
-**A050** Because the whole point of this place, for a hundred and sixty years, was to make people disappear. The memorial does the opposite.
+**A050** For a hundred years, this place was where people were sent away and forgotten. A wall with their names is a way of saying: we remember. [28]
 
-**A051** So, can you visit the smallest county in America? Maybe one day. But for now, you can stand on the cliff at the top and look down. And that's okay. [29]
+**A051** So, can you visit the smallest county in America? Maybe one day. For now, you can stand at a lookout at the top of the cliff and look down. And that's okay. [29]
 
 **A052** Some places aren't there for us to see. They're there for the people who live in them.
 
-**A053** If you knew about Kalaupapa before this video, tell me in the comments how you heard about it. And if this one surprised you, there's another place on Earth that was built to keep people apart. It's right here.
+**A053** Have you heard of Kalaupapa before? Tell me in the comments. And if you like strange places with stranger rules, there's an American island two and a half miles from Russia. Right here.
