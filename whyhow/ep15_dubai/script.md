@@ -17,9 +17,9 @@ Numbers in [brackets] point to SOURCES.md.
 
 **A005** Because here's the strange thing. Almost every drop of water in this city is made. It comes out of the sea, through machines. And the one thing Dubai was never built to do was get rid of water.
 
-**A006** So how does a city of four and a half million people stay alive in one of the hottest, driest places on the planet? Where does the water come from? What keeps the lights, and the air conditioning, on? And what happens when the desert does something no one planned for? [41]
+**A006** So how does a city of four and a half million people stay alive in one of the hottest, driest places on the planet? [41]
 
-**A007** The obvious answer is oil money. But today, oil is only about one percent of Dubai's economy. The second answer is underground water. But the old wells are almost gone. So the answer is something else. And to find it, you have to go back to a time when Dubai had almost nothing. [32][14][20]
+<!-- A007 (oil money / underground water) cut Nov 30 2026 after the critic pass: the title now comes ~30 s earlier. -->
 
 ---
 

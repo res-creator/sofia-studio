@@ -62,15 +62,15 @@ function build(T) {
   const chapter = (pid, n, title) => add(T.s(pid) - 2.0, S('chapter', { n, title }), 'cut');
 
   // ===== COLD OPEN =====
+  // Critic pass Nov 30 2026: no satellite under "jets taxiing", no green-farmland flood clips; one place per photo.
   beats('A001', [
-    V('cm_uae_flood_16_april_2024_cars', 'FLOODED ROAD, UAE, 16 APRIL 2024', { over: [low('TUESDAY, 16 APRIL 2024', 'Tuesday')] }),
-    V('esa_2024_dubai_floods_sentinel2', 'DUBAI, 17 APRIL 2024 (COPERNICUS SENTINEL-2, ESA)', { cutW: 'At', kb: { z: [1.1, 1.35] } }),
-    I('pb_heavy_rain_street_209759', 'HEAVY RAIN', { cutW: 'passenger' }),
+    V('esa_2024_dubai_floods_sentinel2', 'DUBAI, 17 APRIL 2024 (COPERNICUS SENTINEL-2, ESA)', { kb: { z: [1.1, 1.35] }, over: [low('TUESDAY, 16 APRIL 2024', 'Tuesday')] }),
+    I('pb_airplane_landing_3586', 'AIRLINERS IN HEAVY RAIN', { cutW: 'passenger' }),
   ], { start: 0 });
   beats('A002', [
     Q(null, 'DUBAI INTERNATIONAL, 2 DAYS', '1,244 FLIGHTS CANCELLED', null, '41 DIVERTED', 'Source: Dubai officials via The National, 18 Apr 2024'),
     I('pb_flooded_road_302862', 'FLOODED ROAD', { cutW: 'Highways' }),
-    V('cm_uae_flood_april_2024_road', 'UAE, APRIL 2024', { cutW: 'Cars' }),
+    V('cm_uae_flood_16_april_2024_cars', 'FLOODED ROAD, UAE, 16 APRIL 2024', { cutW: 'Cars' }),
   ]);
   beats('A003', [
     V('pb_dubai_skyline_31956', 'DUBAI', { over: [low('DUBAI: ~3.7 IN (95 MM) OF RAIN A YEAR', 'Phoenix')] }),
@@ -78,33 +78,27 @@ function build(T) {
     V('gov_nasa_eo_dubai_flood_after_20240419', 'DUBAI, 19 APRIL 2024: FLOODWATER IN BLUE (NASA LANDSAT 9)', { cutW: 'single' }),
   ]);
   beats('A004', [
-    V('cm_dubai_after_heavy_rain_jebel_ali_2024', 'JEBEL ALI, DUBAI, 19 APRIL 2024', { over: [low('AL BARSHA, DUBAI', 'Barsha')] }),
-    I('pb_tap_water_180728', 'A DRY TAP', { cutW: 'had' }),
-    S('stats', { cutW: 'In', head: 'AL BARSHA, 16 APRIL 2024', items: [], over: [at(head('RESIDENTS SCOOPED WATER', null, 470, 90), 0.1), at(head('FROM THE POOL', null, 590, 90, Yc), 0.4)], source: 'Source: Khaleej Times, 19 Apr 2024' }),
+    I('pb_tap_water_180728', 'A DRY TAP', { over: [at(low('ANN CELESTIAL · AL BARSHA, DUBAI'), 0.6)] }),
+    V('cm_dubai_after_heavy_rain_jebel_ali_2024', 'JEBEL ALI, DUBAI, 19 APRIL 2024', { cutW: 'In' }),
+    S('stats', { cutW: 'residents', head: 'AL BARSHA, 16 APRIL 2024', items: [], over: [at(head('RESIDENTS SCOOPED WATER', null, 470, 90), 0.1), at(head('FROM THE POOL', null, 590, 90, Yc), 0.4)], source: 'Source: Khaleej Times, 19 Apr 2024' }),
   ]);
   beats('A005', [
     V('pb_dubai_night_209890', 'STORM OVER DUBAI'),
     I('pb_sea_waves_283533', 'THE SEA', { cutW: 'It', over: [low('ALMOST EVERY DROP: FROM THE SEA', 'sea')] }),
     I('pb_storm_drain_20283', 'DRAIN', { cutW: 'And', over: [head('NOT BUILT TO GET RID OF WATER', 'never', 200, 72)] }),
   ]);
+  // A007 (oil money? underground water?) cut: the title now lands at ~1:05 instead of ~1:35.
   beats('A006', [
-    V('pb_burj_khalifa_213422', 'DUBAI AT NIGHT', { over: [low('~4.6 MILLION PEOPLE', 'four')] }),
-    V('pb_dubai_creek_129251', 'DESERT ROAD, DUBAI', { cutW: 'Where' }),
-    V('pb_dubai_traffic_303794', 'SHEIKH ZAYED ROAD, DUBAI', { cutW: 'What' }),
-    V('pb_dubai_skyline_26114', 'BURJ KHALIFA', { cutW: 'And' }),
+    V('pb_burj_khalifa_213422', 'DUBAI AT NIGHT', { over: [low('~4.5 MILLION PEOPLE', 'four')] }),
+    V('pb_dubai_skyline_26114', 'BURJ KHALIFA', { cutW: 'hottest' }),
   ]);
-  beats('A007', [
-    S('stats', { head: 'THE OBVIOUS ANSWER', items: [], over: [at(head('OIL MONEY?', null, 470, 120, Yc), 0.2), { ...chipC('OIL TODAY: ~1% OF DUBAI\'S ECONOMY', 'only', 660, 50) }], source: 'Sources: Oxford Business Group; Dubai statistics' }),
-    S('stats', { cutW: 'The', head: 'THE SECOND ANSWER', items: [], over: [at(head('UNDERGROUND WATER?', null, 470, 110, Yc), 0.2), { ...chipC('THE OLD WELLS ARE ALMOST GONE', 'gone', 660, 50) }] }),
-    V('pb_dubai_creek_4642470', 'DUBAI CREEK, DEIRA', { cutW: 'And' }),
-  ]);
-  add(T.e('A007') + 0.15, S('title', { lines: ['HOW DUBAI STAYS', 'ALIVE IN THE DESERT'], hl: 1, img: 'gov_nasa_iss_2021_desert_city', credit: credit('gov_nasa_iss_2021_desert_city'), brand: true, sfx: 'riser' }), 'cut');
+  add(T.e('A006') + 0.15, S('title', { lines: ['HOW DUBAI STAYS', 'ALIVE IN THE DESERT'], hl: 1, img: 'gov_nasa_iss_2021_desert_city', credit: credit('gov_nasa_iss_2021_desert_city'), brand: true, sfx: 'riser' }), 'cut');
 
   // ===== CH1 =====
   chapter('A008', 1, 'A town that lived on pearls');
   beats('A008', [
-    A('loc_1910_dubai_arms_traffic_bain', 'DUBAI, c. 1910 (LIBRARY OF CONGRESS)', { over: [low('1881: FEWER THAN 12,000 PEOPLE', 'twelve')] }),
-    V('cm_dubai_creek_yeowatzup', 'DUBAI CREEK', { cutW: 'on' }),
+    A('fl_dubai_abra_cruising_mikecogh', 'DUBAI CREEK, OLD TOWN', { over: [low('1881: FEWER THAN 12,000 PEOPLE', 'twelve')] }),
+    V('pb_dubai_creek_4642470', 'DUBAI CREEK, DEIRA', { cutW: 'small' }),
   ]);
   beats('A009', [
     A('cm_graphic_1881_pearl_fishery', 'PEARL FISHING IN THE GULF, "THE GRAPHIC", 1881 · ' + IL, { over: [low('335 PEARLING BOATS IN DUBAI', 'three')] }),
@@ -115,7 +109,7 @@ function build(T) {
     I('pb_dhow_3216218', 'TRADITIONAL BOAT AT SUNRISE', { over: [low('MOHAMMED BIN ABDULLA AL SUWAIDI', 'Mohammed', 'one of the last pearl divers')] }),
     V('fl_dubai_creek_abras_neekoh', 'DUBAI CREEK', { cutW: 'He' }),
     S('stats', { cutW: 'died', head: 'AL SUWAIDI', items: [], over: [at(head('50+ YEARS AT SEA', null, 440, 100, Yc), 0.2), at(head('DIED 1998, AGED 96', null, 560, 80), 0.6), ], source: 'Source: Gulf News; The National' }),
-    V('fl_dubai_creek_abra_hurd', 'DUBAI CREEK', { cutW: 'His', over: [low('HIS GRANDSON: PEARL FARMING', 'farms')] }),
+    V('pb_dubai_creek_2713872', 'DUBAI CREEK WHARF', { cutW: 'His', over: [low('HIS GRANDSON: PEARL FARMING', 'farms')] }),
   ]);
   beats('A012', [
     I('pb_pearl_oyster_4870120', 'CULTURED PEARLS', { kb: { z: [1.3, 1.1] }, over: [low('1920s: JAPANESE CULTURED PEARLS', 'Japan')] }),
@@ -123,15 +117,16 @@ function build(T) {
     S('stats', { cutW: 'Then', head: '', items: [], sfx: 'boom', over: [at(head('1929', null, 520, 200, Yc), 0.2), at(head('THE CRASH', null, 680, 80), 0.5)] }),
   ]);
   beats('A013', [
-    V('fl_dubai_creek_water_taxis_hurd', 'DUBAI CREEK', { kb: { z: [1.3, 1.1] } }),
-    S('stats', { cutW: 'people', head: 'DUBAI PEARL MUSEUM MANAGER', items: [], over: [at(head('"PEOPLE GOT EVEN POORER.', null, 470, 80), 0.2), at(head('IT WAS STARVATION."', null, 580, 80, Yc), 0.8)] }),
+    I('pb_dhow_2042790', 'DHOW', { kb: { z: [1.3, 1.1] } }),
+    S('stats', { cutW: 'A', head: 'DUBAI PEARL MUSEUM MANAGER', items: [], over: [at(head('"PEOPLE GOT EVEN POORER.', null, 470, 80), 0.2), at(head('IT WAS STARVATION."', null, 580, 80, Yc), 0.8)] }),
+    I('pb_desert_dunes_92837', 'COAST AND DUNES', { cutW: 'It' }),
   ]);
 
   // ===== CH2 =====
   chapter('A015', 2, 'Water from the sea');
   beats('A015', [
     V('pb_dubai_desert_6826299', 'DESERT NEAR DUBAI', { over: [low('UNTIL ~1961: NO CLEAN PUBLIC WATER', 'nineteen')] }),
-    V('pb_dubai_abra_7767575', 'DUBAI CREEK', { cutW: 'People' }),
+    I('pb_dubai_creek_190325', 'A SHALLOW POOL', { cutW: 'People' }),
     S('stats', { cutW: 'diseases', head: 'BEFORE PIPED WATER', items: [], over: [at(head('TYPHOID · CHOLERA', null, 520, 110, Yc), 0.2)] }),
   ]);
   beats('A016', [
@@ -169,7 +164,7 @@ function build(T) {
   beats('A023', [V('gov_nasa_iss_2021_airport_creek', 'DUBAI FROM THE SPACE STATION (NASA, 2021)', { over: [low('ONE SITE: MORE THAN HALF OF WHAT ALL OF NEW YORK CITY USES', 'half')] })]);
   beats('A024', [
     S('stats', { head: 'HOW MOST OF IT IS MADE', items: [], over: [at(head('SEAWATER + HEAT', null, 440, 96), 0.2), { ...head('→ STEAM → FRESH WATER', 'evaporates', 570, 84, Yc) }], source: 'Multi-stage flash: 427 of 495 MIGD (DEWA)' }),
-    I('pb_power_plant_128312', 'POWER PLANT (EUROPE)', { cutW: 'evaporates' }),
+    V('gov_nasa_iss_2021_uae_coast_industrial', 'POWER AND WATER PLANTS ON THE UAE COAST (NASA ISS, 2021)', { cutW: 'evaporates' }),
   ]);
   beats('A025', [
     I('pb_air_conditioner_102435', 'POWER PLANT CHIMNEY', { over: [head('POWER + WATER = ONE MACHINE', 'same', 200, 72, Yc)] }),
@@ -197,12 +192,12 @@ function build(T) {
     S('stats', { cutW: 'That\'s', head: 'UAE AUGUST RECORD', items: [{ v: 125.2, dec: 1, suf: '°F', label: '51.8°C · 1 AUG 2025', color: C('red'), at: 0.3 }, { v: 122, suf: '°F', label: 'PHOENIX ALL-TIME RECORD', w: 'Phoenix' }], source: 'Source: UAE National Center of Meteorology' }),
   ]);
   beats('A030', [
-    V('pb_dubai_marina_31956', 'DUBAI IN SUMMER HAZE'),
+    V('pb_dubai_metro_9000167', 'SHEIKH ZAYED ROAD IN SUMMER HAZE'),
     Q('the', 'DUBAI · 17 JULY 2024', 'FEELS LIKE 144°F', null, 'HEAT INDEX ~62°C', 'Source: Washington Post / Euronews analysis'),
-    I('pb_dubai_fog_328740', 'HUMID AIR', { cutW: 'The' }),
+    V('pb_dubai_metro_122679', 'HAZY SUNSET OVER DUBAI', { cutW: 'The' }),
   ]);
   beats('A031', [
-    I('pb_construction_workers_42923', 'CONSTRUCTION WORKERS', { over: [low('15 JUNE – 15 SEPTEMBER', 'June')] }),
+    I('pb_construction_worker_heat_80101', 'WORKER IN THE HEAT', { over: [low('15 JUNE – 15 SEPTEMBER', 'June')] }),
     Q('outdoor', 'THE MIDDAY BREAK LAW', '12:30 – 3:00 PM', null, 'NO OUTDOOR WORK IN THE SUN', 'Source: UAE Ministry of Human Resources'),
     I('pb_construction_site_crane_206315', 'CONSTRUCTION SITE', { cutW: 'Companies', over: [low('FINE: PER WORKER', 'fined')] }),
   ]);
@@ -213,7 +208,8 @@ function build(T) {
     Q('sixty', 'SUMMER AFTERNOON PEAK', 'UP TO 60%', null, 'OF PEAK POWER GOES TO COOLING', 'Source: DEWA'),
   ]);
   beats('A034', [
-    S('stats', { head: 'DUBAI PEAK ELECTRICITY DEMAND', items: [{ v: 10.76, dec: 2, suf: ' GW', label: '2024', at: 0.4 }, { v: 11.39, dec: 2, suf: ' GW', label: '2025', at: 1.0 }, { v: 11.68, dec: 2, suf: ' GW', label: 'SUMMER 2026 (RECORD)', color: C('red'), w: 'record' }], source: 'Source: DEWA' }),
+    V('pb_burj_khalifa_2212978', 'DOWNTOWN DUBAI AT NIGHT'),
+    S('stats', { cutW: 'peak', head: 'DUBAI PEAK ELECTRICITY DEMAND', items: [{ v: 10.76, dec: 2, suf: ' GW', label: '2024', at: 0.4 }, { v: 11.39, dec: 2, suf: ' GW', label: '2025', at: 1.0 }, { v: 11.68, dec: 2, suf: ' GW', label: 'SUMMER 2026 (RECORD)', color: C('red'), w: 'record' }], source: 'Source: DEWA' }),
     V('gov_nasa_iss_2012_dubai_night', 'DUBAI AT NIGHT (NASA ISS, 2012)', { cutW: 'That\'s', over: [low('> 5 HOOVER DAMS', 'Hoover')] }),
   ]);
   beats('A035', [I('pb_air_conditioning_units_build_7687775', 'AC UNITS ON A BUILDING', { over: [head('IT PIPES COLD TO THEM', 'pipes', 200, 80, Yc)] })]);
@@ -224,14 +220,13 @@ function build(T) {
   ]);
   beats('A037', [
     V('fl_dubai_metro_szr_travelourplanet', 'DUBAI METRO, SHEIKH ZAYED ROAD'),
-    S('stats', { cutW: 'Today', head: 'EMPOWER', items: [{ v: 1750, pre: '~', label: 'BUILDINGS CONNECTED', at: 0.4, color: Yc }, { v: 6, pre: '~', suf: ' GW', label: 'OF COOLING (OUR CALC)', at: 1.2 }], source: 'Source: Empower / Dubai Media Office, Jan 2026' }),
+    S('stats', { cutW: 'Today', head: 'EMPOWER', items: [{ v: 1750, pre: '~', label: 'BUILDINGS CONNECTED', at: 0.4, color: Yc }], source: 'Source: Empower / Dubai Media Office, Jan 2026' }),
     V('pb_dubai_skyline_213422', 'BUSINESS BAY AND DOWNTOWN, DUBAI', { cutW: 'Business', over: [low('BUSINESS BAY PLANT: A GUINNESS RECORD', 'Guinness')] }),
   ]);
   beats('A038', [
     I('pb_pipeline_67364', 'GAS INDUSTRY', { in: 2, over: [low('MOSTLY NATURAL GAS', 'gas')] }),
-    I('pb_solar_panels_desert_72837', 'SOLAR PARK IN A DESERT', { cutW: 'South', over: [low('MOHAMMED BIN RASHID SOLAR PARK: 3.9 GW', 'solar')] }),
-    I('pb_solar_panels_desert_42388', 'SOLAR PANELS', { cutW: 'nearly' }),
-    Q('But', 'DUBAI\'S POWER, 2025', 'CLEAN ENERGY: ~1/6', null, '16% OF ELECTRICITY GENERATED', 'Source: DEWA 2025 results'),
+    S('globe', GL({ cutW: 'South', lon: [[0, 55.25], [3, 55.25]], lat: [[0, 24.95], [3, 24.95]], R: [[0, 12000], [3, 14000]], pins: [{ ...G.dubai, label: 'DUBAI', at: 0.2, small: true, size: 40 }, { ...G.solar, label: 'MBR SOLAR PARK · 3.9 GW', w: 'solar' }] })),
+    V('pb_burj_khalifa_265261', 'DOWNTOWN DUBAI', { cutW: 'But', over: [low('CLEAN ENERGY: ~1/6 OF DUBAI\'S POWER (2025)', 'sixth')] }),
   ]);
 
   // ===== CH4 =====
@@ -248,7 +243,7 @@ function build(T) {
   beats('A042', [
     I('pb_hydroponic_4255400', 'HYDROPONIC GREENS', { over: [low('BUSTANICA: BILLED AS THE WORLD\'S LARGEST VERTICAL FARM', 'Bustanica')] }),
     I('pb_hydroponic_2139526', 'INDOOR FARM', { cutW: 'It' }),
-    Q('around', 'BUSTANICA', '~3,000 KG A DAY', null, '~6,600 LB OF GREENS, MOSTLY FOR AIRLINE MEALS', 'Source: Emirates, 2022'),
+    Q('around', 'BUSTANICA', '~3,000 KG A DAY', null, 'AROUND 6,000 LB OF GREENS, MOSTLY FOR AIRLINE MEALS', 'Source: Emirates, 2022'),
     V('pb_dubai_airport_51857', 'DUBAI INTERNATIONAL AIRPORT', { cutW: 'drop' }),
   ]);
   beats('A043', [I('pb_sand_73847', 'SAND', { over: [head('IT IMPORTS SAND', 'sand', 200, 100, Yc)] })]);
@@ -311,15 +306,15 @@ function build(T) {
     V('pb_dubai_traffic_303794', 'SHEIKH ZAYED ROAD, DUBAI', { cutW: 'by' }),
   ]);
   beats('A056', [
-    S('globe', GL({ lon: [[0, 55.0], [3, 55.0]], lat: [[0, 24.95], [3, 24.95]], R: [[0, 12000], [3, 14000]], pins: [{ ...G.dubai, label: 'DUBAI', at: 0.2, small: true, size: 40 }, { ...G.jebel, label: 'JEBEL ALI', at: 0.5, small: true, size: 40 }, { ...G.hassyan, label: 'HASSYAN: MEMBRANE DESALINATION', at: 1.0 }] })),
+    S('globe', GL({ lon: [[0, 55.0], [3, 55.0]], lat: [[0, 24.95], [3, 24.95]], R: [[0, 12000], [3, 14000]], pins: [{ ...G.dubai, label: 'DUBAI', at: 0.2, small: true, size: 40 }, { ...G.hassyan, label: 'HASSYAN: MEMBRANE DESALINATION', at: 1.0 }] })),
     V('gov_nasa_iss_2025_dubai_artificial_islands', 'DUBAI COAST (NASA ISS, 2025)', { cutW: 'Hassyan' }),
     Q('by', 'DEWA TARGET', 'BY 2030', null, 'ALL DESALINATED WATER: CLEAN ENERGY + WASTE HEAT', 'Source: DEWA'),
   ]);
   beats('A057', [
     V('gov_nasa_iss_2025_dubai_islands', 'DUBAI COAST FROM THE SPACE STATION (NASA, 2025)'),
-    V('pb_dubai_aerial_108522', 'SHEIKH ZAYED ROAD, DUBAI', { cutW: 'pipes' }),
+    V('pb_dubai_drone_339596', 'BURJ AL ARAB AND JUMEIRAH, DUBAI', { cutW: 'pipes' }),
     I('pb_container_port_23544', 'CONTAINER PORT', { cutW: 'ships' }),
-    V('pb_dubai_desert_6826298', 'DESERT NEAR DUBAI', { cutW: 'spends' }),
+    I('pb_dubai_desert_241694', 'CAMELS IN THE DESERT', { cutW: 'spends' }),
   ]);
   beats('A058B', [V('pb_dubai_skyline_46950', 'DUBAI', { over: [head('WOULD YOU LIVE HERE?', null, 180, 80)] })]);
   beats('A058', [
