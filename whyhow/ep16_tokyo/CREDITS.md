@@ -53,12 +53,12 @@ US Department of Defense video via DVIDS (public domain; no endorsement implied)
 - For the Full Story: Yamanote Line Uguisudani — Staff Sgt. Marcus Taylor, AFN Tokyo, via DVIDS (public domain) — Public domain (US Department of Defense / AFN Tokyo work, DVIDS) — https://www.dvidshub.net/video/1009403
 
 Stock video and photos (Pixabay Content License, free for commercial use):
-- t_watanabe via Pixabay — 
-- strohmi via Pixabay — 
-- ArminEP via Pixabay — 
-- phgvu307 via Pixabay — 
-- Kanenori via Pixabay — 
-- u_p6a1ggfggt via Pixabay — 
+- t_watanabe via Pixabay — https://pixabay.com/photos/station-renewal-famous-building-3878163/
+- strohmi via Pixabay — https://pixabay.com/photos/tokyo-japan-city-urban-subway-9826329/
+- ArminEP via Pixabay — https://pixabay.com/photos/japan-shinkansen-station-to-travel-4560320/
+- phgvu307 via Pixabay — https://pixabay.com/photos/mount-fuji-bullet-train-mountain-6944600/
+- Kanenori via Pixabay — https://pixabay.com/photos/train-bullet-train-high-speed-train-8534802/
+- u_p6a1ggfggt via Pixabay — https://pixabay.com/videos/id-216979/
 - Luster2739 via Pixabay — https://pixabay.com/videos/id-84908/
 - Luster2739 via Pixabay — https://pixabay.com/videos/id-81330/
 - zsoca4 via Pixabay — https://pixabay.com/photos/metro-crowd-tokiyo-japan-2387315/
@@ -107,4 +107,4 @@ Diagrams, maps, charts and animation: How It's Run (own work). Globe: Natural Ea
 Music and sound: own synthesis. Voice: synthetic (Fish Audio TTS), script by How It's Run.
 
 Public domain dedication (CC0), Wikimedia Commons:
-- Daini Nakazato railroad crossing and Yamanote Line E235 series 2025-05-29.jpg — Asanagi, CC0, via Wikimedia Commons — 
+- Daini Nakazato railroad crossing and Yamanote Line E235 series 2025-05-29.jpg — Asanagi, CC0, via Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Daini_Nakazato_railroad_crossing_and_Yamanote_Line_E235_series_2025-05-29.jpg

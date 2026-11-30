@@ -2,7 +2,7 @@
 
 **File:** `tokyo_40_million_rides.mp4` (1920×1080, 30 fps, 12:07, −14 LUFS). It is not in git, because the GitHub storage quota for large files is full. It is sent as a file.
 
-**Mid-roll ads:** the video is over 8 minutes, so mid-rolls are allowed. Place them on chapter breaks at about 5:00 and 8:19.
+**Mid-roll ads:** the video is over 8 minutes, so mid-rolls are allowed. Place them on chapter breaks at about 4:37 and 7:56.
 
 **Thumbnails** (1280×720). Main: `tokyo_cover_final.jpg` (owner's Hong Kong look: white place name, yellow hook, yellow arrow; made by the owner in ChatGPT). For "Test & compare" add:
 - `tokyo_cover_I.jpg`: real Yamanote E235 photo, same words (our own version)
@@ -36,12 +36,12 @@ So how does a metro area of almost 37 million people handle around 40 million ra
 
 Chapters
 0:00 Twenty seconds early
-1:38 1. The busiest station on Earth
-3:01 2. What 200% feels like
-5:00 3. The railway that sells houses
-6:37 4. The bullet train
-8:19 5. When the ground shakes
-10:03 6. The next problem
+1:15 1. The busiest station on Earth
+2:37 2. What 200% feels like
+4:37 3. The railway that sells houses
+6:14 4. The bullet train
+7:56 5. When the ground shakes
+9:42 6. The next problem
 
 Main sources
 - MLIT: delay certificates by line (April 2026), congestion surveys (FY2025)
@@ -62,6 +62,6 @@ Paste `SOURCES.md` and `CREDITS.md`.
 
 ## Honesty notes
 - "40 million" is trips, not people: transfers between companies count twice.
-- We do not claim "zero Shinkansen deaths". The video says only one derailment has happened with passengers on board (2004). That is wrong: there was a second one in March 2022 (Tohoku Shinkansen, Fukushima earthquake, nobody hurt). Correction added to the pinned comment (Nov 29 2026).
+- We do not claim "zero Shinkansen deaths". We say bullet trains have derailed only twice with passengers on board: 2004 (Joetsu, Toki 325) and 16 March 2022 (Tohoku, Yamabiko 223, Fukushima earthquake), and nobody was hurt either time. (Fixed in the video before upload, Nov 30 2026.)
 - Tessei (the seven-minute cleaning) works on JR East trains. The footage in that part shows JR East E7/E3 trains, not the Tokaido line.
 - Tokyu profit figures come from a secondary aggregator. They are labelled "reported".

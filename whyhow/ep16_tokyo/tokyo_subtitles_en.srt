@@ -9,11 +9,11 @@ Nine forty-four in the morning, at
 Minami-Nagareyama station,
 
 3
-00:00:08,440 --> 00:00:09,650
+00:00:08,400 --> 00:00:09,650
 just outside Tokyo.
 
 4
-00:00:10,120 --> 00:00:11,730
+00:00:10,140 --> 00:00:11,730
 A commuter train pulls out.
 
 5
@@ -34,7 +34,7 @@ But the company posts an
 official apology anyway:
 
 9
-00:00:23,157 --> 00:00:27,967
+00:00:23,157 --> 00:00:27,947
 "We deeply apologize for the severe
 inconvenience imposed upon our customers."
 
@@ -44,843 +44,811 @@ That story went around the world as proof
 that Japanese trains are perfect.
 
 11
-00:00:33,676 --> 00:00:36,126
+00:00:33,396 --> 00:00:36,166
 But here's what the
 government's own data says.
 
 12
-00:00:36,696 --> 00:00:39,866
+00:00:36,716 --> 00:00:39,866
 On Tokyo's most famous line, the Yamanote,
 
 13
-00:00:40,296 --> 00:00:46,206
+00:00:40,296 --> 00:00:46,186
 the railway hands out official late notes on
 about fifteen of every twenty weekdays,
 
 14
-00:00:46,416 --> 00:00:48,566
+00:00:46,416 --> 00:00:48,586
 mostly for delays of a few minutes.
 
 15
-00:00:49,197 --> 00:00:51,707
-So it's not that the trains
-are never late.
-
-16
-00:00:52,077 --> 00:00:54,007
-And it's not that the city is empty.
-
-17
-00:00:54,537 --> 00:00:58,707
-At rush hour, some lines are still
-sixty percent over capacity.
-
-18
-00:00:59,445 --> 00:01:04,275
+00:00:49,197 --> 00:00:54,027
 Every day, Greater Tokyo's railways handle
 around forty million trips.
 
-19
-00:01:04,685 --> 00:01:07,445
+16
+00:00:54,517 --> 00:00:57,197
 That's like ten New York City
 subway systems,
 
-20
-00:01:07,485 --> 00:01:08,675
+17
+00:00:57,237 --> 00:00:58,427
 running at once.
 
-21
-00:01:09,273 --> 00:01:14,773
+18
+00:00:59,025 --> 00:01:04,525
 So how does a metro area of almost
 thirty-seven million people move like this,
 
-22
-00:01:14,813 --> 00:01:16,543
+19
+00:01:04,565 --> 00:01:06,295
 without falling into chaos?
 
-23
-00:01:17,213 --> 00:01:19,603
+20
+00:01:06,965 --> 00:01:09,355
 The answer isn't one perfect machine.
 
-24
-00:01:20,033 --> 00:01:23,323
+21
+00:01:09,785 --> 00:01:13,075
 It's a pile of strange, very human tricks.
 
-25
-00:01:23,941 --> 00:01:26,411
-We'll start in the busiest
-station on Earth,
-
-26
-00:01:26,721 --> 00:01:29,371
-then squeeze into a
-two-hundred-percent train,
-
-27
-00:01:29,781 --> 00:01:34,641
-meet the railway that sells houses, and end
-with the day the ground shook under
-
-28
-00:01:34,681 --> 00:01:36,151
-nineteen bullet trains.
-
-29
-00:01:40,163 --> 00:01:41,493
+22
+00:01:17,093 --> 00:01:18,423
 Start at Shinjuku.
 
-30
-00:01:42,063 --> 00:01:46,153
+23
+00:01:18,993 --> 00:01:23,083
 Guinness World Records lists it as the
 busiest railway station in the world.
 
-31
-00:01:46,706 --> 00:01:52,336
+24
+00:01:23,635 --> 00:01:29,265
 In twenty twenty-two, about two point seven
 million people a day passed through it.
 
-32
-00:01:52,546 --> 00:01:55,516
+25
+00:01:29,475 --> 00:01:32,445
 That's four and a half times New
 York's Penn Station.
 
-33
-00:01:56,006 --> 00:01:59,816
+26
+00:01:32,935 --> 00:01:36,745
 Every day, a whole Chicago walks
 through one station.
 
-34
-00:02:00,246 --> 00:02:03,436
+27
+00:01:37,175 --> 00:01:40,365
 Before the pandemic, it was over
 three and a half million.
 
-35
-00:02:04,041 --> 00:02:05,531
+28
+00:01:40,971 --> 00:01:42,461
 It's not one station.
 
-36
-00:02:05,901 --> 00:02:08,971
+29
+00:01:42,811 --> 00:01:45,901
 It's several, run by five
 different companies,
 
-37
-00:02:09,381 --> 00:02:11,251
+30
+00:01:46,311 --> 00:01:48,181
 all stitched together underground.
 
-38
-00:02:11,841 --> 00:02:14,251
+31
+00:01:48,771 --> 00:01:51,181
 It's famous for getting even locals lost.
 
-39
-00:02:14,869 --> 00:02:18,959
+32
+00:01:51,799 --> 00:01:55,869
 And it was here, in nineteen
 fifty-five, the story goes,
 
-40
-00:02:19,249 --> 00:02:22,719
+33
+00:01:56,219 --> 00:01:59,649
 that Tokyo invented one of its
 most famous jobs.
 
-41
-00:02:23,189 --> 00:02:27,069
+34
+00:02:00,139 --> 00:02:03,979
 Station staff whose task was to push
 passengers into the trains,
 
-42
-00:02:27,109 --> 00:02:28,919
+35
+00:02:04,019 --> 00:02:05,829
 so the doors could close.
 
-43
-00:02:29,500 --> 00:02:32,530
+36
+00:02:06,430 --> 00:02:09,440
 The Japanese call them
 oshiya, the pushers.
 
-44
-00:02:33,220 --> 00:02:35,310
+37
+00:02:10,150 --> 00:02:12,240
 Many were students working part-time.
 
-45
-00:02:35,900 --> 00:02:40,640
+38
+00:02:12,830 --> 00:02:17,570
 At their peak in the nineteen seventies,
 Tokyo's rush-hour trains averaged two
 
-46
-00:02:40,680 --> 00:02:42,890
+39
+00:02:17,610 --> 00:02:19,820
 hundred and twenty percent of capacity.
 
-47
-00:02:43,523 --> 00:02:46,693
+40
+00:02:20,453 --> 00:02:23,623
 Some still do this job today,
 on a few lines,
 
-48
-00:02:46,863 --> 00:02:50,573
+41
+00:02:23,773 --> 00:02:27,503
 for about fifteen hundred yen an
 hour, around ten dollars.
 
-49
-00:02:51,123 --> 00:02:55,333
+42
+00:02:28,073 --> 00:02:32,263
 One young woman, who goes by Haruka,
 started in twenty twenty-one.
 
-50
-00:02:56,243 --> 00:02:59,173
+43
+00:02:33,193 --> 00:02:36,083
 She says it's mostly tucking
 in coats and bags,
 
-51
-00:02:59,303 --> 00:03:00,573
+44
+00:02:36,233 --> 00:02:37,503
 so the doors can shut.
 
-52
-00:03:03,015 --> 00:03:06,995
+45
+00:02:39,945 --> 00:02:43,905
 Japan's transport ministry has an
 official guide to crowding,
 
-53
-00:03:07,035 --> 00:03:08,785
+46
+00:02:43,945 --> 00:02:45,735
 and it's surprisingly specific.
 
-54
-00:03:09,400 --> 00:03:12,390
+47
+00:02:46,330 --> 00:02:49,320
 At one hundred percent,
 everyone has a seat,
 
-55
-00:03:12,780 --> 00:03:14,130
+48
+00:02:49,690 --> 00:02:51,060
 a strap or a pole.
 
-56
-00:03:14,700 --> 00:03:17,150
+49
+00:02:51,630 --> 00:02:54,080
 At one fifty, you can open a newspaper.
 
-57
-00:03:17,580 --> 00:03:20,170
+50
+00:02:54,630 --> 00:02:57,120
 And at two hundred percent,
 there's, quote,
 
-58
-00:03:20,900 --> 00:03:24,950
+51
+00:02:57,590 --> 00:03:01,860
 "considerable body contact, but you can
 just manage to read a magazine."
 
-59
-00:03:25,478 --> 00:03:30,488
+52
+00:03:02,408 --> 00:03:07,418
 For years, the most crowded stretch in
 Japan was the Tozai subway line,
 
-60
-00:03:30,658 --> 00:03:33,028
+53
+00:03:07,588 --> 00:03:09,958
 between Kiba and Monzen-Nakacho.
 
-61
-00:03:33,598 --> 00:03:37,628
+54
+00:03:10,528 --> 00:03:14,558
 In twenty nineteen, it ran at a hundred
 and ninety-nine percent.
 
-62
-00:03:38,110 --> 00:03:40,900
+55
+00:03:15,039 --> 00:03:17,829
 Today it's down to around a
 hundred and sixty.
 
-63
-00:03:41,330 --> 00:03:47,190
+56
+00:03:18,259 --> 00:03:24,119
 But in one morning hour, sixty-four thousand
 eight hundred people still squeeze
 
-64
-00:03:47,230 --> 00:03:50,420
+57
+00:03:24,159 --> 00:03:27,349
 through that one stretch, on
 twenty-seven trains.
 
-65
-00:03:50,930 --> 00:03:54,280
+58
+00:03:27,859 --> 00:03:31,209
 That's about twenty-four hundred
 people in every train.
 
-66
-00:03:54,710 --> 00:03:56,980
+59
+00:03:31,639 --> 00:03:33,909
 A small town, every two minutes.
 
-67
-00:03:57,604 --> 00:04:02,174
+60
+00:03:34,534 --> 00:03:39,104
 Packing people that tightly created
 its own problem. Groping.
 
-68
-00:04:02,724 --> 00:04:07,794
+61
+00:03:39,654 --> 00:03:44,704
 Tokyo first tried women-only cars back in
 nineteen twelve, for schoolgirls.
 
-69
-00:04:08,224 --> 00:04:12,374
+62
+00:03:45,134 --> 00:03:49,284
 The modern version came in two thousand,
 and by two thousand five,
 
-70
-00:04:12,784 --> 00:04:16,374
+63
+00:03:49,714 --> 00:03:53,304
 most Tokyo lines had women-only
 cars at rush hour.
 
-71
-00:04:16,920 --> 00:04:18,930
+64
+00:03:53,850 --> 00:03:55,880
 And here's the most surprising part.
 
-72
-00:04:19,500 --> 00:04:23,550
+65
+00:03:56,430 --> 00:04:00,480
 Most small delays in Tokyo aren't
 caused by the trains at all.
 
-73
-00:04:23,940 --> 00:04:28,210
+66
+00:04:00,870 --> 00:04:05,140
 The ministry found that almost two out of
 three are caused by passengers.
 
-74
-00:04:28,880 --> 00:04:32,250
+67
+00:04:05,810 --> 00:04:09,180
 People holding doors, dropping
 things, getting sick,
 
-75
-00:04:32,540 --> 00:04:34,650
+68
+00:04:09,470 --> 00:04:11,560
 or just taking too long to get on.
 
-76
-00:04:35,129 --> 00:04:39,119
+69
+00:04:12,059 --> 00:04:16,069
 So when a train is late, the railway
 gives you a slip of paper.
 
-77
-00:04:39,429 --> 00:04:42,859
+70
+00:04:16,379 --> 00:04:19,789
 A delay certificate, to show your
 boss or your school.
 
-78
-00:04:43,349 --> 00:04:44,459
+71
+00:04:20,299 --> 00:04:21,389
 It's not a refund.
 
-79
-00:04:44,809 --> 00:04:46,139
+72
+00:04:21,719 --> 00:04:23,069
 It's an excuse note.
 
-80
-00:04:46,429 --> 00:04:50,439
+73
+00:04:23,379 --> 00:04:27,369
 And the government publishes how often
 each line hands them out.
 
-81
-00:04:50,847 --> 00:04:55,837
+74
+00:04:27,776 --> 00:04:32,746
 The worst line, the Saikyo, issues them
 on almost every weekday.
 
-82
-00:04:56,327 --> 00:05:00,157
+75
+00:04:33,276 --> 00:04:37,086
 The best, a small Tokyu line,
 about once a month.
 
-83
-00:05:02,658 --> 00:05:04,528
+76
+00:04:39,588 --> 00:04:41,478
 So who runs all of this?
 
-84
-00:05:04,978 --> 00:05:06,948
+77
+00:04:41,948 --> 00:04:43,878
 Not one company. Dozens.
 
-85
-00:05:08,018 --> 00:05:11,648
+78
+00:04:44,948 --> 00:04:48,578
 JR East, Tokyo Metro, the
 city's Toei subway,
 
-86
-00:05:11,938 --> 00:05:13,788
+79
+00:04:48,888 --> 00:04:50,718
 and a crowd of private railways.
 
-87
-00:05:14,438 --> 00:05:17,068
+80
+00:04:51,388 --> 00:04:53,998
 And many of those private
 railways have a secret.
 
-88
-00:05:17,418 --> 00:05:19,088
+81
+00:04:54,348 --> 00:04:56,018
 They're also property companies.
 
-89
-00:05:19,690 --> 00:05:24,930
+82
+00:04:56,619 --> 00:05:01,859
 In nineteen twenty-three, a garden-city company
 and its new railway opened a line
 
-90
-00:05:24,970 --> 00:05:28,060
+83
+00:05:01,899 --> 00:05:05,009
 into the empty fields southwest of Tokyo.
 
-91
-00:05:28,590 --> 00:05:31,250
+84
+00:05:05,519 --> 00:05:08,179
 And next to the stations, they
 started selling homes,
 
-92
-00:05:31,290 --> 00:05:34,780
+85
+00:05:08,219 --> 00:05:11,709
 in a planned suburb called Den-en-chofu.
 
-93
-00:05:35,233 --> 00:05:37,443
+86
+00:05:12,163 --> 00:05:14,373
 The plots went on sale in August.
 
-94
-00:05:37,733 --> 00:05:41,983
+87
+00:05:14,663 --> 00:05:18,913
 Then, on September first, the Great
 Kanto Earthquake hit,
 
-95
-00:05:42,373 --> 00:05:44,643
+88
+00:05:19,283 --> 00:05:21,553
 and much of central Tokyo burned.
 
-96
-00:05:45,053 --> 00:05:48,643
+89
+00:05:21,983 --> 00:05:25,573
 But the new suburb out in the
 fields was barely damaged.
 
-97
-00:05:48,873 --> 00:05:50,883
+90
+00:05:25,803 --> 00:05:27,813
 And buyers rushed out of the city.
 
-98
-00:05:51,417 --> 00:05:54,347
+91
+00:05:28,347 --> 00:05:31,277
 The man running that railway
 was Goto Keita.
 
-99
-00:05:54,877 --> 00:05:58,087
+92
+00:05:31,807 --> 00:05:35,017
 He built the company that's
 known today as Tokyu.
 
-100
-00:05:58,577 --> 00:06:02,587
+93
+00:05:35,507 --> 00:05:39,517
 And he borrowed a trick from an Osaka
 railway called Hankyu.
 
-101
-00:06:02,917 --> 00:06:06,487
+94
+00:05:39,847 --> 00:05:43,417
 Build the line, own the land around
 it, sell the houses,
 
-102
-00:06:06,797 --> 00:06:09,077
+95
+00:05:43,727 --> 00:05:45,987
 and put a department store at
 the end of the line,
 
-103
-00:06:09,117 --> 00:06:12,187
+96
+00:05:46,027 --> 00:05:49,117
 so the trains stay full in
 both directions.
 
-104
-00:06:12,831 --> 00:06:14,001
+97
+00:05:49,760 --> 00:05:50,950
 It still works.
 
-105
-00:06:14,591 --> 00:06:19,711
+98
+00:05:51,560 --> 00:05:56,640
 In its latest financial year, Tokyu reportedly
 made more profit from real estate
 
-106
-00:06:19,751 --> 00:06:21,401
+99
+00:05:56,680 --> 00:05:58,310
 than from running trains.
 
-107
-00:06:22,031 --> 00:06:24,661
+100
+00:05:58,960 --> 00:06:01,590
 The railway's best product
 isn't the ticket.
 
-108
-00:06:24,971 --> 00:06:26,781
+101
+00:06:01,900 --> 00:06:03,710
 It's the home next to the station.
 
-109
-00:06:27,390 --> 00:06:30,360
+102
+00:06:04,320 --> 00:06:07,290
 And that's one reason Tokyo
 grew the way it did.
 
-110
-00:06:30,910 --> 00:06:36,580
+103
+00:06:07,840 --> 00:06:13,510
 Not one downtown surrounded by highways, but busy
 centers grown around the stations.
 
-111
-00:06:39,222 --> 00:06:41,852
+104
+00:06:16,152 --> 00:06:18,782
 Now, the most famous train in the world.
 
-112
-00:06:42,466 --> 00:06:47,976
+105
+00:06:19,396 --> 00:06:24,906
 On October first, nineteen sixty-four, nine
 days before the Tokyo Olympics,
 
-113
-00:06:48,426 --> 00:06:52,576
+106
+00:06:25,356 --> 00:06:29,506
 the first Shinkansen line opened
 between Tokyo and Osaka.
 
-114
-00:06:53,266 --> 00:06:56,756
+107
+00:06:30,196 --> 00:06:33,686
 Its trains ran at two hundred and
 ten kilometers an hour.
 
-115
-00:06:57,126 --> 00:06:59,226
+108
+00:06:34,056 --> 00:06:36,156
 That's a hundred and thirty miles an hour,
 
-116
-00:06:59,266 --> 00:07:00,716
+109
+00:06:36,196 --> 00:06:37,606
 in nineteen sixty-four.
 
-117
-00:07:01,535 --> 00:07:04,505
+110
+00:06:38,465 --> 00:06:41,435
 But the two men who made it
 happen had both left.
 
-118
-00:07:05,035 --> 00:07:08,655
+111
+00:06:41,965 --> 00:06:45,605
 The railway's president, Sogo Shinji,
 and his chief engineer,
 
-119
-00:07:08,695 --> 00:07:15,015
+112
+00:06:45,645 --> 00:06:51,945
 Shima Hideo, resigned a year earlier, over
 the project's huge cost overruns.
 
-120
-00:07:15,055 --> 00:07:18,585
+113
+00:06:51,985 --> 00:06:55,515
 By one account, neither was even
 invited to the opening.
 
-121
-00:07:19,164 --> 00:07:23,684
+114
+00:06:56,093 --> 00:07:00,613
 Today, that line runs three hundred and
 eighty-three trains a day,
 
-122
-00:07:23,724 --> 00:07:26,834
+115
+00:07:00,653 --> 00:07:03,693
 for four hundred and sixty
 thousand passengers.
 
-123
-00:07:26,884 --> 00:07:32,714
+116
+00:07:03,733 --> 00:07:09,643
 And in twenty twenty-four, the average delay was
 about one point four minutes per train.
 
-124
-00:07:33,064 --> 00:07:35,234
+117
+00:07:09,993 --> 00:07:12,163
 Including typhoons and earthquakes.
 
-125
-00:07:35,877 --> 00:07:37,167
+118
+00:07:12,807 --> 00:07:14,097
 Then there's the turnaround.
 
-126
-00:07:37,777 --> 00:07:44,107
+119
+00:07:14,707 --> 00:07:21,037
 At Tokyo Station, JR East's bullet trains heading north
 often stop for only about twelve minutes.
 
-127
-00:07:44,817 --> 00:07:50,507
+120
+00:07:21,747 --> 00:07:27,437
 After the passengers get off, a cleaning crew has about
 seven minutes to clean the entire train.
 
-128
-00:07:50,877 --> 00:07:52,227
+121
+00:07:27,827 --> 00:07:29,157
 One person per car.
 
-129
-00:07:52,477 --> 00:07:54,687
+122
+00:07:29,407 --> 00:07:31,617
 Every seat turned, every tray wiped.
 
-130
-00:07:55,225 --> 00:07:57,755
+123
+00:07:32,155 --> 00:07:34,685
 People call it the seven-minute miracle.
 
-131
-00:07:58,185 --> 00:08:00,095
+124
+00:07:35,115 --> 00:07:37,025
 And it wasn't always like this.
 
-132
-00:08:00,385 --> 00:08:05,565
+125
+00:07:37,315 --> 00:07:42,475
 In two thousand five, a safety veteran named
 Teruo Yabe took over the cleaning
 
-133
-00:08:05,605 --> 00:08:09,035
+126
+00:07:42,515 --> 00:07:45,965
 company, when morale was low and
 complaints were high.
 
-134
-00:08:09,526 --> 00:08:12,356
+127
+00:07:46,456 --> 00:07:49,286
 He started treating the seven
 minutes like a performance,
 
-135
-00:08:12,546 --> 00:08:15,776
+128
+00:07:49,456 --> 00:07:52,706
 and let the cleaners suggest
 their own improvements.
 
-136
-00:08:16,486 --> 00:08:19,356
+129
+00:07:53,416 --> 00:07:56,286
 Harvard Business School later wrote
 a case study about it.
 
-137
-00:08:21,807 --> 00:08:26,407
+130
+00:07:58,737 --> 00:08:03,347
 Japan sits on top of some of the most
 active fault lines in the world.
 
-138
-00:08:26,447 --> 00:08:29,117
+131
+00:08:03,397 --> 00:08:06,047
 So the trains have to listen
 to the ground.
 
-139
-00:08:29,652 --> 00:08:35,432
+132
+00:08:06,582 --> 00:08:12,362
 In the late eighties, a seismologist named
 Yutaka Nakamura designed a system that
 
-140
-00:08:35,472 --> 00:08:38,252
+133
+00:08:12,402 --> 00:08:15,182
 detects the first, weaker wave
 of an earthquake,
 
-141
-00:08:38,292 --> 00:08:42,942
+134
+00:08:15,222 --> 00:08:19,872
 and cuts power to the trains before the
 destructive shaking arrives.
 
-142
-00:08:43,392 --> 00:08:46,522
+135
+00:08:20,322 --> 00:08:23,472
 It went into use on the bullet train
 in nineteen ninety-two.
 
-143
-00:08:47,280 --> 00:08:54,330
+136
+00:08:24,209 --> 00:08:31,259
 On March eleventh, twenty eleven, a newer version of the
 same idea faced the biggest test imaginable.
 
-144
-00:08:54,820 --> 00:08:56,890
+137
+00:08:31,769 --> 00:08:33,819
 A magnitude nine earthquake.
 
-145
-00:08:57,340 --> 00:09:00,020
+138
+00:08:34,269 --> 00:08:36,949
 A seismometer on the coast
 caught the first wave,
 
-146
-00:09:00,060 --> 00:09:02,470
+139
+00:08:36,989 --> 00:08:39,399
 and power was cut along the line.
 
-147
-00:09:02,960 --> 00:09:06,570
+140
+00:08:39,890 --> 00:08:43,500
 Nineteen bullet trains were carrying
 passengers in the region.
 
-148
-00:09:07,020 --> 00:09:08,010
+141
+00:08:43,930 --> 00:08:44,940
 All of them stopped.
 
-149
-00:09:08,480 --> 00:09:09,510
+142
+00:08:45,410 --> 00:08:46,440
 None of them derailed.
 
-150
-00:09:10,040 --> 00:09:11,590
+143
+00:08:46,970 --> 00:08:48,520
 Nobody on board was hurt.
 
-151
-00:09:12,110 --> 00:09:16,760
+144
+00:08:49,040 --> 00:08:53,970
 In fact, bullet trains have derailed only
-once with passengers on board,
+twice with passengers on board,
 
-152
-00:09:17,130 --> 00:09:18,360
-in two thousand four.
+145
+00:08:54,340 --> 00:08:57,150
+in two thousand four and two
+thousand twenty-two.
 
-153
-00:09:19,210 --> 00:09:20,680
-Nobody was hurt then, either.
+146
+00:08:57,980 --> 00:08:59,570
+Nobody was hurt either time.
 
-154
-00:09:21,214 --> 00:09:23,744
+147
+00:09:00,027 --> 00:09:02,537
 But not every threat comes
 from the ground.
 
-155
-00:09:24,294 --> 00:09:26,504
+148
+00:09:03,107 --> 00:09:05,337
 On March twentieth, nineteen ninety-five,
 
-156
-00:09:27,254 --> 00:09:33,354
+149
+00:09:06,067 --> 00:09:12,167
 members of the Aum Shinrikyo cult released sarin
 nerve gas on five rush-hour subway
 
-157
-00:09:33,394 --> 00:09:35,124
+150
+00:09:12,207 --> 00:09:13,937
 trains in central Tokyo.
 
-158
-00:09:35,729 --> 00:09:41,869
+151
+00:09:14,541 --> 00:09:20,701
 At Kasumigaseki station, assistant
 stationmaster Kazumasa Takahashi picked up a
 
-159
-00:09:41,909 --> 00:09:46,399
+152
+00:09:20,741 --> 00:09:25,211
 leaking bag with his hands and carried
 it off the train. He died.
 
-160
-00:09:47,049 --> 00:09:52,239
+153
+00:09:25,841 --> 00:09:31,071
 In total, the attack killed fourteen people
 and injured more than six thousand.
 
-161
-00:09:52,756 --> 00:09:57,606
+154
+00:09:31,568 --> 00:09:36,418
 That's why, for years, you'd struggle to find
 a trash can in a Tokyo station.
 
-162
-00:09:58,316 --> 00:10:00,906
+155
+00:09:37,128 --> 00:09:39,718
 The bins were taken away after the attack.
 
-163
-00:10:01,316 --> 00:10:03,366
+156
+00:09:40,108 --> 00:09:42,178
 The few that came back are see-through.
 
-164
-00:10:05,844 --> 00:10:08,314
+157
+00:09:44,657 --> 00:09:47,127
 So, is it perfect? No.
 
-165
-00:10:08,949 --> 00:10:14,529
+158
+00:09:47,762 --> 00:09:53,342
 On January sixteenth, twenty twenty-six, a
 power failure after overnight work
 
-166
-00:10:14,569 --> 00:10:18,259
+159
+00:09:53,382 --> 00:09:57,072
 stopped the entire Yamanote line
 for about eight hours.
 
-167
-00:10:19,029 --> 00:10:22,719
+160
+00:09:57,822 --> 00:10:01,532
 Around six hundred and seventy-three
 thousand people were affected.
 
-168
-00:10:23,229 --> 00:10:26,259
+161
+00:10:02,042 --> 00:10:05,072
 The government stepped in and
 formally warned the railway.
 
-169
-00:10:26,920 --> 00:10:29,050
+162
+00:10:05,732 --> 00:10:07,862
 And Japan is running out of workers.
 
-170
-00:10:29,520 --> 00:10:34,140
+163
+00:10:08,312 --> 00:10:12,952
 The population is shrinking, and so is the number
 of people who want to drive trains
 
-171
-00:10:34,180 --> 00:10:35,750
+164
+00:10:12,992 --> 00:10:14,562
 at five in the morning.
 
-172
-00:10:36,340 --> 00:10:42,950
+165
+00:10:15,152 --> 00:10:21,762
 So in March twenty twenty-six, JR East raised fares for
 the first time since nineteen eighty-seven.
 
-173
-00:10:43,620 --> 00:10:49,150
+166
+00:10:22,412 --> 00:10:27,962
 And it plans to run the Yamanote line with no
 driver at all by twenty thirty-five.
 
-174
-00:10:49,884 --> 00:10:51,974
+167
+00:10:28,696 --> 00:10:30,786
 Crowding is creeping back up too.
 
-175
-00:10:52,604 --> 00:10:57,024
+168
+00:10:31,416 --> 00:10:35,836
 After falling during the pandemic, rush-hour
 trains in Tokyo have been getting
 
-176
-00:10:57,064 --> 00:10:59,034
+169
+00:10:35,876 --> 00:10:37,846
 fuller four years in a row.
 
-177
-00:10:59,487 --> 00:11:02,717
+170
+00:10:38,299 --> 00:10:41,529
 Could your city's subway survive
 a Tokyo rush hour?
 
-178
-00:11:03,087 --> 00:11:04,037
+171
+00:10:41,919 --> 00:10:42,849
 Tell me in the comments.
 
-179
-00:11:04,653 --> 00:11:08,283
+172
+00:10:43,466 --> 00:10:47,116
 So that's how Tokyo moves forty
 million trips a day.
 
-180
-00:11:08,793 --> 00:11:10,323
+173
+00:10:47,606 --> 00:10:49,136
 Not with perfect trains.
 
-181
-00:11:10,613 --> 00:11:14,683
+174
+00:10:49,426 --> 00:10:53,496
 With pushers and late notes,
 railways that sell houses,
 
-182
-00:11:15,233 --> 00:11:17,943
+175
+00:10:54,046 --> 00:10:56,756
 crews that clean a bullet train
 in seven minutes,
 
-183
-00:11:18,313 --> 00:11:20,783
+176
+00:10:57,126 --> 00:10:59,596
 and machines that can hear an
 earthquake coming.
 
-184
-00:11:21,396 --> 00:11:24,666
+177
+00:11:00,208 --> 00:11:03,478
 And with millions of people who all
 agree to the same rules.
 
-185
-00:11:25,116 --> 00:11:26,246
+178
+00:11:03,948 --> 00:11:05,058
 Line up at the marks.
 
-186
-00:11:26,616 --> 00:11:27,886
+179
+00:11:05,448 --> 00:11:06,698
 Let people off first.
 
-187
-00:11:28,176 --> 00:11:29,346
+180
+00:11:06,988 --> 00:11:08,158
 Don't hold the doors.
 
-188
-00:11:29,816 --> 00:11:33,846
+181
+00:11:08,608 --> 00:11:12,658
 That's why one company felt it had to
 apologize for twenty seconds.
 
-189
-00:11:34,316 --> 00:11:37,506
+182
+00:11:13,128 --> 00:11:16,318
 In Tokyo, every second
 belongs to everyone.
 
-190
-00:11:38,127 --> 00:11:42,137
+183
+00:11:16,939 --> 00:11:20,949
 And if you want to see how seven and a half
 million people fit into Hong Kong,
 
-191
-00:11:42,467 --> 00:11:43,977
+184
+00:11:21,279 --> 00:11:22,789
 watch that story next.
 
-192
-00:11:44,507 --> 00:11:48,217
+185
+00:11:23,319 --> 00:11:27,029
 Subscribe, so you don't miss how the
 next place on Earth is run.
