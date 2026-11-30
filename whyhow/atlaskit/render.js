@@ -25,7 +25,7 @@ if (HOUSE) { K.HOUSE.on = true; K.C.yellow = ACC;
       try { f(ctx, t, d, p); } finally { K.HOUSE.nobg = false; Object.assign(K.C, save); } }; }
   // globe -> flat house map
   const sc = v => Array.isArray(v) ? v.map(([tt, x]) => [tt, x * Math.PI / 180]) : v * Math.PI / 180;
-  SC.globe = (ctx, t, d, p) => { const pins = [...(p.pins || []), ...(p.labels || []).map(l => ({ ...l, label: l.text }))].map(q => ({ lon: q.lon, lat: q.lat, label: q.label, at: q.at, size: q.small ? 32 : 38 }));
+  SC.globe = (ctx, t, d, p) => { const pins = [...(p.pins || []), ...(p.labels || []).map(l => ({ ...l, label: l.text }))].map(q => ({ lon: q.lon, lat: q.lat, label: q.label, at: q.at, size: q.small ? 32 : 38, align: q.align, dx: q.dx, dy: q.dy }));
     S6.flatmap(ctx, t, d, { lon: p.lon, lat: p.lat, s: sc(p.R), land: '#2C3540', water: '#141A21', dark: true, islets: p.islets, pins, routes: (p.routes || []).map(r => ({ pts: r.pts, at: r.at, dur: r.dur, color: ACC, label: r.label })) });
     if (p.over) S.overlays(ctx, t, d, { ...p, over: p.over }); }; }
 const [, , EPD, MODE, ...ARGS] = process.argv; const EP = path.resolve(EPD);

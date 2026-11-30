@@ -62,17 +62,14 @@ function build(T) {
   beats('A002', [S('stats', { head: '', items: [], sfx: 'boom', over: [at(head('20 SECONDS', null, 500, 200, Yc), 0.05), at(head('EARLY', null, 680, 110), 0.3)] })]);
   beats('A003', [
     V('cm_minami_nagareyama_platforms', 'MINAMI-NAGAREYAMA STATION PLATFORMS', { over: [low('NEXT TRAIN: 4 MINUTES LATER', 'four')] }),
-    S('stats', { cutW: 'But', head: 'METROPOLITAN INTERCITY RAILWAY, 14 NOV 2017', items: [], over: [at(head('"WE DEEPLY APOLOGIZE', null, 450, 84), 0.2), { ...head('FOR THE SEVERE INCONVENIENCE…"', 'severe', 570, 72, Yc) }], source: 'Source: company statement, via NPR / Japan Today' }),
+    V('cm_tsukuba_express_tx3000_interior', 'TSUKUBA EXPRESS CAR INTERIOR', { cutW: 'But' }),
+    S('stats', { cutW: 'We', head: 'METROPOLITAN INTERCITY RAILWAY, 14 NOV 2017', items: [], over: [at(head('"WE DEEPLY APOLOGIZE', null, 450, 84), 0.2), { ...head('FOR THE SEVERE INCONVENIENCE…"', 'severe', 570, 72, Yc) }], source: 'Source: company statement, via NPR / Japan Today' }),
     V('px_tokyo_suburb_train_line', 'TOKYO SUBURBAN LINE', { cutW: 'customers' }),
   ]);
   beats('A004', [
-    V('cm_tsukuba_express_tx3000_interior', 'TSUKUBA EXPRESS CAR INTERIOR'),
+    V('px_tokyo_station_crowd_vertical', 'TOKYO STATION'),
     V('cm_e235_yamanote_shibuya_2026', 'YAMANOTE LINE (E235), SHIBUYA, 2026', { cutW: 'On', over: [low('THE YAMANOTE LINE', 'Yamanote')] }),
     S('stats', { cutW: 'the', head: 'YAMANOTE LINE · OFFICIAL DELAY NOTES', items: [], sfx: 'boom', over: [at(head('~15 OF EVERY 20', null, 470, 130, Yc), 0.2), at(head('WEEKDAYS', null, 610, 80), 0.5), { ...chipC('MOSTLY FOR DELAYS UNDER 10 MINUTES', 'mostly', 740, 44) }], source: 'Source: MLIT, 10 April 2026 (FY2024 data)' }),
-  ]);
-  beats('A005', [
-    V('pxp_packed_train_interior_straps', 'PACKED TOKYO TRAIN'),
-    Q('At', 'RUSH HOUR, SOME LINES', '~160% OF CAPACITY', null, null, 'Source: MLIT congestion survey FY2025'),
   ]);
   beats('A006', [
     V('px_shibuya_crossing_aerial_night', 'SHIBUYA, TOKYO', { over: [low('~40 MILLION RAIL TRIPS A DAY', 'forty')] }),
@@ -83,13 +80,7 @@ function build(T) {
     V('dv_takadanobaba_crossing_crowd', 'TAKADANOBABA, TOKYO', { cutW: 'without' }),
     V('pxp_station_staff_yamanote_motion', 'STATION STAFF, YAMANOTE LINE', { cutW: 'The', over: [head('NOT ONE PERFECT MACHINE', 'isn\'t', 200, 72)] }),
   ]);
-  beats('A007B', [
-    V('cm_shinjuku_southeast_exit_crowds', 'SHINJUKU STATION', { over: [low('1 · THE BUSIEST STATION', 'busiest')] }),
-    V('pxp_packed_platform_shibuya', 'PACKED PLATFORM, SHIBUYA', { cutW: 'then', over: [low('2 · A 200% TRAIN', 'squeeze')] }),
-    V('cm_denenchofu_old_station_building_1', 'DEN-EN-CHOFU STATION', { cutW: 'meet', over: [low('3 · THE RAILWAY THAT SELLS HOUSES', 'sells')] }),
-    V('px_shinkansen_fuji_bridge_blue_sky', 'SHINKANSEN, FUJI RIVER BRIDGE', { cutW: 'and', over: [low('4 · THE DAY THE GROUND SHOOK', 'ground')] }),
-  ]);
-  add(T.e('A007B') + 0.15, S('title', { lines: ['HOW TOKYO MOVES', '40 MILLION RIDES A DAY'], hl: 1, img: 'pxp_shibuya_crossing_from_above', credit: '', brand: true, sfx: 'riser' }), 'cut');
+  add(T.e('A007') + 0.15, S('title', { lines: ['HOW TOKYO MOVES', '40 MILLION RIDES A DAY'], hl: 1, img: 'pxp_shibuya_crossing_from_above', credit: '', brand: true, sfx: 'riser' }), 'cut');
 
   // ===== CH1 =====
   chapter('A008', 1, 'The busiest station on Earth');
@@ -111,7 +102,8 @@ function build(T) {
   beats('A012', [
     S('stats', { head: 'THE PUSHERS', items: [], over: [at(head('OSHIYA', null, 520, 180, Yc), 0.2)] }),
     V('dv_mejiro_ticket_gates_crowd', 'MEJIRO STATION, TOKYO', { cutW: 'Many', over: [low('MANY WERE STUDENTS', 'students')] }),
-    Q('At', 'TOKYO RUSH HOUR, 1975', '221% OF CAPACITY', null, 'AVERAGE OF THE MAIN LINES', 'Source: MLIT'),
+    V('cm_shinjuku_southeast_exit_crowds', 'SHINJUKU STATION', { cutW: 'At' }),
+    Q('averaged', 'TOKYO RUSH HOUR, 1975', '221% OF CAPACITY', null, 'AVERAGE OF THE MAIN LINES', 'Source: MLIT'),
   ]);
   beats('A013', [
     V('pxp_yamanote_platform_passengers', 'YAMANOTE LINE PLATFORM', { over: [low('~¥1,500 AN HOUR (~$10)', 'fifteen')] }),
@@ -128,15 +120,17 @@ function build(T) {
   ]);
   beats('A016', [
     V('cm_tozai_15000_series', 'TOZAI LINE (TOKYO METRO), 15000 SERIES', { over: [low('TOZAI LINE: KIBA → MONZEN-NAKACHO', 'Tozai')] }),
-    Q('In', 'TOZAI LINE, FY2019', '199%', null, 'NO. 1 IN JAPAN', 'Source: MLIT'),
+    Q('twenty', 'TOZAI LINE, FY2019', '199%', null, 'NO. 1 IN JAPAN', 'Source: MLIT'),
   ]);
   beats('A017', [
     V('cm_tozai_15000_interior', 'TOZAI LINE CAR: WIDE DOORS FOR CROWDS', { over: [low('TODAY: ~160%', 'sixty')] }),
-    S('stats', { cutW: 'But', head: 'ONE MORNING HOUR, ONE STRETCH', items: [{ v: 64800, label: 'PEOPLE', at: 0.4, color: Yc }, { v: 27, label: 'TRAINS', at: 1.0 }, { v: 2400, pre: '~', label: 'PER TRAIN', w: 'twenty-four' }], source: 'Source: MLIT FY2025' }),
+    S('stats', { cutW: 'But', head: 'ONE MORNING HOUR, ONE STRETCH', items: [{ v: 64800, label: 'PEOPLE', at: 0.4, color: Yc }, { v: 27, label: 'TRAINS', at: 1.0 }, { v: 2400, pre: '~', label: 'PER TRAIN', at: 1.6 }], source: 'Source: MLIT FY2025' }),
+    V('dv_yamanote_boarding_crowd_takadanobaba', 'BOARDING AT TAKADANOBABA', { cutW: 'every', over: [low('~2,400 PEOPLE IN EVERY TRAIN', 'every')] }),
     V('px_shibuya_crossroad_walkers_vertical', 'SHIBUYA, TOKYO', { cutW: 'A' }),
   ]);
   beats('A018', [
-    V('cm_women_only_sign_roppongi', 'WOMEN-ONLY CAR SIGN, ROPPONGI STATION (HIBIYA LINE)', { over: [low('1912: FIRST WOMEN-ONLY CARS (FOR SCHOOLGIRLS)', 'nineteen')] }),
+    I('pxp_station_signs_platform', 'TOKYO PLATFORM'),
+    V('cm_women_only_sign_roppongi', 'WOMEN-ONLY CAR SIGN, ROPPONGI STATION (HIBIYA LINE)', { cutW: 'Tokyo', over: [low('1912: FIRST WOMEN-ONLY CARS (FOR SCHOOLGIRLS)', 'nineteen')] }),
     V('pxp_women_only_car_sign', '"WOMEN ONLY" SIGN ON A TRAIN CAR', { cutW: 'The' }),
     V('cm_ladies_only_boarding_point_2010', 'LADIES-ONLY BOARDING POINT, JAPAN, 2010', { cutW: 'by', over: [low('BY 2005: MOST TOKYO LINES', 'five')] }),
   ]);
@@ -156,12 +150,13 @@ function build(T) {
   chapter('A022', 3, 'The railway that sells houses');
   beats('A022', [
     V('pxp_yamanote_tracks_ikebukuro', 'JR TRACKS INTO IKEBUKURO'),
-    V('pxp_tokyu_train_curved_platform', 'TOKYU RAILWAY TRAIN', { cutW: 'and' }),
-    S('stats', { cutW: 'And', head: 'MANY PRIVATE RAILWAYS ARE…', items: [], over: [at(head('ALSO PROPERTY COMPANIES', null, 520, 100, Yc), 0.2)] }),
+    V('dv_tokyo_station_yamanote_sign', 'JR EAST, TOKYO STATION', { cutW: 'JR' }),
+    V('pxp_tokyu_train_curved_platform', 'TOKYU RAILWAY TRAIN', { cutW: 'crowd' }),
+    S('stats', { cutW: 'many', head: 'MANY PRIVATE RAILWAYS ARE…', items: [], over: [at(head('ALSO PROPERTY COMPANIES', null, 520, 100, Yc), 0.2)] }),
   ]);
   beats('A023', [
     S('globe', GL({ lon: [[0, 139.72], [3, 139.70]], lat: [[0, 35.66], [3, 35.63]], R: [[0, 60000], [3, 90000]], pins: [{ ...G.tokyost, label: 'CENTRAL TOKYO', at: 0.2, small: true, size: 40 }, { ...G.den, label: 'DEN-EN-CHOFU, 1923', at: 1.2 }] })),
-    V('cm_denenchofu_old_station_building_2', 'DEN-EN-CHOFU STATION (1920s DESIGN, REBUILT)', { cutW: 'And' }),
+    V('cm_denenchofu_old_station_building_2', 'DEN-EN-CHOFU STATION (1920s DESIGN, REBUILT)', { cutW: 'next' }),
     V('cm_denenchofu_station_2022', 'DEN-EN-CHOFU, 2022', { cutW: 'planned' }),
   ]);
   beats('A024', [
@@ -190,6 +185,8 @@ function build(T) {
   beats('A028', [V('px_shinkansen_fuji_river_bridge_snow', 'TOKAIDO SHINKANSEN, FUJI RIVER BRIDGE')]);
   beats('A029', [
     A('cm_0_series_bullet_train_1971', '0-SERIES SHINKANSEN, 1971', { over: [low('1 OCTOBER 1964', 'October')] }),
+    V('pxp_shinkansen_fuji_bridge', 'TOKAIDO SHINKANSEN TODAY, FUJI', { cutW: 'first', over: [low('TOKYO → OSAKA', 'Tokyo')] }),
+    A('cm_0_series_railway_museum', '0-SERIES SHINKANSEN (RAILWAY MUSEUM)', { cutW: 'Its' }),
     Q('That\'s', 'TOP SPEED, 1964', '130 MPH', null, '210 KM/H', 'Source: JR Central / IEEE Milestone'),
   ]);
   beats('A030', [
@@ -199,7 +196,7 @@ function build(T) {
   ]);
   beats('A031', [
     V('dv_n700_passing_tokyo_station_tracks', 'N700 SHINKANSEN NEAR TOKYO STATION', { over: [low('383 TRAINS · 460,000 PASSENGERS A DAY', 'three')] }),
-    V('pxp_n700_side_platform', 'N700 SHINKANSEN (TOKAIDO)', { cutW: 'And' }),
+    V('pxp_n700_kyoto_station', 'N700 SHINKANSEN, KYOTO (TOKAIDO LINE)', { cutW: 'and' }),
     Q('average', 'TOKAIDO SHINKANSEN · AVERAGE DELAY, 2024', '1.4 MINUTES', null, 'INCLUDING TYPHOONS AND EARTHQUAKES', 'Source: JR Central Integrated Report 2025'),
   ]);
   beats('A032', [
@@ -220,7 +217,7 @@ function build(T) {
 
   // ===== CH5 =====
   chapter('A035', 5, 'When the ground shakes');
-  beats('A035', [S('globe', GL({ pins: [{ ...G.tokyo, label: 'TOKYO', at: 0.3 }], labels: [{ lon: 143, lat: 36, text: 'PACIFIC PLATE', at: 1.0, size: 40 }] }))]);
+  beats('A035', [S('globe', GL({ pins: [{ ...G.tokyo, label: 'TOKYO', at: 0.3, align: 'right', dx: -22 }], labels: [{ lon: 146.5, lat: 33.5, text: 'PACIFIC PLATE', at: 1.0, size: 40 }] }))]);
   beats('A036', [
     I('cm_seismograph_museum', 'SEISMOGRAPH ON DISPLAY', { over: [low('YUTAKA NAKAMURA, SEISMOLOGIST', 'Nakamura')] }),
     S('stats', { cutW: 'detects', head: 'UrEDAS', items: [], over: [at(head('FIRST WAVE DETECTED', null, 460, 90), 0.2), { ...head('→ POWER TO TRAINS CUT', 'cuts', 590, 90, Yc) }], source: 'In use on the Tokaido Shinkansen from 1992 (Nakamura, WCEE 2008)' }),
@@ -228,7 +225,7 @@ function build(T) {
   ]);
   beats('A037', [
     A('cm_shinjuku_station_march_11_2011', 'SHINJUKU STATION, 11 MARCH 2011', { over: [low('11 MARCH 2011 · MAGNITUDE 9', 'March')] }),
-    S('globe', GL({ cutW: 'seismometer', lon: [[0, 140.5], [3, 140.8]], lat: [[0, 37.5], [3, 38]], R: [[0, 6000], [3, 9000]], pins: [{ ...G.kinka, label: 'COASTAL SEISMOMETER, KINKASAN', at: 0.3 }, { ...G.sendai, label: 'SENDAI', at: 0.6, small: true, size: 40 }] })),
+    S('globe', GL({ cutW: 'seismometer', lon: [[0, 140.5], [3, 140.8]], lat: [[0, 37.5], [3, 38]], R: [[0, 6000], [3, 9000]], pins: [{ ...G.kinka, label: 'COASTAL SEISMOMETER, KINKASAN', at: 0.3 }, { ...G.sendai, label: 'SENDAI', at: 0.6, small: true, size: 40, align: 'right', dx: -22, dy: 40 }] })),
     A('cm_tohoku_shinkansen_damage_2011', 'TOHOKU SHINKANSEN LINE DAMAGED BY THE EARTHQUAKE, 2011', { cutW: 'power' }),
   ]);
   beats('A038', [
@@ -236,15 +233,18 @@ function build(T) {
     A('cm_tohoku_shinkansen_repair_2011', 'CREWS REPAIRING THE TOHOKU SHINKANSEN, 2011', { cutW: 'Nobody' }),
   ]);
   beats('A038B', [
-    A('cm_stopped_hayate_2011', 'E2 "HAYATE" SHINKANSEN STOPPED, MARCH 2011', { over: [low('ONLY DERAILMENT WITH PASSENGERS: 2004 · NOBODY HURT', 'only')] }),
+    A('cm_stopped_hayate_2011', 'E2 "HAYATE" SHINKANSEN STOPPED, MARCH 2011'),
+    I('pxp_shinkansen_snow_station', 'SHINKANSEN', { cutW: 'two', over: [low('DERAILED WITH PASSENGERS: 2004 AND 2022 · NOBODY HURT', 'two')] }),
     A('cm_stopped_max_yamabiko_2011', 'E4 "MAX YAMABIKO" STOPPED, MARCH 2011', { cutW: 'Nobody' }),
   ]);
   beats('A039', [
     V('cm_kasumigaseki_station', 'KASUMIGASEKI STATION (TOKYO METRO)', { over: [low('20 MARCH 1995', 'March')] }),
-    S('stats', { cutW: 'members', head: '20 MARCH 1995 · RUSH HOUR', items: [], over: [at(head('SARIN GAS ON 5 TRAINS', null, 520, 100, Yc), 0.2)] }),
+    V('dv_e235_screen_doors_waiting_takadanobaba', 'TOKYO PLATFORM · ' + IL, { cutW: 'members' }),
+    S('stats', { cutW: 'sarin', head: '20 MARCH 1995 · RUSH HOUR', items: [], over: [at(head('SARIN GAS ON 5 TRAINS', null, 520, 100, Yc), 0.2)] }),
   ]);
   beats('A040', [
     V('cm_kasumigaseki_chiyoda_platform_2022', 'CHIYODA LINE PLATFORM, KASUMIGASEKI, 2022', { over: [low('KAZUMASA TAKAHASHI, ASSISTANT STATIONMASTER', 'Takahashi')] }),
+    V('cm_kasumigaseki_station', 'KASUMIGASEKI STATION (TOKYO METRO)', { cutW: 'picked' }),
     S('stats', { cutW: 'He', head: 'KAZUMASA TAKAHASHI', items: [], over: [at(head('HE DIED', null, 470, 130, Yc), 0.1), { ...chipC('THE ATTACK: 14 DEAD · 6,000+ INJURED', 'total', 650, 50) }], source: 'Sources: Japan Times; AP' }),
     V('cm_kasumigaseki_sakurada_dori_gate', 'KASUMIGASEKI STATION GATE', { cutW: 'In' }),
   ]);
@@ -257,7 +257,8 @@ function build(T) {
   chapter('A042', 6, 'The next problem');
   beats('A042', [V('cm_e235_resumed_operation', 'YAMANOTE TRAIN BACK IN SERVICE AFTER A SUSPENSION')]);
   beats('A043', [
-    S('stats', { head: '16 JANUARY 2026', items: [], sfx: 'boom', over: [at(head('YAMANOTE LINE STOPPED', null, 470, 100, Yc), 0.2), { ...head('~8 HOURS', 'eight', 600, 120) }] }),
+    V('dv_yamanote_train_blur_screen_doors', 'YAMANOTE LINE', { over: [low('16 JANUARY 2026', 'January')] }),
+    S('stats', { cutW: 'stopped', head: '16 JANUARY 2026', items: [], sfx: 'boom', over: [at(head('YAMANOTE LINE STOPPED', null, 470, 100, Yc), 0.2), { ...head('~8 HOURS', 'eight', 600, 120) }] }),
     V('cm_e235_two_trains_ikebukuro', 'YAMANOTE TRAINS AT IKEBUKURO', { cutW: 'Around', over: [low('~673,000 PEOPLE AFFECTED', 'six')] }),
     V('cm_tokaido_shinkansen_gate_closed_typhoon_2024', 'CLOSED SHINKANSEN GATES, TOKYO STATION, 2024 · ' + IL, { cutW: 'The' }),
   ]);

@@ -1,11 +1,9 @@
-A001 0.727 replace: fourteenth twenty seventeen nine forty four -> 14th 2017 9 44 | replace: nagareyama -> nagarayama
+A001 0.727 replace: fourteenth twenty seventeen nine forty four -> 14 2017 9 44 | replace: nagareyama -> nagarayama
 A002 0.667 replace: twenty -> 20
 A003 1.000 
 A004 0.959 replace: fifteen -> 15 | replace: twenty -> 20
-A005 0.889 replace: sixty percent over capacity -> 60 overcapacity
 A006 0.905 replace: forty -> 40 | replace: ten -> 10
 A007 0.954 replace: thirty seven -> 37
-A007B 0.909 replace: two hundred percent -> 200 | replace: nineteen -> 19
 A008 1.000 
 A009 0.897 replace: twenty twenty two -> 2022 | replace: two point seven -> 2 7
 A010 0.955 replace: five -> 5
@@ -14,7 +12,7 @@ A012 0.814 replace: oshiya -> oshia | replace: nineteen seventies -> 1970s | rep
 A013 0.899 replace: fifteen hundred -> 1500 | replace: ten -> 10 | replace: twenty twenty one -> 2021
 A014 1.000 
 A015 0.883 replace: one hundred -> 100 | replace: one fifty -> 150 | replace: two hundred -> 200
-A016 0.778 replace: monzen -> manzan | replace: twenty nineteen -> 2019 | replace: a hundred and ninety nine percent -> 199
+A016 0.778 replace: monzen -> monzon | replace: twenty nineteen -> 2019 | replace: a hundred and ninety nine percent -> 199
 A017 0.756 replace: a hundred and sixty -> 160 | replace: sixty four thousand eight hundred -> 64 800 | replace: twenty seven -> 27 | replace: twenty four hundred -> 2 400
 A018 0.864 replace: nineteen twelve -> 1912 | replace: two thousand -> 2000 | replace: two thousand five -> 2005 | delete: hour -> 
 A019 0.957 replace: two -> 2 | replace: three -> 3
@@ -31,13 +29,13 @@ A029 0.744 replace: first nineteen sixty four -> 1 1964 | replace: two hundred a
 A030 1.000 
 A031 0.676 replace: three hundred and eighty three -> 383 | replace: four hundred and sixty thousand -> 460 000 | replace: twenty twenty four -> 2024 | replace: one point four -> 1 4
 A032 0.957 replace: twelve -> 12 | replace: seven -> 7
-A033 0.870 replace: seven -> 7 | replace: two thousand five -> 2005 | replace: teruo yabe -> toruoyabe
+A033 0.886 replace: seven -> 7 | replace: two thousand five -> 2005 | replace: teruo -> taruo
 A034 1.000 
 A035 1.000 
 A036 0.930 replace: eighties -> 80s | replace: nineteen ninety two -> 1992
 A037 0.904 replace: eleventh twenty eleven -> 11th 2011 | replace: nine -> 9
 A038 1.000 
-A038B 0.900 replace: two thousand four -> 2004
+A038B 0.809 replace: two thousand four -> 2004 | replace: two thousand twenty two -> 2022
 A039 0.906 replace: twentieth nineteen ninety five -> 20th 1995
 A040 0.849 replace: kasumigaseki -> kasumigasaki | replace: stationmaster -> station master | replace: fourteen -> 14 | replace: six thousand -> 6 000
 A041 1.000 

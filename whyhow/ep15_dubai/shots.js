@@ -65,7 +65,7 @@ function build(T) {
   // Critic pass Nov 30 2026: no satellite under "jets taxiing", no green-farmland flood clips; one place per photo.
   beats('A001', [
     V('esa_2024_dubai_floods_sentinel2', 'DUBAI, 17 APRIL 2024 (COPERNICUS SENTINEL-2, ESA)', { kb: { z: [1.1, 1.35] }, over: [low('TUESDAY, 16 APRIL 2024', 'Tuesday')] }),
-    I('pb_airplane_landing_3586', 'AIRLINERS IN HEAVY RAIN', { cutW: 'passenger' }),
+    I('pb_airplane_landing_3586', 'AIRLINERS IN HEAVY RAIN', { cutW: 'At' }),
   ], { start: 0 });
   beats('A002', [
     Q(null, 'DUBAI INTERNATIONAL, 2 DAYS', '1,244 FLIGHTS CANCELLED', null, '41 DIVERTED', 'Source: Dubai officials via The National, 18 Apr 2024'),
@@ -75,7 +75,6 @@ function build(T) {
   beats('A003', [
     V('pb_dubai_skyline_31956', 'DUBAI', { over: [low('DUBAI: ~3.7 IN (95 MM) OF RAIN A YEAR', 'Phoenix')] }),
     S('bars', { cutW: 'That', title: 'RAIN', sub: 'Dubai airport gauge', max: 7, items: [{ label: 'A NORMAL YEAR', v: 3.7, text: '3.7 IN', color: C('iceL'), at: 0.5 }, { label: '16 APRIL 2024 (24 HOURS)', v: 5.6, text: '~5.6 IN', color: C('red'), w: 'year' }], source: 'Sources: NCM / AP (142 mm in 24 h); average 94.7 mm' }),
-    V('gov_nasa_eo_dubai_flood_after_20240419', 'DUBAI, 19 APRIL 2024: FLOODWATER IN BLUE (NASA LANDSAT 9)', { cutW: 'single' }),
   ]);
   beats('A004', [
     I('pb_tap_water_180728', 'A DRY TAP', { over: [at(low('ANN CELESTIAL · AL BARSHA, DUBAI'), 0.6)] }),
@@ -101,7 +100,8 @@ function build(T) {
     V('pb_dubai_creek_4642470', 'DUBAI CREEK, DEIRA', { cutW: 'small' }),
   ]);
   beats('A009', [
-    A('cm_graphic_1881_pearl_fishery', 'PEARL FISHING IN THE GULF, "THE GRAPHIC", 1881 · ' + IL, { over: [low('335 PEARLING BOATS IN DUBAI', 'three')] }),
+    I('pb_pearl_oyster_4870120', 'PEARLS', { kb: { z: [1.1, 1.3] } }),
+    A('cm_graphic_1881_pearl_fishery', 'PEARL FISHING IN THE GULF, "THE GRAPHIC", 1881 · ' + IL, { cutW: 'British', over: [low('335 PEARLING BOATS IN DUBAI', 'three')] }),
     A('cm_jubail_1935_pearl_divers_07', 'PEARL DIVERS, JUBAIL, 1935 · ' + IL, { cutW: 'almost' }),
     V('pb_dubai_abra_9060098', 'DUBAI CREEK, TRADITIONAL BOATS', { cutW: 'Divers' }),
   ]);
@@ -113,8 +113,8 @@ function build(T) {
   ]);
   beats('A012', [
     I('pb_pearl_oyster_4870120', 'CULTURED PEARLS', { kb: { z: [1.3, 1.1] }, over: [low('1920s: JAPANESE CULTURED PEARLS', 'Japan')] }),
-    Q('They', 'CULTURED vs NATURAL', 'UP TO 10× CHEAPER', null, null, 'Source: Qatar Digital Library'),
-    S('stats', { cutW: 'Then', head: '', items: [], sfx: 'boom', over: [at(head('1929', null, 520, 200, Yc), 0.2), at(head('THE CRASH', null, 680, 80), 0.5)] }),
+    V('fl_dubai_creek_water_taxis_hurd', 'DUBAI CREEK', { cutW: 'They', over: [low('CULTURED PEARLS: UP TO 10× CHEAPER', 'ten')] }),
+    S('stats', { cutW: 'crash', head: '', items: [], sfx: 'boom', over: [at(head('1929', null, 520, 200, Yc), 0.2), at(head('THE CRASH', null, 680, 80), 0.5)] }),
   ]);
   beats('A013', [
     I('pb_dhow_2042790', 'DHOW', { kb: { z: [1.3, 1.1] } }),
@@ -231,7 +231,7 @@ function build(T) {
 
   // ===== CH4 =====
   chapter('A039', 4, 'A city that imports everything');
-  beats('A039', [V('pb_dubai_desert_6826298', 'DESERT NEAR DUBAI', { over: [head('FOOD', 'Food', 200, 120, Yc)] })]);
+  beats('A039', [V('pb_dubai_palm_4722074', 'ATLANTIS, PALM JUMEIRAH'), V('pb_dubai_desert_6826298', 'DESERT NEAR DUBAI', { cutW: 'But', over: [head('FOOD', 'Food', 200, 120, Yc)] })]);
   beats('A040', [
     Q(null, 'UAE FOOD', '85–90% IMPORTED', null, 'NEARLY 9 OF EVERY 10 BITES', 'Sources: WEF; UAE Ministry of Climate Change & Environment'),
     I('pb_supermarket_vegetables_4730', 'FOOD MARKET', { cutW: 'Nearly' }),
@@ -241,14 +241,15 @@ function build(T) {
     I('pb_container_port_23544', 'CONTAINER PORT', { cutW: 'and' }),
   ]);
   beats('A042', [
-    I('pb_hydroponic_4255400', 'HYDROPONIC GREENS', { over: [low('BUSTANICA: BILLED AS THE WORLD\'S LARGEST VERTICAL FARM', 'Bustanica')] }),
-    I('pb_hydroponic_2139526', 'INDOOR FARM', { cutW: 'It' }),
-    Q('around', 'BUSTANICA', '~3,000 KG A DAY', null, 'AROUND 6,000 LB OF GREENS, MOSTLY FOR AIRLINE MEALS', 'Source: Emirates, 2022'),
-    V('pb_dubai_airport_51857', 'DUBAI INTERNATIONAL AIRPORT', { cutW: 'drop' }),
+    I('pb_hydroponic_4255400', 'HYDROPONIC GREENS'),
+    I('pb_hydroponic_2139526', 'INDOOR FARM', { cutW: 'Near', over: [low('BUSTANICA: BILLED AS THE WORLD\'S LARGEST VERTICAL FARM', 'Bustanica')] }),
+    Q('three', 'BUSTANICA', '~3,000 KG A DAY', null, 'AROUND 6,000 LB OF GREENS, MOSTLY FOR AIRLINE MEALS', 'Source: Emirates, 2022'),
+    V('pb_dubai_airport_51857', 'DUBAI INTERNATIONAL AIRPORT', { cutW: 'airline' }),
   ]);
   beats('A043', [I('pb_sand_73847', 'SAND', { over: [head('IT IMPORTS SAND', 'sand', 200, 100, Yc)] })]);
   beats('A044', [
-    I('pb_sand_grains_7564466', 'DESERT SAND', { kb: { z: [1.1, 1.4] }, over: [low('DESERT GRAINS: ROUND AND SMOOTH', 'round')] }),
+    I('pb_desert_dunes_284568', 'DESERT SAND'),
+    I('pb_sand_grains_7564466', 'WIND-POLISHED SAND', { cutW: 'The', kb: { z: [1.1, 1.4] }, over: [low('DESERT GRAINS: ROUND AND SMOOTH', 'round')] }),
     S('stats', { cutW: 'Builders', head: 'CONCRETE NEEDS', items: [], over: [at(head('ROUGH, ANGULAR SAND', null, 520, 100, Yc), 0.2)], source: 'Source: AGBI 2022' }),
   ]);
   beats('A045', [
@@ -298,7 +299,7 @@ function build(T) {
   ]);
   beats('A054', [
     Q(null, 'WORLD WEATHER ATTRIBUTION', '10–40% HEAVIER', null, 'LOW CONFIDENCE: THE DATA WERE THIN', 'Source: WWA, April 2024'),
-    V('pb_dubai_skyline_209890', 'STORM CLOUDS OVER DUBAI', { cutW: 'A' }),
+    V('pb_dubai_skyline_209890', 'STORM CLOUDS OVER DUBAI', { cutW: 'though' }),
   ]);
   beats('A055', [
     I('pb_storm_drain_4916909', 'STORM DRAIN', { over: [low('TASREEF: JUNE 2024', 'Tasreef')] }),
