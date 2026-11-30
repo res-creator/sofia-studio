@@ -14,10 +14,12 @@ with gzip.open(os.path.join(src, 'WPP2024_Demographic_Indicators_Medium.csv.gz')
         if r['Time'] != YEAR: continue
         if r['LocTypeName'] == 'Country/Area' and r['ISO3_code']:
             c[r['ISO3_code']] = dict(iso3=r['ISO3_code'], iso2=r['ISO2_code'], name=r['Location'],
-                                     pop=float(r['TPopulation1July']) * 1e3, kids0_14=0.0, school6_17=0.0)
+                                     pop=float(r['TPopulation1July']) * 1e3, births=float(r['Births']) * 1e3, kids0_14=0.0, school6_17=0.0)
         if r['Location'] == 'World':
             world = dict(pop=float(r['TPopulation1July']) * 1e3, births=float(r['Births']) * 1e3,
                          deaths=float(r['Deaths']) * 1e3)
+        if r['Location'] in ('Asia', 'Africa', 'Europe', 'Northern America', 'Latin America and the Caribbean', 'Oceania'):
+            world['region_' + r['Location'].split()[0]] = float(r['TPopulation1July']) * 1e3
 with gzip.open(os.path.join(src, 'WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz'), 'rt', encoding='utf-8-sig') as f:
     for r in csv.DictReader(f):
         if r['Time'] != YEAR: continue
@@ -31,7 +33,7 @@ with gzip.open(os.path.join(src, 'WPP2024_PopulationBySingleAgeSex_Medium_2024-2
             if 6 <= ai <= 17: c[iso]['school6_17'] += v
 os.makedirs(os.path.join(here, 'data'), exist_ok=True)
 with open(os.path.join(here, 'data', 'wpp2026_countries.csv'), 'w', newline='') as o:
-    w = csv.DictWriter(o, fieldnames=['iso3', 'iso2', 'name', 'pop', 'kids0_14', 'school6_17'])
+    w = csv.DictWriter(o, fieldnames=['iso3', 'iso2', 'name', 'pop', 'births', 'kids0_14', 'school6_17'])
     w.writeheader()
     for r in sorted(c.values(), key=lambda r: -r['pop']):
         w.writerow({k: (round(v) if isinstance(v, float) else v) for k, v in r.items()})

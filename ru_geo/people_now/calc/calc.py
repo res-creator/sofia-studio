@@ -230,3 +230,21 @@ for win in [(8.0, 15.0), (8.0, 15.5), (7.5, 13.5)]:
     SCHOOL_HOURS = win
     s, _ = snapshot(MOMENT)
     p(f"  учеников за партой, если уроки {win[0]}–{win[1]}", UNESCO_STUDENTS * s['school'] / s['school_age_all'], "чел.")
+
+print("\n== Где живут люди (ООН WPP 2024, 2026) ==")
+amer_pop = world['region_Latin'] + world['region_Northern']
+p("Северная + Латинская Америка", amer_pop, f"чел. ({amer_pop / POP * 100:.1f} %)")
+p("Азия", world['region_Asia'], f"чел. ({world['region_Asia'] / POP * 100:.1f} %)")
+p("Африка", world['region_Africa'], f"чел. ({world['region_Africa'] / POP * 100:.1f} %)")
+p("Европа", world['region_Europe'], f"чел. ({world['region_Europe'] / POP * 100:.1f} %)")
+
+print("\n== Где рождаются (ООН WPP 2024, 2026) ==")
+for c in sorted(countries, key=lambda c: -float(c['births']))[:6]:
+    b = float(c['births'])
+    p(f"  {c['name']}", b, f"рождений ({b / world['births'] * 100:.1f} %, каждый {world['births'] / b:.1f}-й)")
+
+print("\n== Россия в стоп-кадре ==")
+for tz in ['Europe/Kaliningrad', 'Europe/Moscow', 'Asia/Yekaterinburg', 'Asia/Novosibirsk', 'Asia/Vladivostok', 'Asia/Kamchatka']:
+    p("  местное время: " + tz, MOMENT.astimezone(ZoneInfo(tz)).strftime('%H:%M'))
+for tz in ['Africa/Lagos', 'Asia/Karachi', 'Asia/Dhaka', 'Asia/Tashkent', 'Asia/Almaty']:
+    p("  местное время: " + tz, MOMENT.astimezone(ZoneInfo(tz)).strftime('%H:%M'))
