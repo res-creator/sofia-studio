@@ -3,7 +3,7 @@
 # Запуск: python3 calc.py > calc_out.txt
 
 # --- Входные данные ---
-WEEK_TOKENS = 100e6        # токенов в неделю, SUFE (WeChat 21.11.2026; Sixth Tone 25.11.2026; The Paper 23.11.2026)
+WEEK_TOKENS = 100e6        # «до» 100 млн токенов в неделю, SUFE (WeChat 21.11.2026; Sixth Tone 25.11.2026; The Paper 23.11.2026)
 WEEKS_PER_MONTH = 52 / 12  # 4,33
 USD_RUB = 82.2732          # ЦБ РФ, курс установлен 28.11.2026 (действует 30.11.2026)
 CNY_RUB = 12.3270          # там же
