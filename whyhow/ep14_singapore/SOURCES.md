@@ -75,7 +75,7 @@ Three primary PDFs were downloaded and text-read directly: the **National Archiv
 | Singapore vs New York City | SG **744 km² (287 sq mi)**; NYC land area **300.5 sq mi** (US Census 2020, https://www.census.gov/quickfacts/newyorkcitynewyork) | "Singapore is just a bit smaller than New York City." |
 | Land added since 1965 | **+162.8 km² = 62.9 sq mi**; Washington DC land area **61.1 sq mi** | "Since 1965 Singapore has added a whole Washington, D.C. of new land." |
 | Land added, Manhattans | 62.9 / 22.7 sq mi | "Almost three Manhattans, made from sand." |
-| Growth | 581.5 → 744.3 km², **+28 %** | "More than a quarter of the country did not exist in 1965." |
+| Growth | 581.5 → 744.3 km², **+28 %** | "About a fifth of today's land did not exist in 1965 (162.8 of 744.3 km²); the country grew by more than a quarter." |
 | Density (myth-buster) | SG **~8,300/km² = ~21,500/sq mi**; NYC 2020 **~29,300/sq mi** (8.80 m / 300.5); Manhattan **~74,800/sq mi** | "Surprise: New York City is more crowded than Singapore. Singapore just has nowhere else to go." |
 | Tekong polder | 800 ha ≈ **1,980 acres**; Central Park **843 acres** | "A polder the size of two and a half Central Parks, built below sea level." |
 | Polder dike | 10 km ≈ **6.2 miles**, up to 6 m (20 ft) high | "A six-mile wall, twenty feet tall, holding back the sea." |

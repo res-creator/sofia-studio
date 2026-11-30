@@ -44,3 +44,13 @@ Read before writing or editing any episode.
 - The cover shows the paradox in ONE photo (green mountains + packed towers) + 3 short lines + arrow.
 - Cold open = 3 short lines, ~20 s: the paradox, then the question at once. No long dated story, no sad/heavy opening.
 - Familiar city + everyday angle (where people live, tiny homes); 9–11 min; fast cutting.
+
+## Critic pass lessons (Nov 30 2026, all 9 episodes)
+- Cold open ≤20 s, paradox + question first; no 60-90 s setup, no numbered chapter preview (it drifts out of sync with the real chapters).
+- Text/number cards 3-5 s max, then back to footage; never card → card (incl. card → chapter card).
+- Any one photo ≤2 uses; split any still held >6 s into 2-3 shots (photos are static now).
+- Illustrative stock must not contradict the place (no trees on treeless islands, no other city's skyline, right animal species).
+- One lower third per shot; check pin labels on maps don't overlap.
+- Crop portraits with the face in frame.
+- Fact-check comparisons against SOURCES (ratios like "a third", "half", "only once") and dated phrasing ("first winter", "new").
+- Mix: 3 s end fade + limiter are in mix.py; red chart colour renders grey; only yellow accent.
