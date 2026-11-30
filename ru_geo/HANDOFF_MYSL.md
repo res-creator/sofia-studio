@@ -5,6 +5,8 @@
 
 ## Вышло на YouTube
 - Кто самый богатый в истории (ru_geo/richest), Третья мировая (ru_geo/ww3/video_toon, старая рисовка, не трогать), Северная Корея (ru_geo/nkorea, не менять), Афганистан (ru_geo/afghan, видео video/afghan_1080p_v2.mp4).
+- Также вышли (отмечено 30.11.2026): «Бумажные сыновья» (ru_geo/paperson), «Как высоко можно построить?» (ru_geo/building_height).
+- Готовы, но ещё не вышли (30.11.2026): becoming_dad, winter_sun, hired_grandchild, breath_tax (файлы в ru_geo/studio/out/episodes/).
 - Не вышло: «самое удалённое место» (ru_geo/remote).
 - Новые обложки в стиле «Правило выжившего» (ночь, один тёплый свет, крупное лицо с эмоцией, красный кружок, наклонный текст-загадка): afghan cover_v4_*.jpg (рекоменд. E «ШКОЛА ТОЛЬКО ДЛЯ НЕГО») и cover_v3_a.jpg; ww3/video_toon/cover_v4.jpg, nkorea/cover/cover_v4.jpg, richest/cover/cover_v4.jpg. Проекты: 2d-video/projects/afghan_cover, pub_covers_v4.
 - Плейлист: «А если бы это был ты?» (все видео).
