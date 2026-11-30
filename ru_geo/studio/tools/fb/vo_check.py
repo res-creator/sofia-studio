@@ -10,7 +10,9 @@ EP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '
 tmp = os.path.join(EP, 'vo_clone', '_vo16k.wav')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(EP, 'vo_clone', 'vo.mp3'), '-ac', '1', '-ar', '16000', tmp], check=True)
 m = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=os.cpu_count())
-segs, _ = m.transcribe(tmp, language='ru', word_timestamps=True, beam_size=5, vad_filter=False)
+import soundfile as sf
+audio, _sr = sf.read(tmp, dtype='float32')
+segs, _ = m.transcribe(audio, language='ru', word_timestamps=True, beam_size=5, vad_filter=False)
 W = [[round(w.start, 2), round(w.end, 2), w.word.strip()] for s in segs for w in s.words]
 os.remove(tmp)
 json.dump(W, open(os.path.join(EP, 'words.json'), 'w'), ensure_ascii=False)
