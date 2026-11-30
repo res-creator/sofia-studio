@@ -197,7 +197,7 @@ export const Bars: React.FC = () => {
 // 3.13 «Разница небольшая, но заметная.» — real students.
 export const Students: React.FC = () => (
   <WsGrade look="sun" amount={0.4} id="g313" top={<Tag text="НЕБОЛЬШАЯ, НО ЗАМЕТНАЯ" x={110} y={950} at={8} size={52} dot={C.lime} />}>
-    <Footage src="ws/c3_students_class.mp4" scale={[1.04, 1.1]} vignette={0} />
+    <Footage src="ws/c3_student_lamp.mp4" scale={[1.1, 1.14]} vignette={0} />
   </WsGrade>
 );
 

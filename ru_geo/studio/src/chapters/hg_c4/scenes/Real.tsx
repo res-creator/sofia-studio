@@ -79,7 +79,8 @@ export const Earnings: React.FC = () => {
   const left = interpolate(f, [a1, a1 + 8], [0, 1], { ...clamp, easing: ease.out });
   const run = interpolate(f, [a1 + 4, a2 + 4], [0.12, 1], { ...clamp, easing: ease.inOut });
   const card = interpolate(f, [0, 10], [0.94, 1], { ...clamp, easing: ease.out });
-  const src = useIn(at(330.4, "earnings"));
+  const src = 1; // v2: subtitle visible from frame 0 (no empty card)
+  const ghost = interpolate(f, [a2 - 4, a2 + 4], [1, 0], clamp);
   const BX = 160, BW = 1300;
   return (
     <HgGrade world="city" id="c412">
@@ -94,6 +95,8 @@ export const Earnings: React.FC = () => {
         <div style={{ position: "absolute", left: BX - 22, top: 333, width: 44, height: 44, borderRadius: 22, background: "#fff", border: `8px solid ${PERSONA.lin}`, boxSizing: "border-box", opacity: left }} />
         <div style={{ position: "absolute", left: BX - 10, top: 410, fontFamily: FONT.head, fontWeight: 800, fontSize: 52, color: HG.uiInk, opacity: left }}>пара тысяч ¥</div>
         <div style={{ position: "absolute", left: BX + BW * run - 22, top: 333, width: 44, height: 44, borderRadius: 22, background: "#fff", border: `8px solid #9DA300`, boxSizing: "border-box", opacity: left }} />
+        <div style={{ position: "absolute", left: BX, top: 410, fontFamily: FONT.head, fontWeight: 800, fontSize: 52, color: HG.uiDim, opacity: 1 - left }}>от … ¥</div>
+        <div style={{ position: "absolute", left: BX + BW - 300, width: 300, top: 410, textAlign: "right", fontFamily: FONT.head, fontWeight: 800, fontSize: 52, color: HG.uiDim, opacity: ghost }}>до … ¥</div>
         <div style={{ position: "absolute", left: BX + BW, top: 500, height: 0 }}>
           <LimeNumber text="10 000 ¥" x={0} y={0} size={110} start={a2} perChar={1.4} anchor="right" />
         </div>

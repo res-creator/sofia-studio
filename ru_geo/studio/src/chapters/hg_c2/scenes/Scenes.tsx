@@ -141,7 +141,7 @@ export const Pyramid: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "linear-gradient(180deg,#e9ecef,#cfd5db)" }}>
       <ThreeCanvas width={1920} height={1080} gl={{ antialias: true }} style={{ position: "absolute", inset: 0 }} shadows>
-        <Pyramid421 f={f} cam={cam} at={at} />
+        <Pyramid421 f={f} cam={cam} at={[-14, at[1], at[2]]} />
       </ThreeCanvas>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 80% at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,70,80,.28) 100%)" }} />
       <div style={{ position: "absolute", left: 100, top: 90, transform: `scale(${0.85 + 0.15 * big})`, transformOrigin: "0 0" }}>
@@ -322,8 +322,8 @@ export const Elbow: React.FC = () => {
 // 2.14 «И тогда Вэй открывает приложение и заказывает «внучку».» — real hands on a green-screen phone; our order screen keyed in;
 // the button is tapped on «внучку».
 export const Order: React.FC = () => (
-  <HgGrade world="city" id="b214" top={<Caption x={1080} y={150} kicker="СЫН ЗАКАЗЫВАЕТ" main="«ВНУЧКУ»" size={110} />}>
-    <AbsoluteFill style={{ transform: "scale(1.45)", transformOrigin: "600px 600px" }}><GreenPhone dir="footage/hg/h2_green1_key" count={152} track={scr1 as Track} ui={(w) => <OrderButtonScreen w={w} tap={104} />} /></AbsoluteFill>
+  <HgGrade world="city" id="b214" top={<><AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(10,14,20,0) 38%, rgba(10,14,20,.55) 62%, rgba(10,14,20,.62) 100%)" }} /><Caption x={1080} y={150} kicker="СЫН ЗАКАЗЫВАЕТ" main="«ВНУЧКУ»" size={110} /></>}>
+    <AbsoluteFill style={{ transform: "scale(1.45)", transformOrigin: "600px 600px" }}><GreenPhone dir="footage/hg/h2_green1_key_v2" count={152} track={scr1 as Track} pad={1.09} ui={(w) => <OrderButtonScreen w={w} tap={104} />} /></AbsoluteFill>
   </HgGrade>
 );
 
@@ -333,11 +333,12 @@ export const Subscribe: React.FC = () => {
   const items: [string, number][] = [["одна кнопка", 158], ["без кода из СМС", 186], ["без очков", 238]];
   return (
     <HgGrade world="city" id="b215" top={<>
+      <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(10,14,20,0) 38%, rgba(10,14,20,.55) 62%, rgba(10,14,20,.62) 100%)" }} />
       <Caption x={960} y={110} kicker="ПОКА ИЩЕМ ИСПОЛНИТЕЛЯ" main="ПОДПИШИТЕСЬ" size={96} o={interpolate(f, [66, 76], [0, 1], clamp)} />
       {items.map(([t, a], i) => {
         const k = interpolate(f, [a, a + 8], [0, 1], { ...clamp, easing: ease.back });
         return (
-          <div key={i} style={{ position: "absolute", left: 960, top: 420 + i * 120, display: "flex", alignItems: "center", gap: 22, opacity: Math.min(1, k * 2), transform: `translateX(${(1 - k) * -40}px)` }}>
+          <div key={i} style={{ position: "absolute", left: 940, top: 410 + i * 124, display: "flex", alignItems: "center", gap: 22, padding: "12px 34px 12px 16px", borderRadius: 50, background: "rgba(16,22,30,.78)", boxShadow: "0 12px 30px rgba(0,0,0,.35)", opacity: Math.min(1, k * 2), transform: `translateX(${(1 - k) * -40}px)` }}>
             <div style={{ width: 70, height: 70, borderRadius: 35, background: C.teal, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={42} height={42} viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" strokeWidth="3.4" fill="none" strokeLinecap="round" /></svg></div>
             <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 70, color: "#fff", textShadow: "0 4px 16px rgba(0,0,0,.8)" }}>{t}</div>
@@ -345,7 +346,7 @@ export const Subscribe: React.FC = () => {
         );
       })}
     </>}>
-      <AbsoluteFill style={{ transform: "scale(1.8)", transformOrigin: "490px 560px" }}><GreenPhone dir="footage/hg/h2_green2_key" count={339} track={scr2 as Track} ui={(w) => <SubscribeScreen w={w} cardAt={60} tap={166} />} /></AbsoluteFill>
+      <AbsoluteFill style={{ transform: "scale(1.8)", transformOrigin: "490px 560px" }}><GreenPhone dir="footage/hg/h2_green2_key_v2" count={339} track={scr2 as Track} pad={1.09} ui={(w) => <SubscribeScreen w={w} cardAt={60} tap={166} />} /></AbsoluteFill>
     </HgGrade>
   );
 };

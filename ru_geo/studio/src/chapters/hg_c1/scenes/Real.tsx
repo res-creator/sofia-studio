@@ -127,14 +127,14 @@ export const Queue: React.FC = () => {
         <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 72, color: "#fff", textShadow: "0 4px 16px rgba(0,0,0,.7)" }}>ОКОШКИ ЕСТЬ</div>
       </div>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <path d={`M200 760 L${200 + 1500 * k} 760`} stroke={C.crimsonBright} strokeWidth={10} strokeLinecap="round" />
-        <path d="M200 730 L200 790" stroke={C.crimsonBright} strokeWidth={10} strokeLinecap="round" opacity={k > 0 ? 1 : 0} />
-        <path d="M1700 730 L1700 790" stroke={C.crimsonBright} strokeWidth={10} strokeLinecap="round" opacity={k > 0.98 ? 1 : 0} />
+        <path d={`M200 690 L${200 + 1500 * k} 690`} stroke={C.crimsonBright} strokeWidth={10} strokeLinecap="round" />
+        <path d="M200 660 L200 720" stroke={C.crimsonBright} strokeWidth={10} strokeLinecap="round" opacity={k > 0 ? 1 : 0} />
+        <path d="M1700 660 L1700 720" stroke={C.crimsonBright} strokeWidth={10} strokeLinecap="round" opacity={k > 0.98 ? 1 : 0} />
       </svg>
       <div style={{ position: "absolute", left: 0, right: 0, top: 800, textAlign: "center", opacity: k, fontFamily: FONT.head, fontWeight: 900, fontSize: 96, color: "#fff",
         textShadow: "0 6px 20px rgba(0,0,0,.8)" }}>И ОЧЕРЕДЬ</div>
     </>}>
-      <Footage src="hg/h1_queue.mp4" scale={[1.35, 1.42]} pan={[[180, -60], [150, -60]]} vignette={0} />
+      <Footage src="hg/h1_queue_legs.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0.1} filter="brightness(1.3) contrast(1.05)" />
     </HgGrade>
   );
 };

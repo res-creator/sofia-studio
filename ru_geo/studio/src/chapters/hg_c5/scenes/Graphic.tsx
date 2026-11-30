@@ -82,7 +82,11 @@ export const Chat: React.FC = () => {
               <div style={{ width: 62, height: 62, borderRadius: 31, background: "#5d6875" }} />
               <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 36, color: "#fff" }}>«сопровождающий»</div>
             </div>
-            <ChatBubble x={24} y={190} w={470} out={false} text="Я сопровождающий, помогу с больницей" at={at(376.4, "chat")} time="09:12" size={38} />
+            <div style={{ position: "absolute", left: 0, right: 0, top: 168, textAlign: "center" }}><span style={{ display: "inline-block", background: "rgba(30,42,56,.12)", borderRadius: 14, padding: "4px 18px", fontFamily: FONT.small, fontWeight: 700, fontSize: 26, color: "#5d6875" }}>сегодня</span></div>
+            {f < at(376.4, "chat") + 2 && <div style={{ position: "absolute", left: 24, top: 220, background: "#fff", borderRadius: 26, padding: "22px 30px", display: "flex", gap: 12, boxShadow: "0 4px 12px rgba(0,0,0,.08)" }}>
+              {[0, 1, 2].map((i) => <div key={i} style={{ width: 16, height: 16, borderRadius: 8, background: "#8a95a3", opacity: 0.35 + 0.65 * Math.max(0, Math.sin((f / 4) - i * 0.9)) }} />)}
+            </div>}
+            <ChatBubble x={24} y={220} w={470} out={false} text="Я сопровождающий, помогу с больницей" at={at(376.4, "chat")} time="09:12" size={38} />
             <ChatBubble x={24} y={430} w={470} out={false} text="Номерок к специалисту достану: 450 юаней" at={at(378.0, "chat")} time="09:13" size={38} />
           </div>
         </PhoneFrame>

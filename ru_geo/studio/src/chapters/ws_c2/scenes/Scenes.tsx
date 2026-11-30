@@ -280,7 +280,9 @@ export const Window: React.FC = () => {
   const from = routePoint(WS_S - 7, -1.5, 2.2), to = routePoint(WS_S - 3.6, 2.2, WS_Y - 1.6);
   const cam: Cam = { pos: from.map((v, i) => lerp(v, to[i], p)) as [number, number, number], target: win, fov: lerp(40, 34, p) };
   return (
-    <WsGrade look="night" id="g217" top={<OutlineText text="КТО ЖЕ ПРАВ?" size={150} x={960} y={900} width={1600} start={6} dur={8} stroke={6} glow={0.9} />}>
+    <WsGrade look="night" id="g217" top={<div style={{ position: "absolute", left: 0, right: 0, top: 820, textAlign: "center", fontFamily: FONT.head, fontWeight: 900, fontSize: 140,
+      color: "#fff", letterSpacing: 2, textShadow: "0 8px 30px rgba(0,0,0,.75)", opacity: interpolate(f, [6, 14], [0, 1], clamp),
+      transform: `translateY(${interpolate(f, [6, 14], [24, 0], clamp)}px)` }}>КТО ЖЕ ПРАВ?</div>}>
       <DioramaA s={10} t={194 + f / 30} cam={cam} figure="none" fog={0.012} inner={
         <group position={win} rotation={[0, yaw, 0]}>
           <mesh><planeGeometry args={[1.5, 1.9]} /><meshBasicMaterial map={winMap} toneMapped={false} side={2} /></mesh>

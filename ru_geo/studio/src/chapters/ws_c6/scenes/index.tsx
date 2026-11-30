@@ -1,4 +1,4 @@
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Sequence, interpolate, useCurrentFrame } from "remotion";
 import { Footage } from "../../../lib/Footage";
 import { ChapterCardV2 } from "../../../lib/ChapterCardV2";
 import { WsGrade } from "../../../lib/ws/Grade";
@@ -101,7 +101,7 @@ const Derbent: React.FC = () => (
     <Tag text="ДЕРБЕНТ" sub="юг, берег Каспия" x={110} y={170} at={6} size={52} dot={C.lime} />
     <BigNumber n="7:11" label="самый ранний рассвет, 21 декабря" x={110} y={660} at={52} size={200} labelSize={44} labelWidth={1100} />
   </>}>
-    <Footage src="ws/c6_caucasus.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0} />
+    <Footage src="ws/c6_caspian_sunrise.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0} filter="saturate(0.85) brightness(0.95)" />
   </WsGrade>
 );
 
@@ -118,7 +118,11 @@ const FourOfTen: React.FC = () => {
       <BigNumber n="4 из 10" label="встречают рассвет после 9:00" x={110} y={620} at={106} size={170} labelSize={44} labelWidth={700} />
     </>}>
       <CityMapB clock={clock} cam={[1.12, 980, 580]} dim={dim} highlight={() => false} />
-      <AbsoluteFill style={{ background: "rgba(2,7,13,1)", opacity: dim * 0.6 }} />
+      {/* editor v2: a real winter city under the people row breaks the run of map shots (6.05 → 6.11) */}
+      {f >= 40 && <AbsoluteFill style={{ opacity: interpolate(f, [40, 54], [0, 1], clamp) }}>
+        <Sequence from={40} layout="none"><Footage src="ws/c6_city_morning.mp4" scale={[1.06, 1.12]} pan={[[0, 0], [-25, 0]]} vignette={0} filter="brightness(0.62) saturate(0.8)" /></Sequence>
+      </AbsoluteFill>}
+      <AbsoluteFill style={{ background: "rgba(2,7,13,1)", opacity: dim * 0.35 }} />
     </WsGrade>
   );
 };

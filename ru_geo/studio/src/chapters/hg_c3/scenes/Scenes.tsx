@@ -212,16 +212,16 @@ export const CertificateScene: React.FC = () => {
       <Certificate x={110} y={250} w={860} rot={-3} />
       <InkStamp x={560} y={790} text="ЭКЗАМЕН СДАН" at={56} rot={-9} size={72} id="st313" />
       {[0, 1].map((i) => (
-        <div key={i} style={{ position: "absolute", left: 1040 + i * 60, top: 300 + i * 280, width: 470, height: 230, background: "#EEE8DA", transform: `translateX(${(1 - slip(i)) * 600}px) rotate(${6 - i * 9}deg)`,
+        <div key={i} style={{ position: "absolute", left: 1010 + i * 12, top: 300 + i * 280, width: 370, height: 210, background: "#EEE8DA", transform: `translateX(${(1 - slip(i)) * 600}px) rotate(${6 - i * 9}deg)`,
           boxShadow: "0 20px 34px rgba(0,0,0,.4)", borderRadius: 8, padding: "34px 36px", boxSizing: "border-box" }}>
-          <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 46, color: HG.ink }}>ДРУГОЕ АГЕНТСТВО</div>
-          <div style={{ marginTop: 18, display: "inline-block", fontFamily: FONT.head, fontWeight: 900, fontSize: 44, color: "#fff", background: C.crimsonBright, padding: "6px 18px", borderRadius: 8 }}>без обучения</div>
+          <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 36, color: HG.ink }}>ДРУГОЕ АГЕНТСТВО</div>
+          <div style={{ marginTop: 18, display: "inline-block", fontFamily: FONT.head, fontWeight: 900, fontSize: 34, color: "#fff", background: C.crimsonBright, padding: "6px 16px", borderRadius: 8, whiteSpace: "nowrap" }}>без обучения</div>
         </div>
       ))}
-      <div style={{ position: "absolute", left: 1380, top: 150, transform: `translateY(${(1 - std) * -900}px) rotate(${4 - 4 * std}deg)`, boxShadow: "0 30px 50px rgba(0,0,0,.5)" }}>
-        <StdCover w={440} />
+      <div style={{ position: "absolute", left: 1405, top: 170, transform: `translateY(${(1 - std) * -900}px) rotate(${4 - 4 * std}deg)`, boxShadow: "0 30px 50px rgba(0,0,0,.5)" }}>
+        <StdCover w={300} />
       </div>
-      <InkStamp x={1610} y={430} text="СТАНДАРТ" at={200} rot={-7} size={76} id="st313b" />
+      <InkStamp x={1555} y={400} text="СТАНДАРТ" at={200} rot={-7} size={52} id="st313b" />
     </Desk>
   );
 };

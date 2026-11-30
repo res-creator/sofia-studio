@@ -2478,19 +2478,6 @@
    "credit": "Pixabay / luongleddata"
   },
   {
-   "name": "ws/c6_caucasus",
-   "chapter": "ws_c6",
-   "local": "raw/ws/px243196.mp4",
-   "download": "https://cdn.pixabay.com/video/2024/11/25/243196_small.mp4",
-   "ss": 5.0,
-   "dur": 4.5,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-243196/",
-   "author": "adege",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / adege"
-  },
-  {
    "name": "ws/c6_sunset_city",
    "chapter": "ws_c6",
    "local": "raw/ws/px173137.mp4",
@@ -2660,19 +2647,6 @@
    "credit": "Pixabay / alexborodai"
   },
   {
-   "name": "ws/c4_rain_lights",
-   "chapter": "ws_c4",
-   "local": "raw/ws/px88803.mp4",
-   "download": "https://cdn.pixabay.com/video/2021/09/16/88803-607824620_small.mp4",
-   "ss": 5.0,
-   "dur": 7.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-88803/",
-   "author": "Engin_Akyurt",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Engin_Akyurt"
-  },
-  {
    "name": "ws/c3_night_street",
    "chapter": "ws_c3",
    "local": "raw/ws/px41028.mp4",
@@ -2697,19 +2671,6 @@
    "author": "AttilaPergel",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / AttilaPergel"
-  },
-  {
-   "name": "ws/c3_students_class",
-   "chapter": "ws_c3",
-   "local": "raw/ws/px296169.mp4",
-   "download": "https://cdn.pixabay.com/video/2025/08/08/296169_small.mp4",
-   "ss": 0.5,
-   "dur": 3.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-296169/",
-   "author": "padmajatutorials40",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / padmajatutorials40"
   },
   {
    "name": "ws/c4_traffic_night",
@@ -2814,6 +2775,58 @@
    "author": "SurveillancePigeon",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / SurveillancePigeon"
+  },
+  {
+   "name": "ws/c6_caspian_sunrise",
+   "chapter": "ws_c6",
+   "local": "raw/ws/px306155.mp4",
+   "download": "https://cdn.pixabay.com/video/2025/09/24/306155_large.mp4",
+   "ss": 1.0,
+   "dur": 3.8,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-306155/",
+   "author": "Mario_Krimer",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Mario_Krimer"
+  },
+  {
+   "name": "ws/c3_student_lamp",
+   "chapter": "ws_c3",
+   "local": "raw/ws/px145428.mp4",
+   "download": "https://cdn.pixabay.com/video/2023/01/05/145428-787039445_small.mp4",
+   "ss": 2.0,
+   "dur": 3.0,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-145428/",
+   "author": "Sang_Soi",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Sang_Soi"
+  },
+  {
+   "name": "ws/c6_city_morning",
+   "chapter": "ws_c6",
+   "local": "raw/ws/px260365.mp4",
+   "download": "https://cdn.pixabay.com/video/2025/02/23/260365_small.mp4",
+   "ss": 4.2,
+   "dur": 3.1,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-260365/",
+   "author": "Tourist_Optimist",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Tourist_Optimist"
+  },
+  {
+   "name": "hg/h1_queue_legs",
+   "chapter": "hg_c1",
+   "local": "raw/hg/px4757.mp4",
+   "download": "https://cdn.pixabay.com/video/2016/08/22/4757-179739319_large.mp4",
+   "ss": 3.0,
+   "dur": 3.2,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-4757/",
+   "author": "Life-Of-Vids",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Life-Of-Vids"
   }
  ],
  "photos": [

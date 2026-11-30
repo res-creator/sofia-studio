@@ -145,8 +145,9 @@ const Risk: React.FC = () => {
       <BigNumber n="≈ ×2" label="риск смертельного наезда на школьника: тёмное утро против светлого (США)" x={110} y={620} at={246} size={190} labelSize={42} labelWidth={1250} />
       <Tag text="подробностей расчёта в пресс-релизе нет" x={110} y={150} at={322} size={40} dot="" />
     </>}>
-      <Sequence durationInFrames={190}><Footage src="ws/c4_rain_lights.mp4" scale={[1.04, 1.1]} vignette={0} filter="brightness(0.75)" /></Sequence>
-      <Sequence from={190}><Footage src="ws/c4_intersection.mp4" scale={[1.08, 1.16]} pan={[[0, 0], [0, -20]]} vignette={0} filter="brightness(0.85)" /></Sequence>
+      {/* editor v2: the real night intersection carries the whole shot from frame 0 (the ~6 s abstract rain-bokeh opening is cut),
+          slowed to fit 13.5 s */}
+      <Footage src="ws/c4_intersection.mp4" rate={0.58} scale={[1.06, 1.18]} pan={[[0, 0], [0, -30]]} vignette={0} filter="brightness(0.85)" />
     </WsGrade>
   );
 };
@@ -236,7 +237,7 @@ const ToAsia: React.FC = () => {
       {k.visible && f > 118 && <Leader x1={k.x} y1={k.y} x2={k.x + 150} y2={k.y - 160} at={120} />}
       {k.visible && f > 118 && <Tag text="РАССВЕТ ПОСЛЕ 10:00" sub="уже много лет" x={k.x + 150} y={k.y - 160} at={124} size={46} dot={C.lime} />}
     </>}>
-      <EarthScene utc={lerp(16.5, 26, p)} cam={cam} dots={false} nightBoost={3.4} dayGain={1.25} />
+      <EarthScene utc={lerp(16.5, 26, p)} cam={cam} dots={false} nightBoost={4.2} dayGain={1.8} />
     </WsGrade>
   );
 };
