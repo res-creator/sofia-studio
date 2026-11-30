@@ -132,7 +132,7 @@ export const Carer: React.FC = () => {
   const o = interpolate(f, [30, 38], [0, 1], { ...clamp, easing: ease.out });
   return (
     <HgGrade world="city" id="o" top={<Caption x={100} y={800} main="НЕУДОБНЫЙ ВОПРОС" size={92} o={o} dy={(1 - o) * 20} />}>
-      <Footage src="hg/c0_carer_shoulder.mp4" scale={[1.22, 1.28]} pan={[[0, 150], [-20, 135]]} vignette={0.15} />
+      <Footage src="hg/c0_carer_shoulder.mp4" scale={[1.24, 1.3]} pan={[[0, -140], [-20, -155]]} vignette={0.15} />
     </HgGrade>
   );
 };
