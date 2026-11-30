@@ -13,12 +13,10 @@ Photos (Flickr, Creative Commons licences as listed):
 - Dubai Creek Abra — "Dubai Creek Abra" by Dennis S. Hurd is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/. — CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) — https://www.flickr.com/photos/43296902@N00/51669363405
 - Dubai Creek - Water Taxis — "Dubai Creek - Water Taxis" by Dennis S. Hurd is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/. — CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) — https://www.flickr.com/photos/43296902@N00/55343016
 - Dubai Metro, Sheikh Zayed Road, Dubai — "Dubai Metro, Sheikh Zayed Road, Dubai" by travelourplanet.com is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/. — CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) — https://www.flickr.com/photos/63503049@N03/8973069052
+- Abra Cruising — mikecogh — CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/) — https://www.flickr.com/photos/89165847@N00/9816583733
 
 ESA / Copernicus imagery:
 - Dubai floods seen from space — Contains modified Copernicus Sentinel data (2024), processed by ESA, CC BY 4.0 INT — CC BY 4.0 INT (ESA image licence; https://creativecommons.org/licenses/by/4.0/) — https://www.esa.int/ESA_Multimedia/Images/2024/04/Dubai_floods_seen_from_space
-
-Library of Congress (no known restrictions on publication):
-- Arms traffic. The disaster at Dibai [i.e. Dubai]. The surrendered rifles on the quarter de — George Grantham Bain Collection, Library of Congress Prints and Photographs Division — Public domain / No known restrictions on publication (George Grantham Bain Collection, Library of Congress) — https://www.loc.gov/item/92501011/
 
 NASA imagery (public domain; no endorsement implied):
 - Deluge in the United Arab Emirates (NASA Earth Observatory, April 2024) — NASA Earth Observatory images by Wanmei Liang, using Landsat data from the U.S. Geological Survey — Public domain (NASA Earth Observatory; Landsat data from USGS) — https://earthobservatory.nasa.gov/images/152703/deluge-in-the-united-arab-emirates

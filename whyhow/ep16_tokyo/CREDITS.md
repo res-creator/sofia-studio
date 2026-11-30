@@ -53,6 +53,12 @@ US Department of Defense video via DVIDS (public domain; no endorsement implied)
 - For the Full Story: Yamanote Line Uguisudani — Staff Sgt. Marcus Taylor, AFN Tokyo, via DVIDS (public domain) — Public domain (US Department of Defense / AFN Tokyo work, DVIDS) — https://www.dvidshub.net/video/1009403
 
 Stock video and photos (Pixabay Content License, free for commercial use):
+- t_watanabe via Pixabay — 
+- strohmi via Pixabay — 
+- ArminEP via Pixabay — 
+- phgvu307 via Pixabay — 
+- Kanenori via Pixabay — 
+- u_p6a1ggfggt via Pixabay — 
 - Luster2739 via Pixabay — https://pixabay.com/videos/id-84908/
 - Luster2739 via Pixabay — https://pixabay.com/videos/id-81330/
 - zsoca4 via Pixabay — https://pixabay.com/photos/metro-crowd-tokiyo-japan-2387315/
@@ -99,3 +105,6 @@ Stock video and photos (Pixabay Content License, free for commercial use):
 
 Diagrams, maps, charts and animation: How It's Run (own work). Globe: Natural Earth (public domain).
 Music and sound: own synthesis. Voice: synthetic (Fish Audio TTS), script by How It's Run.
+
+Public domain dedication (CC0), Wikimedia Commons:
+- Daini Nakazato railroad crossing and Yamanote Line E235 series 2025-05-29.jpg — Asanagi, CC0, via Wikimedia Commons — 

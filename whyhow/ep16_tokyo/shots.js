@@ -150,7 +150,7 @@ function build(T) {
   chapter('A022', 3, 'The railway that sells houses');
   beats('A022', [
     V('pxp_yamanote_tracks_ikebukuro', 'JR TRACKS INTO IKEBUKURO'),
-    V('dv_tokyo_station_yamanote_sign', 'JR EAST, TOKYO STATION', { cutW: 'JR' }),
+    V('pxp_tokyo_station_plaza_high', 'TOKYO STATION (JR EAST)', { cutW: 'JR' }),
     V('pxp_tokyu_train_curved_platform', 'TOKYU RAILWAY TRAIN', { cutW: 'crowd' }),
     S('stats', { cutW: 'many', head: 'MANY PRIVATE RAILWAYS ARE…', items: [], over: [at(head('ALSO PROPERTY COMPANIES', null, 520, 100, Yc), 0.2)] }),
   ]);
@@ -239,7 +239,7 @@ function build(T) {
   ]);
   beats('A039', [
     V('cm_kasumigaseki_station', 'KASUMIGASEKI STATION (TOKYO METRO)', { over: [low('20 MARCH 1995', 'March')] }),
-    V('dv_e235_screen_doors_waiting_takadanobaba', 'TOKYO PLATFORM · ' + IL, { cutW: 'members' }),
+    I('pxp_subway_train_window_night', 'TOKYO SUBWAY', { cutW: 'members' }),
     S('stats', { cutW: 'sarin', head: '20 MARCH 1995 · RUSH HOUR', items: [], over: [at(head('SARIN GAS ON 5 TRAINS', null, 520, 100, Yc), 0.2)] }),
   ]);
   beats('A040', [
@@ -257,7 +257,7 @@ function build(T) {
   chapter('A042', 6, 'The next problem');
   beats('A042', [V('cm_e235_resumed_operation', 'YAMANOTE TRAIN BACK IN SERVICE AFTER A SUSPENSION')]);
   beats('A043', [
-    V('dv_yamanote_train_blur_screen_doors', 'YAMANOTE LINE', { over: [low('16 JANUARY 2026', 'January')] }),
+    V('cm_e235_daini_nakazato_crossing', 'YAMANOTE LINE (E235)', { over: [low('16 JANUARY 2026', 'January')] }),
     S('stats', { cutW: 'stopped', head: '16 JANUARY 2026', items: [], sfx: 'boom', over: [at(head('YAMANOTE LINE STOPPED', null, 470, 100, Yc), 0.2), { ...head('~8 HOURS', 'eight', 600, 120) }] }),
     V('cm_e235_two_trains_ikebukuro', 'YAMANOTE TRAINS AT IKEBUKURO', { cutW: 'Around', over: [low('~673,000 PEOPLE AFFECTED', 'six')] }),
     V('cm_tokaido_shinkansen_gate_closed_typhoon_2024', 'CLOSED SHINKANSEN GATES, TOKYO STATION, 2024 · ' + IL, { cutW: 'The' }),

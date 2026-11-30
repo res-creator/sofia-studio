@@ -1,8 +1,8 @@
 # EP15 upload kit — How It's Run
 
-**File:** `dubai_how_it_stays_alive.mp4` (1920×1080, 30 fps, 12:57, −14 LUFS). It is not in git, because the GitHub storage quota for large files is full. It is delivered as a file instead.
+**File:** `dubai_how_it_stays_alive.mp4` (1920×1080, 30 fps, 12:27, −14 LUFS). It is not in git, because the GitHub storage quota for large files is full. It is delivered as a file instead.
 
-**Mid-roll ads:** the video is over 8 minutes, so mid-rolls are allowed. Place them on chapter breaks at about 5:48 and 8:03.
+**Mid-roll ads:** the video is over 8 minutes, so mid-rolls are allowed. Place them on chapter breaks at about 5:18 and 7:33.
 
 **Thumbnails** (1280×720). Main: `dubai_cover_final.jpg` (owner's Hong Kong look: white place name, yellow hook, yellow arrow; made by the owner in ChatGPT). For "Test & compare" add:
 - `dubai_cover_I.jpg`: real NASA space photo of Palm Jumeirah, same words (our own version)
@@ -34,15 +34,15 @@ Alternatives (for an A/B title test):
 ```
 Tuesday, April 16, 2024. Jets taxi through water at one of the busiest airports on Earth, and more than 1,200 flights are cancelled. Dubai normally gets about half as much rain in a year as Phoenix, Arizona. That day it got about a year and a half of it.
 
-So how does a city of 4.6 million people stay alive in one of the hottest, driest places on the planet? It's not oil: today oil is only about one percent of Dubai's economy. We follow the pearl town that lost everything in 1929, the 1979 day Jebel Ali got a port and a desalination plant, the machines that turn seawater into almost all of Dubai's tap water, the underground pipes that carry cold to whole neighborhoods, the imported food and even imported sand, and what the 2024 flood revealed.
+So how does a city of 4.5 million people stay alive in one of the hottest, driest places on the planet? It's not oil: today oil is only about one percent of Dubai's economy. We follow the pearl town that lost everything in 1929, the 1979 day Jebel Ali got a port and a desalination plant, the machines that turn seawater into almost all of Dubai's tap water, the underground pipes that carry cold to whole neighborhoods, the imported food and even imported sand, and what the 2024 flood revealed.
 
 Chapters
-0:00 The day the desert flooded
-1:36 1. A town that lived on pearls
-2:52 2. Water from the sea
-5:48 3. The war on heat
-8:03 4. A city that imports everything
-9:57 5. The day the desert flooded
+0:00 Dubai under water
+1:06 1. A town that lived on pearls
+2:22 2. Water from the sea
+5:18 3. The war on heat
+7:33 4. A city that imports everything
+9:27 5. The day the desert flooded
 
 Main sources
 - UAE National Center of Meteorology (largest rainfall in 75 years); The National (1,244 flights cancelled); NASA Earth Observatory; ESA Copernicus
