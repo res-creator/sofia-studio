@@ -110,7 +110,7 @@ const GlobeMesh: React.FC<{ utc: number; nightBoost: number; dayGain: number; da
 };
 
 /** City dots: lit (warm) if sunrise (local clock, today's offsets, + `shift` hours) ≤ clock; polar-night cities stay cool. */
-const Cities: React.FC<{ clockMsk?: number; shift: number; scale: number }> = ({ clockMsk, shift, scale }) => {
+const Cities: React.FC<{ clockMsk?: number; shift: number; scale: number; localClock?: number }> = ({ clockMsk, shift, scale, localClock }) => {
   const { geo, mat } = useMemo(() => {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(CITIES.flatMap((c) => ll2v(c.lat, c.lon, 1.003)), 3));
@@ -124,7 +124,7 @@ const Cities: React.FC<{ clockMsk?: number; shift: number; scale: number }> = ({
   const lit = geo.getAttribute("aLit") as THREE.BufferAttribute;
   CITIES.forEach((c, i) => {
     // clockMsk is Moscow clock; convert to the city's own clock via its offset (MSK = UTC+3)
-    const local = clockMsk === undefined ? 99 : clockMsk + (c.off - 3);
+    const local = localClock !== undefined ? localClock : clockMsk === undefined ? 99 : clockMsk + (c.off - 3); // localClock: every city at the same wall-clock time
     lit.setX(i, c.sr === null ? 0 : Math.max(0, Math.min(1, (local - (c.sr + shift)) * 12 + 0.5)));
   });
   lit.needsUpdate = true;
@@ -142,9 +142,9 @@ const Stars: React.FC = () => {
 };
 
 export const EarthScene: React.FC<{
-  utc: number; cam: EarthCam; clockMsk?: number; shift?: number; nightBoost?: number; dayGain?: number; dots?: boolean; dotScale?: number;
+  utc: number; cam: EarthCam; clockMsk?: number; shift?: number; localClock?: number; nightBoost?: number; dayGain?: number; dots?: boolean; dotScale?: number;
   children?: React.ReactNode;
-}> = ({ utc, cam, clockMsk, shift = 0, nightBoost = 2.8, dayGain = 1.0, dots = true, dotScale = 1, children }) => {
+}> = ({ utc, cam, clockMsk, localClock, shift = 0, nightBoost = 2.8, dayGain = 1.0, dots = true, dotScale = 1, children }) => {
   const c = toCam(cam);
   return (
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #061226 0%, #01040A 70%)" }}>
@@ -152,7 +152,7 @@ export const EarthScene: React.FC<{
         <CameraRig pos={c.pos} target={c.target} fov={c.fov} roll={c.roll} near={0.01} far={200} />
         <Stars />
         <Globe utc={utc} nightBoost={nightBoost} dayGain={dayGain} />
-        {dots && <Cities clockMsk={clockMsk} shift={shift} scale={dotScale * 1.3} />}
+        {dots && <Cities clockMsk={clockMsk} localClock={localClock} shift={shift} scale={dotScale * 1.3} />}
       </ThreeCanvas>
       {children}
     </AbsoluteFill>

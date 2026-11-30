@@ -7,7 +7,7 @@ import { PinLabel, SourceCredit } from "../../../lib/Type";
 import { Word3D } from "../../../lib/Word3D";
 import { FONT, ease } from "../../../lib/theme";
 import { HgGrade, Caption } from "../../../lib/hg/Grade";
-import { HG, clamp } from "../../../lib/hg/theme";
+import { HG, PERSONA, clamp } from "../../../lib/hg/theme";
 import { Chip, PriceTag } from "../../../lib/hg/b/Ui";
 import { at } from "../timeline";
 
@@ -127,11 +127,11 @@ export const Phone: React.FC = () => {
   const q = "лейкоциты норма";
   const a = at(446.8, "phone");
   const n = Math.max(0, Math.min(q.length, Math.floor((f - a) / 1.6)));
-  const o = useIn(0, 6), bar = useIn(a - 10);
+  const bar = useIn(a - 10);
   return (
     <HgGrade world="city" id="c519" top={<>
-      <Caption x={110} y={110} main="НАСТОЯЩАЯ ВНУЧКА ТОЖЕ" size={84} o={o} dy={(1 - o) * -14} color={HG.studioInk} />
-      <div style={{ position: "absolute", left: 360, top: 330, width: 1200, height: 130, borderRadius: 65, background: "#fff", opacity: bar, transform: `translateY(${(1 - bar) * 20}px)`,
+      <Chip x={110} y={160} at={-20} text="НАСТОЯЩАЯ ВНУЧКА ТОЖЕ" kind="dot" color={PERSONA.lin} size={66} dark />
+      <div style={{ position: "absolute", left: 360, top: 360, width: 1200, height: 130, borderRadius: 65, background: "#fff", opacity: bar, transform: `translateY(${(1 - bar) * 20}px)`,
         boxShadow: "0 24px 60px rgba(20,30,50,.3), 0 0 0 2px rgba(20,30,50,.08)", display: "flex", alignItems: "center", padding: "0 50px", gap: 30, boxSizing: "border-box" }}>
         <svg width={56} height={56} viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" stroke={HG.uiDim} strokeWidth="2.6" fill="none" /><path d="M15.5 15.5L21 21" stroke={HG.uiDim} strokeWidth="2.6" strokeLinecap="round" /></svg>
         <div style={{ fontFamily: FONT.small, fontWeight: 600, fontSize: 64, color: HG.uiInk }}>{q.slice(0, n)}<span style={{ opacity: Math.floor(f / 8) % 2 ? 1 : 0, color: HG.uiBlue }}>|</span></div>

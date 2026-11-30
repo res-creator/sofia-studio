@@ -8,7 +8,7 @@ import { Footage } from "../../../lib/Footage";
 import { GraphiteBackground, Grain, Vignette } from "../../../lib/Backgrounds";
 import { LimeNumber, SourceCredit } from "../../../lib/Type";
 import type { Cam } from "../../../lib/three/CameraRig";
-import { C, FONT, ease } from "../../../lib/theme";
+import { FONT, ease } from "../../../lib/theme";
 import { Desk } from "../../../lib/hg/Desk";
 import { DocDesk3D } from "../../../lib/hg/Doc3D";
 import { PhoneFrame, ChatBubble } from "../../../lib/hg/AppUI";
@@ -117,7 +117,7 @@ export const Terminal: React.FC = () => {
         const t0 = i * 9 - 20;
         const k = interpolate(f, [t0, t0 + 8], [0, 1], { ...clamp, easing: ease.back });
         return (
-          <div key={i} style={{ position: "absolute", left: 1300 + ((i * 53) % 260), top: 140 + ((i * 97) % 300), width: 230, height: 120, borderRadius: 10, background: YELLOW,
+          <div key={i} style={{ position: "absolute", left: 1300 + ((i * 53) % 260), top: 110 + ((i * 97) % 220), width: 230, height: 120, borderRadius: 10, background: YELLOW,
             transform: `rotate(${((i * 37) % 30) - 15}deg) scale(${k})`, opacity: k, boxShadow: "0 12px 24px rgba(0,0,0,.5)", display: "flex", alignItems: "center", justifyContent: "center",
             fontFamily: FONT.head, fontWeight: 900, fontSize: 44, color: "#1B1A12" }}>№ {100 + i * 7}</div>
         );
@@ -131,7 +131,7 @@ export const Terminal: React.FC = () => {
         <div style={{ position: "absolute", left: 640, top: 90, fontFamily: FONT.head, fontWeight: 900, fontSize: 60, color: "#fff", whiteSpace: "nowrap",
           opacity: interpolate(f, [four + 6, four + 14], [0, 1], clamp) }}>4 «СОПРОВОЖДАЮЩИХ»<div style={{ fontFamily: FONT.small, fontWeight: 600, fontSize: 40, color: "rgba(255,255,255,.8)", marginTop: 6 }}>перепродавали номерки</div></div>
       </div>
-      <InkStamp x={1440} y={830} text="> 1 000 000 ¥" sub="по версии полиции" at={mil} rot={-7} size={86} id="st57" color="rgba(232,52,72,0.95)" />
+      <InkStamp x={1480} y={610} text="> 1 000 000 ¥" sub="по версии полиции" at={mil} rot={-7} size={76} id="st57" color="rgba(232,52,72,0.95)" />
       <Vignette strength={0.3} />
       <SourceCredit text="по сообщению полиции Шанхая, весна 2026 · интерфейс воссоздан" />
     </AbsoluteFill>
@@ -163,11 +163,11 @@ export const Doc: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#120c07" }}>
       <ThreeCanvas width={1920} height={1080} gl={{ antialias: true }} style={{ position: "absolute", inset: 0 }} shadows>
-        <DocDesk3D f={f} cam={cam} stampAt={at(408.6, "doc")} stampPos={[0.5, 0.72]} stampText={["КРАСНЫЕ ЛИНИИ", "СТАНДАРТ 2026"]} />
+        <DocDesk3D f={f} cam={cam} stampAt={at(408.6, "doc")} stampPos={[0.5, 0.72]} stampText={["7 НЕЛЬЗЯ", "КРАСНЫЕ ЛИНИИ"]} />
       </ThreeCanvas>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 80% at 55% 45%, rgba(0,0,0,0) 45%, rgba(8,4,0,.55) 100%)" }} />
-      <Chip x={1810} y={560} at={at(411.6, "doc")} text="ОРГАНИЗАЦИЯ" kind="good" size={66} anchor="right" />
-      <Chip x={1810} y={740} at={at(412.9, "doc")} text="ЧАСТНИК-ОДИНОЧКА" kind="bad" size={66} anchor="right" />
+      <Chip x={110} y={620} at={at(411.6, "doc")} text="ОРГАНИЗАЦИЯ" kind="good" size={66} />
+      <Chip x={110} y={800} at={at(412.9, "doc")} text="ЧАСТНИК-ОДИНОЧКА" kind="bad" size={66} />
       <Vignette strength={0.2} />
       <Grain id="c511" opacity={0.025} />
       <SourceCredit text="Обложка GB/T 47801-2026 воссоздана по описанию" />
@@ -197,7 +197,7 @@ const page7 = (marks: number[]): PageRow[] => FORBIDDEN.map((t, i) => ({ t, at: 
 // 5.15 «Запрещено семь. Нельзя объяснять результаты анализов.» — the seven rows; the first gets struck and stamped on its words.
 export const Page7a: React.FC = () => (
   <Desk tilt={26} push={[1.0, 1.05]} rotZ={[-0.5, 0.5]} id="dk515" top={
-    <PaperPage x={330} y={90} w={1260} kicker="СТАНДАРТ" head="ЗАПРЕЩЕНО · 7" headColor={HG.bad} size={48} gap={1.5} rot={1}
+    <PaperPage x={210} y={150} w={1500} kicker="СТАНДАРТ" head="ЗАПРЕЩЕНО · 7" headColor={HG.bad} size={48} gap={1.5} rot={1}
       rows={page7([at(427.0, "page7a"), 1e9, 1e9, 1e9, 1e9, 1e9, 1e9])} />
   } />
 );
@@ -206,7 +206,7 @@ export const Page7a: React.FC = () => (
 // stamped (said over 5.16); «решать», «подписывать», «скрывать» land on the words; the 7th row closes the list in the pause.
 export const Page7b: React.FC = () => (
   <Desk tilt={26} push={[1.03, 1.08]} rotZ={[0.5, -0.5]} id="dk517" top={
-    <PaperPage x={330} y={90} w={1260} kicker="СТАНДАРТ" head="ЗАПРЕЩЕНО · 7" headColor={HG.bad} size={48} gap={1.5} rot={1}
+    <PaperPage x={210} y={150} w={1500} kicker="СТАНДАРТ" head="ЗАПРЕЩЕНО · 7" headColor={HG.bad} size={48} gap={1.5} rot={1}
       rows={page7([-30, at(437.2, "page7b"), -30, -30, at(433.3, "page7b"), at(436.2, "page7b"), at(434.3, "page7b")])} />
   } />
 );
@@ -239,4 +239,3 @@ export const Cards: React.FC = () => {
   );
 };
 
-export const _c = C;

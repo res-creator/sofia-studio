@@ -70,7 +70,7 @@ export const ChinaMap: React.FC = () => {
       <div style={{ position: "absolute", left: pa.x, top: pa.y - 30, transform: `translate(-50%, -100%) scale(${km})`, opacity: tagsO }}>
         <LimeNumber text="1 000 км" x={0} y={0} size={96} start={70} perChar={1.2} anchor="center" style={{ position: "relative", transform: "none" }} />
       </div>
-      <PersonaCard x={1180} y={90} w={600} kind="man" tint={PERSONA.wei} kicker="СЫН" title="ВЭЙ" sub="живёт за 1000 км" tag="ПЕРСОНАЖ ВЫМЫШЛЕН" start={14} from={[300, 0]} rot={2} dark />
+      <PersonaCard x={1220} y={690} w={580} kind="man" tint={PERSONA.wei} kicker="СЫН" title="ВЭЙ" sub="за 1000 км" tag="ПЕРСОНАЖ ВЫМЫШЛЕН" start={14} from={[300, 0]} rot={2} dark />
       <div style={{ position: "absolute", left: 100, top: 760, opacity: lab }}>
         <Roll f={f} at={170} dur={26} to={376} suffix=" млн" x={0} y={0} size={150} />
         <div style={{ marginTop: 170, fontFamily: FONT.head, fontWeight: 800, fontSize: 50, color: "#fff", textShadow: "0 4px 14px rgba(0,0,0,.8)" }}>живут не в своём городе · перепись 2020</div>
@@ -113,18 +113,18 @@ export const UsaBars: React.FC = () => {
   );
 };
 
-// 2.05 «Добавьте политику одного ребёнка, которая действовала с 80-го по 15-й год.» — a parent and one child (silhouettes);
+// 2.05 «Добавьте политику одного ребёнка, которая действовала с 80-го по 15-й год.» — one swing in an empty playground;
 // years 1980 → 2015 on silver plates.
 export const OneChild: React.FC = () => {
   const f = useCurrentFrame();
   const o = interpolate(f, [36, 46], [0, 1], { ...clamp, easing: ease.out });
   return (
-    <HgGrade world="night" id="b205" top={<>
+    <HgGrade world="city" id="b205" top={<>
       <Caption x={100} y={96} kicker="ПОЛИТИКА" main="ОДИН РЕБЁНОК" size={96} o={o} dy={(1 - o) * 16} />
       <CounterPlate x={1270} y={820} text="1980" from="1960" start={104} rollDur={14} size={100} caption="с" />
       <CounterPlate x={1640} y={820} text="2015" from="1980" start={136} rollDur={14} size={100} caption="по" />
     </>}>
-      <Footage src="hg/h2_family.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0} />
+      <Footage src="hg/h2_swing.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0} />
     </HgGrade>
   );
 };
@@ -134,7 +134,7 @@ export const Pyramid: React.FC = () => {
   const f = useCurrentFrame();
   const t = interpolate(f, [0, 210], [0, 1], { ...clamp, easing: ease.inOut });
   const ang = 0.5 - 0.5 * t;
-  const cam: Cam = { pos: [Math.sin(ang) * 5.6, 1.9 + 0.3 * t, Math.cos(ang) * 5.6], target: [0, 1.15, 0], fov: 36 };
+  const cam: Cam = { pos: [Math.sin(ang) * 5.4, 1.75 + 0.25 * t, Math.cos(ang) * 5.4], target: [0.2, 1.3, 0], fov: 38 };
   const at: [number, number, number] = [80, 137, 174];
   const rows: [number, string, string, number][] = [[SHELF.top + 1.0, "4", "бабушки и дедушки", at[0]], [SHELF.mid + 0.95, "2", "родителя", at[1]], [SHELF.ped + 0.75, "1", "ребёнок", at[2]]];
   const big = interpolate(f, [30, 40], [0, 1], { ...clamp, easing: ease.back });
@@ -146,7 +146,7 @@ export const Pyramid: React.FC = () => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 80% at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,70,80,.28) 100%)" }} />
       <div style={{ position: "absolute", left: 100, top: 90, transform: `scale(${0.85 + 0.15 * big})`, transformOrigin: "0 0" }}>
         <div style={{ fontFamily: FONT.head, fontWeight: 800, fontSize: 40, letterSpacing: 4, color: "rgba(27,32,39,.7)" }}>СХЕМА</div>
-        <LimeNumber text="4-2-1" x={0} y={170} size={160} start={-20} perChar={0.1} style={{ position: "relative", transform: "none" }} />
+        <LimeNumber text="4-2-1" x={0} y={0} size={160} start={-20} perChar={0.1} style={{ position: "relative", transform: "none" }} />
       </div>
       {rows.map(([y, n, l, a], i) => {
         const p = project([1.5 - i * 0.35, y - 0.55, 0], cam);
@@ -245,8 +245,8 @@ export const Couple: React.FC = () => {
   return (
     <HgGrade world="city" id="b210" top={<>
       <CounterPlate x={1640} y={170} text="2022" from="2010" start={12} rollDur={14} size={96} />
-      <div style={{ position: "absolute", left: 100, top: 690 }}>
-        <LimeNumber text="> 50%" x={0} y={170} size={170} start={44} perChar={1.6} style={{ position: "relative", transform: "none" }} />
+      <div style={{ position: "absolute", left: 100, top: 700 }}>
+        <LimeNumber text="> 50%" x={0} y={0} size={170} start={44} perChar={1.6} style={{ position: "relative", transform: "none" }} />
         <div style={{ marginTop: 10, opacity: lab, fontFamily: FONT.head, fontWeight: 900, fontSize: 60, color: "#fff", textShadow: "0 4px 16px rgba(0,0,0,.8)" }}>пожилых живут отдельно от детей</div>
       </div>
       <SourceCredit text="Минцивдел КНР, 2022" />
@@ -313,7 +313,7 @@ export const Elbow: React.FC = () => {
         fontWeight: 900, fontSize: 84, padding: "10px 30px", borderRadius: 14, boxShadow: "0 16px 30px rgba(0,0,0,.4)" }}>РЯДОМ НИКОГО</div>
     </>}>
       <Footage src="hg/h2_oldman.mp4" scale={[1.04, 1.08]} pan={[[0, 0], [-20, 0]]} vignette={0}>
-        <GhostHelper x={830} y={300} h={760} at={58} />
+        <GhostHelper x={420} y={300} h={700} at={58} />
       </Footage>
     </HgGrade>
   );
@@ -322,8 +322,8 @@ export const Elbow: React.FC = () => {
 // 2.14 «И тогда Вэй открывает приложение и заказывает «внучку».» — real hands on a green-screen phone; our order screen keyed in;
 // the button is tapped on «внучку».
 export const Order: React.FC = () => (
-  <HgGrade world="city" id="b214" top={<Caption x={100} y={96} kicker="СЫН ЗАКАЗЫВАЕТ" main="«ВНУЧКУ»" size={96} />}>
-    <GreenPhone dir="footage/hg/h2_green1_key" count={152} track={scr1 as Track} ui={(w) => <OrderButtonScreen w={w} tap={104} />} />
+  <HgGrade world="city" id="b214" top={<Caption x={1080} y={150} kicker="СЫН ЗАКАЗЫВАЕТ" main="«ВНУЧКУ»" size={110} />}>
+    <AbsoluteFill style={{ transform: "scale(1.45)", transformOrigin: "600px 600px" }}><GreenPhone dir="footage/hg/h2_green1_key" count={152} track={scr1 as Track} ui={(w) => <OrderButtonScreen w={w} tap={104} />} /></AbsoluteFill>
   </HgGrade>
 );
 
@@ -333,11 +333,11 @@ export const Subscribe: React.FC = () => {
   const items: [string, number][] = [["одна кнопка", 158], ["без кода из СМС", 186], ["без очков", 238]];
   return (
     <HgGrade world="city" id="b215" top={<>
-      <Caption x={100} y={96} kicker="ПОКА ИЩЕМ ИСПОЛНИТЕЛЯ" main="ПОДПИШИТЕСЬ" size={96} o={interpolate(f, [66, 76], [0, 1], clamp)} />
+      <Caption x={960} y={110} kicker="ПОКА ИЩЕМ ИСПОЛНИТЕЛЯ" main="ПОДПИШИТЕСЬ" size={96} o={interpolate(f, [66, 76], [0, 1], clamp)} />
       {items.map(([t, a], i) => {
         const k = interpolate(f, [a, a + 8], [0, 1], { ...clamp, easing: ease.back });
         return (
-          <div key={i} style={{ position: "absolute", left: 100, top: 420 + i * 120, display: "flex", alignItems: "center", gap: 22, opacity: Math.min(1, k * 2), transform: `translateX(${(1 - k) * -40}px)` }}>
+          <div key={i} style={{ position: "absolute", left: 960, top: 420 + i * 120, display: "flex", alignItems: "center", gap: 22, opacity: Math.min(1, k * 2), transform: `translateX(${(1 - k) * -40}px)` }}>
             <div style={{ width: 70, height: 70, borderRadius: 35, background: C.teal, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={42} height={42} viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" strokeWidth="3.4" fill="none" strokeLinecap="round" /></svg></div>
             <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 70, color: "#fff", textShadow: "0 4px 16px rgba(0,0,0,.8)" }}>{t}</div>
@@ -345,7 +345,7 @@ export const Subscribe: React.FC = () => {
         );
       })}
     </>}>
-      <GreenPhone dir="footage/hg/h2_green2_key" count={339} track={scr2 as Track} ui={(w) => <SubscribeScreen w={w} cardAt={60} tap={166} />} />
+      <AbsoluteFill style={{ transform: "scale(1.8)", transformOrigin: "490px 560px" }}><GreenPhone dir="footage/hg/h2_green2_key" count={339} track={scr2 as Track} ui={(w) => <SubscribeScreen w={w} cardAt={60} tap={166} />} /></AbsoluteFill>
     </HgGrade>
   );
 };

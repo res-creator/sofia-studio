@@ -1,0 +1,37 @@
+"""SFX cue sheet for hg chapter 5 «КРАСНЫЕ ЛИНИИ» (synth, soft, low-passed). Usage: sfx_hg_c5.py <dur_s> <out.wav>"""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from sfx_c_common import *  # noqa
+F0 = 10989 / 30
+S = shots("hg_c5"); st = lambda n: [v[0] for v in S.values() if v[2] == n][0]
+ft = lambda s: s - F0
+add(0.0, hit(0.9), 0.35)
+g = st("glyphs")
+for k in range(2): add(g + k * 0.2, thump(110 - 10 * k, 0.18), 0.5)
+add(ft(369.0), whoosh(0.4, 250, 1100), 0.25); add(ft(370.7), pop(650, 0.12), 0.45)
+add(st("wait"), bed(2.5, 400, 0.5), 0.7)
+add(ft(376.4), pop(1500, 0.07), 0.4); add(ft(378.0), pop(1500, 0.07), 0.4); add(ft(378.7), whoosh(0.4, 300, 900), 0.25)
+add(st("shanghai"), bed(4.4, 300, 0.6), 0.7)
+for k in range(16): add(st("keys") + 0.1 + k * 0.2, tick(1700 + 150 * (k % 3), 0.02), 0.28)
+add(ft(388.2), pop(900), 0.35); add(ft(389.1), pop(1000), 0.35)
+t = st("terminal")
+for k in range(14): add(t + 0.1 + k * 0.3, tick(2200, 0.02), 0.22)
+for k in range(4): add(ft(391.1) + k * 0.1, pop(500 + 80 * k, 0.08), 0.3)
+add(ft(395.1), thump(70, 0.4), 0.9)
+add(st("court"), hum(2.4, 70) * 0.2, 0.4); add(st("court") + 0.3, thump(120, 0.15), 0.5)
+add(st("lab"), hum(4.9, 120) * 0.15, 0.4); add(ft(400.3), pop(500, 0.12), 0.4)
+add(ft(405.1), pop(900), 0.4); add(ft(405.1) + 22 / 30, thump(80, 0.3), 0.8)
+d = st("doc"); add(d, hum(6.4, 82) * 0.25, 0.5); add(ft(408.6), thump(70, 0.4), 1.0); add(ft(411.6), pop(1100), 0.4); add(ft(412.9), pop(420, 0.14), 0.45)
+add(ft(414.3), pop(1100), 0.35); add(ft(415.2), pop(1100), 0.35)
+for s in (416.85, 417.95, 418.85): add(ft(s), pop(1200), 0.35)
+for k in range(12): add(ft(420.4) + k * (2.9 / 11), tick(2000, 0.02), 0.3)
+for s in (427.0, 433.3, 434.3, 436.2, 437.2): add(ft(s) + 0.1, thump(85, 0.25), 0.7)
+add(ft(429.5), pop(420, 0.14), 0.4); add(ft(431.7), pop(420, 0.14), 0.4)
+add(st("envelope"), bed(5.5, 400, 0.5), 0.7); add(ft(439.9), pop(1100), 0.35); add(ft(442.1), pop(420, 0.14), 0.4)
+for k in range(15): add(ft(446.8) + k * 0.053, tick(2400, 0.015), 0.2)
+c = st("cards"); add(c, hum(7.2, 82) * 0.2, 0.4)
+for s in (454.1, 455.0, 455.8): add(ft(s), whoosh(0.35, 300, 1000), 0.22)
+add(ft(461.3), pop(1100), 0.35); add(ft(463.3), pop(1100), 0.35)
+add(st("seoulTowers"), bed(4.3, 300, 0.6), 0.7); add(ft(467.6), whoosh(0.4, 300, 900), 0.25)
+add(st("seoulNeon"), bed(3.6, 600, 0.5), 0.6); add(ft(469.5), whoosh(0.6, 200, 1400), 0.4); add(ft(471.0), riser(1.8), 0.3)
+write(sys.argv[2])

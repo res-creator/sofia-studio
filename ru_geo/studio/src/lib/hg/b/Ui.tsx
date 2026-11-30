@@ -113,8 +113,9 @@ export const FigureRow: React.FC<{ x: number; y: number; n: number; h: number; g
         const l = lit(i), g = gone(i);
         return (
           <div key={i} style={{ position: "absolute", left: i * gapPx, bottom: 0, opacity: Math.min(1, e * 2) * (1 - g), transform: `translateY(${(1 - e) * 60 - g * 80}px)` }}>
-            <div style={{ position: "absolute", left: 0, top: 0, opacity: 1 - l }}><Silhouette kind={kind(i)} tint={dim} height={h} shadow={false} /></div>
-            <div style={{ opacity: l }}><Silhouette kind={kind(i)} tint={tint} height={h} shadow={false} /></div>
+            <div style={{ position: "absolute", left: 0, top: 0, opacity: (1 - l) * 0.55 }}><Silhouette kind={kind(i)} tint={dim} height={h} shadow={false} /></div>
+            <div style={{ position: "absolute", left: "50%", bottom: -h * 0.03, width: h * 0.36, height: h * 0.07, marginLeft: -h * 0.18, borderRadius: "50%", background: tint, opacity: l, filter: "blur(2px)" }} />
+            <div style={{ opacity: l, filter: l > 0 ? `drop-shadow(0 0 ${h * 0.03}px ${tint}) drop-shadow(0 0 ${h * 0.012}px ${tint})` : undefined }}><Silhouette kind={kind(i)} tint={tint} height={h} shadow={false} /></div>
           </div>
         );
       })}

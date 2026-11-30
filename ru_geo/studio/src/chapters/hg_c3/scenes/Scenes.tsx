@@ -20,7 +20,7 @@ import { AlarmScreen, VideoCallScreen } from "../../../lib/hg/a/Screens";
 import { Bubble, Certificate, Checklist, ClockBadge, MonthGrid, PressCard, PriceTag } from "../../../lib/hg/a/Kit2D";
 
 // 3.01 card over the morning bus (blurred).
-export const Card: React.FC = () => <ChapterCardV2 number="3" title="Один день внучки" bg={<Footage src="hg/h3_bus.mp4" vignette={0} scale={[1.1, 1.12]} startFrom={20} />} />;
+export const Card: React.FC = () => <ChapterCardV2 number="3" title="Один день внучки" bg={<Footage src="hg/h3_bus.mp4" vignette={0} scale={[1.1, 1.12]} startFrom={0} />} />;
 
 /** Card face-down → flips (rotateY) at `at`. */
 const Flip: React.FC<{ at: number; x: number; y: number; w: number; back: string; children: React.ReactNode }> = ({ at, x, y, w, back, children }) => {
@@ -44,12 +44,14 @@ const Flip: React.FC<{ at: number; x: number; y: number; w: number; back: string
 export const LinCard: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <Desk tilt={28} push={[1.0, 1.08]} pan={[[0, 0], [0, -16]]} rotZ={[1.2, -0.6]} id="dk302" top={<Caption x={960} y={84} main="МЕНЯЕМСЯ РОЛЯМИ" size={90} align="center" />}>
-      <Flip at={16} x={380} y={290} w={1000} back="РОЛЬ 2 · ВЕДЁТЕ ВЫ">
-        <PersonaCard x={380} y={290} w={1000} kind="young" tint={PERSONA.lin} kicker="ТЕПЕРЬ ВЫ" title="СЯО ЛИНЬ" sub="сопровождающая к врачу" start={-30} />
+    <Desk tilt={28} push={[1.0, 1.08]} pan={[[0, 0], [0, -16]]} rotZ={[1.2, -0.6]} id="dk302" top={<>
+      <Caption x={960} y={84} main="МЕНЯЕМСЯ РОЛЯМИ" size={90} align="center" w={1700} />
+      {f > 90 && <div style={{ position: "absolute", left: 1320, top: 1000 }}><LimeNumber text="24 года" x={0} y={0} size={110} start={94} perChar={1.5} /></div>}
+      <InkStamp x={1560} y={300} text="ВЫДУМАНА" sub="как и Чжао" at={148} rot={8} size={76} id="st302" />
+    </>}>
+      <Flip at={16} x={300} y={300} w={1000} back="РОЛЬ 2 · ВЕДЁТЕ ВЫ">
+        <PersonaCard x={300} y={300} w={1000} kind="young" tint={PERSONA.lin} kicker="ТЕПЕРЬ ВЫ" title="СЯО ЛИНЬ" sub="сопровождающая к врачу" start={-30} />
       </Flip>
-      {f > 90 && <div style={{ position: "absolute", left: 870, top: 690 }}><LimeNumber text="24 года" x={0} y={0} size={92} start={94} perChar={1.5} /></div>}
-      <InkStamp x={1180} y={300} text="ВЫДУМАНА" sub="как и Чжао" at={148} rot={8} size={84} id="st302" />
     </Desk>
   );
 };
@@ -57,7 +59,7 @@ export const LinCard: React.FC = () => {
 // 3.03 «Подъём в 5 утра.» — dark bedroom, the phone alarm rings 05:00.
 export const Alarm: React.FC = () => (
   <HgGrade world="night" id="c303">
-    <Footage src="hg/h3_alarm.mp4" scale={[1.1, 1.14]} vignette={0} filter="brightness(0.8) blur(3px)" />
+    <Footage src="hg/h3_alarm.mp4" scale={[1.1, 1.14]} vignette={0} filter="brightness(0.7) blur(8px)" />
     <PhoneFrame x={700} y={30} w={500} rot={-4} glare={0.4}><AlarmScreen w={466} /></PhoneFrame>
   </HgGrade>
 );
@@ -65,7 +67,7 @@ export const Alarm: React.FC = () => (
 // 3.04 «В 7:30 встречаете клиентку» — inside a morning bus; the silver clock rolls 05:00 → 07:30.
 export const Bus: React.FC = () => (
   <HgGrade world="city" id="c304" top={<CounterPlate x={1560} y={200} text="07:30" from="05:00" start={-2} rollDur={20} size={116} caption="утро" />}>
-    <Footage src="hg/h3_bus.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} />
+    <Footage src="hg/h3_bus.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} startFrom={40} />
   </HgGrade>
 );
 
@@ -137,16 +139,16 @@ export const DoctorWords: React.FC = () => {
 // 3.09 «У неё около 28 заказов в месяц.» — a planner page on the desk fills with 28 coral order marks.
 export const Month: React.FC = () => (
   <Desk tilt={26} push={[1.0, 1.08]} pan={[[0, 0], [0, -10]]} rotZ={[-1.5, 0]} id="dk309"
-    top={<div style={{ position: "absolute", left: 1290, top: 380 }}>
-      <LimeNumber text="≈ 28" x={0} y={150} size={170} start={30} perChar={1.5} style={{ position: "relative", transform: "none" }} />
+    top={<div style={{ position: "absolute", left: 1400, top: 420 }}>
+      <LimeNumber text="≈ 28" x={0} y={0} size={170} start={30} perChar={1.5} style={{ position: "relative", transform: "none" }} />
       <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 58, color: "#fff", textShadow: "0 4px 14px rgba(0,0,0,.8)", marginTop: 10 }}>заказов<br />в месяц</div>
     </div>}>
-    <MonthGrid x={240} y={130} w={980} n={28} at={30} dur={44} title="Ли Суюй · месяц" />
+    <MonthGrid x={140} y={150} w={840} n={28} at={30} dur={44} title="Ли Суюй · месяц" />
   </Desk>
 );
 
 // 3.10 SP10 checklist over fast real cuts (0.8–4 s each). Local cuts: lane → ticket → tubes → CT → pay → notes → pills.
-const CUTS: [number, number, string, number?][] = [[0, 40, "hg/h3_lane.mp4", 150], [40, 75, "hg/h3_ticket.mp4"], [75, 117, "hg/h3_tubes.mp4"], [117, 162, "hg/h3_ct.mp4"],
+const CUTS: [number, number, string, number?][] = [[0, 40, "hg/h3_lane.mp4", 230], [40, 75, "hg/h3_ticket.mp4"], [75, 117, "hg/h2_iv.mp4", 50], [117, 162, "hg/h3_ct.mp4", 0],
   [162, 186, "hg/h3_pay.mp4"], [186, 315, "hg/h3_writing.mp4"], [315, 365, "hg/h3_pills.mp4"]];
 const ROWS = ["взять номерок", "сдать кровь", "снимок, другой корпус", "оплатить", "записать слово в слово", "забрать лекарства"];
 const TICKS = [55, 95, 146, 164, 250, 337];
@@ -162,7 +164,8 @@ export const ChecklistScene: React.FC = () => {
     </>}>
       {CUTS.map(([a, b, src, sf], i) => (
         <Sequence key={i} from={a} durationInFrames={b - a}>
-          <Footage src={src} scale={[1.04, 1.1]} pan={[[60, 0], [30, 0]]} vignette={0} startFrom={sf ?? 0} />
+          <Footage src={src} scale={src.includes("h2_iv") ? [1.45, 1.55] : src.includes("h3_ct") ? [2.0, 2.2] : [1.04, 1.1]} pan={[[60, 0], [30, 0]]} vignette={0} startFrom={sf ?? 0}
+            filter={src.includes("h2_iv") ? "brightness(1.3)" : undefined} />
         </Sequence>
       ))}
     </HgGrade>
@@ -206,19 +209,19 @@ export const CertificateScene: React.FC = () => {
   return (
     <Desk tilt={26} push={[1.0, 1.07]} pan={[[0, 0], [0, -12]]} rotZ={[-1, 0.5]} id="dk313"
       top={<Caption x={100} y={84} kicker="ПЕРВАЯ ПОМОЩЬ · КРАСНЫЙ КРЕСТ" main="ЭКЗАМЕН, СЕРТИФИКАТ" size={74} />}>
-      <Certificate x={200} y={250} w={940} rot={-3} />
-      <InkStamp x={860} y={700} text="ЭКЗАМЕН СДАН" at={56} rot={-9} size={78} id="st313" />
+      <Certificate x={110} y={250} w={860} rot={-3} />
+      <InkStamp x={560} y={790} text="ЭКЗАМЕН СДАН" at={56} rot={-9} size={72} id="st313" />
       {[0, 1].map((i) => (
-        <div key={i} style={{ position: "absolute", left: 1220 + i * 70, top: 230 + i * 260, width: 480, height: 230, background: "#EEE8DA", transform: `translateX(${(1 - slip(i)) * 600}px) rotate(${6 - i * 9}deg)`,
+        <div key={i} style={{ position: "absolute", left: 1040 + i * 60, top: 300 + i * 280, width: 470, height: 230, background: "#EEE8DA", transform: `translateX(${(1 - slip(i)) * 600}px) rotate(${6 - i * 9}deg)`,
           boxShadow: "0 20px 34px rgba(0,0,0,.4)", borderRadius: 8, padding: "34px 36px", boxSizing: "border-box" }}>
           <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 46, color: HG.ink }}>ДРУГОЕ АГЕНТСТВО</div>
           <div style={{ marginTop: 18, display: "inline-block", fontFamily: FONT.head, fontWeight: 900, fontSize: 44, color: "#fff", background: C.crimsonBright, padding: "6px 18px", borderRadius: 8 }}>без обучения</div>
         </div>
       ))}
-      <div style={{ position: "absolute", left: 1180, top: 120, transform: `translateY(${(1 - std) * -900}px) rotate(${4 - 4 * std}deg)`, boxShadow: "0 30px 50px rgba(0,0,0,.5)" }}>
+      <div style={{ position: "absolute", left: 1380, top: 150, transform: `translateY(${(1 - std) * -900}px) rotate(${4 - 4 * std}deg)`, boxShadow: "0 30px 50px rgba(0,0,0,.5)" }}>
         <StdCover w={440} />
       </div>
-      <InkStamp x={1400} y={760} text="СТАНДАРТ" at={200} rot={-7} size={80} id="st313b" />
+      <InkStamp x={1610} y={430} text="СТАНДАРТ" at={200} rot={-7} size={76} id="st313b" />
     </Desk>
   );
 };
@@ -231,7 +234,7 @@ export const Exit: React.FC = () => {
     <HgGrade world="city" id="c314" top={<>
       <ClockBadge x={100} y={90} size={190} from={11.4} to={12} at={10} dur={30} label="К ОБЕДУ" />
       {["ВРАЧ 1", "ВРАЧ 2"].map((s, i) => (
-        <div key={i} style={{ position: "absolute", left: 100 + i * 380, top: 820, display: "flex", alignItems: "center", gap: 18, transform: `scale(${t(64 + i * 12)})`, transformOrigin: "0 50%" }}>
+        <div key={i} style={{ position: "absolute", left: 100 + i * 520, top: 820, display: "flex", alignItems: "center", gap: 18, transform: `scale(${t(64 + i * 12)})`, transformOrigin: "0 50%" }}>
           <div style={{ width: 80, height: 80, borderRadius: 40, background: C.teal, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width={48} height={48} viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" strokeWidth="3.4" fill="none" strokeLinecap="round" /></svg></div>
           <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 76, color: "#fff", textShadow: "0 4px 16px rgba(0,0,0,.8)" }}>{s}</div>
@@ -251,7 +254,7 @@ export const VideoCall: React.FC = () => {
     <AbsoluteFill style={{ overflow: "hidden" }}>
       <AbsoluteFill style={{ filter: "blur(14px) brightness(0.55)", transform: "scale(1.1)" }}><Footage src="hg/h3_exit.mp4" vignette={0} startFrom={60} /></AbsoluteFill>
       <AbsoluteFill style={{ transform: `scale(${push})` }}>
-        <PhoneFrame x={680} y={-40} w={560} rot={-2} glare={0.4}><VideoCallScreen w={520} lineAt={74} line="«Всё хорошо, мне внучка помогла»" /></PhoneFrame>
+        <PhoneFrame x={700} y={8} w={520} rot={-2} glare={0.4}><VideoCallScreen w={484} lineAt={74} line="«Всё хорошо, мне внучка помогла»" /></PhoneFrame>
         <div style={{ position: "absolute", left: 100, top: 400, fontFamily: FONT.head, fontWeight: 900, fontSize: 76, color: "#fff", lineHeight: 1.05, textShadow: "0 6px 18px rgba(0,0,0,.7)" }}>ЗВОНОК<br />СЫНУ</div>
       </AbsoluteFill>
       <Vignette strength={0.3} />
@@ -278,7 +281,7 @@ export const Wei: React.FC = () => {
 // 3.17 «Но сколько стоит такая внучка?» — a paper price tag hangs over the desk: «? ¥» → into chapter 4.
 export const PriceTagScene: React.FC = () => (
   <Desk tilt={22} push={[1.0, 1.1]} pan={[[0, 0], [0, -20]]} rotZ={[0, 0]} id="dk317" top={<>
-    <PriceTag x={660} y={150} w={600} title="«ВНУЧКА»" sub="2 часа, к врачу" price="? ¥" at={-10} rot={-6} />
+    <PriceTag x={900} y={40} w={580} title="«ВНУЧКА»" sub="2 часа, к врачу" price="? ¥" at={-10} rot={-6} />
     <Caption x={100} y={860} main="СКОЛЬКО СТОИТ?" size={96} />
   </>} />
 );

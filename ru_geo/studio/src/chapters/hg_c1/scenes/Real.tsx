@@ -18,10 +18,10 @@ import { ClockBadge, HangingSign } from "../../../lib/hg/a/Kit2D";
 // 1.01 chapter card over the hall crowd from above (blurred).
 export const Card: React.FC = () => <ChapterCardV2 number="1" title="Город-больница" bg={<Footage src="hg/h1_crowd_top.mp4" vignette={0} scale={[1.1, 1.12]} />} />;
 
-// 1.03 «30 лет она проработала бухгалтером» — an old mechanical calculator (hands at work); silver plate 30 ЛЕТ.
+// 1.03 «30 лет она проработала бухгалтером» — hands calculating a ledger; silver plate 30 ЛЕТ.
 export const Accountant: React.FC = () => (
   <HgGrade world="desk" id="a13" top={<CounterPlate x={1540} y={230} text="30" from="00" start={0} rollDur={20} size={130} caption="лет бухгалтером" />}>
-    <Footage src="hg/h1_curta.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} />
+    <Footage src="hg/h1_ledger.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} />
   </HgGrade>
 );
 
@@ -177,7 +177,7 @@ export const NoTime: React.FC = () => (
 export const WhereSon: React.FC = () => (
   <HgGrade world="night" id="a118">
     <Footage src="hg/h1_dark_hall.mp4" scale={[1.02, 1.1]} vignette={0} filter="brightness(1.15)">
-      <Word3D text="ГДЕ ОН?" x={960} y={470} size={190} start={6} revealDur={10} depth={0.07} rotX={6} extrudeDir={[0.2, 1]} shadow={{ dx: 0, dy: 50, blur: 30, opacity: 0.35, scaleY: 0.3 }} />
+      <Word3D text="ГДЕ ОН?" x={960} y={290} size={190} start={6} revealDur={10} depth={0.07} rotX={6} extrudeDir={[0.2, 1]} shadow={{ dx: 0, dy: 50, blur: 30, opacity: 0.35, scaleY: 0.3 }} />
     </Footage>
     <ChatBubble x={1060} y={760} w={760} text="Сынок, сходишь со мной к врачу?" at={-14} time="07:02" size={46} />
   </HgGrade>

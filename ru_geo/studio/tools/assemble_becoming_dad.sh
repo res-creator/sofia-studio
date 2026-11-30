@@ -12,7 +12,7 @@ S=$(realpath "$1"); mkdir -p "$S/sfx"
 ST=$(cd "$(dirname "$0")/.." && pwd); EP=$ST/../becoming_dad; O=$ST/out/episodes/becoming_dad
 cd "$ST/tools"
 for p in "c0_cold_open 1519" "c1_start 2129" "c2_route 2135" "c3_meeting 1139" "c4_window 2146" "c5_month 3256" "c6_past 3253" "c7_result 2100"; do set -- $p
-  [ -s "$S/sfx/$1.wav" ] || python3 sfx_$1.py $(python3 -c "print($2/30)") "$S/sfx/$1.wav"
+  [ -s "$S/sfx/$1.wav" ] || python3 sfx_$1.py $(python3 -c "print($2/30)") "$S/sfx/$1.wav" >&2
   echo "file '$O/$1.mp4'"; done > "$S/concat.txt"
 cd "$S"
 # editor round 2: SFX bus = chapters at their offsets, ducked 8 dB under the voice (tools/sfx_bus_bd.py; prints the loudness check)
@@ -22,7 +22,7 @@ MIX="[0:a]aresample=48000,aformat=channel_layouts=stereo,apad,asplit=2[v][vs];[1
 ffmpeg -v error -y -i $EP/vo_clone/vo.mp3 -i $EP/music_ext.wav -i sfx_full.wav -filter_complex "$MIX[o]" -map "[o]" -c:a pcm_f32le -ar 48000 pre_mix.wav
 # gain to −14 LUFS (measured on the pre-master), then a true-peak-safe limiter (oversampled) → TP ≤ −1.5 dBTP
 G=$(python3 -c "
-import soundfile as sf, pyloudnorm as pyln; x, sr = sf.read('pre_mix.wav'); print(round(-14.0 - pyln.Meter(sr).integrated_loudness(x) + 0.15, 2))")
+import soundfile as sf, pyloudnorm as pyln; x, sr = sf.read('pre_mix.wav'); print(round(-14.0 - pyln.Meter(sr).integrated_loudness(x) - 0.05, 2))")
 echo master gain $G dB
 ffmpeg -v error -y -i pre_mix.wav -af "volume=${G}dB,aresample=192000,alimiter=limit=0.79:attack=3:release=60:level=false,aresample=48000" -c:a pcm_s24le -ar 48000 full_mix.wav
 ffmpeg -hide_banner -nostats -i full_mix.wav -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:" | tail -2

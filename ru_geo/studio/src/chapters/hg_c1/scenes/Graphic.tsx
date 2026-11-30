@@ -33,12 +33,12 @@ const Clip: React.FC<{ x: number; y: number; w: number; h: number; rot: number; 
 // on «собрана из реальных историй» three clippings slide under/around it and a sticker lands.
 export const ZhaoCard: React.FC = () => (
   <Desk tilt={30} push={[1.0, 1.07]} pan={[[0, 0], [0, -14]]} rotZ={[-1, 0.6]} id="dk102"
-    top={<Sticker x={1330} y={930} text="ИЗ РЕАЛЬНЫХ ИСТОРИЙ" sub="персонаж собран" at={120} rot={-4} size={66} bg={C.lime} ink="#111" />}>
+    top={<Sticker x={1330} y={930} text="ИЗ РЕАЛЬНЫХ ИСТОРИЙ" sub="персонаж вымышлен, но собран" at={120} rot={-4} size={66} bg={C.lime} ink="#111" />}>
     <Clip x={180} y={170} w={420} h={330} rot={-9} at={112} from={[-500, -200]} head="Пенсионерка одна в больнице" />
     <Clip x={1320} y={160} w={440} h={300} rot={7} at={117} from={[500, -200]} head="«Я бы не знала, куда идти»" />
-    <Clip x={1300} y={560} w={420} h={280} rot={-4} at={122} from={[500, 300]} head="Очередь с 6 утра" />
-    <PersonaCard x={500} y={300} w={860} kind="elder" tint={PERSONA.zhao} kicker="БАБУШКА ИЗ НАЧАЛА" title="ЧЖАО" sub="бывший бухгалтер" tag="ПЕРСОНАЖ ВЫМЫШЛЕН" start={-10} rot={-2} />
-    <div style={{ position: "absolute", left: 1170, top: 600 }}><LimeNumber text="78 лет" x={0} y={0} size={96} start={76} perChar={1.5} /></div>
+    <Clip x={150} y={600} w={400} h={280} rot={-4} at={122} from={[-500, 300]} head="Очередь с 6 утра" />
+    <PersonaCard x={540} y={300} w={800} kind="elder" tint={PERSONA.zhao} kicker="БАБУШКА ИЗ НАЧАЛА" title="ЧЖАО" sub="бывший бухгалтер" start={-10} rot={-2} />
+    <div style={{ position: "absolute", left: 1380, top: 830 }}><LimeNumber text="78 лет" x={0} y={0} size={110} start={76} perChar={1.5} /></div>
   </Desk>
 );
 
@@ -46,8 +46,8 @@ export const ZhaoCard: React.FC = () => (
 // on «пересчитать не может» a crimson stamp СЛИШКОМ МНОГО КНОПОК.
 export const Clutter: React.FC = () => (
   <Desk tilt={24} push={[1.02, 1.1]} pan={[[0, 0], [0, -20]]} rotZ={[2, 0.5]} id="dk105" top={<Caption x={100} y={96} kicker="ПРИЛОЖЕНИЕ БОЛЬНИЦЫ" main="24 КНОПКИ" size={84} />}>
-    <PhoneFrame x={720} y={40} w={520} rot={-6} glare={0.4}><ClutterScreen w={484} at={-24} /></PhoneFrame>
-    <InkStamp x={980} y={760} text="НЕ ПЕРЕСЧИТАТЬ" at={48} rot={-8} size={96} id="st105" />
+    <PhoneFrame x={560} y={40} w={520} rot={-6} glare={0.4}><ClutterScreen w={484} at={-24} /></PhoneFrame>
+    <InkStamp x={1460} y={620} text="НЕ ПЕРЕСЧИТАТЬ" at={48} rot={-8} size={72} id="st105" />
   </Desk>
 );
 
@@ -71,7 +71,7 @@ export const PhoneApp: React.FC = () => {
         {words.map((w, i) => {
           const k = interpolate(f, [on[i], on[i] + 8], [0, 1], { ...clamp, easing: ease.back });
           return (
-            <div key={i} style={{ position: "absolute", left: 1040, top: 380 + i * 130, display: "flex", alignItems: "center", gap: 26, opacity: Math.min(1, k * 2), transform: `translateX(${(1 - k) * 60}px)` }}>
+            <div key={i} style={{ position: "absolute", left: 1040, top: 470 + i * 130, display: "flex", alignItems: "center", gap: 26, opacity: Math.min(1, k * 2), transform: `translateX(${(1 - k) * 60}px)` }}>
               <div style={{ width: 70, height: 70, borderRadius: 35, background: C.teal, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width={42} height={42} viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" strokeWidth="3.4" fill="none" strokeLinecap="round" /></svg></div>
               <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 80, color: "#fff", textShadow: "0 6px 18px rgba(0,0,0,.6)" }}>{w}</div>
