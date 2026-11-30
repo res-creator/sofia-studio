@@ -146,7 +146,7 @@ export const Verdict: React.FC = () => {
       <PaperPage x={180} y={110} w={900} kicker="ПЕКИН · СУД" head="РЕШЕНИЕ" size={46} rot={-2} rows={[
         { t: "стёкла с образцами утеряны", at: -20 }, { t: "сопровождающий виноват", at: -20 }, { t: "моральный вред:", at: -20 },
       ]} />
-      <LimeNumber text="20 000 ¥" x={1120} y={520} size={170} start={a} perChar={1.4} />
+      <LimeNumber text="20 000 ¥" x={1120} y={520} size={140} start={a} perChar={1.4} />
       <div style={{ position: "absolute", left: 1124, top: 545, fontFamily: FONT.small, fontWeight: 700, fontSize: 44, color: "#fff", textShadow: "0 3px 12px rgba(0,0,0,.8)" }}>за моральный вред</div>
       <InkStamp x={640} y={800} text="ВЗЫСКАТЬ" at={a + 22} rot={-8} size={90} id="st510" />
       <SourceCredit text="Синьхуа, 14.11.2025" />

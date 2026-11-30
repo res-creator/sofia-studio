@@ -5,6 +5,7 @@ import { Word3D } from "../../../lib/Word3D";
 import { ChapterCardV2 } from "../../../lib/ChapterCardV2";
 import type { Cam } from "../../../lib/three/CameraRig";
 import { project } from "../../../lib/three/CameraRig";
+import { EarthPoly } from "../../../lib/ws/b/Blocks";
 import { WsGrade } from "../../../lib/ws/Grade";
 import { Leader, Tag } from "../../../lib/ws/Type";
 import { EarthScene, EarthCam, earthToScreen } from "../../../lib/ws/Earth";
@@ -157,7 +158,7 @@ export const Gap: React.FC = () => {
 // 3.11 «Учёные из Коми изучали школьников и студентов Европейского Севера.» — real northern town in winter (aerial).
 export const Komi: React.FC = () => (
   <WsGrade look="night" amount={0.6} id="g311" top={<Tag text="КОМИ · ЕВРОПЕЙСКИЙ СЕВЕР" sub="школьники и студенты" x={110} y={150} at={8} size={52} dot={C.tealBright} />}>
-    <Footage src="ws/c3_komi_tram.mp4" scale={[1.04, 1.12]} pan={[[0, 0], [-30, 0]]} vignette={0} />
+    <Footage src="ws/c3_komi_town.mp4" scale={[1.04, 1.12]} pan={[[0, 0], [-30, 0]]} vignette={0} />
   </WsGrade>
 );
 
@@ -220,6 +221,11 @@ const SCHOOLS = US.flatMap(([la, lo, w], ci) => Array.from({ length: Math.round(
   const a = random(`sa${ci}-${i}`) * Math.PI * 2, r = Math.sqrt(random(`sr${ci}-${i}`)) * w * 0.9;
   return { lat: la + Math.sin(a) * r * 0.8, lon: lo + Math.cos(a) * r, at: 50 + random(`st${ci}-${i}`) * 70 };
 }));
+// editor: the USA outline (same points as ws_c4 4.03) so the country reads on the night side
+const US_OUTLINE: [number, number][] = [[48.4, -124.6], [49, -123], [49, -95.2], [48, -89.5], [46.5, -84.5], [45, -82.5], [43, -82.4], [42, -83], [41.7, -81], [42.8, -79], [43.5, -76.5],
+  [45, -74.7], [45, -71.5], [47.4, -69.2], [44.8, -66.9], [41.5, -70], [40.6, -74], [38.9, -74.9], [37, -76], [35.2, -75.5], [32, -80.9], [30.4, -81.4], [27, -80.1], [25.2, -80.4],
+  [26, -81.8], [29.8, -83.6], [30.1, -85.6], [30.3, -88.8], [29.1, -90], [29.7, -93.8], [28, -97.2], [26, -97.4], [29.8, -101.4], [31.8, -106.5], [31.3, -108.2], [31.3, -111],
+  [32.5, -114.8], [32.7, -117.1], [34.4, -120.5], [37.5, -122.4], [40.4, -124.4], [43, -124.4], [46.3, -124]];
 export const EarthUsa: React.FC = () => {
   const f = useCurrentFrame();
   const p = interpolate(f, [0, 70], [0, 1], { ...clamp, easing: ease.inOut });
@@ -227,7 +233,8 @@ export const EarthUsa: React.FC = () => {
   const cam: EarthCam = { lat: lerp(42, 28, p), lon: lerp(-48, -92, p), dist: lerp(2.9, 2.35 - 0.15 * q, p), tlat: lerp(45, 38, p), tlon: lerp(-50, -93, p), tdist: 0.5, fov: 30 };
   return (
     <WsGrade look="data" id="g315" top={<Tag text="США · КАЖДАЯ ШКОЛА" x={110} y={120} at={46} size={52} dot={C.lime} />}>
-      <EarthScene utc={11.6} cam={cam} dots={false} nightBoost={4.5}>
+      <EarthScene utc={12.6} cam={cam} dots={false} nightBoost={4.5} dayGain={1.6}>
+        <EarthPoly pts={US_OUTLINE} cam={cam} fill="rgba(150,190,255,0.10)" stroke="rgba(225,235,255,0.85)" width={2.5} o={interpolate(f, [20, 50], [0, 1], clamp)} />
         <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
           {SCHOOLS.map((s, i) => {
             const k = interpolate(f, [s.at, s.at + 6], [0, 1], clamp);

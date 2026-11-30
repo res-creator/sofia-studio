@@ -45,9 +45,8 @@ export const ZhaoCard: React.FC = () => (
 // 1.05 «А вот приложение больницы пересчитать не может.» — her phone on the desk: 24 tiles cascade in, red badges pulse;
 // on «пересчитать не может» a crimson stamp СЛИШКОМ МНОГО КНОПОК.
 export const Clutter: React.FC = () => (
-  <Desk tilt={24} push={[1.02, 1.1]} pan={[[0, 0], [0, -20]]} rotZ={[2, 0.5]} id="dk105" top={<Caption x={100} y={96} kicker="ПРИЛОЖЕНИЕ БОЛЬНИЦЫ" main="24 КНОПКИ" size={84} />}>
-    <PhoneFrame x={560} y={40} w={520} rot={-6} glare={0.4}><ClutterScreen w={484} at={-24} /></PhoneFrame>
-    <InkStamp x={1460} y={620} text="НЕ ПЕРЕСЧИТАТЬ" at={48} rot={-8} size={72} id="st105" />
+  <Desk tilt={24} push={[1.02, 1.1]} pan={[[0, 0], [0, -20]]} rotZ={[2, 0.5]} id="dk105" top={<><Caption x={100} y={96} kicker="ПРИЛОЖЕНИЕ БОЛЬНИЦЫ" main="24 КНОПКИ" size={84} /><InkStamp x={400} y={800} text="НЕ ПЕРЕСЧИТАТЬ" at={48} rot={-6} size={54} id="st105" /></>}>
+    <PhoneFrame x={720} y={40} w={520} rot={-6} glare={0.4}><ClutterScreen w={484} at={-24} /></PhoneFrame>
   </Desk>
 );
 

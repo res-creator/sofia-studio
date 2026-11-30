@@ -1665,19 +1665,6 @@
    "raw_deleted": true
   },
   {
-   "name": "ws/c4_school_aerial",
-   "chapter": "ws_c4",
-   "local": "raw/ws/px33032.mp4",
-   "download": "https://cdn.pixabay.com/video/2020/02/29/33032-395456484_large.mp4",
-   "ss": 2.0,
-   "dur": 9.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-33032/",
-   "author": "Preditorcuts",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Preditorcuts"
-  },
-  {
    "name": "ws/c1_clock_tower",
    "chapter": "ws_c1",
    "local": "raw/ws/px207307.mp4",
@@ -1743,19 +1730,6 @@
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / KIMDAEJEUNG",
    "raw_deleted": true
-  },
-  {
-   "name": "ws/c4_school_walk",
-   "chapter": "ws_c4",
-   "local": "raw/ws/px57245.mp4",
-   "download": "https://cdn.pixabay.com/video/2020/11/24/57245-485061084_small.mp4",
-   "ss": 1.0,
-   "dur": 5.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-57245/",
-   "author": "jeremy888",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / jeremy888"
   },
   {
    "name": "ws/c1_siberia_city",
@@ -2620,19 +2594,6 @@
    "credit": "Pixabay / glorydays2012pro"
   },
   {
-   "name": "ws/c7_short_day",
-   "chapter": "ws_c7",
-   "local": "raw/ws/px15276.mp4",
-   "download": "https://cdn.pixabay.com/video/2018/03/30/15276-262576481_large.mp4",
-   "ss": 3.0,
-   "dur": 3.5,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-15276/",
-   "author": "max_bbb",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / max_bbb"
-  },
-  {
    "name": "ws/c7_dark_street",
    "chapter": "ws_c7",
    "local": "raw/ws/px19627.mp4",
@@ -2696,19 +2657,6 @@
    "author": "alexborodai",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / alexborodai"
-  },
-  {
-   "name": "ws/c3_komi_tram",
-   "chapter": "ws_c3",
-   "local": "raw/ws/px141740.mp4",
-   "download": "https://cdn.pixabay.com/video/2022/12/05/141740-778335123_large.mp4",
-   "ss": 0.5,
-   "dur": 5.6,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-141740/",
-   "author": "aghyadnajjar",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / aghyadnajjar"
   },
   {
    "name": "ws/c4_rain_lights",
@@ -2787,6 +2735,84 @@
    "author": "Nils_Vega",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / Nils_Vega"
+  },
+  {
+   "name": "ws/c3_komi_town",
+   "chapter": "ws_c3",
+   "local": "raw/ws/px337385.mp4",
+   "download": "https://cdn.pixabay.com/video/2026/03/01/337385_medium.mp4",
+   "ss": 5.0,
+   "dur": 5.6,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-337385/",
+   "author": "joseWasp",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / joseWasp"
+  },
+  {
+   "name": "ws/c4_school_walk",
+   "chapter": "ws_c4",
+   "local": "raw/ws/px57245.mp4",
+   "download": "https://cdn.pixabay.com/video/2020/11/24/57245-485061084_small.mp4",
+   "ss": 6.5,
+   "dur": 5.0,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-57245/",
+   "author": "jeremy888",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / jeremy888"
+  },
+  {
+   "name": "ws/c7_short_day",
+   "chapter": "ws_c7",
+   "local": "raw/ws/px15276.mp4",
+   "download": "https://cdn.pixabay.com/video/2018/03/30/15276-262576481_large.mp4",
+   "ss": 13.0,
+   "dur": 3.5,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-15276/",
+   "author": "max_bbb",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / max_bbb"
+  },
+  {
+   "name": "hg/c7_platform",
+   "chapter": "hg_c7",
+   "local": "raw/hg/px3608.mp4",
+   "download": "https://cdn.pixabay.com/video/2016/06/27/3608-172488324_large.mp4",
+   "ss": 1.0,
+   "dur": 5.2,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-3608/",
+   "author": "Coverr-Free-Footage",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Coverr-Free-Footage"
+  },
+  {
+   "name": "hg/c4_legs",
+   "chapter": "hg_c4",
+   "local": "raw/hg/px23796.mp4",
+   "download": "https://cdn.pixabay.com/video/2019/05/20/23796-337668530_large.mp4",
+   "ss": 1.0,
+   "dur": 3.6,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-23796/",
+   "author": "klimkin",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / klimkin"
+  },
+  {
+   "name": "ws/c4_school_aerial",
+   "chapter": "ws_c4",
+   "local": "raw/ws/px136838.mp4",
+   "download": "https://cdn.pixabay.com/video/2022/10/28/136838-765145227_small.mp4",
+   "ss": 3.0,
+   "dur": 8.2,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-136838/",
+   "author": "SurveillancePigeon",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / SurveillancePigeon"
   }
  ],
  "photos": [

@@ -152,7 +152,7 @@ export const Honest: React.FC = () => {
 // 7.14 «Иногда внука нанимают не потому, что дети плохие. А потому, что они» — commuters in a long corridor.
 export const NotBad: React.FC = () => (
   <HgGrade world="city" id="c714" top={<Chip x={110} y={860} at={at(591.3, "notBad")} text="НЕ ПОТОМУ, ЧТО ДЕТИ ПЛОХИЕ" kind="dot" color={PERSONA.wei} size={66} />}>
-    <Footage src="hg/c7_commute.mp4" scale={[1.04, 1.1]} vignette={0.12} />
+    <Footage src="hg/c7_platform.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0.12} />
   </HgGrade>
 );
 
@@ -168,7 +168,7 @@ const Reason: React.FC<{ src: string; word: string; id: string; world?: "city" |
     </HgGrade>
   );
 };
-export const Far: React.FC = () => <Reason src="hg/c7_far.mp4" word="ДАЛЕКО" id="c715" />;
+export const Far: React.FC = () => <Reason src="hg/c0_night_train.mp4" word="ДАЛЕКО" id="c715" />;
 export const Work: React.FC = () => <Reason src="hg/c7_work.mp4" word="НА РАБОТЕ" id="c716" />;
 
 // 7.17 «и их мало.» — the «1,5» figures alone in the studio.
@@ -248,13 +248,14 @@ export const Question: React.FC = () => {
           const a = at(s, "question");
           const p = interpolate(f, [a, a + 8], [0, 1], { ...clamp, easing: ease.back });
           return (
-            <div key={t} style={{ position: "absolute", left: 140 + i * 420, top: 360, width: 380, height: 460, borderRadius: 26, background: "#1B2028",
-              boxShadow: `0 24px 50px rgba(0,0,0,.5), inset 0 0 0 3px ${p > 0.01 ? col : "rgba(255,255,255,.08)"}`, opacity: 0.35 + 0.65 * Math.min(1, p),
+            <div key={t} style={{ position: "absolute", left: 140 + i * 420, top: 360, width: 380, height: 460, borderRadius: 26,
+              background: p > 0.01 ? `radial-gradient(circle at 50% 42%, ${col}66, #2A313C 72%)` : "#252B35",
+              boxShadow: `0 24px 50px rgba(0,0,0,.5), inset 0 0 0 3px ${p > 0.01 ? col : "rgba(255,255,255,.08)"}`, opacity: 0.6 + 0.4 * Math.min(1, p),
               transform: `translateY(${(1 - Math.min(1, p)) * 20}px) scale(${0.94 + 0.06 * p})` }}>
               <div style={{ position: "absolute", left: 0, right: 0, bottom: 140, display: "flex", justifyContent: "center", alignItems: "flex-end", gap: 0, opacity: Math.min(1, p) }}>
-                {kinds.map((kd, j) => <Silhouette key={j} kind={kd} tint={col} height={kinds.length > 1 ? 250 - j * 20 : 260} shadow={false} />)}
+                {kinds.map((kd, j) => <Silhouette key={j} kind={kd} tint={col} body="#46505E" height={kinds.length > 1 ? 250 - j * 20 : 260} shadow={false} style={{ filter: `drop-shadow(0 0 18px ${col}aa)` }} />)}
               </div>
-              <div style={{ position: "absolute", left: 0, right: 0, bottom: 44, textAlign: "center", fontFamily: FONT.head, fontWeight: 900, fontSize: t.length > 8 ? 46 : 60, color: "#fff" }}>{p > 0.01 ? t : "?"}</div>
+              <div style={{ position: "absolute", left: 0, right: 0, textAlign: "center", fontFamily: FONT.head, fontWeight: 900, fontSize: p > 0.01 ? (t.length > 8 ? 46 : 60) : 110, color: p > 0.01 ? "#fff" : "rgba(255,255,255,.45)", bottom: p > 0.01 ? 44 : 170 }}>{p > 0.01 ? t : "?"}</div>
             </div>
           );
         })}

@@ -97,8 +97,11 @@ export const EarthTurn: React.FC = () => {
           <polygon points={wedge} fill={C.lime} opacity={0.85 * wk} style={{ filter: `drop-shadow(0 0 10px ${C.lime})` }} />
           <polyline points={meridian(noonLon, cam, 30, 88)} fill="none" stroke={WS.sun} strokeWidth={6} opacity={nk} style={{ filter: "drop-shadow(0 0 12px #FFB547)" }} />
         </svg>
-        {wk > 0 && lab.visible && <Leader x1={lab.x} y1={lab.y} x2={lab.x + 220} y2={lab.y - 170} at={40} color={C.lime} />}
-        {wk > 0 && lab.visible && <Tag text="1 ГРАДУС" x={lab.x + 220} y={lab.y - 170} at={44} size={44} />}
+        {/* editor: the «1 ГРАДУС» label leaves before «СОЛНЕЧНЫЙ ПОЛДЕНЬ» arrives (they overlapped at the end of the shot) */}
+        {wk > 0 && lab.visible && f < 140 && <AbsoluteFill style={{ opacity: interpolate(f, [128, 138], [1, 0], clamp) }}>
+          <Leader x1={lab.x} y1={lab.y} x2={lab.x + 220} y2={lab.y - 170} at={40} color={C.lime} />
+          <Tag text="1 ГРАДУС" x={lab.x + 220} y={lab.y - 170} at={44} size={44} />
+        </AbsoluteFill>}
       </EarthScene>
     </WsGrade>
   );
@@ -151,7 +154,7 @@ export const EarthNoon: React.FC = () => {
   const msk = earthToScreen(55.75, 37.62, cam), spb = earthToScreen(59.94, 30.31, cam);
   return (
     <WsGrade look="data" id="g106">
-      <EarthScene utc={9.5} clockMsk={12.5} cam={cam} dotScale={1.1}>
+      <EarthScene utc={9.5} clockMsk={12.5} cam={cam} dotScale={1.1} dayGain={1.55}>
         <MiniClock x={msk.x + 40} y={msk.y + 160} r={88} clock={12.45} sun={12} at={8} />
         <Leader x1={msk.x} y1={msk.y} x2={msk.x + 40} y2={msk.y + 80} at={6} />
         <Tag text="МОСКВА" sub="солнце выше всего ≈ 12:30" x={msk.x + 150} y={msk.y + 160} at={12} size={46} dot={WS.sun} />

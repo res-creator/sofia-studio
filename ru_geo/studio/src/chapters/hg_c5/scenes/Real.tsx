@@ -116,7 +116,7 @@ export const Envelope: React.FC = () => {
       <Chip x={110} y={640} at={at(439.9, "envelope")} text="ДОНЕСТИ" sub="можно" kind="good" size={66} />
       <Chip x={110} y={830} at={at(442.1, "envelope")} text="СКАЗАТЬ, ЧТО ВНУТРИ" sub="нельзя" kind="bad" size={66} />
     </>}>
-      <Footage src="hg/c5_wait2.mp4" scale={[1.08, 1.14]} pan={[[0, 0], [-30, 0]]} vignette={0.25} filter="brightness(0.8)" />
+      <Footage src="hg/h3_waiting.mp4" scale={[1.08, 1.14]} pan={[[0, 0], [-30, 0]]} vignette={0.25} filter="brightness(0.8)" startFrom={60} />
     </HgGrade>
   );
 };

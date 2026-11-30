@@ -33,11 +33,11 @@ export const ThreeWinters: React.FC = () => {
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 70% at 45% 45%, #18273b 0%, ${WS.navyEdge} 100%)` }} />
       <Specks />
       <AbsoluteFill style={{ transform: `scale(${push})` }}>
-        <WinterPad years="2011/12" x={250} y={560} at={10} w={300} rot={-5} />
-        <WinterPad years="2012/13" x={560} y={585} at={17} w={300} rot={2} />
-        <WinterPad years="2013/14" x={870} y={560} at={24} w={300} rot={6} />
+        <WinterPad years="2011/12" x={250} y={560} at={-10} w={300} rot={-5} />
+        <WinterPad years="2012/13" x={560} y={585} at={-4} w={300} rot={2} />
+        <WinterPad years="2013/14" x={870} y={560} at={2} w={300} rot={6} />
         <div style={{ position: "absolute", left: 560, top: 860, transform: "translateX(-50%)", fontFamily: FONT.head, fontWeight: 900, fontSize: 76, color: "#fff",
-          letterSpacing: 4, opacity: interpolate(f, [30, 40], [0, 1], clamp), textShadow: "0 6px 20px rgba(0,0,0,.6)" }}>ТРИ ЗИМЫ</div>
+          letterSpacing: 4, opacity: interpolate(f, [18, 28], [0, 1], clamp), textShadow: "0 6px 20px rgba(0,0,0,.6)" }}>ТРИ ЗИМЫ</div>
         <Timetable x={1180} y={200} at={58} rows={["1 УРОК", "2 УРОК", "3 УРОК"]} w={620} active={f > 118 ? 2 : -1} />
         {f > 92 && <SunDisc x={sx} y={sy} r={48} />}
         <div style={{ position: "absolute", left: 1700, top: 548, width: 110, height: 110, borderRadius: "50%", border: `7px solid ${C.crimsonBright}`,

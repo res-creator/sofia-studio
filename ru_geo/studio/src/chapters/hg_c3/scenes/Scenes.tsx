@@ -148,7 +148,7 @@ export const Month: React.FC = () => (
 );
 
 // 3.10 SP10 checklist over fast real cuts (0.8–4 s each). Local cuts: lane → ticket → tubes → CT → pay → notes → pills.
-const CUTS: [number, number, string, number?][] = [[0, 40, "hg/h3_lane.mp4", 230], [40, 75, "hg/h3_ticket.mp4"], [75, 117, "hg/h2_iv.mp4", 50], [117, 162, "hg/h3_ct.mp4", 0],
+const CUTS: [number, number, string, number?][] = [[0, 40, "hg/h3_lane.mp4", 230], [40, 75, "hg/h3_ticket.mp4"], [75, 117, "hg/c5_lab.mp4", 100], [117, 162, "hg/h3_ct.mp4", 0],
   [162, 186, "hg/h3_pay.mp4"], [186, 315, "hg/h3_writing.mp4"], [315, 365, "hg/h3_pills.mp4"]];
 const ROWS = ["взять номерок", "сдать кровь", "снимок, другой корпус", "оплатить", "записать слово в слово", "забрать лекарства"];
 const TICKS = [55, 95, 146, 164, 250, 337];
@@ -252,7 +252,7 @@ export const VideoCall: React.FC = () => {
   const push = interpolate(f, [0, 140], [1.0, 1.06], clamp);
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      <AbsoluteFill style={{ filter: "blur(14px) brightness(0.55)", transform: "scale(1.1)" }}><Footage src="hg/h3_exit.mp4" vignette={0} startFrom={60} /></AbsoluteFill>
+      <AbsoluteFill style={{ filter: "blur(14px) brightness(0.85) saturate(0.9)", transform: "scale(1.1)" }}><Footage src="hg/h1_dark_hall.mp4" vignette={0} startFrom={20} /></AbsoluteFill>
       <AbsoluteFill style={{ transform: `scale(${push})` }}>
         <PhoneFrame x={700} y={8} w={520} rot={-2} glare={0.4}><VideoCallScreen w={484} lineAt={74} line="«Всё хорошо, мне внучка помогла»" /></PhoneFrame>
         <div style={{ position: "absolute", left: 100, top: 400, fontFamily: FONT.head, fontWeight: 900, fontSize: 76, color: "#fff", lineHeight: 1.05, textShadow: "0 6px 18px rgba(0,0,0,.7)" }}>ЗВОНОК<br />СЫНУ</div>

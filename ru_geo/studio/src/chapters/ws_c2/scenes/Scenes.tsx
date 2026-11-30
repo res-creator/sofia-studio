@@ -177,13 +177,13 @@ export const Poll: React.FC = () => {
   const frameO = interpolate(f, [30, 44], [0, 1], clamp);
   const blur = Math.sin(whip * Math.PI) * 18;
   return (
-    <WsGrade look="night" amount={0.6} id="g211" top={<>
+    <WsGrade look="night" amount={0.3} id="g211" top={<>
       <Tag text={pre ? "ВЦИОМ · ФЕВРАЛЬ 2011" : "ВЦИОМ · 2013"} x={110} y={120} at={pre ? 10 : 268} size={48} dot={C.tealBright} />
       {pre && <Tag text="ЕЩЁ ДО ПЕРВОЙ ТЁМНОЙ ЗИМЫ" x={110} y={210} at={110} size={42} dot="" />}
       {f < 296 && <BigNumber n="73 %" label="одобряли отмену перевода часов" x={110} y={790} at={204} size={150} labelSize={42} />}
       <BigNumber n="73 % → 34 %" label="одобряли отмену перевода часов (ВЦИОМ, 2011 → 2013)" x={110} y={790} at={296} size={150} labelSize={42} labelWidth={1400} />
     </>}>
-      <Footage src="ws/c2_blocks.mp4" scale={[1.08, 1.14]} vignette={0} filter={`brightness(0.9) saturate(0.9) blur(${blur}px)`}>
+      <Footage src="ws/c2_blocks.mp4" scale={[1.08, 1.14]} vignette={0} filter={`brightness(1.75) contrast(1.12) saturate(0.95) blur(${blur}px)`}>
         <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, filter: blur ? `blur(${blur}px)` : undefined }}>
           {WIN.map(([x, y], i) => {
             const k = wk(i);

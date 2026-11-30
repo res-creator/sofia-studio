@@ -93,7 +93,7 @@ export const EldersPark: React.FC = () => (
 export const ShanghaiWord: React.FC = () => (
   <HgGrade world="city" id="f">
     <Footage src="hg/c0_shanghai.mp4" scale={[1.02, 1.07]} pan={[[0, 0], [-20, 10]]} vignette={0}>
-      <Word3D text="ПРОФЕССИЯ" x={1250} y={540} size={160} start={56} revealDur={16} depth={0.06} rotY={-6} extrudeDir={[0.4, 1]}
+      <Word3D text="ПРОФЕССИЯ" x={1390} y={540} size={132} start={56} revealDur={16} depth={0.06} rotY={-6} extrudeDir={[0.4, 1]}
         shadow={{ dx: 0, dy: 0, blur: 30, opacity: 0.25 }} />
       <ForegroundMatte dir="footage/hg/c0_shanghai_fg" count={114} />
       <PinLabel text="Китай, Шанхай" x={636} y={330} start={4} size={46} side="left" />

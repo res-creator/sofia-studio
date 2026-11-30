@@ -105,7 +105,7 @@ export const Earnings: React.FC = () => {
 // 4.13 «Если работать много, выходит не меньше средней зарплаты в частной фирме.» — a busy corridor of commuters; the comparison as a chip.
 export const Hustle: React.FC = () => (
   <HgGrade world="city" id="c413" top={<Chip x={110} y={850} at={at(337.0, "hustle")} text="НЕ МЕНЬШЕ СРЕДНЕЙ ЗАРПЛАТЫ" sub="в частной фирме, если работать много" kind="dot" color={PERSONA.lin} size={62} />}>
-    <Footage src="hg/c4_commute.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [0, -20]]} vignette={0.1} />
+    <Footage src="hg/h3_office.mp4" scale={[1.12, 1.18]} pan={[[0, 0], [40, -10]]} vignette={0.1} startFrom={0} />
   </HgGrade>
 );
 
@@ -122,7 +122,7 @@ export const Crowd: React.FC = () => {
 // 4.15 «таких услуг было больше 7 миллионов.» — many feet on a pavement; the number lands on «7 миллионов».
 export const Feet: React.FC = () => (
   <HgGrade world="city" id="c415" top={<NumBlock x={1810} y={130} kicker="УСЛУГ «ВНУКА ПО ВЫЗОВУ»" num="> 7 МЛН" sub="за 2025 год · оценка" a={at(346.6, "feet")} align="right" />}>
-    <Footage src="hg/c4_feet.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0.15} />
+    <Footage src="hg/c4_legs.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0.15} />
   </HgGrade>
 );
 

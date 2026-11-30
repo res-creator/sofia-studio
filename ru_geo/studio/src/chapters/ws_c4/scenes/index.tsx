@@ -75,7 +75,7 @@ const SchoolAerial: React.FC = () => {
       </div>
       <BigNumber n="≈ 8:00" label="дети выходят из дома (допущение авторов)" x={110} y={660} at={190} size={170} labelSize={44} labelWidth={1100} />
     </>}>
-      <Footage src="ws/c4_school_aerial.mp4" scale={[1.06, 1.16]} pan={[[0, 0], [-40, 10]]} vignette={0} filter="brightness(0.82) saturate(0.85)" />
+      <Footage src="ws/c4_school_aerial.mp4" scale={[1.06, 1.16]} pan={[[0, 0], [-40, 10]]} vignette={0} filter="brightness(0.9) saturate(0.9)" />
     </WsGrade>
   );
 };
