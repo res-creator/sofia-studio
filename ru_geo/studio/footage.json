@@ -2058,11 +2058,12 @@
    "ss": 1.0,
    "dur": 5.0,
    "source": "Coverr",
-   "page": "https://coverr.co/videos/None",
+   "page": "https://coverr.co/videos/iv-in-hospital-room-mtwy0kiqyi",
    "author": null,
    "license": "Coverr License (free for commercial use, no attribution required)",
    "credit": "Coverr",
-   "raw_deleted": true
+   "raw_deleted": true,
+   "note": "same source clip as hg/h2_iv (different trim)"
   },
   {
    "name": "ws/c4_intersection",
