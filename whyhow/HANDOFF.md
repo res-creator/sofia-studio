@@ -4,7 +4,7 @@ Owner talks Russian; answer in Russian, simply. Read CLAUDE.md, whyhow/README.md
 
 ## State
 - EP14–EP22 are finished; all were re-rendered (static photos, quiet SFX FX_GAIN 0.1, 3 s end fade + limiter in atlaskit/mix.py) and checked by critics; fixes applied.
-- Published on YouTube: Singapore (EP14). Next to publish: Rjukan (EP22), then Dubai, Tokyo, Diomede, others. Not published yet: EP15–EP22.
+- Published on YouTube: Singapore (EP14). Next to publish: Rjukan (EP22), then Dubai, Tokyo (both fixed before publishing on Nov 30), Diomede, others. Not published yet: EP15–EP22.
 - Download pages (Artifacts, parts + downloads capability): see the previous session; each episode's page URL is reused when a video is re-rendered.
 - New episodes, scripts written AND critic-reviewed, revisions applied — ready for production:
   - ep23_vernon — "This LA City Has 200 Residents and 50,000 Jobs. Who Runs It?"
