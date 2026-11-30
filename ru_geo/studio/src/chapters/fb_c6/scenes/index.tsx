@@ -160,6 +160,7 @@ const Zoom: React.FC = () => {
   const nodes = SP1.nodes.map((n, i) => i === YOU ? { ...n, r: 11, color: FB.you, label: "ВЫ", at: -40 } : i === FRIEND ? { ...n, r: 11, hot: f > 40 ? 1 : 0, color: f > 40 ? FB.warm : undefined, at: -40 } : { ...n, at: -40 });
   return (
     <FbGrade look="network" id="g608" top={<>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,8,14,.9) 0%, rgba(4,8,14,.75) 18%, rgba(0,0,0,0) 30%)" }} />
       <Kicker text="КОГО ВЫ ХОТИТЕ ОСТАВИТЬ?" x={110} y={100} at={38} size={58} />
       <Caption text="КОНКРЕТНЫЙ ДЕНЬ" x={110} y={180} at={176} size={76} width={1100} hl="КОНКРЕТНЫЙ" hlColor={FB.made} />
       <Calendar x={1310} y={330} at={170} circle={16} circleAt={196} w={530} />
