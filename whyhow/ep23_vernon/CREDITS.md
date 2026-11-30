@@ -1,0 +1,63 @@
+# EP23 credits — paste into the YouTube description / pinned comment.
+
+- Photos 93363 large - Aerial view of Vernon in 1925, looking northeast near Santa Fe and Vernon Avenue.jpg — Unknown authorUnknown author, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3APhotos_93363_large_-_Aerial_view_of_Vernon_in_1925%2C_looking_northeast_near_Santa_Fe_and_Vernon_Avenue.jpg
+- Vernon Arena and Maier Park along 38th Street circa 1925.jpg — Unknown, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3AVernon_Arena_and_Maier_Park_along_38th_Street_circa_1925.jpg
+- California Capitol Assembly Chamber 2025a.jpg — Antony-22, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ACalifornia_Capitol_Assembly_Chamber_2025a.jpg
+- "Baron Long's - Vernon - The Tavern - Ship Cafe" Los Angeles Evening Post-Record, February 28, 1918.jpg — LA Record, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3A%22Baron_Long%27s_-_Vernon_-_The_Tavern_-_Ship_Cafe%22_Los_Angeles_Evening_Post-Record%2C_February_28%2C_1918.jpg
+- California State Capitol, June 2019.jpg — Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ACalifornia_State_Capitol%2C_June_2019.jpg
+- Vernon City Hall.jpg — RightCowLeftCoast, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AVernon_City_Hall.jpg
+- Los Angeles Central Manufacturing District map 1923.jpg — Chicago Commerce, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3ALos_Angeles_Central_Manufacturing_District_map_1923.jpg
+- "Doyle's Vernon Coliseum—Used Exclusively for Boxing" The Los Angeles Times, January 1, 1925.jpg — LATimes, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3A%22Doyle%27s_Vernon_Coliseum%E2%80%94Used_Exclusively_for_Boxing%22_The_Los_Angeles_Times%2C_January_1%2C_1925.jpg
+- California boxing promoter Jack Doyle in 1926.jpg — LATimes photographer, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3ACalifornia_boxing_promoter_Jack_Doyle_in_1926.jpg
+- Reception Room - Jack Doyles Vernon CA.jpg — George Rice & Sons, Los Angeles, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3AReception_Room_-_Jack_Doyles_Vernon_CA.jpg
+- Sparring Ring - Jack Doyles Vernon CA.jpg — George Rice & Sons, Los Angeles, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3ASparring_Ring_-_Jack_Doyles_Vernon_CA.jpg
+- Central Saloon - Jack Doyles Vernon CA.jpg — George Rice & Sons, Los Angeles, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3ACentral_Saloon_-_Jack_Doyles_Vernon_CA.jpg
+- Exide Reverb Furnace Feedstock Room 2014-04-18.jpg — California Department of Toxic Substances Control, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3AExide_Reverb_Furnace_Feedstock_Room_2014-04-18.jpg
+- Farmer John Ram ProMaster.jpg — TaurusEmerald, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AFarmer_John_Ram_ProMaster.jpg
+- Hancock Park autumn afternoon.jpg — Downtowngal, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AHancock_Park_autumn_afternoon.jpg
+- Hancock Park 6th and Hudson.jpg — Downtowngal, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AHancock_Park_6th_and_Hudson.jpg
+- Loading bays, Vernon, California.jpg — Downtowngal, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ALoading_bays%2C_Vernon%2C_California.jpg
+- Tracks in Commerce and Vernon.jpg — Dicklyon, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ATracks_in_Commerce_and_Vernon.jpg
+- Int10-CA60-LARiver-Aerial (35948287405).jpg — formulanone, CC BY-SA 2.0, via Wikimedia Commons — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AInt10-CA60-LARiver-Aerial_%2835948287405%29.jpg
+- Int10-CA60-LARiver-Aerial2 (35948288925).jpg — formulanone, CC BY-SA 2.0, via Wikimedia Commons — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AInt10-CA60-LARiver-Aerial2_%2835948288925%29.jpg
+- Annotated Sanborn Fire Ins. map of Vernon 1920 - Vernon Arena & Vernon Ballpark.jpg — Sanborn Ins. Co., Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3AAnnotated_Sanborn_Fire_Ins._map_of_Vernon_1920_-_Vernon_Arena_%26_Vernon_Ballpark.jpg
+- Vernon, California.jpg — Downtowngal, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AVernon%2C_California.jpg
+- 1911 Portland Beavers vs. Vernon Tigers.jpeg — Hughes, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3A1911_Portland_Beavers_vs._Vernon_Tigers.jpeg
+- Ross, Vernon Team, baseball card portrait LCCN2007685589.jpg — American Tobacco Company, sponsor, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3ARoss%2C_Vernon_Team%2C_baseball_card_portrait_LCCN2007685589.jpg
+- VernonCA-IndustrialWarehouseArea (35948285755).jpg — formulanone, CC BY-SA 2.0, via Wikimedia Commons — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AVernonCA-IndustrialWarehouseArea_%2835948285755%29.jpg
+- Vernon water tower.jpg — Laurie Avocado, CC BY 2.0, via Wikimedia Commons — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3AVernon_water_tower.jpg
+- Welcome to Vernon.jpg — Eric Polk, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AWelcome_to_Vernon.jpg
+- election, america, american, flag, patriotism, stripes, republican, patriotic, usa, political, president, presidential, government, democrat, registration, vote, polling, poll, ballot, campaign, politics, democracy, conservative — jeffjacobs1990 via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-19099/
+- box, taper, industrial, production, packaging, cardboard, line, industry, postal service, logistics, package, packing, packing boxes — matlevesque via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-8686/
+- bread, flour, food, baker, bakery, dough, baking, bake — BreakDownPictures via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-42040/
+- money, budget, count, cash, counting, calculator, finance, mortgage, economy, payment, business — Hassas_Arts via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-59139/
+- construction, crane, building, aerial — LadislavBur via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-199375/
+- construction, road, excavator, worker — Joyvideo123 via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-26239/
+- forklift, loader, warehouse, vehicle, machine, pallet, equipment, freight, construction, hydraulic, industry, industrial, transportation, lift, storage, cargo, distribution, lifting, shipment, transport — GreenCardShow via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-43628/
+- forklift, machinery, loading, construction, shop, warehouse, storage, moving, delivery, plywood, wood, sale, heavy, work — GreenCardShow via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-209883/
+- law, court, auction, legal, gavel, lawyer, judge, justice, regulation, right, paragraph, rule, symbol, crime, books, attorney, paragraphs, clause, hammer — tommyvideo via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-54904/
+- highway, traffic, commute, transportation, cars, trucks, semis, off-ramp, interstate, freeway, road — phlyingdoctor via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-209541/
+- hot dog, flesh, pan, heat, yummy, food — Kaffeesüchtig via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-221962/
+- key, door, house, to open, closure, hands — Kmeel_com via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-125777/
+- california, hollywood, downtown, buildings, usa, skyscrapers, cityscape, los angeles, city, urban, flight, plane, jet, aviation — rodneyeastman5 via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-132055/
+- los angeles, traffic, california, road, cali, freeway, cars, la — Ronaldbrownjr via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-53125/
+- los angeles, traffic, homes, houses, south central, leimert park, cali, road, urban, city, la, cars, palm trees, drone, buildings, skyline, mountains, hollywood sign, america, vehicle, street, sunshine — Preditorcuts via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-32864/
+- los angeles, california, night, cars, lights, landscape, cityscape, city — Nick_the_Photographer via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-138308/
+- los angeles, traffic, homes, houses, south central, leimert park, cali, road, urban, city, la, cars, palm trees, drone, buildings, america, vehicle, street, sunshine — Preditorcuts via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-32858/
+- los angeles, traffic, homes, houses, south central, leimert park, cali, road, urban, city, la, cars, palm trees, drone, buildings, skyline, mountains, america, vehicle, street, sunshine — Preditorcuts via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-32862/
+- traffic, city, highway, driving, los angeles, california, road — rodneyeastman5 via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-137951/
+- loader, lifts, sacks, sand, produce, industrial, aerial, tracking, tractor, worker, delivery, loading, unloading, factory, distribution, transport, dock, warehouse, storage, forklift, freight — GreenCardShow via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-255909/
+- work, office, people, working, discussing, meeting — oybekostanov via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-87593/
+- cash, bills, banknotes, income, business, currency, dollar, finance, money, counting, economy, financial, usd, wealth, 100, american, exchange, savings, budget, usa — 34168960 via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-153460/
+- sand, stones, piglet, pigs, animals, wildlife, mammals — Kaffeesüchtig via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-276546/
+- playground, children, trees, swing, path, semicircle, sand — adamduda via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-169421/
+- power pole, clouds, heaven, electricity pylons, electricity, voltage, energy, landscape, power line, overhead line mast, high voltage, masts, steel structure, power supply, management, steel construction, time lapse — Felix-Mittermeier via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-10749/
+- offset, pressure, paper, environment, printing press, printer, printing machine, newspaper, print, magazine, flyer, brochure, press machine, machine, industry, heidelberg, craft, cmyk — commlab via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-152728/
+- servers, computers, it, busines, server room, technology — mignic via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-377885/
+- servers, computers, it, busines, server room, technology, cloud — mignic via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-377882/
+- worker, car, building, shovel, pour in, builder, wheelbarrow, construction, fill — AlexKopeykin via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-67460/
+- chimney, factory, industrial, pollution, clouds, organic, facts, smoke, nature — Digital_Expert via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-88240/
+- power pole, power line, electricity, insulators, substation, transformer, energy — mrpixel000 via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-343932/
+- vote, election, politics, flag, campaign, turnout, usa, america, voting — simmer65 via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-12847/
+
+Music: Kevin MacLeod (incompetech.com), CC BY 4.0.

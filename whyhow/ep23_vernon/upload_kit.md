@@ -1,6 +1,6 @@
-# EP23 upload kit — How It's Run (DRAFT, before voice/render)
+# EP23 upload kit — How It's Run
 
-**Status:** script + sources + visuals plan only. Critic pass 1 applied (Nov 30 2026). Chapter times below are estimates (~150 wpm) and must be replaced from timeline.json after the render.
+**Status:** voiced and rendered (Nov 30 2026). Chapter times from timeline.json. Files: vernon_final.mp4 (download page), vernon_cover_A.jpg (main) / vernon_cover_B.jpg (A/B), vernon_subtitles_en.srt, pinned_comment.txt, CREDITS.md.
 
 ## Title
 This LA City Has 200 Residents and 50,000 Jobs. Who Runs It?
@@ -35,12 +35,12 @@ This is Vernon, California, a city built in 1905 not for people but for factorie
 
 Chapters
 0:00 A city where almost nobody lives
-0:36 A city made for factories
-2:20 When your landlord is the city
-3:58 Salaries from another planet
-5:32 The state tries to delete a city
-6:56 Pigs, lead and electricity
-8:55 So who runs it now?
+0:34 A city made for factories
+2:05 When your landlord is the city
+3:27 Salaries from another planet
+4:47 The state tries to delete a city
+6:02 Pigs, lead and electricity
+7:51 So who runs it now?
 
 Main sources
 - City of Vernon (About Vernon, City Clerk certified election results April 2026, Public Utilities, City Housing)
