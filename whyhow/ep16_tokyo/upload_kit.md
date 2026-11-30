@@ -1,6 +1,6 @@
 # EP16 upload kit — How It's Run
 
-**File:** `tokyo_40_million_rides.mp4` (1920×1080, 30 fps, 12:07, −14 LUFS). It is not in git, because the GitHub storage quota for large files is full. It is sent as a file.
+**File:** `tokyo_40_million_rides.mp4` (1920×1080, 30 fps, 11:45, −14 LUFS). It is not in git, because the GitHub storage quota for large files is full. It is sent as a file.
 
 **Mid-roll ads:** the video is over 8 minutes, so mid-rolls are allowed. Place them on chapter breaks at about 4:37 and 7:56.
 
