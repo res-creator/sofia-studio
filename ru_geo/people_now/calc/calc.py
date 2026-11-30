@@ -248,3 +248,11 @@ for tz in ['Europe/Kaliningrad', 'Europe/Moscow', 'Asia/Yekaterinburg', 'Asia/No
     p("  местное время: " + tz, MOMENT.astimezone(ZoneInfo(tz)).strftime('%H:%M'))
 for tz in ['Africa/Lagos', 'Asia/Karachi', 'Asia/Dhaka', 'Asia/Tashkent', 'Asia/Almaty']:
     p("  местное время: " + tz, MOMENT.astimezone(ZoneInfo(tz)).strftime('%H:%M'))
+
+print("\n== Очередь из пассажиров в небе ==")
+def hav(a, b):
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371 * math.asin(math.sqrt(h))
+p("очередь по 1 м на человека, км", AIR / 1000, "км")
+p("Москва (Красная площадь) — Сочи по прямой", hav((55.7539, 37.6208), (43.5855, 39.7231)), "км")
