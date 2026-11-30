@@ -1,7 +1,7 @@
 # Расчёты для выпуска «Где прямо сейчас 8 миллиардов людей?» (ru_geo/people_now)
 # Все входные числа и их источники: ../RESEARCH.md
 # Запуск: python3 calc.py > calc_out.txt
-# Нужны: data/wpp2026_countries.csv и data/wpp2026_world.csv (их делает prep_wpp.py из файлов ООН WPP 2024)
+# Нужны: un_wpp/wpp2026_countries.csv и un_wpp/wpp2026_world.csv (их делает prep_wpp.py из файлов ООН WPP 2024)
 # и системная база часовых поясов (/usr/share/zoneinfo/zone.tab, модуль zoneinfo).
 
 import csv, os, math
@@ -70,8 +70,8 @@ def p(label, v, unit=""):
     print(f"{label:70s} {s} {unit}")
 
 # ---------- Загрузка данных ----------
-countries = list(csv.DictReader(open(os.path.join(HERE, 'data', 'wpp2026_countries.csv'))))
-world = {r['key']: float(r['value']) for r in csv.DictReader(open(os.path.join(HERE, 'data', 'wpp2026_world.csv')))}
+countries = list(csv.DictReader(open(os.path.join(HERE, 'un_wpp', 'wpp2026_countries.csv'))))
+world = {r['key']: float(r['value']) for r in csv.DictReader(open(os.path.join(HERE, 'un_wpp', 'wpp2026_world.csv')))}
 first_zone = {}
 for line in open('/usr/share/zoneinfo/zone.tab'):
     if line.startswith('#'): continue
