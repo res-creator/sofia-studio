@@ -63,7 +63,7 @@ export const Earth: React.FC = () => {
         <BigNumber n="≈ 1,18 млрд т" label="выдох человечества за год, 1985" x={110} y={760} at={at(99.1, S0)} size={140} labelSize={40} labelWidth={1000} />
       </div>
     </>}>
-      <EarthScene utc={8.5} cam={cam} dayGain={1.15} nightBoost={2.2}
+      <EarthScene utc={7.6} decl={12} cam={cam} dayGain={1.5} nightBoost={2.2}
         inner={<BreathPuffs t={f / 30 + 3} emitters={emit} n={7} scale={150} opacity={0.14 + 0.2 * thick} maxPuffs={3} additive />} />
     </BtGrade>
   );

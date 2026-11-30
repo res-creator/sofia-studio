@@ -27,14 +27,14 @@ export function drawInvoice(g: CanvasRenderingContext2D, W: number, H: number, o
   const m = W * 0.08; const u = W / 100;
   g.textBaseline = "alphabetic";
   // header band (plain ink rule, no emblems)
-  g.fillStyle = BT.ink; g.font = `900 ${u * 7.6}px Montserrat, sans-serif`; g.textAlign = "left";
+  g.fillStyle = BT.ink; g.font = `900 ${u * 6.6}px Montserrat, sans-serif`; g.textAlign = "left"; // editor pass: 7.6 → 6.6 so the stamp box has clear space
   g.fillText(o.title ?? "КВИТАНЦИЯ", m, H * 0.11);
   g.font = `700 ${u * 4.6}px Montserrat, sans-serif`; g.fillStyle = BT.inkDim;
   g.fillText(o.sub ?? "налог на дыхание", m, H * 0.155);
   g.fillStyle = BT.ink; g.fillRect(m, H * 0.18, W - 2 * m, u * 0.5);
   // corner box «ВЫДУМАНО» (always present)
-  g.save(); g.translate(W - m - u * 27, H * 0.045); g.strokeStyle = BT.stamp; g.lineWidth = u * 0.8; g.strokeRect(0, 0, u * 27, u * 9.5);
-  g.fillStyle = BT.stamp; g.font = `900 ${u * 4.5}px Montserrat, sans-serif`; g.textAlign = "center"; g.fillText("ВЫДУМАНО", u * 13.5, u * 6.5); g.restore();
+  g.save(); g.translate(W - m - u * 23, H * 0.035); g.rotate(0.05); g.strokeStyle = BT.stamp; g.lineWidth = u * 0.7; g.strokeRect(0, 0, u * 23, u * 8);
+  g.fillStyle = BT.stamp; g.font = `900 ${u * 3.7}px Montserrat, sans-serif`; g.textAlign = "center"; g.fillText("ВЫДУМАНО", u * 11.5, u * 5.4); g.restore();
   if (o.name) { g.textAlign = "left"; g.fillStyle = BT.ink; g.font = `800 ${u * 5}px Montserrat, sans-serif`; g.fillText(o.name, m, H * 0.235); }
   // rows
   const y0 = H * (o.name ? 0.3 : 0.26), rh = H * 0.085;

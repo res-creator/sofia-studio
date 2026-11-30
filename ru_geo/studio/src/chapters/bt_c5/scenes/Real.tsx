@@ -1,4 +1,5 @@
 import React from "react";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Footage, Plate } from "../../../lib/Footage";
 import { OutlineText } from "../../../lib/OutlineText";
@@ -128,6 +129,9 @@ export const Tractor: React.FC = () => (
     <Tag text="ТРАКТОР — К ПАРЛАМЕНТУ" x={110} y={900} at={at("tractor", 438.2)} size={50} dot={BT.leaf} />
   </>}>
     <Footage src="bt/c5_tractor.mp4" scale={[1.04, 1.12]} vignette={0} />
+    {/* editor pass: the tractor's maker badge is blurred as it drives past (no real brands on screen) */}
+    <BrandBlur blur={18} tint="rgba(40,70,140,0.25)" keys={[[0, 1382, 557, 190, 70, 0], [16, 1286, 522, 220, 80, 0], [24, 1133, 522, 250, 90, 0], [28, 1094, 522, 290, 100, 0],
+      [32, 922, 522, 380, 120, 0], [36, 760, 522, 470, 140, 0], [40, 600, 507, 540, 150, 0], [44, 380, 495, 640, 170, 0], [48, 200, 488, 660, 180, 0], [56, -200, 480, 700, 190, 0]]} />
   </BtGrade>
 );
 

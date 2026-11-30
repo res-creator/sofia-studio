@@ -2,7 +2,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { BtGrade } from "../../../lib/bt/Grade";
 import { Kicker } from "../../../lib/bt/Type";
 import { BreathGauge, Lungs, breathCycle } from "../../../lib/bt/Lungs";
-import { Puffs2D } from "../../../lib/bt/Objects";
+import { Wisps2D } from "../../../lib/bt/a/Puffs"; // editor pass: soft wisps instead of Puffs2D
 import { BT, C, clamp, ease } from "../../../lib/bt/theme";
 
 // 0.13 «Сегодня вы попробуете этот налог заплатить и даже уменьшить.» — lungs breathe over a blurred real crowd; the tariff gauge
@@ -20,7 +20,7 @@ export const Meter: React.FC = () => {
     </>}>
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 70% at 35% 45%, ${BT.air2} 0%, ${BT.air0} 70%, ${BT.navyEdge} 100%)` }} />
       <Lungs x={560} y={470} size={560} breath={b} at={-10} />
-      <Puffs2D points={[[560, 230]]} rate={(24 - 10 * slow) / 60} dir={[0, -150]} size={70} opacity={0.4} seed="mt" />
+      <Wisps2D points={[[560, 230]]} rate={(24 - 10 * slow) / 60} dir={[0, -150]} size={110} opacity={0.4} seed="mt" life={2.2} />
       <BreathGauge x={1450} y={560} size={600} needle={needle} label="ТАРИФ НА ВЫДОХ" at={-10} />
     </BtGrade>
   );

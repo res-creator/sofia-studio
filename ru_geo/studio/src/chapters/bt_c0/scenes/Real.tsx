@@ -4,7 +4,8 @@ import { OutlineText } from "../../../lib/OutlineText";
 import { Word3D } from "../../../lib/Word3D";
 import { BtGrade } from "../../../lib/bt/Grade";
 import { BigNumber, Kicker, Strike, Tag } from "../../../lib/bt/Type";
-import { Puffs2D, Thermometer } from "../../../lib/bt/Objects";
+import { Thermometer } from "../../../lib/bt/Objects";
+import { Wisps2D } from "../../../lib/bt/a/Puffs"; // editor pass: soft wisps instead of the speck-like Puffs2D
 import { Lungs, breathCycle } from "../../../lib/bt/Lungs";
 import { TwoBars } from "../../../lib/bt/Bars";
 import { BT, C, FONT, clamp, ease } from "../../../lib/bt/theme";
@@ -13,7 +14,7 @@ import { BT, C, FONT, clamp, ease } from "../../../lib/bt/theme";
 export const Breath: React.FC = () => (
   <BtGrade look="air" id="g01" top={<OutlineText text="СЧЁТ ЗА ВОЗДУХ" size={150} x={960} y={190} width={1700} start={22} dur={10} stroke={6} glow={1} />}>
     <Footage src="bt/c0_breath.mp4" scale={[1.12, 1.04]} pan={[[0, 30], [0, 0]]} vignette={0} />
-    <Puffs2D points={[[900, 470]]} rate={0.5} dir={[-40, -130]} size={70} opacity={0.35} seed="b1" />
+    <Wisps2D points={[[900, 470]]} rate={0.5} dir={[-60, -170]} size={130} opacity={0.4} seed="b1" />
   </BtGrade>
 );
 
@@ -67,7 +68,7 @@ const CROWD = [[700, 600], [820, 760], [1000, 520], [1130, 700], [1290, 880], [9
 export const TonsReal: React.FC = () => (
   <BtGrade look="air" id="g07">
     <Footage src="bt/c0_metro_crowd.mp4" scale={[1.06, 1.12]} vignette={0}>
-      <Puffs2D points={CROWD} rate={0.9} dir={[0, -90]} size={44} opacity={0.4} seed="m1" />
+      <Wisps2D points={CROWD} rate={0.45} dir={[0, -120]} size={130} opacity={0.46} seed="m1" life={2.6} />
       <Word3D text="ТОННЫ — НАСТОЯЩИЕ" x={960} y={300} size={120} start={6} revealDur={10} depth={0.06} shadow={{ dx: 0, dy: 18, blur: 22, opacity: 0.5 }} />
     </Footage>
   </BtGrade>
@@ -87,7 +88,7 @@ export const Bath: React.FC = () => (
 export const CrowdCo2: React.FC = () => (
   <BtGrade look="air" id="g10" top={<BigNumber n="> 2 млрд т" label="CO2 выдоха человечества за 2015 год" x={110} y={700} at={-30} size={170} labelSize={42} labelWidth={1100} />}>
     <Footage src="bt/c0_metro_crowd.mp4" startFrom={51} scale={[1.2, 1.26]} pan={[[0, -40], [0, -10]]} vignette={0} filter="brightness(0.8)">
-      <Puffs2D points={CROWD} rate={1.1} dir={[0, -110]} size={50} opacity={0.5} seed="m2" />
+      <Wisps2D points={CROWD} rate={0.5} dir={[0, -130]} size={135} opacity={0.48} seed="m2" life={2.6} />
     </Footage>
   </BtGrade>
 );

@@ -26,7 +26,9 @@ export const earthToScreen = (lat: number, lon: number, cam: EarthCam, h = 0.004
   return { ...p, visible: dot > 0 };
 };
 /** Sun direction (Earth frame) on 21 Dec for a UTC decimal hour (declination −23.44°, equation of time ≈ +2 min ignored). */
-export const sunDir = (utc: number) => new THREE.Vector3(...ll2v(-23.44, (12 - utc) * 15));
+export const sunDir = (utc: number, decl = -23.44) => new THREE.Vector3(...ll2v(decl, (12 - utc) * 15));
+// editor pass (Nov 30 2026): `decl` lets a shot light the northern hemisphere (the 21-Dec default leaves Europe/Asia dim or on the
+// terminator: Denmark sat in the twilight band). Subsolar longitude = (12 − utc)·15°.
 
 const texCache = new Map<string, Promise<THREE.Texture>>();
 /** Loads a texture and re-renders once it is decoded (rendering waits via delayRender), so the first frame is never black. */
@@ -81,20 +83,20 @@ void main(){ vec2 d = gl_PointCoord - 0.5; float r = length(d); if (r > 0.5) dis
   vec3 c = mix(uCool, uWarm, vLit); float a = mix(0.55*core + 0.25*halo, core + 0.65*pow(halo,1.6), vLit);
   gl_FragColor = vec4(c * (0.6 + 0.8*core), a); }`;
 
-const Globe: React.FC<{ utc: number; nightBoost: number; dayGain: number }> = (p) => {
+const Globe: React.FC<{ utc: number; nightBoost: number; dayGain: number; decl?: number }> = (p) => {
   const [day, h1] = useTex("bt/img/earth_day.jpg"), [night, h2] = useTex("bt/img/earth_night.jpg");
   return day && night ? <GlobeMesh {...p} day={day} night={night} handles={[h1, h2]} /> : null;
 };
-const GlobeMesh: React.FC<{ utc: number; nightBoost: number; dayGain: number; day: THREE.Texture; night: THREE.Texture; handles: number[] }> = ({ utc, nightBoost, dayGain, day, night, handles }) => {
+const GlobeMesh: React.FC<{ utc: number; nightBoost: number; dayGain: number; decl?: number; day: THREE.Texture; night: THREE.Texture; handles: number[] }> = ({ utc, nightBoost, dayGain, decl, day, night, handles }) => {
   const { advance, invalidate } = useThree() as any;
   // the canvas only renders on frame changes: force one render with the textures, then let Remotion take the frame
   useLayoutEffect(() => { invalidate(); try { advance(performance.now()); } catch {} requestAnimationFrame(() => handles.forEach((h) => continueRender(h))); }, []);
   const mat = useMemo(() => new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG,
-    uniforms: { uDay: { value: day }, uNight: { value: night }, uSun: { value: sunDir(utc) }, uNightBoost: { value: nightBoost }, uDayGain: { value: dayGain } } }), [day, night]);
-  mat.uniforms.uSun.value = sunDir(utc); mat.uniforms.uNightBoost.value = nightBoost; mat.uniforms.uDayGain.value = dayGain;
-  const amat = useMemo(() => new THREE.ShaderMaterial({ vertexShader: AVERT, fragmentShader: AFRAG, uniforms: { uSun: { value: sunDir(utc) } },
+    uniforms: { uDay: { value: day }, uNight: { value: night }, uSun: { value: sunDir(utc, decl) }, uNightBoost: { value: nightBoost }, uDayGain: { value: dayGain } } }), [day, night]);
+  mat.uniforms.uSun.value = sunDir(utc, decl); mat.uniforms.uNightBoost.value = nightBoost; mat.uniforms.uDayGain.value = dayGain;
+  const amat = useMemo(() => new THREE.ShaderMaterial({ vertexShader: AVERT, fragmentShader: AFRAG, uniforms: { uSun: { value: sunDir(utc, decl) } },
     transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending }), []);
-  amat.uniforms.uSun.value = sunDir(utc);
+  amat.uniforms.uSun.value = sunDir(utc, decl);
   return (
     <group>
       <mesh material={mat}><sphereGeometry args={[1, 256, 128]} /></mesh>
@@ -114,15 +116,15 @@ const Stars: React.FC = () => {
 };
 
 export const EarthScene: React.FC<{
-  utc: number; cam: EarthCam; nightBoost?: number; dayGain?: number; inner?: React.ReactNode; children?: React.ReactNode;
-}> = ({ utc, cam, nightBoost = 2.8, dayGain = 1.0, inner, children }) => {
+  utc: number; cam: EarthCam; nightBoost?: number; dayGain?: number; decl?: number; inner?: React.ReactNode; children?: React.ReactNode;
+}> = ({ utc, cam, nightBoost = 2.8, dayGain = 1.0, decl, inner, children }) => {
   const c = toCam(cam);
   return (
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, #061226 0%, #01040A 70%)" }}>
       <ThreeCanvas width={1920} height={1080} gl={{ antialias: true }}>
         <CameraRig pos={c.pos} target={c.target} fov={c.fov} roll={c.roll} near={0.01} far={200} />
         <Stars />
-        <Globe utc={utc} nightBoost={nightBoost} dayGain={dayGain} />
+        <Globe utc={utc} nightBoost={nightBoost} dayGain={dayGain} decl={decl} />
         {inner}
       </ThreeCanvas>
       {children}

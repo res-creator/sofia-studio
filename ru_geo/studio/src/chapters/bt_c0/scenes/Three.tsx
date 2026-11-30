@@ -65,7 +65,7 @@ export const EarthBreath: React.FC = () => {
       <Kicker text="ВЫДОХИ ВСЕХ ЛЮДЕЙ НА ЗЕМЛЕ" x={110} y={120} at={6} size={46} />
       <BigNumber n="> 2 млрд т" label="CO2 выдоха человечества за 2015 год" x={110} y={700} at={190} size={170} labelSize={42} labelWidth={1100} />
     </>}>
-      <EarthScene utc={6.8} cam={cam} dayGain={1.15} nightBoost={2.2}
+      <EarthScene utc={6.4} decl={12} cam={cam} dayGain={1.5} nightBoost={2.2}
         inner={<BreathPuffs t={f / 30 + 3} emitters={emit} n={7} scale={150} opacity={0.32 * k} maxPuffs={3} additive />} />
     </BtGrade>
   );

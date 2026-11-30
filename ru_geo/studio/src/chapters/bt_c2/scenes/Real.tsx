@@ -7,6 +7,7 @@ import { TwoBars } from "../../../lib/bt/Bars";
 import { RubleCoin } from "../../../lib/bt/Coin";
 import { CardA } from "../../../lib/bt/a/CardA";
 import { Wisps2D } from "../../../lib/bt/a/Puffs";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { Stamp2D, SubPill } from "../../../lib/bt/a/Graphics";
 import { BT, C, clamp } from "../../../lib/bt/theme";
 
@@ -71,6 +72,8 @@ export const Waiting: React.FC = () => {
       <Tag text="КАК КВИТАНЦИЯ В ЯЩИКЕ" x={110} y={890} at={at(175.4, S0)} size={48} dot={BT.stamp} />
     </>}>
       <Footage src="bt/c2_watch.mp4" scale={[1.08, 1.14]} pan={[[-40, 0], [0, 0]]} vignette={0} />
+      {/* editor pass: the dial brand is softened (no real brands on screen) */}
+      <BrandBlur keys={[[0, 1488, 440, 400, 200, 64], [159, 1500, 445, 400, 200, 64]]} blur={14} />
     </BtGrade>
   );
 };

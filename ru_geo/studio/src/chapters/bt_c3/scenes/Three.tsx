@@ -90,7 +90,7 @@ export const EarthNot: React.FC = () => {
       <Kicker text="CO2 ИЗ ВЫДОХА" x={110} y={110} at={-12} size={60} />
       <Kicker text="ПЛАНЕТУ НЕ ГРЕЕТ" x={110} y={880} at={at(301.6, S0)} size={72} color={C.lime} />
     </>}>
-      <EarthScene utc={11} cam={cam} dayGain={1.15} nightBoost={2.2}
+      <EarthScene utc={11.4} decl={16} cam={cam} dayGain={1.45} nightBoost={2.2}
         inner={<BreathPuffs t={f / 30 + 5} emitters={emit} n={7} scale={150} opacity={0.28} maxPuffs={3} additive />} />
     </BtGrade>
   );

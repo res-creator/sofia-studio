@@ -44,11 +44,12 @@ export const Wisps2D: React.FC<{ points: [number, number][]; rate?: number; dir?
 };
 
 export type ReceiptLine = { t: string; size?: number; bold?: boolean; big?: boolean; gap?: number; color?: string };
-export const ReceiptPrint: React.FC<{ x: number; y: number; w?: number; at?: number; dur?: number; lines: ReceiptLine[]; paperH: number; rot?: number }> = ({
-  x, y, w = 460, at = 0, dur = 40, lines, paperH, rot = 0,
+export const ReceiptPrint: React.FC<{ x: number; y: number; w?: number; at?: number; dur?: number; lines: ReceiptLine[]; paperH: number; rot?: number; lead?: number }> = ({
+  x, y, w = 460, at = 0, dur = 40, lines, paperH, rot = 0, lead = 0,
 }) => {
   const f = useCurrentFrame();
-  const raw = interpolate(f, [at, at + dur], [0, 1], { ...clamp, easing: ease.out });
+  // `lead` (editor pass): a first stretch of paper (fraction of paperH) feeds out over frames 1–14, so the slot is never empty at the cut
+  const raw = Math.max(lead * interpolate(f, [1, 14], [0, 1], { ...clamp, easing: ease.out }), interpolate(f, [at, at + dur], [0, 1], { ...clamp, easing: ease.out }));
   const feed = raw - 0.012 * Math.max(0, Math.sin(f * 1.9)) * (raw < 1 ? 1 : 0);
   const shown = paperH * Math.max(0.05, feed);
   const teeth = Array.from({ length: 24 }, (_, i) => `${100 - (i / 23) * 100}% ${i % 2 ? 100 : 97}%`).join(",");

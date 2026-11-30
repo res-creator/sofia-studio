@@ -43,7 +43,7 @@ export const EarthTotal: React.FC = () => {
       <Kicker text="ВСЁ ЧЕЛОВЕЧЕСТВО · ПО ЦЕНЕ ЕС" x={110} y={110} at={at("earthTotal", 487.3)} size={50} />
       <BigNumber n="> 170 млрд €" label="в год: выдох человечества по цене тонны CO2 в ЕС (наш расчёт)" x={110} y={700} at={at("earthTotal", 492.2)} size={170} labelSize={42} labelWidth={1100} />
     </>}>
-      <EarthScene utc={4} cam={cam} dayGain={1.15} nightBoost={2.2}
+      <EarthScene utc={4.9} decl={12} cam={cam} dayGain={1.5} nightBoost={2.2}
         inner={<BreathPuffs t={f / 30 + 5} emitters={emit(1.1)} n={7} scale={150} opacity={0.34} maxPuffs={3} additive />} />
     </BtGrade>
   );
@@ -100,12 +100,12 @@ export const Receipts: React.FC = () => {
       <Tag text="ПАССАЖИР ЧАСТНОГО САМОЛЁТА" x={1810} y={100} at={-10} size={42} anchor="right" dot={BT.fossil} />
     </>}>
       <Plate src="bt/tex/wood_diff.jpg" scale={[1.0, 1.05]} filter="brightness(0.5)" />
-      <ReceiptPrint x={150} y={150} w={560} at={a1} dur={at("receipts", 514.75) - a1} paperH={790} lines={[
+      <ReceiptPrint x={150} y={150} w={560} at={a1} dur={at("receipts", 514.75) - a1} paperH={790} lead={0.1} lines={[
         { t: "ВЫДУМАНО", bold: true, color: BT.stamp, size: 40 }, { t: "«налог на выдох»", size: 38 }, { t: "день на велосипеде", size: 40, gap: 26 },
         { t: "вдохов-выдохов: много", size: 38 }, { t: "пульс: высокий", size: 38 }, { t: "в гору: да", size: 38 }, { t: "— — — — — — —", size: 38, gap: 26 }, { t: "ИТОГО", bold: true, size: 44 },
         { t: "≈ 10 ₽", big: true, size: 130, gap: 14 },
       ]} />
-      <ReceiptPrint x={1000} y={150} w={560} at={a2} dur={at("receipts", 518.9) - a2} paperH={540} lines={[
+      <ReceiptPrint x={1000} y={150} w={560} at={a2} dur={at("receipts", 518.9) - a2} paperH={540} lead={0.2} lines={[
         { t: "ВЫДУМАНО", bold: true, color: BT.stamp, size: 40 }, { t: "«налог на выдох»", size: 38 }, { t: "день в мягком кресле", size: 40, gap: 26 },
         { t: "ИТОГО", bold: true, size: 44, gap: 26 }, { t: "≈ 6 ₽", big: true, size: 130, gap: 14 },
       ]} />
