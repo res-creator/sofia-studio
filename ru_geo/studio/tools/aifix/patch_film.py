@@ -4,14 +4,16 @@
   BUNDLE=<bundle dir> CONC=2 nice -n 10 python3 tools/aifix/patch_film.py <film> <ch:a-b> [<ch:a-b> ...] [--yt "<x264 args>"]
         [--share "<x264 args>"] [--limiter 0.7] [--stage render|yt|share|all]
 
-  <ch:a-b>  chapter slug + chapter-local inclusive frames, e.g. nh_c0:835-1088 (the shot ± 8 frames).
+  <ch:a-b>  chapter slug + chapter-local inclusive frames, e.g. nh_c0:835-1088 (the shot ± 8 frames); append @+1 when the final
+            carries an extra frame before that chapter (breath_tax, winter_sun: 1 frame longer than the sum of the chapters).
   Film frame = FILM_FROM (src/chapters/<ch>/timeline.ts) + local frame; the films are a plain concat of the chapters.
 
 1. render: each range -> out/aifix_<film>/<ch>_<a>_<b>.mp4 (Remotion, chapter composition, CRF 13, muted; resumable).
 2. yt: the final out/episodes/<film>/<film>_1080p_yt.mp4 is decoded frame by frame, the re-rendered frames are swapped in at the
    same film frames (raw yuv420p pipe, so frame alignment is exact) and the video is encoded ONCE with the film's own 2-pass
    settings (--yt, from its assemble script); the existing AAC audio is copied unchanged. -> <film>_1080p_yt.new.mp4
-3. share: 720p from the new 1080p, 2-pass (--share), audio AAC 96k through the same limiter as the assemble script. -> <film>_share.new.mp4
+3. share: 720p from the new 1080p, 2-pass (--share), audio AAC 96k through the same limiter as the assemble script (--limiter;
+   if TP still lands above -1 dBTP, re-encode only the share audio with a lower limit, e.g. 0.63 for hired_grandchild, and remux). -> <film>_share.new.mp4
 Frame count and A/V duration are checked; replacing the old files is done by hand after a visual check of the splice boundaries.
 """
 import argparse, os, re, shlex, subprocess, sys, time
@@ -44,19 +46,21 @@ def ch_info(ch):
 
 jobs = []  # (film_a, film_b, file)
 for r in A.ranges:
+    r, _, sh = r.partition("@")          # optional "@+1": the final has extra frame(s) before this chapter (checked by PSNR)
     ch, ab = r.split(":"); a, b = map(int, ab.split("-"))
     ff, tot, comp = ch_info(ch); assert 0 <= a <= b < tot, r
+    ff += int(sh or 0)
     jobs.append((ff + a, ff + b, f"{P}/{ch}_{a:04d}_{b:04d}.mp4", ch, a, b, comp))
 jobs.sort()
 for j, k in zip(jobs, jobs[1:]):
     assert j[1] < k[0], "overlapping ranges"
 
 if A.stage in ("render", "all"):
-    B = os.environ["BUNDLE"]
+    B = os.environ.get("BUNDLE", "")
     for fa, fb, f, ch, a, b, comp in jobs:
         if os.path.exists(f) and os.path.getsize(f) > 0:
             continue
-        t0 = time.time()
+        t0 = time.time(); assert B, "set BUNDLE"
         subprocess.run(["npx", "remotion", "render", B, comp, f + ".part.mp4", f"--frames={a}-{b}", "--codec=h264", "--crf=13",
                         "--concurrency=" + os.environ.get("CONC", "2"), "--muted", "--log=error"], check=True)
         os.replace(f + ".part.mp4", f)
