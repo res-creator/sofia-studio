@@ -56,25 +56,25 @@ export const Tokyo: React.FC = () => (
   </NhGrade>
 );
 
-// 0.08 «Если пересчитать по курсу ЦБ на конец ноября 26 года, это почти 67 миллиардов рублей.» — a quiet residential street at night
-// (real, slowed). The yen tag is there from frame 0; the ruble line slides in on «это почти 67» (local 160).
+// 0.08 «Если пересчитать по курсу ЦБ на конец ноября 26 года, это почти 67 миллиардов рублей.» — Tokyo Station at night
+// (real, Pixabay 20851, slowed 0.75; replaced an AI clip Dec 1 2026). The yen tag is there from frame 0; the ruble line slides in on «это почти 67» (local 160).
 export const Rub: React.FC = () => (
   <NhGrade look="dusk" id="g08" top={<>
     <Darken side="left" a={0.7} />
     <Kicker text="ЕСЛИ ПЕРЕСЧИТАТЬ ПО КУРСУ ЦБ…" x={140} y={140} at={32} size={56} color={NH.rub} />
     <YenRubTag x={140} y={290} at={-12} yen="¥129 млрд" rub="≈ 67 млрд ₽" convertAt={158} kicker="по курсу ЦБ РФ" size={124} />
   </>}>
-    <Footage src="nh/c0_street_night.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-24, 0]]} vignette={0} />
+    <Footage src="nh/c0_station_night.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-24, 0]]} vignette={0} />
   </NhGrade>
 );
 
-// 0.10 «Но до казны долгий путь.» — a warm-lit Japanese street at night (real).
+// 0.10 «Но до казны долгий путь.» — an empty rainy road with street lamps at night (real, Pixabay 153978; replaced an AI clip Dec 1 2026).
 export const Road: React.FC = () => (
   <NhGrade look="dusk" id="g10" top={<>
     <Darken side="bottom" a={0.6} />
     <Caption text="ДО КАЗНЫ ДОЛГИЙ ПУТЬ" x={960} y={820} at={18} size={92} width={1700} anchor="center" hl="ДОЛГИЙ ПУТЬ" />
   </>}>
-    <Footage src="nh/c0_street_night2.mp4" scale={[1.05, 1.12]} pan={[[0, 0], [0, -14]]} vignette={0} />
+    <Footage src="nh/c0_night_road.mp4" scale={[1.05, 1.12]} pan={[[0, 0], [0, -14]]} vignette={0} />
   </NhGrade>
 );
 

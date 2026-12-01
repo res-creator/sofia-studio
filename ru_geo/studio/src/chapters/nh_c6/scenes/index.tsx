@@ -115,9 +115,9 @@ const Yokosuka: React.FC = () => {
   );
 };
 
-// 6.08 «А Йокогама сама принимает наследство по завещанию и даёт выбрать, на что пойдут деньги,» — Yokohama bay at sunset (real).
+// 6.08 «А Йокогама сама принимает наследство по завещанию и даёт выбрать, на что пойдут деньги,» — the Yokohama Minato Mirai sail-shaped hotel (real, Pixabay 39197; replaced an AI clip Dec 1 2026).
 const Yokohama: React.FC = () => (
-  <Real id="g608" look="dusk" src="nh/c6_yokohama.mp4" scale={[1.04, 1.08]} pan={[[0, 0], [-16, 0]]} top={<>
+  <Real id="g608" look="dusk" src="nh/c6_yokohama_hotel.mp4" scale={[1.04, 1.08]} pan={[[0, 0], [-16, 0]]} top={<>
     <TopShade />
     <Darken side="bottom" a={0.62} />
     <Tag text="ЙОКОГАМА" x={120} y={140} at={7} size={56} dot={NH.jp} />

@@ -218,7 +218,7 @@ const Pay: React.FC = () => (
     <Depth25 name="img/nh/c4_snowhouse" push={0.08} slide={24} lift={-6} />
   </NhGrade>
 );
-// 4.19 «Обычно 200 тысяч иен. По тому же курсу около 100 тысяч рублей.» — the c0 night street (second, later trim); ¥200 000 on «200», the ruble
+// 4.19 «Обычно 200 тысяч иен. По тому же курсу около 100 тысяч рублей.» — the c0 Tokyo Station night clip (second, later trim; real, replaced an AI clip Dec 1 2026); ¥200 000 on «200», the ruble
 // line on «100» (narrated «около ста тысяч»; exact 103 267 ₽ in the footnote) → П2 flash into ch.5.
 const TagScene: React.FC = () => {
   const w = W("tag");
@@ -230,7 +230,7 @@ const TagScene: React.FC = () => {
         kicker="по тому же курсу ЦБ" note="103 267 ₽ · курс ЦБ РФ на 28.11.2026 · наш расчёт" size={120} />
       <CitationCard x={1300} y={720} at={w(338.3)} w={480} lines={["Минюст Японии"]} />
     </>}>
-      <Footage src="nh/c0_street_night.mp4" startFrom={24} scale={[1.08, 1.14]} pan={[[0, 0], [20, 0]]} vignette={0} />
+      <Footage src="nh/c0_station_night.mp4" startFrom={24} scale={[1.08, 1.14]} pan={[[0, 0], [20, 0]]} vignette={0} />
     </NhGrade>
   );
 };
