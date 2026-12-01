@@ -71,7 +71,7 @@ Voice notes (spell phonetically in SCRIPT_EN.csv): Bündchen = BOOND-chen; Igles
 
 **A021** In other words, the police here mostly police the people who don't live here.
 
-**A022** And it hasn't always been smooth. An outside audit ordered by the village itself once called the force "out of control", and the local paper reported that critics saw the officers as "butlers with badges". That was back in twenty eleven. [14]
+**A022** And it hasn't always been smooth. Back in twenty eleven, an outside audit ordered by the village itself called the police force "out of control". [14]
 
 **A023** Which raises the obvious question.
 

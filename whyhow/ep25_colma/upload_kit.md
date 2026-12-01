@@ -1,6 +1,7 @@
-# EP25 upload kit (DRAFT, before voice/render) — How It's Run
+# EP25 upload kit — How It's Run
 
-**Status:** script draft, awaiting critic. Chapters below are estimates (~150 wpm + pauses).
+**Status:** voiced and rendered (Dec 1 2026). Files: colma_final.mp4 (sent in chat), colma_cover_A.jpg (main) / colma_cover_B.jpg (A/B), colma_subtitles_en.srt, pinned_comment.txt, CREDITS.md.
+
 
 ## Title
 This Town Has 1,500 People and 1.5 Million Graves. Who Pays the Bills?
@@ -17,13 +18,13 @@ Just south of San Francisco there's a little town with about 1,500 residents, an
 So how did that happen, and who runs a town like this? We follow the city that ran out of room and evicted its cemeteries, the funeral streetcars that carried caskets for ten dollars, the hill where 35,000 pioneers lie together, the gutters made of old headstones, Wyatt Earp's stolen tombstone, and the car dealerships and card room that pay the town's bills, now caught up in a court fight.
 
 Chapters
-0:00 1,500 living, 1.5 million dead
-0:22 1. The city that ran out of room
-2:23 2. The great move
-4:54 3. A town built by cemeteries
-6:05 4. Who lives here (sort of)
-7:34 5. So who pays the bills?
-9:19 6. It's great to be alive
+0:00 1,500 people, 1.5 million graves
+0:20 The city that ran out of room
+2:02 The great move
+4:15 A town built by cemeteries
+5:22 Who lives here (sort of)
+6:46 So who pays the bills?
+8:20 It's great to be alive
 
 Main sources
 - Town of Colma: history, cemeteries, budget documents (2018-19, 2022-23)

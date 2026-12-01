@@ -1,0 +1,66 @@
+# EP25 credits — paste into the YouTube description / pinned comment.
+
+- 280 Metro Center.jpg — Dicklyon, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3A280_Metro_Center.jpg
+- 280 Metro Center, Home Depot garage.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3A280_Metro_Center%2C_Home_Depot_garage.jpg
+- 280 Metro Center sign.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3A280_Metro_Center_sign.jpg
+- Aerial photo of San Bruno, Colma, Millbrae, SFO Airport.jpg — Firstcultural, CC0, via Wikimedia Commons — CC0 — https://commons.wikimedia.org/wiki/File%3AAerial_photo_of_San_Bruno%2C_Colma%2C_Millbrae%2C_SFO_Airport.jpg
+- American Monumental Co, Colma, California.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AAmerican_Monumental_Co%2C_Colma%2C_California.jpg
+- Angel of Grief Pool.jpg — Seattleretro, CC BY 3.0, via Wikimedia Commons — CC BY 3.0 — https://commons.wikimedia.org/wiki/File%3AAngel_of_Grief_Pool.jpg
+- BART bridge over El Camino Real, March 2018.jpg — Pi.1415926535, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ABART_bridge_over_El_Camino_Real%2C_March_2018.jpg
+- Broderick's Monument, circa 1867, Lone Mountain Cemetery, San Francisco.png — Lawrence & Houseworth, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3ABroderick%27s_Monument%2C_circa_1867%2C_Lone_Mountain_Cemetery%2C_San_Francisco.png
+- Calvary Cemetery and the Point Lobos toll gate, San Francisco.png — UC Berkeley, Bancroft Library, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3ACalvary_Cemetery_and_the_Point_Lobos_toll_gate%2C_San_Francisco.png
+- Catholic Cemetery, Lone Mountain, San Francisco LCCN2002723030.jpg — Lawrence & Houseworth, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3ACatholic_Cemetery%2C_Lone_Mountain%2C_San_Francisco_LCCN2002723030.jpg
+- Catholics relocated from Mt. Calvary Cemetery memorial, Holy Cross, Colma 1.JPG — BrokenSphere, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ACatholics_relocated_from_Mt._Calvary_Cemetery_memorial%2C_Holy_Cross%2C_Colma_1.JPG
+- Colma – cemetery city – aerial.jpg — Dicklyon, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AColma_%E2%80%93_cemetery_city_%E2%80%93_aerial.jpg
+- Colma Town Hall.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AColma_Town_Hall.jpg
+- Cypress Golf (Sunset View).jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ACypress_Golf_%28Sunset_View%29.jpg
+- Cypress Lawn Memorial Park.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ACypress_Lawn_Memorial_Park.jpg
+- Cypress Lawn Memorial Park Cemetery in Colma, California.jpg — Michael Fraley, CC BY 2.0, via Wikimedia Commons — CC BY 2.0 — https://commons.wikimedia.org/wiki/File%3ACypress_Lawn_Memorial_Park_Cemetery_in_Colma%2C_California.jpg
+- Joe DiMaggio.jpg — Tom Sande, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3AJoe_DiMaggio.jpg
+- Wyatt Earp.jpg — Unknown author, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3AWyatt_Earp.jpg
+- "Dodge City (Kans.) Peace Commissioners. L to R, Chas. Bassett, W. H. Harris, Wyatt Earp, Luke Short, L. McLean, Bat Mas - NARA - 530990.jpg — National Archives at College Park, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3A%22Dodge_City_%28Kans.%29_Peace_Commissioners._L_to_R%2C_Chas._Bassett%2C_W._H._Harris%2C_Wyatt_Earp%2C_Luke_Short%2C_L._McLean%2C_Bat_Mas_-_NARA_-_530990.jpg
+- Phineas Gage GageMillerPhoto2010-02-17 Unretouched Color Cropped.jpg — Author of underlying work unknown., Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3APhineas_Gage_GageMillerPhoto2010-02-17_Unretouched_Color_Cropped.jpg
+- Holy Cross Catholic Cemetery (Colma, California) 21.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AHoly_Cross_Catholic_Cemetery_%28Colma%2C_California%29_21.jpg
+- Hills of Eternity Memorial Park, Colma.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AHills_of_Eternity_Memorial_Park%2C_Colma.jpg
+- Home of Peace, Colma.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AHome_of_Peace%2C_Colma.jpg
+- Joe DiMaggio grave.jpg — Mitchazenia, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AJoe_DiMaggio_grave.jpg
+- 1909 Jack Johnson vs Stanley Ketchel.jpeg — Brown Brothers, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3A1909_Jack_Johnson_vs_Stanley_Ketchel.jpeg
+- Levi Strauss.jpg — Unknown author, Public domain, via Wikimedia Commons — Public domain — https://commons.wikimedia.org/wiki/File%3ALevi_Strauss.jpg
+- Levi Strauss mausoleum front.JPG — BrokenSphere, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ALevi_Strauss_mausoleum_front.JPG
+- Main Gate at Holy Cross, Colma, California.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AMain_Gate_at_Holy_Cross%2C_Colma%2C_California.jpg
+- Molloy's, Colma, California.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AMolloy%27s%2C_Colma%2C_California.jpg
+- Old Lodge at Holy Cross, Colma, California.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AOld_Lodge_at_Holy_Cross%2C_Colma%2C_California.jpg
+- Old Lodge at Holy Cross, Colma, California 2.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AOld_Lodge_at_Holy_Cross%2C_Colma%2C_California_2.jpg
+- Pets Rest Cemetery.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3APets_Rest_Cemetery.jpg
+- Pets Rest, Colma.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3APets_Rest%2C_Colma.jpg
+- Quiet Colma, California from the air.jpg — mliu92, CC BY-SA 2.0, via Wikimedia Commons — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File%3AQuiet_Colma%2C_California_from_the_air.jpg
+- Section of Holy Cross Cemetery, Colma 1.JPG — BrokenSphere, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ASection_of_Holy_Cross_Cemetery%2C_Colma_1.JPG
+- Section of Holy Cross Cemetery, Colma 2.JPG — BrokenSphere, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ASection_of_Holy_Cross_Cemetery%2C_Colma_2.JPG
+- Section of Holy Cross Cemetery, Colma 4.JPG — BrokenSphere, GFDL, via Wikimedia Commons — GFDL — https://commons.wikimedia.org/wiki/File%3ASection_of_Holy_Cross_Cemetery%2C_Colma_4.JPG
+- Section of Holy Cross Cemetery, Colma 8.JPG — BrokenSphere, GFDL, via Wikimedia Commons — GFDL — https://commons.wikimedia.org/wiki/File%3ASection_of_Holy_Cross_Cemetery%2C_Colma_8.JPG
+- Serra Center sign, Colma, California.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ASerra_Center_sign%2C_Colma%2C_California.jpg
+- Sunset at the Jewish Cemetery in Colma California.jpg — WikiMike007, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3ASunset_at_the_Jewish_Cemetery_in_Colma_California.jpg
+- The Grave of Emperor Norton.jpg — Bechamel, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AThe_Grave_of_Emperor_Norton.jpg
+- Town of Colma.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ATown_of_Colma.jpg
+- Town of Colma 2.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ATown_of_Colma_2.jpg
+- Town of Colma 3.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ATown_of_Colma_3.jpg
+- Tunnel portal south of Colma station, March 2018.JPG — Pi.1415926535, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3ATunnel_portal_south_of_Colma_station%2C_March_2018.JPG
+- Vinfast dealership in Colma.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AVinfast_dealership_in_Colma.jpg
+- Woodlawn Memorial Park 2.jpg — Mliu92, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AWoodlawn_Memorial_Park_2.jpg
+- Woodlawn Memorial Park Cemetery entrance gate.jpg — Mliu92, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AWoodlawn_Memorial_Park_Cemetery_entrance_gate.jpg
+- Wyatt Earp Grabstaette.JPG — BernerAchim, CC BY-SA 4.0, via Wikimedia Commons — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File%3AWyatt_Earp_Grabstaette.JPG
+- Wyatt & Josephine Earp grave.JPG — BrokenSphere, CC BY-SA 3.0, via Wikimedia Commons — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File%3AWyatt_%26_Josephine_Earp_grave.JPG
+- money, budget, count, cash, counting, calculator, finance, mortgage, economy, payment, business — Hassas_Arts via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-59139/
+- cards, poker, king, casino, game, excitement, bid, gain — klimkin via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-4925/
+- cars, lots, parking, aerial, parked, dealer, above, evening, dusk, automotive, transport, ground — lumamorph via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-59354/
+- american flag, flag blowing in the wind, flag against a blue sky, patriotic, american, patriotism, nation, honor, memorial, banner, red, stripes, freedom, glory, july, independence, national, country, usa, day, waving — JohnSalvatore via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-3415/
+- law, court, auction, legal, gavel, lawyer, judge, justice, regulation, right, paragraph, rule, symbol, crime, books, attorney, paragraphs, clause, hammer — tommyvideo via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-54904/
+- gold wash, pan, gold scrubber, gold, adventure, sway — Hans via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-35565/
+- golden gate bridge, fog, foggy, bridge, san francisco, clouds, live wallpaper — Nature-Stock-Footage via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-18392/
+- cash, bills, banknotes, income, business, currency, dollar, finance, money, counting, economy, financial, usd, wealth, 100, american, exchange, savings, budget, usa — 34168960 via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-153460/
+- ocean beach, san francisco, ocean, beach, california, bay area, bay, sea, water — BAYHINDTHESCENES via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-279823/
+- bench, park, people, rest, pause, break, green, city, town, skyline, san francisco, usa, summer, sun, heat — Coverr-Free-Footage via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-114/
+- san francisco, clouds, architecture, sky — Liemedia via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-17960/
+- san francisco, crowd, usa, city, transportation, california, cityscape, tracks, cable, railway, rail, overpass, street, cars — Liemedia via Pixabay — Pixabay Content License — https://pixabay.com/videos/id-18027/
+
+Music: Kevin MacLeod (incompetech.com), CC BY 4.0.
