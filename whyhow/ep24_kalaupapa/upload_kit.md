@@ -1,6 +1,8 @@
-# EP24 upload kit (DRAFT, revised after the script critic, Nov 30 2026) — How It's Run
+# EP24 upload kit — How It's Run
 
-**Length:** ~10 min (script 1,480 words + chapter cards). **Mid-roll:** one, on the chapter break before CH4 (~5:50). **End screen:** EP21 Little Diomede (A053 points to it) + Subscribe.
+**Status:** voiced and rendered (Dec 1 2026). Files: kalaupapa_final.mp4 (sent in chat), kalaupapa_cover_A.jpg (main) / kalaupapa_cover_B.jpg (A/B), kalaupapa_subtitles_en.srt, pinned_comment.txt, CREDITS.md.
+
+**Length:** 9:33. **Mid-roll:** one, on the chapter break before CH4 (5:28). **End screen:** EP21 Little Diomede (A053 points to it) + Subscribe.
 
 ## Title
 You Need an Invitation to Enter This US County. Why?
@@ -22,11 +24,11 @@ Kalawao County, on the island of Molokai, is the smallest county in the fifty st
 
 Chapters
 0:00 The county you can't visit
-0:22 1. The county with no mayor
-2:34 2. Why it's here
-4:20 3. The ones who came to help
-5:53 4. The cure, and the people who stayed
-7:40 5. The last chapter
+0:19 1. The county with no mayor
+2:18 2. Why it's here
+4:01 3. The ones who came to help
+5:28 4. The cure, and the people who stayed
+7:09 5. The last chapter
 
 Main sources
 - National Park Service, Kalaupapa National Historical Park (history, Damien, Marianne Cope, visitor rules)

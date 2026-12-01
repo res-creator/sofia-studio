@@ -1,0 +1,385 @@
+{
+ "before": {
+  "lufs_range": 5.6,
+  "tone_dev_rms_db": 2.21
+ },
+ "after": {
+  "lufs_range": 0.6,
+  "tone_dev_rms_db": 0.95
+ },
+ "chain": "highpass=f=75:poles=2,afftdn=nr=8:nf=-42:tn=1,equalizer=f=300:t=q:w=1.1:g=-2.5,equalizer=f=4000:t=q:w=1.0:g=2.0,highshelf=f=11000:g=1.5,deesser=i=0.35:m=0.5:f=0.5:s=o,acompressor=threshold=-21dB:ratio=2.5:attack=12:release=180:knee=4:makeup=2,asoftclip=type=tanh:threshold=0.95:output=1,alimiter=limit=0.89:attack=5:release=60:level=false",
+ "takes": {
+  "A001": {
+   "lufs_before": -19.3,
+   "lufs_after": -15.9,
+   "centroid_before": 728,
+   "centroid_after": 1019
+  },
+  "A002": {
+   "lufs_before": -17.0,
+   "lufs_after": -16.0,
+   "centroid_before": 690,
+   "centroid_after": 1310
+  },
+  "A003": {
+   "lufs_before": -16.9,
+   "lufs_after": -16.0,
+   "centroid_before": 728,
+   "centroid_after": 1051
+  },
+  "A004": {
+   "lufs_before": -17.9,
+   "lufs_after": -16.5,
+   "centroid_before": 1007,
+   "centroid_after": 1226
+  },
+  "A005": {
+   "lufs_before": -20.8,
+   "lufs_after": -16.0,
+   "centroid_before": 1046,
+   "centroid_after": 1343
+  },
+  "A006": {
+   "lufs_before": -20.8,
+   "lufs_after": -16.0,
+   "centroid_before": 915,
+   "centroid_after": 1219
+  },
+  "A007": {
+   "lufs_before": -16.6,
+   "lufs_after": -16.2,
+   "centroid_before": 656,
+   "centroid_after": 1195
+  },
+  "A008": {
+   "lufs_before": -19.1,
+   "lufs_after": -16.0,
+   "centroid_before": 902,
+   "centroid_after": 1164
+  },
+  "A008B": {
+   "lufs_before": -18.0,
+   "lufs_after": -16.0,
+   "centroid_before": 899,
+   "centroid_after": 1173
+  },
+  "A009": {
+   "lufs_before": -22.2,
+   "lufs_after": -15.9,
+   "centroid_before": 955,
+   "centroid_after": 1250
+  },
+  "A010": {
+   "lufs_before": -21.0,
+   "lufs_after": -16.0,
+   "centroid_before": 835,
+   "centroid_after": 1253
+  },
+  "A011": {
+   "lufs_before": -18.0,
+   "lufs_after": -16.0,
+   "centroid_before": 901,
+   "centroid_after": 1280
+  },
+  "A011B": {
+   "lufs_before": -20.2,
+   "lufs_after": -15.9,
+   "centroid_before": 770,
+   "centroid_after": 1155
+  },
+  "A012": {
+   "lufs_before": -19.1,
+   "lufs_after": -15.9,
+   "centroid_before": 804,
+   "centroid_after": 1131
+  },
+  "A013": {
+   "lufs_before": -17.2,
+   "lufs_after": -15.9,
+   "centroid_before": 751,
+   "centroid_after": 1140
+  },
+  "A013B": {
+   "lufs_before": -19.0,
+   "lufs_after": -16.0,
+   "centroid_before": 739,
+   "centroid_after": 1158
+  },
+  "A014": {
+   "lufs_before": -17.6,
+   "lufs_after": -16.0,
+   "centroid_before": 685,
+   "centroid_after": 1031
+  },
+  "A015": {
+   "lufs_before": -20.3,
+   "lufs_after": -16.0,
+   "centroid_before": 815,
+   "centroid_after": 1288
+  },
+  "A016": {
+   "lufs_before": -19.4,
+   "lufs_after": -16.0,
+   "centroid_before": 763,
+   "centroid_after": 1268
+  },
+  "A017": {
+   "lufs_before": -18.5,
+   "lufs_after": -16.0,
+   "centroid_before": 846,
+   "centroid_after": 1124
+  },
+  "A017B": {
+   "lufs_before": -17.7,
+   "lufs_after": -16.0,
+   "centroid_before": 765,
+   "centroid_after": 1236
+  },
+  "A018": {
+   "lufs_before": -17.1,
+   "lufs_after": -16.0,
+   "centroid_before": 1309,
+   "centroid_after": 1483
+  },
+  "A019": {
+   "lufs_before": -20.4,
+   "lufs_after": -16.0,
+   "centroid_before": 749,
+   "centroid_after": 1312
+  },
+  "A020": {
+   "lufs_before": -20.7,
+   "lufs_after": -16.0,
+   "centroid_before": 1033,
+   "centroid_after": 1315
+  },
+  "A021": {
+   "lufs_before": -19.8,
+   "lufs_after": -16.0,
+   "centroid_before": 704,
+   "centroid_after": 1137
+  },
+  "A021B": {
+   "lufs_before": -19.2,
+   "lufs_after": -16.1,
+   "centroid_before": 853,
+   "centroid_after": 1335
+  },
+  "A022": {
+   "lufs_before": -17.4,
+   "lufs_after": -16.0,
+   "centroid_before": 978,
+   "centroid_after": 1350
+  },
+  "A023": {
+   "lufs_before": -19.3,
+   "lufs_after": -16.0,
+   "centroid_before": 871,
+   "centroid_after": 1197
+  },
+  "A024": {
+   "lufs_before": -20.2,
+   "lufs_after": -16.0,
+   "centroid_before": 832,
+   "centroid_after": 1376
+  },
+  "A025": {
+   "lufs_before": -16.8,
+   "lufs_after": -15.9,
+   "centroid_before": 531,
+   "centroid_after": 1021
+  },
+  "A026": {
+   "lufs_before": -19.2,
+   "lufs_after": -16.0,
+   "centroid_before": 991,
+   "centroid_after": 1341
+  },
+  "A027": {
+   "lufs_before": -21.9,
+   "lufs_after": -15.9,
+   "centroid_before": 853,
+   "centroid_after": 1179
+  },
+  "A028": {
+   "lufs_before": -17.5,
+   "lufs_after": -16.0,
+   "centroid_before": 687,
+   "centroid_after": 956
+  },
+  "A029": {
+   "lufs_before": -18.6,
+   "lufs_after": -16.0,
+   "centroid_before": 933,
+   "centroid_after": 1259
+  },
+  "A030": {
+   "lufs_before": -18.4,
+   "lufs_after": -16.0,
+   "centroid_before": 964,
+   "centroid_after": 1235
+  },
+  "A030B": {
+   "lufs_before": -18.7,
+   "lufs_after": -16.0,
+   "centroid_before": 626,
+   "centroid_after": 1111
+  },
+  "A031": {
+   "lufs_before": -18.5,
+   "lufs_after": -16.0,
+   "centroid_before": 852,
+   "centroid_after": 1284
+  },
+  "A032": {
+   "lufs_before": -18.5,
+   "lufs_after": -16.0,
+   "centroid_before": 685,
+   "centroid_after": 1099
+  },
+  "A033": {
+   "lufs_before": -20.4,
+   "lufs_after": -15.9,
+   "centroid_before": 845,
+   "centroid_after": 1140
+  },
+  "A034": {
+   "lufs_before": -17.2,
+   "lufs_after": -16.0,
+   "centroid_before": 642,
+   "centroid_after": 1183
+  },
+  "A035": {
+   "lufs_before": -17.9,
+   "lufs_after": -16.0,
+   "centroid_before": 1118,
+   "centroid_after": 1473
+  },
+  "A035B": {
+   "lufs_before": -19.3,
+   "lufs_after": -16.0,
+   "centroid_before": 823,
+   "centroid_after": 1159
+  },
+  "A036": {
+   "lufs_before": -18.9,
+   "lufs_after": -16.0,
+   "centroid_before": 855,
+   "centroid_after": 1112
+  },
+  "A036B": {
+   "lufs_before": -17.7,
+   "lufs_after": -16.0,
+   "centroid_before": 839,
+   "centroid_after": 1131
+  },
+  "A037": {
+   "lufs_before": -18.4,
+   "lufs_after": -16.0,
+   "centroid_before": 714,
+   "centroid_after": 1109
+  },
+  "A038": {
+   "lufs_before": -20.1,
+   "lufs_after": -16.0,
+   "centroid_before": 698,
+   "centroid_after": 1188
+  },
+  "A039": {
+   "lufs_before": -16.9,
+   "lufs_after": -16.0,
+   "centroid_before": 649,
+   "centroid_after": 1120
+  },
+  "A040": {
+   "lufs_before": -17.9,
+   "lufs_after": -16.0,
+   "centroid_before": 1142,
+   "centroid_after": 1436
+  },
+  "A041": {
+   "lufs_before": -17.6,
+   "lufs_after": -16.0,
+   "centroid_before": 1026,
+   "centroid_after": 1295
+  },
+  "A042": {
+   "lufs_before": -18.5,
+   "lufs_after": -16.0,
+   "centroid_before": 855,
+   "centroid_after": 1204
+  },
+  "A043": {
+   "lufs_before": -19.4,
+   "lufs_after": -16.0,
+   "centroid_before": 791,
+   "centroid_after": 1188
+  },
+  "A044": {
+   "lufs_before": -18.7,
+   "lufs_after": -16.0,
+   "centroid_before": 951,
+   "centroid_after": 1262
+  },
+  "A045": {
+   "lufs_before": -20.1,
+   "lufs_after": -16.0,
+   "centroid_before": 800,
+   "centroid_after": 1125
+  },
+  "A046": {
+   "lufs_before": -17.9,
+   "lufs_after": -16.0,
+   "centroid_before": 829,
+   "centroid_after": 1062
+  },
+  "A046B": {
+   "lufs_before": -19.9,
+   "lufs_after": -16.0,
+   "centroid_before": 796,
+   "centroid_after": 1121
+  },
+  "A047": {
+   "lufs_before": -18.1,
+   "lufs_after": -16.0,
+   "centroid_before": 908,
+   "centroid_after": 1180
+  },
+  "A048": {
+   "lufs_before": -21.2,
+   "lufs_after": -16.0,
+   "centroid_before": 852,
+   "centroid_after": 1138
+  },
+  "A049": {
+   "lufs_before": -20.6,
+   "lufs_after": -16.0,
+   "centroid_before": 883,
+   "centroid_after": 1159
+  },
+  "A050": {
+   "lufs_before": -18.4,
+   "lufs_after": -16.0,
+   "centroid_before": 730,
+   "centroid_after": 1190
+  },
+  "A051": {
+   "lufs_before": -18.3,
+   "lufs_after": -16.0,
+   "centroid_before": 846,
+   "centroid_after": 1084
+  },
+  "A052": {
+   "lufs_before": -18.5,
+   "lufs_after": -16.0,
+   "centroid_before": 898,
+   "centroid_after": 1275
+  },
+  "A053": {
+   "lufs_before": -20.2,
+   "lufs_after": -15.9,
+   "centroid_before": 959,
+   "centroid_after": 1181
+  }
+ }
+}

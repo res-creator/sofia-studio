@@ -1,0 +1,62 @@
+A001 0.938 replace: eighty -> 80
+A002 1.000 
+A003 1.000 
+A004 0.727 replace: kalawao -> kala echo
+A005 1.000 
+A006 0.892 replace: twelve -> 12 | replace: fifty -> 50 | replace: its -> it's | replace: kalaupapa -> kalau papa
+A007 1.000 
+A008 1.000 
+A008B 0.913 replace: nineteen oh five -> 1905
+A009 1.000 
+A010 0.963 replace: one -> 1
+A011 0.833 replace: two -> 2 | replace: twenty six -> 26 | replace: two thousand -> 2000
+A011B 0.970 replace: rides -> ride
+A012 1.000 
+A013 1.000 
+A013B 1.000 
+A014 1.000 
+A015 0.898 replace: eighteen sixties -> 1860s | replace: hansen's -> hanson's
+A016 0.931 replace: eighteen sixty five -> 1865
+A017 1.000 
+A017B 0.957 replace: nineteen hundred -> 1900
+A018 0.786 replace: sixth eighteen sixty six -> 6th 1866
+A019 0.938 replace: eight thousand -> 8 000
+A020 0.727 replace: ma i -> mei he | replace: oka awale -> ho ka ha valle | replace: it -> its
+A021 1.000 
+A021B 0.896 replace: kalawao -> kalaju | replace: eighteen ninety -> 1890 | replace: kalaupapa -> kalapapa
+A022 1.000 
+A023 0.800 replace: eighteen seventy three -> 1873 | replace: damien -> damian | replace: thirty three -> 33
+A024 1.000 
+A025 1.000 
+A026 0.952 replace: eleven -> 11
+A027 0.765 replace: eighteen eighty nine -> 1889 | replace: two thousand nine -> 2009
+A028 0.829 replace: marianne -> mary ann | replace: eighteen eighty eight -> 1888
+A029 0.889 replace: thirty -> 30 | replace: twenty twelve -> 2012
+A030 1.000 
+A030B 1.000 
+A031 0.927 replace: nineteen forties -> 1940s
+A032 0.913 replace: ninety five percent -> 95
+A033 0.889 replace: nineteen sixty nine -> 1969
+A034 1.000 
+A035 1.000 
+A035B 1.000 
+A036 0.947 replace: kalaupapa -> kalaupaha
+A036B 1.000 
+A037 0.955 replace: punika ia -> punicaia
+A038 0.951 replace: nineteen eighty -> 1980
+A039 0.912 replace: one hundred -> 100 | replace: sixteen -> 16
+A040 1.000 
+A041 1.000 
+A042 0.830 replace: twenty twenty six -> 2026 | replace: eighty -> 80 | replace: ninety one -> 91
+A043 0.938 replace: meli -> mellie
+A044 1.000 
+A045 0.964 replace: molokai -> malokai
+A046 1.000 
+A046B 1.000 
+A047 1.000 
+A048 0.941 replace: twenty twenty six -> 2026
+A049 0.926 replace: five thousand -> 5 000
+A050 1.000 
+A051 1.000 
+A052 1.000 
+A053 0.939 replace: kalaupapa before -> kalaupapi for
