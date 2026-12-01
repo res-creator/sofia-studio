@@ -7378,19 +7378,6 @@
    "credit": "Pixabay / Silaeff"
   },
   {
-   "name": "nd/c1_street",
-   "chapter": "nd_c1",
-   "local": "raw/nd/px1044.mp4",
-   "download": "https://cdn.pixabay.com/video/2015/10/16/1044-142621375_large.mp4",
-   "ss": 0.0,
-   "dur": 0.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-1044/",
-   "author": "Coverr-Free-Footage",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Coverr-Free-Footage"
-  },
-  {
    "name": "nd/c4_typing",
    "chapter": "nd_c4",
    "local": "raw/nd/px3188.mp4",
@@ -7399,32 +7386,6 @@
    "dur": 3.5,
    "source": "Pixabay",
    "page": "https://pixabay.com/videos/id-3188/",
-   "author": "Coverr-Free-Footage",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Coverr-Free-Footage"
-  },
-  {
-   "name": "nd/c2_campus",
-   "chapter": "nd_c2",
-   "local": "raw/nd/px90933.mp4",
-   "download": "https://cdn.pixabay.com/video/2021/10/05/90933-629483642_small.mp4",
-   "ss": 0.0,
-   "dur": 0.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-90933/",
-   "author": "wollschu",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / wollschu"
-  },
-  {
-   "name": "nd/c2_meeting",
-   "chapter": "nd_c2",
-   "local": "raw/nd/px4741.mp4",
-   "download": "https://cdn.pixabay.com/video/2016/08/22/4741-179738695_large.mp4",
-   "ss": 0.0,
-   "dur": 0.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-4741/",
    "author": "Coverr-Free-Footage",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / Coverr-Free-Footage"
@@ -7443,19 +7404,6 @@
    "credit": "Pixabay / Coverr-Free-Footage"
   },
   {
-   "name": "nd/c2_walk",
-   "chapter": "nd_c2",
-   "local": "raw/nd/px999.mp4",
-   "download": "https://cdn.pixabay.com/video/2015/10/16/999-142621149_large.mp4",
-   "ss": 0.0,
-   "dur": 0.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-999/",
-   "author": "Coverr-Free-Footage",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Coverr-Free-Footage"
-  },
-  {
    "name": "nd/c4_lunch",
    "chapter": "nd_c4",
    "local": "raw/nd/px2339.mp4",
@@ -7469,32 +7417,6 @@
    "credit": "Pixabay / Life-Of-Vids"
   },
   {
-   "name": "nd/c2_cash",
-   "chapter": "nd_c2",
-   "local": "raw/nd/px20857.mp4",
-   "download": "https://cdn.pixabay.com/video/2019/01/20/20857-312437286_small.mp4",
-   "ss": 0.0,
-   "dur": 0.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-20857/",
-   "author": "RoyBuri",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / RoyBuri"
-  },
-  {
-   "name": "nd/c2_up",
-   "chapter": "nd_c2",
-   "local": "raw/nd/px3611.mp4",
-   "download": "https://cdn.pixabay.com/video/2016/06/27/3611-172488330_large.mp4",
-   "ss": 0.0,
-   "dur": 0.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-3611/",
-   "author": "Coverr-Free-Footage",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Coverr-Free-Footage"
-  },
-  {
    "name": "nd/c4_handshake",
    "chapter": "nd_c4",
    "local": "raw/nd/px62216.mp4",
@@ -7506,32 +7428,6 @@
    "author": "drgbzt",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / drgbzt"
-  },
-  {
-   "name": "nd/c2_team",
-   "chapter": "nd_c2",
-   "local": "raw/nd/px1057.mp4",
-   "download": "https://cdn.pixabay.com/video/2015/10/16/1057-142621433_large.mp4",
-   "ss": 0.0,
-   "dur": 0.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-1057/",
-   "author": "Coverr-Free-Footage",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Coverr-Free-Footage"
-  },
-  {
-   "name": "nd/c2_office",
-   "chapter": "nd_c2",
-   "local": "raw/nd/px6389.mp4",
-   "download": "https://cdn.pixabay.com/video/2016/11/15/6389-191704465_large.mp4",
-   "ss": 0.0,
-   "dur": 0.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-6389/",
-   "author": "Coverr-Free-Footage",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Coverr-Free-Footage"
   },
   {
    "name": "nd/c4_desk",
@@ -7740,6 +7636,123 @@
    "author": "Sang_Soi",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / Sang_Soi"
+  },
+  {
+   "name": "nd/c1_street",
+   "chapter": "nd_c1",
+   "local": "raw/nd/px1044.mp4",
+   "download": "https://cdn.pixabay.com/video/2015/10/16/1044-142621375_large.mp4",
+   "ss": 7.0,
+   "dur": 2.6,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-1044/",
+   "author": "Coverr-Free-Footage",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Coverr-Free-Footage"
+  },
+  {
+   "name": "nd/c2_campus",
+   "chapter": "nd_c2",
+   "local": "raw/nd/px90933.mp4",
+   "download": "https://cdn.pixabay.com/video/2021/10/05/90933-629483642_small.mp4",
+   "ss": 10.0,
+   "dur": 6.5,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-90933/",
+   "author": "wollschu",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / wollschu"
+  },
+  {
+   "name": "nd/c2_meeting",
+   "chapter": "nd_c2",
+   "local": "raw/nd/px4741.mp4",
+   "download": "https://cdn.pixabay.com/video/2016/08/22/4741-179738695_large.mp4",
+   "ss": 1.0,
+   "dur": 3.8,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-4741/",
+   "author": "Coverr-Free-Footage",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Coverr-Free-Footage"
+  },
+  {
+   "name": "nd/c2_walk",
+   "chapter": "nd_c2",
+   "local": "raw/nd/px999.mp4",
+   "download": "https://cdn.pixabay.com/video/2015/10/16/999-142621149_large.mp4",
+   "ss": 7.6,
+   "dur": 2.2,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-999/",
+   "author": "Coverr-Free-Footage",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Coverr-Free-Footage"
+  },
+  {
+   "name": "nd/c2_cash",
+   "chapter": "nd_c2",
+   "local": "raw/nd/px20857.mp4",
+   "download": "https://cdn.pixabay.com/video/2019/01/20/20857-312437286_small.mp4",
+   "ss": 1.0,
+   "dur": 6.3,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-20857/",
+   "author": "RoyBuri",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / RoyBuri"
+  },
+  {
+   "name": "nd/c2_cash2",
+   "chapter": "nd_c2",
+   "local": "raw/nd/px20857.mp4",
+   "download": "https://cdn.pixabay.com/video/2019/01/20/20857-312437286_small.mp4",
+   "ss": 12.0,
+   "dur": 6.8,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-20857/",
+   "author": "RoyBuri",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / RoyBuri"
+  },
+  {
+   "name": "nd/c2_up",
+   "chapter": "nd_c2",
+   "local": "raw/nd/px3611.mp4",
+   "download": "https://cdn.pixabay.com/video/2016/06/27/3611-172488330_large.mp4",
+   "ss": 1.0,
+   "dur": 1.8,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-3611/",
+   "author": "Coverr-Free-Footage",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Coverr-Free-Footage"
+  },
+  {
+   "name": "nd/c2_team",
+   "chapter": "nd_c2",
+   "local": "raw/nd/px1057.mp4",
+   "download": "https://cdn.pixabay.com/video/2015/10/16/1057-142621433_large.mp4",
+   "ss": 7.5,
+   "dur": 6.6,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-1057/",
+   "author": "Coverr-Free-Footage",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Coverr-Free-Footage"
+  },
+  {
+   "name": "nd/c2_office",
+   "chapter": "nd_c2",
+   "local": "raw/nd/px6389.mp4",
+   "download": "https://cdn.pixabay.com/video/2016/11/15/6389-191704465_large.mp4",
+   "ss": 4.0,
+   "dur": 2.5,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-6389/",
+   "author": "Coverr-Free-Footage",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Coverr-Free-Footage"
   }
  ],
  "photos": [
