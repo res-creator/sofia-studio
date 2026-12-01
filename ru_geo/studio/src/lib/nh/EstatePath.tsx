@@ -46,8 +46,9 @@ export const EstatePath: React.FC<{ y?: number; x0?: number; x1?: number; at: nu
           </React.Fragment>
         );
       })}
+      {/* editor pass (Dec 1 2026): counter sits right of the ОБЪЯВЛЕНИЕ sub-label («≥ 6 месяцев»), was centred on it */}
       {months && mk > 0 && (
-        <div style={{ position: "absolute", left: x0 + (x1 - x0) * (months.a + months.b) / 2, top: y - 330, transform: "translateX(-50%)", fontFamily: FONT.head, fontWeight: 900,
+        <div style={{ position: "absolute", left: x0 + (x1 - x0) * (months.a + (months.b - months.a) * 0.78), top: y - 330, transform: "translateX(-50%)", fontFamily: FONT.head, fontWeight: 900,
           fontSize: 72, color: "#D7E012", WebkitTextStroke: "3px #1A1A1A", paintOrder: "stroke fill", whiteSpace: "nowrap" }}>
           {rollInt(f, months.at, months.at + (months.dur ?? 40), months.n)}&nbsp;мес</div>
       )}
