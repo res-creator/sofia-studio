@@ -46,10 +46,10 @@ export const Calc: React.FC = () => {
   );
 };
 
-// 4.07 «Короткий визит с внучкой дешевле.» — a big office (the son's work day); teal chip on «дешевле».
+// 4.07 «Короткий визит с внучкой дешевле.» — a big open-plan office, defocused (real, Pixabay 6389; replaced an AI clip Dec 1 2026); teal chip on «дешевле».
 export const Office: React.FC = () => (
   <HgGrade world="city" id="c47" top={<Chip x={110} y={860} at={at(314.5, "office")} text="КОРОТКИЙ ВИЗИТ" sub="с «внучкой» дешевле дня работы" kind="good" size={66} />}>
-    <Footage src="hg/c4_office.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-40, 0]]} vignette={0.1} />
+    <Footage src="hg/c4_office_real.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-40, 0]]} vignette={0.1} />
   </HgGrade>
 );
 

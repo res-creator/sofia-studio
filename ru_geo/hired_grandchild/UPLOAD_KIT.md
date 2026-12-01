@@ -31,7 +31,7 @@
 
 Озвучка создана с помощью ИИ. Графика, 3D и анимация: собственные. Интерфейсы приложений, талоны, чеки и документы в кадре нарисованы для фильма, это не настоящие приложения и организации.
 Музыка: Mixkit (Mixkit Stock Music Free License): «Skyline», «Piano Reflections», «Drawing the Sky», «Silent Descent». Звуковые эффекты синтезированы.
-Видео: Pixabay (авторы: 3593622, Activedia, alexborodai, alice555uk, Amorn_mimi, arthurreeder, CharlesGuo, chayka1270, ChristianBodhi, Coverr-Free-Footage, D-GM, DistillVideos, Dx21, elchao, Expatsiam, ghasoub, harambewashere2016, Hassas_Arts, Joe_hackney, Joker911, Josh_Malic, JoteF, Joyvideo123, KIMDAEJEUNG, klimkin, Life-Of-Vids, LisaOlivia, MarcusValleCriar, marketingvm, MurrrPhoto, Natures_Embrace, NeuroPixels, RafterJr72, Ri_Ya, Roque_dg, SAHN_VIT, seyhmuskino, Solarselle77, soultrain, Train_Video, TungArt7, YounStudios), Coverr (свободные лицензии).
+Видео: Pixabay (авторы: 3593622, Activedia, alexborodai, alice555uk, Amorn_mimi, arthurreeder, CharlesGuo, chayka1270, ChristianBodhi, Coverr-Free-Footage, D-GM, dem_photography, DistillVideos, Dx21, elchao, Expatsiam, ghasoub, harambewashere2016, Hassas_Arts, Joe_hackney, Joker911, Josh_Malic, JoteF, Joyvideo123, KIMDAEJEUNG, klimkin, Life-Of-Vids, LisaOlivia, MarcusValleCriar, marketingvm, MurrrPhoto, Natures_Embrace, NeuroPixels, RafterJr72, Ri_Ya, Roque_dg, SAHN_VIT, seyhmuskino, soultrain, Train_Video, TungArt7, YounStudios), Coverr (свободные лицензии).
 3D-текстуры и HDRI: Poly Haven (CC0).
 Спутниковый снимок на карте Китая: Sentinel-2 cloudless 2016 by EOX, CC BY 4.0 (contains modified Copernicus Sentinel data 2016). Контур Китая: общественное достояние (world.geo.json, данные Natural Earth).
 

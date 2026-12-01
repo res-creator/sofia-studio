@@ -118,10 +118,10 @@ export const Office: React.FC = () => (
   </HgGrade>
 );
 
-// 0.13 «А может, вы и есть тот далёкий сын.» — night train window; role card 3 slides in.
+// 0.13 «А может, вы и есть тот далёкий сын.» — a train window, city then mountains passing (real, Pixabay 146630; replaced an AI clip Dec 1 2026); role card 3 slides in.
 export const NightTrain: React.FC = () => (
   <HgGrade world="night" id="m">
-    <Footage src="hg/c0_night_train.mp4" scale={[1.05, 1.12]} pan={[[0, 0], [-30, 0]]} vignette={0} />
+    <Footage src="hg/c0_train_window.mp4" scale={[1.05, 1.12]} pan={[[0, 0], [-30, 0]]} vignette={0} />
     <PersonaCard x={1140} y={330} w={640} kind="man" tint={PERSONA.wei} kicker="РОЛЬ 3" title="ДАЛЁКИЙ СЫН" sub="живёт в другом городе" start={10} from={[260, 0]} rot={-2} dark />
   </HgGrade>
 );

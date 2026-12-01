@@ -781,19 +781,6 @@
    "credit": "Pixabay / 3593622"
   },
   {
-   "name": "hg/c0_night_train",
-   "chapter": "hg_c0",
-   "local": "raw/hg/px316737.mp4",
-   "download": "https://cdn.pixabay.com/video/2025/11/18/316737_small.mp4",
-   "ss": 0.2,
-   "dur": 3.45,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-316737/",
-   "author": "Solarselle77",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Solarselle77"
-  },
-  {
    "name": "ws/c0_frost_sun",
    "chapter": "ws_c0",
    "local": "raw/ws/px246894.mp4",
@@ -1105,34 +1092,6 @@
    "author": "seyhmuskino",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / seyhmuskino",
-   "raw_deleted": true
-  },
-  {
-   "name": "hg/c4_office",
-   "chapter": "hg_c4",
-   "local": "raw/hg/px358514.mp4",
-   "download": "https://cdn.pixabay.com/video/2026/06/15/358514_small.mp4",
-   "ss": 0.3,
-   "dur": 2.7,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-358514/",
-   "author": "TungArt7",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / TungArt7",
-   "raw_deleted": true
-  },
-  {
-   "name": "hg/c7_work",
-   "chapter": "hg_c7",
-   "local": "raw/hg/px358514.mp4",
-   "download": "https://cdn.pixabay.com/video/2026/06/15/358514_small.mp4",
-   "ss": 4.6,
-   "dur": 1.2,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-358514/",
-   "author": "TungArt7",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / TungArt7",
    "raw_deleted": true
   },
   {
@@ -8869,6 +8828,48 @@
    "author": "Didiabi",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / Didiabi",
+   "note": "real footage, replaces an AI-generated clip (Dec 1 2026; Pixabay isAiGenerated=false)"
+  },
+  {
+   "name": "hg/c0_train_window",
+   "chapter": "hg_c0",
+   "local": "raw/hg/px146630.mp4",
+   "download": "https://cdn.pixabay.com/video/2023/01/15/146630-789534277_large.mp4",
+   "ss": 0.5,
+   "dur": 3.45,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-146630/",
+   "author": "dem_photography",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / dem_photography",
+   "note": "real footage, replaces an AI-generated clip (Dec 1 2026; Pixabay isAiGenerated=false)"
+  },
+  {
+   "name": "hg/c4_office_real",
+   "chapter": "hg_c4",
+   "local": "raw/hg/px6389.mp4",
+   "download": "https://cdn.pixabay.com/video/2016/11/15/6389-191704465_large.mp4",
+   "ss": 0.5,
+   "dur": 2.7,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-6389/",
+   "author": "Coverr-Free-Footage",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Coverr-Free-Footage",
+   "note": "real footage, replaces an AI-generated clip (Dec 1 2026; Pixabay isAiGenerated=false)"
+  },
+  {
+   "name": "hg/c7_work_real",
+   "chapter": "hg_c7",
+   "local": "raw/hg/px6389.mp4",
+   "download": "https://cdn.pixabay.com/video/2016/11/15/6389-191704465_large.mp4",
+   "ss": 6.5,
+   "dur": 1.2,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-6389/",
+   "author": "Coverr-Free-Footage",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Coverr-Free-Footage",
    "note": "real footage, replaces an AI-generated clip (Dec 1 2026; Pixabay isAiGenerated=false)"
   }
  ],

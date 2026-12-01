@@ -168,8 +168,8 @@ const Reason: React.FC<{ src: string; word: string; id: string; world?: "city" |
     </HgGrade>
   );
 };
-export const Far: React.FC = () => <Reason src="hg/c0_night_train.mp4" word="ДАЛЕКО" id="c715" />;
-export const Work: React.FC = () => <Reason src="hg/c7_work.mp4" word="НА РАБОТЕ" id="c716" />;
+export const Far: React.FC = () => <Reason src="hg/c0_train_window.mp4" word="ДАЛЕКО" id="c715" />;
+export const Work: React.FC = () => <Reason src="hg/c7_work_real.mp4" word="НА РАБОТЕ" id="c716" />;
 
 // 7.17 «и их мало.» — the «1,5» figures alone in the studio.
 export const Few: React.FC = () => {
