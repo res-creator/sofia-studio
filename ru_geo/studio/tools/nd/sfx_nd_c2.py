@@ -1,0 +1,36 @@
+"""SFX for nd ch.2 «ЭКСПЕРИМЕНТ НА ПОЛМИЛЛИОНА» (builder A; soft, sparse; level set by mix_audio.py). Usage: sfx_nd_c2.py <dur_s> <out.wav>"""
+import sys, numpy as np
+from sfx_common import *  # noqa
+S = shots("nd_c2"); st = lambda n: S[[k for k, v in S.items() if v[2] == n][0]][0]; ln = lambda n: (lambda v: v[1] - v[0])(S[[k for k, v in S.items() if v[2] == n][0]])
+T = lambda t: t - 4162 / 30
+def chip(f=700): return pop(f, 0.08)
+def paper(dur=0.35): return whoosh(dur, 1200, 3000, 0.4)
+def coin(f=2200, dur=0.25):
+    n = int(SR * dur); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.48 * t)) * np.exp(-t / 0.05)
+def step(): return thump(140, 0.12)
+add(st("card"), hit(0.9), 0.12)
+add(st("campus"), bed(ln("campus"), 500, 0.5), 0.3)
+for i in range(3): add(T(140.84) + i * 7 / 30, chip(600 + 60 * i), 0.06)
+m = st("merge"); add(m, paper(0.4), 0.07); add(T(146.38), paper(0.4), 0.07); add(T(149.3), chip(700), 0.07); add(T(150.3), chip(800), 0.07)
+add(st("meeting"), bed(ln("meeting"), 320, 0.6), 0.3); add(T(154.72), chip(600), 0.06)
+add(T(156.02), chip(500), 0.06); add(T(157.76), chip(500), 0.06); add(T(163.22), thump(85, 0.3), 0.10)
+add(st("walk"), bed(ln("walk"), 450, 0.6), 0.3)
+add(T(166.52), pop(700, 0.1), 0.08)
+for t in [167.76, 168.78, 169.54]: add(T(t), chip(650), 0.07)
+add(T(170.64), paper(0.25), 0.07)
+for i in range(7): add(T(171.62) + i * 0.27, step(), 0.05)
+for i in range(7): add(T(175.78) + i * 0.27, step(), 0.05)
+add(T(181.02), whoosh(0.6, 300, 1500, 0.5), 0.06)
+add(st("cash"), bed(ln("cash"), 350, 0.5), 0.3); add(T(185.9), thump(90, 0.3), 0.11)
+for i in range(3): add(T(185.9) + (2 + 4 * i) / 30, coin(1900 + 150 * i, 0.22), 0.05)
+add(st("rub"), bed(ln("rub"), 350, 0.5), 0.3); add(T(191.6), coin(1500, 0.3), 0.08)
+for i in range(14): add(T(197.88) - 0.13 + i * 0.4, coin(1700 + 30 * i, 0.18), 0.04)
+for i in range(5): add(T(197.88) - 0.13 + i * 14 / 30, paper(0.2), 0.05)
+add(T(202.84), chip(500), 0.07)
+add(st("up"), bed(ln("up"), 300, 0.5), 0.25)
+add(T(208.12), chip(700), 0.07); add(T(209.7), coin(2000, 0.2), 0.05); add(T(210.74), paper(0.25), 0.07); add(T(212.8), whoosh(0.6, 300, 1500, 0.5), 0.06)
+add(st("team"), bed(ln("team"), 400, 0.5), 0.3)
+for t in [218.02, 218.8, 219.9]: add(T(t), chip(650), 0.06)
+o = st("office"); add(o, bed(ln("office"), 400, 0.5), 0.3); add(o + ln("office") - 0.8, riser(0.9), 0.08)
+write(sys.argv[2])
