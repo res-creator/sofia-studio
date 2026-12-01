@@ -9,6 +9,10 @@ start = next(i for i, l in enumerate(L) if l.startswith('## ХОЛОДНЫЙ С�
 for l in L[start:]:
     t = l.strip()
     if t.startswith('## '): items.append(dict(kind='chapter', title=t[3:])); continue
+    if t.startswith('>>') and '"pause"' in t:  # >> {"pause":N} = N s without voice (music pause)
+        m = re.search(r'"pause"\s*:\s*([\d.]+)', t)
+        if m: items.append(dict(kind='pause', s=float(m.group(1))))
+        continue
     if not t or t.startswith(('---', '#', '|', '>>')): continue
     tags = re.findall(r'\[([a-z ]+)\]', t); txt = re.sub(r'\s+', ' ', re.sub(r'\[[a-z ]+\]', '', t)).strip()
     if txt: items.append(dict(kind='voice', text=txt, tags=tags))
@@ -30,6 +34,7 @@ for it in items:
     if it['kind'] == 'chapter':
         if segs: sil(1.6)
         segs.append(dict(kind='chapter', t=round(t, 2), title=it['title'])); sil(1.0); continue
+    if it['kind'] == 'pause': sil(it['s']); continue
     k += 1; h = hashlib.md5(it['text'].encode()).hexdigest()[:10]; raw = f'{O}/c/{h}.mp3'; wav = f'{O}/c/{h}.wav'
     if not os.path.exists(raw): tts(it['text'], raw); print(k, len(it['text']), flush=True)
     if not os.path.exists(wav): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', FX, '-ar', '48000', '-ac', '1', wav], check=True)
