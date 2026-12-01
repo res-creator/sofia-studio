@@ -1,4 +1,6 @@
-# EP26 upload kit — How It's Run (DRAFT, before critic and voice)
+# EP26 upload kit — How It's Run
+
+**Status:** voiced and rendered (Dec 1 2026). Files: indiancreek_final.mp4 (sent in chat), indiancreek_cover_A.jpg (main) / indiancreek_cover_B.jpg (A/B), indiancreek_subtitles_en.srt, pinned_comment.txt, CREDITS.md. Cover/aerials use USGS National Map imagery (not NAIP).
 
 **Estimated length:** ~11:00 (1,540 words at ~150 wpm + chapter cards). Final times come from the timeline after the voice is recorded.
 
@@ -15,13 +17,14 @@ Indian Creek Village, just outside Miami, has 89 residents by its own count, a 1
 
 So how does a town this small actually work, and who pays for it? We go back to a 1920s mangrove island that became a golf club, then a town in 1939 to avoid being annexed by its neighbor. We look inside the village's own budget: about $4.6 million a year on public safety, two-thirds of all spending and around $50,000 per resident. We follow the fight over who should pay for the police, the record sales from Julio Iglesias to Jeff Bezos and a $170 million Mark Zuckerberg purchase, and the strangest detail of all: an island of mansions that still runs on septic tanks.
 
-Chapters (estimated, update after the voice)
-0:00 89 people, 16 police
-0:57 1. A golf course with a town attached
-3:08 2. The police that never sleeps
-5:19 3. Who pays for the police?
-7:13 4. The most expensive dirt in America
-8:43 5. Everything except a sewer
+Chapters
+0:00 89 residents, 16 police
+0:52 A golf course with a town attached
+2:42 The police that never sleeps
+4:28 Who pays for the police?
+6:04 The most expensive dirt in America
+7:31 Everything except a sewer
+8:57 So how does it run?
 
 Main sources
 - Indian Creek Village Annual Comprehensive Financial Report, fiscal year 2024 (Florida Auditor General)
@@ -55,7 +58,7 @@ If the owner makes it in ChatGPT: attach the Hong Kong thumbnail as style refere
 ## Honesty notes
 - Population: 89 is the village's own figure (FY2022–2024 statistical tables); the 2020 Census counted 84.
 - "Sixteen police officers" = 16 "police personnel and officers" in the village report (not all sworn).
-- The 2011 audit quote and "butlers with badges" are attributed to Miami New Times.
+- The 2011 audit quote and "(cut: not confirmed)" are attributed to Miami New Times.
 - The club case: the trial court found the assessments invalid and the 2017 appeal left that standing (re-read the opinion before recording).
 - The film never ties a house or lot to a named owner.
 - Prop 40 was rejected on Nov 3, 2026; the film says so.

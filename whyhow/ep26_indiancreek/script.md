@@ -25,7 +25,9 @@ Voice notes (spell phonetically in SCRIPT_EN.csv): Bündchen = BOOND-chen; Igles
 
 **A006** Start with the map. Indian Creek sits in Biscayne Bay, between Miami Beach and the mainland. One short bridge connects it to the town of Surfside. That bridge is the only way in by car. [6][7]
 
-**A007** The island is about three hundred acres. And most of it isn't houses at all. More than eighty percent is a private golf course. [8]
+**A007** The island is about three hundred acres.
+
+**A007B** And most of it isn't houses at all. More than eighty percent is a private golf course.
 
 **A008** The homes, roughly forty of them, sit around the edge of that golf course, and almost every one of them is on the water. [9][10]
 

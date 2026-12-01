@@ -5,7 +5,8 @@ A003,0,60,"You can't drive in unless you're invited. There's nowhere to park. Ge
 A004,0,60,"This is Indian Creek Village, Florida. Jeff Bezos bought here. So did Mark Zuckerberg. People call it the Billionaire Bunker. But it's not just a gated community. It's a real town, with a mayor, a council, a budget and a police chief."
 A005,0,60,"It's just a very, very small one. So let's see how it actually works."
 A006,0,60,"Start with the map. Indian Creek sits in Biscayne Bay, between Miami Beach and the mainland. One short bridge connects it to the town of Surfside. That bridge is the only way in by car."
-A007,0,60,The island is about three hundred acres. And most of it isn't houses at all. More than eighty percent is a private golf course.
+A007,0,60,The island is about three hundred acres.
+A007B,0,60,And most of it isn't houses at all. More than eighty percent is a private golf course.
 A008,0,60,"The homes, roughly forty of them, sit around the edge of that golf course, and almost every one of them is on the water."
 A008B,0,60,"And because it's a town, it keeps official statistics like any other. Its water utility, for example, has exactly thirty-nine customers."
 A008C,0,60,"Its official report also notes, with a straight face, that the village has no parking areas at all."

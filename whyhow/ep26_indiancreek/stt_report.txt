@@ -1,0 +1,59 @@
+A001 0.872 replace: eighty nine -> 89 | replace: sixteen -> 16
+A002 0.783 replace: twenty twenty four -> 2024 | replace: thirteen hundred -> 1 300 | replace: fifteen -> 15
+A003 1.000 
+A004 1.000 
+A005 1.000 
+A006 1.000 
+A007 0.769 replace: three hundred -> 300
+A007B 0.909 replace: eighty percent -> 80
+A008 0.958 replace: forty -> 40
+A008B 0.930 replace: thirty nine -> 39
+A008C 1.000 
+A009 0.923 replace: a hundred -> 100 | replace: nineteen twenties -> 1920s
+A010 0.875 replace: nineteen thirty nine -> 1939
+A011 0.845 replace: seventeen -> 17 | replace: a hundred and eighty -> 180 | replace: nineteen thirty nine -> 1939
+A012 1.000 
+A012B 0.949 replace: five thousand -> 5 000
+A013 1.000 
+A014 1.000 
+A015 1.000 
+A016 0.906 replace: twenty four -> 24 | replace: seven -> 7
+A017 0.865 replace: sixteen -> 16 | replace: eighty nine -> 89
+A017B 1.000 
+A018 0.894 replace: sixteen -> 16 | replace: eighty nine -> 89
+A019 0.836 replace: do -> did | replace: twenty twenty four -> 2024 | replace: eighty eight -> 88
+A020 0.933 replace: thirteen hundred -> 1 300
+A020B 0.818 replace: twenty fifteen -> 2015 | replace: two hundred -> 200 | replace: six -> 6
+A020C 1.000 
+A021 1.000 
+A022 0.939 replace: twenty eleven -> 2011
+A023 1.000 
+A024 0.754 replace: twenty twenty four -> 2024 | replace: four point six -> 4 6 | delete: dollars ->  | replace: fifty thousand dollars -> 50 000
+A026 0.827 replace: eight hundred and eighty five -> 885 | delete: dollars ->  | replace: six dollars -> 6 | replace: five -> 5 | delete: dollars -> 
+A027B 1.000 
+A028 1.000 
+A029 0.885 replace: twenty ten -> 2010 | replace: ninety seven percent -> 97
+A030 0.706 replace: that -> they | replace: twenty five thousand dollars -> 25 000 | replace: thirty three -> 33 | replace: thirty thousand dollars -> 30 000 | replace: eight hundred and forty thousand -> 840 000 | replace: thirty -> 30
+A031 0.965 replace: twenty seventeen -> 2017
+A032 1.000 
+A033 0.889 replace: nineteen seventy nine -> 1979
+A034 0.829 replace: twenty twenty -> 2020 | replace: gisele -> giselle | replace: seventeen -> 17
+A034B 0.884 insert:  -> a | replace: thirty two -> 32 | delete: dollars -> 
+A035 0.760 replace: twenty twenty three -> 2023 | replace: sixty eight -> 68 | delete: dollars ->  | replace: twenty twenty four -> 2024
+A036 0.706 replace: twenty twenty five -> 2025 | replace: a hundred and five -> 105 | delete: dollars -> 
+A037 0.853 replace: twenty twenty six -> 2026 | replace: a hundred and seventy -> 170 | delete: dollars -> 
+A038 1.000 
+A039 0.947 replace: twenty twenty six -> 2026
+A040 1.000 
+A041 1.000 
+A042 1.000 
+A043 0.952 replace: belong -> belonged
+A044 0.957 replace: ten -> 10 | delete: dollars -> 
+A044B 0.958 replace: thirty -> 30 | delete: dollars -> 
+A045 0.941 replace: twenty twenty five -> 2025
+A046 1.000 
+A047 1.000 
+A047B 0.951 replace: eighty six -> 86
+A048 1.000 
+A049 0.897 replace: eighty nine -> 89
+A050 1.000 
