@@ -3191,19 +3191,6 @@
    "credit": "Coverr"
   },
   {
-   "name": "bt/c4_mill",
-   "chapter": "bt_c4",
-   "local": "raw/bt/px387772.mp4",
-   "download": "https://cdn.pixabay.com/video/2026/11/08/387772_large.mp4",
-   "ss": 1.0,
-   "dur": 1.7,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-387772/",
-   "author": "Skumarvisuals",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Skumarvisuals"
-  },
-  {
    "name": "bt/c4_valve",
    "chapter": "bt_c4",
    "local": "raw/bt/px43629.mp4",
@@ -8871,6 +8858,21 @@
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / Coverr-Free-Footage",
    "note": "real footage, replaces an AI-generated clip (Dec 1 2026; Pixabay isAiGenerated=false)"
+  },
+  {
+   "name": "bt/c4_mill_real",
+   "chapter": "bt_c4",
+   "local": "raw/bt/px784.mp4",
+   "download": "https://cdn.pixabay.com/video/2015/09/16/784-139519770_large.mp4",
+   "ss": 10.1,
+   "dur": 1.7,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-784/",
+   "author": "Vimeo-Free-Videos",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Vimeo-Free-Videos",
+   "note": "real footage, replaces an AI-generated clip (Dec 1 2026; Pixabay isAiGenerated=false); letterbox bars and sack print cropped",
+   "vf": "crop=1728:972:96:60,scale=1920:1080:flags=lanczos"
   }
  ],
  "photos": [

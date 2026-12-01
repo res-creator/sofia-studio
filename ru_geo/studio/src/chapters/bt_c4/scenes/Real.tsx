@@ -72,10 +72,10 @@ export const WheatEars: React.FC = () => {
   );
 };
 
-// 4.05 «Зерно стало мукой.» — grain ground on a stone mill (real, hands only).
+// 4.05 «Зерно стало мукой.» — grain poured from a sack into a windmill hopper (real, Pixabay 784; replaced an AI clip Dec 1 2026).
 export const Mill: React.FC = () => (
   <BtGrade look="field" id="g405" top={<Kicker text="→ МУКА" x={1810} y={880} at={at("mill", 316.32)} size={80} color={C.lime} anchor="right" />}>
-    <Footage src="bt/c4_mill.mp4" scale={[1.1, 1.16]} vignette={0} />
+    <Footage src="bt/c4_mill_real.mp4" scale={[1.1, 1.16]} vignette={0} />
   </BtGrade>
 );
 
