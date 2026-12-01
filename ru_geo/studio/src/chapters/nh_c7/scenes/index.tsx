@@ -52,8 +52,8 @@ const Escheat: React.FC = () => {
           { text: "ИЛИ НИКТО НЕ ПРИНЯЛ НАСЛЕДСТВО", at: 54, tick: 62 },
           { text: "ИЛИ ВСЕ ОТКАЗАЛИСЬ", at: 112, tick: 120 },
         ]} />
-        <Kicker text="ИМУЩЕСТВО НАЗЫВАЮТ" x={1250} y={680} at={169} size={48} anchor="center" />
-        <Stamp text="ВЫМОРОЧНОЕ" x={1250} y={760} at={194} size={84} color={NH.kin} rot={-6} />
+        <Kicker text="ИМУЩЕСТВО НАЗЫВАЮТ" x={1250} y={750} at={169} size={48} anchor="center" />
+        <Stamp text="ВЫМОРОЧНОЕ" x={1250} y={830} at={194} size={84} color={NH.kin} rot={-6} />
       </AbsoluteFill>
     </NhGrade>
   );
