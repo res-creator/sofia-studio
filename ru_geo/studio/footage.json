@@ -2268,19 +2268,6 @@
    "credit": "Pixabay / santorihan"
   },
   {
-   "name": "ws/c5_dinner",
-   "chapter": "ws_c5",
-   "local": "raw/ws/px201947.mp4",
-   "download": "https://cdn.pixabay.com/video/2024/02/25/201947-916877801_small.mp4",
-   "ss": 2.0,
-   "dur": 6.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-201947/",
-   "author": "Visual_Laurence",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Visual_Laurence"
-  },
-  {
    "name": "ws/c2_autumn",
    "chapter": "ws_c2",
    "local": "raw/ws/px57245.mp4",
@@ -8873,6 +8860,20 @@
    "credit": "Pixabay / Vimeo-Free-Videos",
    "note": "real footage, replaces an AI-generated clip (Dec 1 2026; Pixabay isAiGenerated=false); letterbox bars and sack print cropped",
    "vf": "crop=1728:972:96:60,scale=1920:1080:flags=lanczos"
+  },
+  {
+   "name": "ws/c5_dinner_real",
+   "chapter": "ws_c5",
+   "local": "raw/ws/px3152.mp4",
+   "download": "https://cdn.pixabay.com/video/2016/05/12/3152-166336023_large.mp4",
+   "ss": 2.0,
+   "dur": 6.0,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-3152/",
+   "author": "Life-Of-Vids",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Life-Of-Vids",
+   "note": "real footage, replaces an AI-generated clip (Dec 1 2026; Pixabay isAiGenerated=false)"
   }
  ],
  "photos": [

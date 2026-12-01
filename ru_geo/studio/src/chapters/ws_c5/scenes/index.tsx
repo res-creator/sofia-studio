@@ -67,7 +67,7 @@ const Madrid: React.FC = () => {
 };
 
 // 5.04 «Испанская Варя ужинает в десять вечера, и мама её не ругает. Отчасти, считают некоторые экономисты, виноваты часы, отчасти
-// длинный обед.» — late warm restaurant at night (no faces) with a clock plate 19:00 → 22:00; then a long lunch table (hands only).
+// длинный обед.» — candle-lit restaurant table at night, guests out of focus (real, Pixabay 3152; replaced an AI clip Dec 1 2026) with a clock plate 19:00 → 22:00; then a long lunch table (hands only).
 const Dinner: React.FC = () => {
   const f = useCurrentFrame();
   return (
@@ -76,7 +76,7 @@ const Dinner: React.FC = () => {
       <Tag text="ОТЧАСТИ — ЧАСЫ" sub="считают некоторые экономисты" x={110} y={760} at={226} size={50} dot={C.lime} />
       <Tag text="ОТЧАСТИ — ДЛИННЫЙ ОБЕД" x={110} y={930} at={274} size={50} dot="#FFC46B" />
     </>}>
-      <Sequence durationInFrames={138}><Footage src="ws/c5_dinner.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0} /></Sequence>
+      <Sequence durationInFrames={138}><Footage src="ws/c5_dinner_real.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0} /></Sequence>
       <Sequence from={138}><Footage src="ws/c5_lunch.mp4" scale={[1.06, 1.12]} pan={[[10, 0], [-20, 0]]} vignette={0} /></Sequence>
     </WsGrade>
   );
