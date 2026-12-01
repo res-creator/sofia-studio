@@ -7,7 +7,7 @@
 # thin bed at 516–520 s lifted + SFX bus low-passed 4 kHz; −14 LUFS, TP ≤ −1.5 dBTP) = <workdir>/full_mix.wav.
 # Video: chapter mp4s concatenated by stream copy (17751 frames = 591.7 s) + new audio (AAC 320k) = <workdir>/full.mp4 (a temporary
 # master, deleted at the end to save disk; the chapter files stay in out/episodes/ai_stipend).
-# Outputs in out/episodes/ai_stipend: ai_stipend_1080p_yt.mp4 (2-pass 5 Mb/s, < 380 MiB), ai_stipend_share.mp4 (720p, 2-pass 520 kb/s, ≤ 49 MB).
+# Outputs in out/episodes/ai_stipend: ai_stipend_1080p_yt.mp4 (2-pass 5 Mb/s, < 380 MiB), ai_stipend_share.mp4 (720p, 2-pass 520 kb/s, ≤ 49 MB; AAC 96k overshoots, so its audio gets an extra −3 dB limiter: −14.2 LUFS, TP −1.7).
 set -e
 S=$(realpath "$1"); mkdir -p "$S/sfx"
 ST=$(cd "$(dirname "$0")/../.." && pwd); EP=$ST/../ai_stipend; O=$ST/out/episodes/ai_stipend
@@ -29,7 +29,7 @@ ffmpeg -v error -y -i full.mp4 -i full_mix.wav -map 0:v -map 1:a -c:v libx264 -p
 mv $O/ai_stipend_1080p_yt.part.mp4 $O/ai_stipend_1080p_yt.mp4
 echo share $(date)
 ffmpeg -v error -y -i full.mp4 -map 0:v -vf scale=1280:720:flags=lanczos -c:v libx264 -preset slow -b:v 520k -maxrate 1100k -bufsize 1600k -profile:v high -pix_fmt yuv420p -g 60 -pass 1 -passlogfile sh2p -an -f mp4 /dev/null
-ffmpeg -v error -y -i full.mp4 -i full_mix.wav -map 0:v -map 1:a -vf scale=1280:720:flags=lanczos -c:v libx264 -preset slow -b:v 520k -maxrate 1100k -bufsize 1600k -profile:v high -pix_fmt yuv420p -g 60 -pass 2 -passlogfile sh2p -c:a aac -b:a 96k -ar 48000 -t $D -movflags +faststart $O/ai_stipend_share.part.mp4
+ffmpeg -v error -y -i full.mp4 -i full_mix.wav -map 0:v -map 1:a -vf scale=1280:720:flags=lanczos -c:v libx264 -preset slow -b:v 520k -maxrate 1100k -bufsize 1600k -profile:v high -pix_fmt yuv420p -g 60 -pass 2 -passlogfile sh2p -af "aresample=192000,alimiter=limit=0.7:attack=2:release=60:level=false,aresample=48000" -c:a aac -b:a 96k -ar 48000 -t $D -movflags +faststart $O/ai_stipend_share.part.mp4
 mv $O/ai_stipend_share.part.mp4 $O/ai_stipend_share.mp4
 rm -f yt2p* sh2p* full.mp4
 echo ENCDONE $(date)
