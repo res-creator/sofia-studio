@@ -8255,19 +8255,6 @@
    "credit": "Pixabay / My_Walking_Diary"
   },
   {
-   "name": "pn/c2_waiting",
-   "chapter": "pn_c2",
-   "local": "raw/pn/px10874.mp4",
-   "download": "https://cdn.pixabay.com/video/2017/07/23/10874-226635348_large.mp4",
-   "ss": 4.0,
-   "dur": 8.1,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-10874/",
-   "author": "Life-Of-Vids",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Life-Of-Vids"
-  },
-  {
    "name": "pn/c4_build",
    "chapter": "pn_c4",
    "local": "raw/pn/px42924.mp4",
@@ -8864,6 +8851,19 @@
    "author": "Coverr-Free-Footage",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / Coverr-Free-Footage"
+  },
+  {
+   "name": "pn/c2_waiting",
+   "chapter": "pn_c2",
+   "local": "raw/pn/px10874.mp4",
+   "download": "https://cdn.pixabay.com/video/2017/07/23/10874-226635348_large.mp4",
+   "ss": 5.5,
+   "dur": 8.1,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-10874/",
+   "author": "Life-Of-Vids",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Life-Of-Vids"
   }
  ],
  "photos": [

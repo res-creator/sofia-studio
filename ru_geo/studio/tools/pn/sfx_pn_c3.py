@@ -1,0 +1,26 @@
+"""SFX for pn ch.3 «ПОД ЗЕМЛЁЙ И НА ВОДЕ» (builder A; soft, sparse). Usage: sfx_pn_c3.py <dur_s> <out.wav>. Cues = chapter-local frames / 30."""
+import sys, numpy as np
+from sfx_common import *  # noqa
+S = shots("pn_c3"); st = lambda n: S[[k for k, v in S.items() if v[2] == n][0]][0]; ln = lambda n: (lambda v: v[1] - v[0])(S[[k for k, v in S.items() if v[2] == n][0]])
+F = lambda c: c / 30
+def chip(f=700): return pop(f, 0.08)
+def num(): return thump(85, 0.3)
+add(0, hit(0.9), 0.12)
+add(0, bed(F(188), 180, 0.8), 0.35); add(F(107), chip(900), 0.07); add(F(131), chip(450), 0.08); add(F(158), whoosh(0.5, 1500, 250, 0.5), 0.08); add(F(163), thump(60, 0.4), 0.1)
+add(st("escalator"), bed(ln("escalator"), 250, 0.7), 0.32); add(F(190), whoosh(0.35, 1200, 3000, 0.4), 0.05); add(F(371), num(), 0.12)
+add(st("carriage"), bed(ln("carriage"), 200, 0.8), 0.35); add(F(508), num(), 0.11)
+add(F(632), whoosh(0.5, 300, 1000, 0.5), 0.05); add(F(636), num(), 0.11); add(F(703), whoosh(0.4, 900, 300, 0.4), 0.05); add(F(753), chip(620), 0.06)
+add(st("crowded"), bed(ln("crowded"), 300, 0.8), 0.35)
+add(st("rushhour"), bed(ln("rushhour"), 350, 0.7), 0.32); add(F(902), chip(700), 0.07); add(F(950), chip(780), 0.07); add(F(990), chip(560), 0.06)
+add(st("forty"), whoosh(1.4, 200, 700, 0.6), 0.08); add(F(1040), chip(600), 0.06); add(F(1058), chip(700), 0.06); add(F(1102), num(), 0.12)
+add(F(1259), num(), 0.10); add(F(1369), num(), 0.10); add(F(1371), chip(900), 0.06); add(F(1417), whoosh(0.5, 300, 1200, 0.5), 0.05); add(F(1437), chip(620), 0.06)
+add(st("delhi"), bed(ln("delhi"), 400, 0.6), 0.3); add(F(1555), chip(640), 0.05)
+add(st("trains"), bed(ln("trains"), 300, 0.7), 0.3); add(F(1663), chip(600), 0.05); add(F(1736), chip(480), 0.06)
+add(st("cruise"), bed(ln("cruise") + ln("wake"), 350, 0.8), 0.35); add(F(1799), num(), 0.12); add(F(1891), chip(560), 0.05)
+add(F(1993), num(), 0.11); add(F(2090), chip(640), 0.06)
+add(st("station"), bed(ln("station") + ln("ice"), 600, 0.6), 0.3)
+for i in range(5): add(F(2202 + 2 * i), chip(700 + 30 * i), 0.04)
+for i in range(8): add(F(2284 + 2 * i), chip(600 + 30 * i), 0.04)
+add(F(2356), whoosh(0.6, 300, 1500, 0.4), 0.05); add(F(2360), chip(880), 0.07)
+e = st("sun") + ln("sun"); add(e - 1.6, riser(1.6), 0.10); add(e - 0.03, hit(0.9), 0.2)
+write(sys.argv[2])

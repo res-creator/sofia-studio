@@ -1,0 +1,26 @@
+"""SFX for pn ch.2 «ГОРОД В НЕБЕ» (builder A; soft, sparse). Usage: sfx_pn_c2.py <dur_s> <out.wav>. Cues = chapter-local frames / 30."""
+import sys, numpy as np
+from sfx_common import *  # noqa
+S = shots("pn_c2"); st = lambda n: S[[k for k, v in S.items() if v[2] == n][0]][0]; ln = lambda n: (lambda v: v[1] - v[0])(S[[k for k, v in S.items() if v[2] == n][0]])
+F = lambda c: c / 30
+def chip(f=700): return pop(f, 0.08)
+def num(): return thump(85, 0.3)
+add(0, hit(0.9), 0.12)
+add(F(30), bed(F(62) - F(30) + 0.3, 700, 0.5), 0.3); add(F(36), whoosh(1.0, 300, 1200, 0.4), 0.05)
+add(st("iata"), hum(ln("iata"), 110), 0.18); add(F(64), whoosh(0.35, 1200, 3000, 0.4), 0.05); add(F(203), num(), 0.12)
+add(st("formula"), bed(ln("formula"), 400, 0.5), 0.3)
+for c, fq in [(309, 620), (325, 720), (393, 820)]: add(F(c), chip(fq), 0.08)
+p = st("planes")
+for i in range(40): add(p - 1 + i * 0.06, tick(2600 + 15 * i, 0.008), 0.012)
+add(F(563), num(), 0.12); add(F(636), chip(700), 0.06); add(F(714), chip(820), 0.06)
+add(st("queue"), hum(ln("queue"), 100), 0.18); add(F(858), chip(600), 0.05); add(F(902), chip(700), 0.05)
+add(F(959), whoosh(2.4, 200, 800, 0.5), 0.05); add(F(984), chip(560), 0.06); add(F(1030), num(), 0.12)
+add(st("estonia"), bed(ln("estonia"), 500, 0.5), 0.3); add(F(1086), chip(700), 0.05)
+add(st("forecast"), hum(ln("forecast"), 105), 0.18); add(F(1242), num(), 0.12)
+fl = st("flow")
+for i in range(6): add(fl + i * 1.0, tick(1300, 0.03), 0.05); add(fl + i * 1.0 + 0.5, pop(500, 0.05), 0.03)
+add(F(1394), num(), 0.11); add(F(1460), num(), 0.10)
+add(st("landing"), bed(ln("landing"), 220, 0.7), 0.35); add(F(1562), chip(760), 0.07); add(F(1580), chip(820), 0.07); add(F(1680), chip(600), 0.05)
+add(st("wake"), hum(ln("wake"), 110), 0.22); add(st("wake"), bed(ln("wake"), 400, 0.4), 0.25); add(F(1867), chip(500), 0.06)
+e = st("wake") + ln("wake"); add(e - 1.6, riser(1.6), 0.10); add(e - 0.03, hit(0.9), 0.2)
+write(sys.argv[2])
