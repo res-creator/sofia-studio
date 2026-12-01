@@ -13,6 +13,13 @@ Owner talks Russian; answer in Russian, simply. Read CLAUDE.md, whyhow/README.md
   - ep26_indiancreek — "This Miami Island Has 89 Residents and 16 Police. Who Are They Guarding It From?"
   Each folder has script.md, SOURCES.md, VISUALS.md, upload_kit.md. Open checks before voicing are listed at the end of each SOURCES.md / the revision notes (e.g. Kalaupapa: have residents returned? Indian Creek: "$25,000 per home lot" figure unconfirmed; Colma: FY2025-26 revenue share, SB 549 appeal; Vernon: Farmer John mural / Village Park photos via Flickr CC).
 
+## Session Dec 1 2026
+- EP23 Vernon, EP24 Kalaupapa, EP25 Colma, EP26 Indian Creek: ALL FINISHED (voice, render, covers A/B, SRT, pinned comment, CREDITS, upload kit). Final MP4s are NOT in git (sent to the owner in chat).
+- Facts re-checked: Kalaupapa return home still unconfirmed (hedged line kept); Colma: tribes DID appeal (script updated); Indian Creek: "butlers with badges" cut (unconfirmed), audit "out of control" kept; $25,000/lot from the court opinion.
+- Fish lessons: never write a respelling in ALL CAPS in say.json (Fish spells the letters: "KOHL-mah" -> "K-O-H-L ma"); Fish sometimes drops the 2nd sentence of a paragraph: split the paragraph (A007/A007B) or join with a colon, then re-voice.
+- Indian Creek aerials: USGS The National Map export service (public domain, no login): basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=...&bboxSR=4326&imageSR=3857&size=1920,1080&format=jpg&f=image — each crop counts as its own photo.
+- mix.py sometimes fails once at the loudnorm step (raw wav not found): just run it again.
+
 ## Session Nov 30 2026 (late)
 - EP23 Vernon DONE: vernon_final.mp4 (9:08, -14 LUFS; NOT in git, sent to the owner in chat), covers A/B, SRT, pinned comment, CREDITS, upload kit with real chapters. No Artifact download page made this time.
 - Renderer: photo motion A/C/D/E implemented in atlaskit/scenes.js (`motion`, `spot`, `fit`, `img2`); shots.js beats now accept `cutN`.
