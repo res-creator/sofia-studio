@@ -1,4 +1,4 @@
-"""Download + prep + register footage for internet_off (pn).
+"""Download + prep + register footage for internet_off (io).
   python3 tools/io/fetch.py px <pixabay_id> <name> <ss> <dur> [speed] [chapter]
   python3 tools/io/fetch.py cv <coverr_id> <name> <ss> <dur> [speed] [chapter]
 Raw file -> raw/io/, prepared clip -> public/footage/io/<name>.mp4 (tools/io/prep_io.sh, CRF 23), record appended to footage.json

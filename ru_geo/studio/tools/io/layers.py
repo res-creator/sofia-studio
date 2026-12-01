@@ -1,7 +1,7 @@
-"""pn (copy of tools/fb/layers_b.py): split a photo into depth layers for CSS 2.5D parallax (no WebGL; DepthPhoto renders black with the current headless
+"""io (copy of tools/fb/layers_b.py): split a photo into depth layers for CSS 2.5D parallax (no WebGL; DepthPhoto renders black with the current headless
 Chromium here). Usage: python3 -I tools/io/layers.py <img.jpg> <depth.png> <out_prefix> [t1,t2,...]   (thresholds 0..1, white = near)
 Writes <out_prefix>_L0.jpg (background, near parts inpainted away) and <out_prefix>_L1.png … (RGBA, everything nearer than t_k,
-feathered alpha). Use with src/lib/pn/Depth25.tsx."""
+feathered alpha). Use with src/lib/io/Depth25.tsx."""
 import sys, numpy as np, cv2
 img = cv2.imread(sys.argv[1]); dep = cv2.imread(sys.argv[2], cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255.0
 dep = cv2.resize(dep, (img.shape[1], img.shape[0])); out = sys.argv[3]

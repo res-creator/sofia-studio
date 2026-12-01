@@ -1,4 +1,4 @@
-"""pn copy of tools/nh/sfx_common.py (soft synth SFX, bus low-passed at 3.5 kHz). Level vs voice is enforced in tools/io/mix_audio.py (SFX ≥ 18 dB under the voice)."""
+"""io copy of tools/nh/sfx_common.py (soft synth SFX, bus low-passed at 3.5 kHz). Level vs voice is enforced in tools/io/mix_audio.py (SFX ≥ 18 dB under the voice)."""
 """Shared synth + cue helpers for agent C chapter SFX (copied from tools/sfx_c0_cold_open.py, low-pass vectorised).
 Imported by tools/sfx_c3_wind.py and tools/sfx_c4_jeddah.py. Shot starts are read from the chapter's timeline.ts."""
 import numpy as np, sys, os, wave

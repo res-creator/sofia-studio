@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Editor pass, «Мы остановили время. Где сейчас все 8 миллиардов людей?» (pn, Dec 1 2026; copy of tools/nd/assemble_nd.sh): the 8 chapter
+# Editor pass, «Интернет выключили на сутки. Что сломается первым?» (io, Dec 1 2026; copy of tools/nd/assemble_nd.sh): the 8 chapter
 # videos -> one film with ONE continuous sound mix (the per-chapter mixes are dropped).
 #   tools/io/assemble_io.sh <workdir>     (run detached, nice, one encode at a time)
 # Audio (AUDIO=1 to rebuild): SFX cue sheets tools/io/sfx_pn_cN.py -> tools/io/sfx_bus_io.py (one bus, 24 dB under the voice, ducked

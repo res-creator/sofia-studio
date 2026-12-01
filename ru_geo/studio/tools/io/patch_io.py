@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pn copy of tools/nd/patch_nd.py (editor pass, internet_off, Dec 1 2026): chapter mp4 = out/episodes/internet_off/<slug>.mp4, CONC workers (default 2), splice CRF 16.
+"""io copy of tools/nd/patch_nd.py (editor pass, internet_off, Dec 1 2026): chapter mp4 = out/episodes/internet_off/<slug>.mp4, CONC workers (default 2), splice CRF 16.
 Ranges used: see the comment block at the end of this file.
 Re-render only some frame ranges of a finished chapter and splice them into its mp4 (audio stream kept bit-exact).
 

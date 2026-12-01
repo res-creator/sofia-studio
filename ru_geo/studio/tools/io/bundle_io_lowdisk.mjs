@@ -1,4 +1,4 @@
-// Low-disk bundler for internet_off (pn), copy of tools/ws/bundle_ws_lowdisk.mjs: bundles src/io with an EMPTY public dir (nothing copied),
+// Low-disk bundler for internet_off (io), copy of tools/ws/bundle_ws_lowdisk.mjs: bundles src/io with an EMPTY public dir (nothing copied),
 // then hard-links every file of public/ into <outDir>/public (needs ~no extra disk).
 //   node tools/io/bundle_io_lowdisk.mjs <outDir>
 import { bundle } from "@remotion/bundler";

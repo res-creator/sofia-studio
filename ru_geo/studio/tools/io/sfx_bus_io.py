@@ -1,4 +1,4 @@
-"""Editor pass (internet_off, Dec 1 2026): ONE continuous SFX bus for the whole film from the 8 chapter cue sheets (pn copy of tools/nd/sfx_bus_nd.py).
+"""Editor pass (internet_off, Dec 1 2026): ONE continuous SFX bus for the whole film from the 8 chapter cue sheets (io copy of tools/nd/sfx_bus_nd.py).
    python3 tools/io/sfx_bus_io.py <sfx_dir> <vo.mp3> <out.wav> [target_db_under_voice=24] [duck_db=6]
 <sfx_dir>/io_cN.wav come from tools/io/sfx_pn_cN.py <dur> (same cue sheets as the chapter renders). Each chapter is first matched
 like tools/io/mix_audio.py did (SFX integrated = voice − 18 dB in that window), placed at its frame offset and ducked `duck_db` under

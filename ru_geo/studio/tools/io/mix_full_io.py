@@ -1,4 +1,4 @@
-"""Editor pass (internet_off, Dec 1 2026; pn copy of tools/nd/mix_full_nd.py): ONE continuous final mix for the whole film (replaces the
+"""Editor pass (internet_off, Dec 1 2026; io copy of tools/nd/mix_full_nd.py): ONE continuous final mix for the whole film (replaces the
 8 per-chapter mixes; the chapters' own audio has fades at every boundary and is not used).
   python3 tools/io/mix_full_io.py <workdir> [music_gain_db=-4] [duck_db=6]      needs <workdir>/sfx_full.wav (tools/io/sfx_bus_io.py)
 Voice: ../internet_off/vo_clone/vo.mp3 unchanged at 0. Music: ../internet_off/music_full.wav (one bed, tools/io/music_bed.py; 5 s crossfades

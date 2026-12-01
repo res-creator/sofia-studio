@@ -1,4 +1,4 @@
-"""Listen-check + timings for the pn narration (faster-whisper small, CPU).
+"""Listen-check + timings for the io narration (faster-whisper small, CPU).
   python3 tools/io/vo_check.py            -> ../internet_off/words.json ([start, end, word], film s) + a per-paragraph report
 Decodes vo_clone/vo.mp3 to 16 kHz wav with ffmpeg first, transcribes with word timestamps, then compares each paragraph of
 vo_clone/segments.json with the words recognised inside its window (similarity of normalised letters; numbers are spelled in
@@ -9,7 +9,7 @@ from faster_whisper import WhisperModel
 EP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'internet_off'))
 tmp = os.path.join(EP, 'vo_clone', '_vo16k.wav')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(EP, 'vo_clone', 'vo.mp3'), '-ac', '1', '-ar', '16000', tmp], check=True)
-m = WhisperModel(os.environ.get('WMODEL', 'small'), device='cpu', compute_type='int8', cpu_threads=os.cpu_count())
+m = WhisperModel(os.environ.get("WMODEL", "medium"), device='cpu', compute_type='int8', cpu_threads=os.cpu_count())
 import soundfile as sf
 audio, _sr = sf.read(tmp, dtype='float32')
 segs, _ = m.transcribe(audio, language='ru', word_timestamps=True, beam_size=5, vad_filter=False)

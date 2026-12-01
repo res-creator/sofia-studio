@@ -1,4 +1,4 @@
-"""SFX cue sheet for the pn cold open (synthesized, soft, low-passed; level vs voice set in tools/io/mix_audio.py, ≥ 18 dB under it).
+"""SFX cue sheet for the io cold open (synthesized, soft, low-passed; level vs voice set in tools/io/mix_audio.py, ≥ 18 dB under it).
 Usage: sfx_pn_c0.py <dur_s> <out.wav>. Episode sounds (calm «stopped planet» film, nothing loud): `air` = cabin hum / wind bed,
 `chip` = soft tick when a chip/tag/pin lands, `freeze` = a soft reverse-whoosh + low thump when time stops, `clock` = clock ticks that STOP,
 `dots` = a faint shimmer when a dot grid fills, `num` = low thump under a big number, city/metro beds. The only riser/hit is under the flash."""

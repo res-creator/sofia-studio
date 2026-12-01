@@ -1,4 +1,4 @@
-"""Timing data for the pn narration (run after make_clone_vo.py; then vo_check.py for words.json):
+"""Timing data for the io narration (run after make_clone_vo.py; then vo_check.py for words.json):
   python3 tools/io/film_data.py   -> ../internet_off/film.json (segments + caption ESTIMATES, flat2d/tools/build_film.py),
                                      ../internet_off/env.json (voice loudness per frame, 30 fps, flat2d/tools/make_env.py),
                                      ../internet_off/pauses.txt (silencedetect −38 dB / 0.18 s on vo.mp3: «start-end» per line, film s)."""

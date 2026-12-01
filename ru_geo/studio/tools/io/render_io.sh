@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pn copy (from tools/fb/render_fb.sh) of of tools/ws/render_chapter.sh: resumable chunked render of one pn chapter + SFX + audio mix + final encode (low-disk bundle).
+# io copy (from tools/fb/render_fb.sh) of of tools/ws/render_chapter.sh: resumable chunked render of one io chapter + SFX + audio mix + final encode (low-disk bundle).
 #   tools/io/render_io.sh <slug> [chunk=150]      e.g. tools/io/render_io.sh io_c0
 # Run detached, ONE worker, low priority:  setsid nohup nice -n 10 tools/io/render_io.sh io_c0 > out/io_c0.log 2>&1 &
 # Bundle: tools/io/bundle_io_lowdisk.mjs (src/as entry, public/ hard-linked: ~no extra disk). Set BUNDLE=<dir> to reuse one.

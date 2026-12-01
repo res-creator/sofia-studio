@@ -1,4 +1,4 @@
-"""Mix narration + music bed (ducked under the voice) + SFX for one chapter window of the pn film, normalise to −14 LUFS.
+"""Mix narration + music bed (ducked under the voice) + SFX for one chapter window of the io film, normalise to −14 LUFS.
 Usage: python3 tools/io/mix_audio.py <sfx.wav> <film_from_s> <dur_s> <out.wav>
 Narration: ../internet_off/vo_clone/vo.mp3 (film-aligned). Music: ../internet_off/music_full.wav (one continuous bed, tools/io/music_bed.py).
 SFX bus is gain-matched so its integrated loudness is ≥ 18 dB BELOW the voice in the same window (owner rule), then low-passed."""
