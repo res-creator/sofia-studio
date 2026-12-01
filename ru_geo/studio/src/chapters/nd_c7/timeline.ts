@@ -12,7 +12,7 @@ export const SHOTS: Shot[] = [
   { id: "7.04", from: 515, to: 700, name: "erase" },      // 540.63–546.80 «одной клавишей. Из головы того, кто читает ваше резюме, так быстро её не сотрёшь.» SP18: the c0 ad + ⌫; the outline stays and glows
   { id: "7.05", from: 700, to: 818, name: "hands" },      // 546.80–550.73 «Выходит, бумага не всё, но и не пустое место.» real: carpenter's hands (other trim than c0)
   { id: "7.06", from: 818, to: 937, name: "bars" },       // 550.73–554.70 «На одной и той же должности выпускнику пока платят больше.» two bars, the graduate's a little higher
-  { id: "7.07", from: 937, to: 1013, name: "stairs" },    // 554.70–557.23 «А путь наверх без диплома есть.» real: feet walking up stairs
+  { id: "7.07", from: 937, to: 1013, name: "stairs" },    // 554.70–557.23 «А путь наверх без диплома есть.» real: a man climbing a long staircase (aerial)
   { id: "7.08", from: 1013, to: 1084, name: "sunrise" },  // 557.23–559.60 «Он просто уже и дольше.» real: sunrise over a city
   { id: "7.09", from: 1084, to: 1327, name: "ask" },      // 559.60–567.70 «А в вашей профессии диплом сегодня пропуск или просто бумага? Напишите … профессию и одно слово.» ПРОПУСК / БУМАГА
 ];

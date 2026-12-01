@@ -141,7 +141,7 @@ const Two: React.FC = () => {
       <NdBg glow={[50, 50]} />
       <AbsoluteFill style={{ transform: `scale(${push(f, 207, 1.03)})` }}>
         <Kicker text="ПРОВЕРКА ЭТО…" x={960} y={150} at={-6} size={64} anchor="center" />
-        <WordChip x={960} y={400} at={44} text="ДИПЛОМ" icon="diploma" color={ND.grad} size={84} />
+        <WordChip x={960} y={400} at={34} text="ДИПЛОМ" icon="diploma" color={ND.grad} size={84} />
         <Kicker text="ИЛИ" x={960} y={530} at={66} size={58} anchor="center" color={ND.twin} />
         <WordChip x={960} y={720} at={79} text="ЭКЗАМЕН + ГОДЫ ПРАКТИКИ" icon="wrench" color={ND.open} size={72} />
       </AbsoluteFill>

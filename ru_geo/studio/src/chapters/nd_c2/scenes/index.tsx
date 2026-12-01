@@ -174,7 +174,10 @@ const Twin2: React.FC = () => {
         </svg>
       </AbsoluteFill>
       <CalSheets x={533} y={110} at={[a, a + 14, a + 28, a + 42, a + 56]} />
-      <Counter to={23000} a={a} b={b} x={960} y={310} size={140} prefix="≈ " suffix=" $" label="за 5 лет" labelSize={46} anchor="center" />
+      {/* editor pass: the counter fades in only once it rolls (it used to show «≈ 0 $» for 4 frames) */}
+      <AbsoluteFill style={{ opacity: interpolate(f, [a, a + 4], [0, 1], clamp) }}>
+        <Counter to={23000} a={a} b={b} x={960} y={310} size={140} prefix="≈ " suffix=" $" label="за 5 лет" labelSize={46} anchor="center" />
+      </AbsoluteFill>
       <Tag text="НАШ ГРУБЫЙ РАСЧЁТ, БЕЗ ИНФЛЯЦИИ" x={960} y={630} at={w(202.84)} size={42} dot={ND.rub} anchor="center" />
     </NdGrade>
   );

@@ -150,7 +150,7 @@ export const TwinStage: React.FC<{ at: number; twinAt: number; ax?: number; bx?:
   const op = doors ? interpolate(f, [doors.openAt, doors.openAt + 16], [0, 1], { ...clamp, easing: ease.out }) : 0;
   const st = doors?.strikeAt !== undefined ? interpolate(f, [doors.strikeAt, doors.strikeAt + 8], [0, 1], clamp) : 1;
   const ha = h * (1 + 0.06 * sa);
-  const lab = (t: string, x: number, c: string, o: number, hh: number) => <div style={{ position: "absolute", left: x, top: y - hh * 1.12 - 70, transform: "translateX(-50%)", fontFamily: FONT.head,
+  const lab = (t: string, x: number, c: string, o: number, hh: number) => <div style={{ position: "absolute", left: x, top: doors ? Math.min(y - hh * 1.12 - 70, y - doors.h - 96) : y - hh * 1.12 - 70, transform: "translateX(-50%)", fontFamily: FONT.head,
     fontWeight: 900, fontSize: 56, color: c, letterSpacing: 3, opacity: o, textShadow: "0 3px 14px rgba(0,0,0,.85)", whiteSpace: "nowrap" }}>{t}</div>;
   return (
     <div style={{ position: "absolute", inset: 0 }}>

@@ -1,4 +1,4 @@
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { Footage } from "../../../lib/Footage";
 import { NdBg, NdGrade, Darken } from "../../../lib/nd/Grade";
 import { DotGrid } from "../../../lib/nd/DotGrid";
@@ -51,7 +51,8 @@ const Rosstat: React.FC = () => {
   return (
     <NdGrade look="ad" id="g504">
       <NdBg glow={[40, 50]} />
-      <AbsoluteFill style={{ transform: `scale(${push(f, 382, 1.03)})` }}>
+      {/* editor pass: a 12.7 s graphic — after the caption lands the camera eases in toward the high bar + caption (second move) */}
+      <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, 250, 382], [1, 1.025, 1.11], { ...clamp, easing: Easing.inOut(Easing.sin) })})`, transformOrigin: "52% 58%" }}>
         <Bars x={230} y={170} at={-10} max={180} h={540} bw={260} gap={160}
           items={[{ label: "ТОЛЬКО ШКОЛА", v: 100, text: "", color: ND.twin, at: 148 }, { label: "ВЫСШЕЕ", v: 173, text: "+70–75 %", color: ND.grad, at: 236 }]} />
         <CitationCard x={1150} y={170} at={-12} w={640} big="Росстат" lines={["обследования зарплат", "похожие люди:", "высшее против школы"]} />
@@ -142,10 +143,10 @@ const Ladder: React.FC = () => {
   );
 };
 
-// 5.14 «Это не чистая цена диплома.» — a city through a tram window at night (real). Caption on «не чистая» (435.10 → 9).
+// 5.14 «Это не чистая цена диплома.» — inside a night tram, street lights passing (real; editor pass: the earlier clip was AI-generated, replaced). Caption on «не чистая» (435.10 → 9).
 const Train: React.FC = () => (
   <NdGrade look="night" id="g514" top={<><Darken side="bottom" a={0.6} />{bottomCap("НЕ ЧИСТАЯ ЦЕНА ДИПЛОМА", 6, "НЕ ЧИСТАЯ", 96)}</>}>
-    <Footage src="nd/c5_train.mp4" scale={[1.04, 1.08]} pan={[[0, 0], [-12, 0]]} vignette={0} />
+    <Footage src="nd/c5_tram.mp4" filter="brightness(1.35)" scale={[1.04, 1.1]} pan={[[0, 0], [-14, 0]]} vignette={0} />
   </NdGrade>
 );
 

@@ -1,6 +1,7 @@
 // nd ch.3 «ЧЕГО ЭТА ЦИФРА НЕ ЗНАЧИТ» scenes (builder A). Event frames from film seconds (no_diploma/words.json) via W(shot)(t).
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { Footage } from "../../../lib/Footage";
 import { NdGrade, NdBg, Darken } from "../../../lib/nd/Grade";
 import { Stamp } from "../../../lib/nd/Money";
@@ -36,7 +37,7 @@ const Dice: React.FC = () => {
   return (
     <NdGrade look="night" id="a302" top={<><Darken side="bottom" a={0.5} />
       <Caption text="НЕ ПО ЖРЕБИЮ" x={960} y={820} at={w(227.96) - 2} size={110} width={1700} anchor="center" hl="ЖРЕБИЮ" /></>}>
-      <Footage src="nd/c3_dice.mp4" startFrom={8} filter="brightness(1.7)" scale={[1.06, 1.12]} pan={[[0, 0], [-10, 0]]} vignette={0} />
+      <Footage src="nd/c3_dice.mp4" startFrom={16} rate={0.82} filter="brightness(1.9)" scale={[1.06, 1.12]} pan={[[0, 0], [-10, 0]]} vignette={0} />
     </NdGrade>
   );
 };
@@ -129,6 +130,8 @@ const Usa: React.FC = () => {
   return (
     <NdGrade look="office" id="a308" top={<><Darken a={0.3} /><Stamp text="ТОЛЬКО США" x={960} y={400} at={w(260.58)} size={130} color={ND.line} rot={-6} /></>}>
       <Footage src="nd/c3_usa.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-16, 0]]} vignette={0} />
+      {/* editor pass: two shop banners (Latin brand names) on the left building */}
+      <BrandBlur keys={[[0, 628, 478, 220, 340, 0], [75, 612, 478, 220, 340, 0]]} blur={14} />
     </NdGrade>
   );
 };

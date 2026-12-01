@@ -1,6 +1,7 @@
 // nd ch.1 «БУМАЖНЫЙ ПОТОЛОК» scenes (builder A). Event frames come from film seconds (no_diploma/words.json) via W(shot)(t).
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { Footage } from "../../../lib/Footage";
 import { NdGrade, NdBg, Darken } from "../../../lib/nd/Grade";
 import { JobAd } from "../../../lib/nd/JobAd";
@@ -143,7 +144,7 @@ const BarsShot: React.FC = () => {
       <AbsoluteFill style={{ transform: `scale(${push})` }}>
         <Bars x={X0} y={Y0} at={-10} max={100} h={H} bw={BW} gap={G} items={[
           { label: "требуют в объявлениях", v: 76, text: "76 %", color: ND.line, at: w(89.72) - 2 },
-          { label: "есть у самих логистов", v: 46, text: "46 %", color: ND.grad, at: w(94.66) - 2 },
+          { label: "есть у самих логистов", v: 46, text: "46 %", color: ND.grad, at: w(93.56) - 2 },
         ]} />
         <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: gap }}>
           <line x1={X0 + BW + G} y1={top(76)} x2={X0 + 2 * BW + G + 40} y2={top(76)} stroke="rgba(255,255,255,.6)" strokeWidth={4} strokeDasharray="14 10" />
@@ -240,8 +241,8 @@ const Lobby: React.FC = () => {
   );
 };
 const Server: React.FC = () => (
-  <NdGrade look="night" id="a115" top={<><Darken side="bottom" a={0.4} /><Tag text="АЙТИ" x={140} y={900} at={0} size={60} dot={ND.open} /></>}>
-    <Footage src="nd/c1_server.mp4" filter="brightness(2.2) contrast(1.05)" scale={[1.06, 1.12]} pan={[[0, 0], [-16, 0]]} vignette={0} />
+  <NdGrade look="night" id="a115" top={<><Darken side="bottom" a={0.3} /><Tag text="АЙТИ" x={140} y={900} at={0} size={60} dot={ND.open} /></>}>
+    <Footage src="nd/c1_server.mp4" filter="brightness(3.1) contrast(0.96) saturate(1.15)" scale={[1.06, 1.12]} pan={[[0, 0], [-16, 0]]} vignette={0} />
   </NdGrade>
 );
 const Hall: React.FC = () => (
@@ -287,6 +288,8 @@ const Channel: React.FC = () => {
 const Street: React.FC = () => (
   <NdGrade look="office" id="a119">
     <Footage src="nd/c1_street.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-16, 0]]} vignette={0} />
+    {/* editor pass: two shop banners (Latin brand names) on the left building */}
+    <BrandBlur keys={[[0, 632, 470, 220, 340, 0], [67, 616, 470, 220, 340, 0]]} blur={14} />
   </NdGrade>
 );
 

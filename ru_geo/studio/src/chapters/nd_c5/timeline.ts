@@ -19,7 +19,7 @@ export const SHOTS: Shot[] = [
   { id: "5.11", from: 1433, to: 1457, name: "teach" },    // 422.17–422.97 «учителя,» real: a classroom (out of focus)
   { id: "5.12", from: 1457, to: 1488, name: "econ" },     // 422.97–424.01 «экономисты.» real: hands in a file cabinet
   { id: "5.13", from: 1488, to: 1812, name: "ladder" },   // 424.01–434.81 «С заочным … меньше чем на пятую часть. … не по профилю почти наполовину. По профилю больше чем наполовину.» 212→250→308→344 ₽/ч
-  { id: "5.14", from: 1812, to: 1876, name: "train" },    // 434.81–436.94 «Это не чистая цена диплома.» real: a city through a tram window at night
+  { id: "5.14", from: 1812, to: 1876, name: "train" },    // 434.81–436.94 «Это не чистая цена диплома.» real: inside a night tram (editor pass: replaced an AI clip)
   { id: "5.15", from: 1876, to: 1975, name: "cities" },   // 436.94–440.24 «Такие люди могут работать в других профессиях и городах.» real: Moscow skyline, later trim
   { id: "5.16", from: 1975, to: 2166, name: "drawer" },   // 440.24–446.61 «Но у нас диплом связан с деньгами, даже там, где им не пользуются. А не пользуются многие.» 2.5D: an unused diploma scroll
   { id: "5.17", from: 2166, to: 2440, name: "hh", out: "flash" }, // 446.61–455.73 «По ноябрьскому опросу … чуть больше четверти людей с высшим.» 100 dots, 28 lit → П2 flash

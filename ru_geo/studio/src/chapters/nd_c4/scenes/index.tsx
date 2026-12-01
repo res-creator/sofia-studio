@@ -218,7 +218,7 @@ const Self: React.FC = () => {
       <NdBg glow={[50, 50]} />
       <AbsoluteFill style={{ transform: `scale(${push(f, 131, 1.03)})` }}>
         <Kicker text="ДРУГОЙ ПОДСЧЁТ" x={960} y={120} at={-8} size={64} anchor="center" />
-        <WordChip x={960} y={330} at={49} text="ДВОЙНИК" size={60} color={ND.twin} dimAt={78} />
+        <WordChip x={960} y={330} at={36} text="ДВОЙНИК" size={60} color={ND.twin} dimAt={78} />
         <Strike x={770} y={322} w={380} at={74} color={ND.line} thick={14} rot={-4} />
         <IconChip name="person" label="ВЫ ВЧЕРА" x={560} y={650} at={80} size={170} color={ND.twin} />
         <Arrow x1={760} y1={640} x2={1150} y2={640} at={92} color={ND.open} width={10} />

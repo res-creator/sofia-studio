@@ -90,10 +90,10 @@ const BarsShot: React.FC = () => {
   );
 };
 
-// 7.07 «А путь наверх без диплома есть.» — feet walking up stone steps. Caption on «наверх» (555.28 → 17).
+// 7.07 «А путь наверх без диплома есть.» — a man climbing a long stone staircase, aerial (editor pass: replaced the feet clip, branded sneakers). Caption on «наверх» (555.28 → 17).
 const Stairs: React.FC = () => (
   <NdGrade look="work" id="g707" top={<><Darken side="bottom" a={0.6} />{bottomCap("ПУТЬ НАВЕРХ ЕСТЬ", 14, "ЕСТЬ", 104)}</>}>
-    <Footage src="nd/c7_stairs.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [0, -14]]} vignette={0} />
+    <Footage src="nd/c7_stairs2.mp4" scale={[1.05, 1.14]} pan={[[0, 0], [0, -18]]} vignette={0} />
   </NdGrade>
 );
 
