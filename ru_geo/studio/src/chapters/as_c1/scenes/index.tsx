@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Footage } from "../../../lib/Footage";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { OutlineText } from "../../../lib/OutlineText";
 import { AsGrade, ScreenBg } from "../../../lib/as/Grade";
 import { Notice } from "../../../lib/as/Chat";
@@ -17,7 +18,9 @@ const LIT_BEFORE = [{ c: "shanghai", i: 0, at: -40 }, { c: "beijing", i: 0, at: 
 
 // 1.01 card over our own map world (blurred).
 const Card: React.FC = () => <AsChapterCard number="1" title="Зарплата в токенах" size={100}
-  bg={<><ScreenBg glow={[60, 45]} /><ChinaMap at={-30} hexes={[...LIT_BEFORE, { c: "hefei", i: 0, at: -40 }]} /></>} />;
+  tint="rgba(4,8,12,0.3)"
+  bg={<><ScreenBg glow={[60, 45]} /><div style={{ position: "absolute", inset: 0, transform: "translate(-700px, -150px) scale(2)", filter: "brightness(1.8) drop-shadow(0 0 10px rgba(63,224,208,.9))" }}>
+    <ChinaMap at={-30} hexes={[...LIT_BEFORE, { c: "hefei", i: 0, at: -40 }]} /></div></>} />;{/* editor pass (Dec 1 2026): map was barely visible under the card tint + blur */}
 
 // 1.02 «Это шанхайский университет финансов и экономики.» — Shanghai river at night (real, no building captioned); the university
 // goes on a tag, the city in outline.
@@ -27,7 +30,12 @@ const Bund: React.FC = () => (
     <Tag text="ШАНХАЙСКИЙ УНИВЕРСИТЕТ" sub="ФИНАНСОВ И ЭКОНОМИКИ" x={140} y={190} at={4} size={48} dot={AS.token} />
     <OutlineText text="ШАНХАЙ" size={170} x={140} y={860} width={1400} anchor="start" start={10} dur={10} stroke={6} glow={1} />
   </>}>
-    <Footage src="as/c1_bund.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-24, 0]]} vignette={0} />
+    <Footage src="as/c1_bund.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-24, 0]]} vignette={0}>
+      {/* editor pass (Dec 1 2026): neon brand signs on the skyline (red insurer tower, «震旦», «HI») softened */}
+      <BrandBlur keys={[[0, 510, 350, 100, 200, 0], [38, 536, 350, 100, 200, 0], [76, 562, 340, 100, 200, 0], [104, 580, 335, 100, 200, 0]]} blur={14} />
+      <BrandBlur keys={[[0, 1690, 480, 150, 310, 0], [38, 1736, 500, 150, 310, 0], [76, 1786, 480, 150, 310, 0], [104, 1820, 475, 150, 310, 0]]} blur={14} />
+      <BrandBlur keys={[[0, 1524, 390, 120, 80, 0], [38, 1566, 386, 120, 80, 0], [76, 1596, 380, 120, 80, 0], [104, 1616, 378, 120, 80, 0]]} blur={14} />
+    </Footage>
   </AsGrade>
 );
 
@@ -72,7 +80,8 @@ const Servers: React.FC = () => (
     <Kicker text="ЧАСТЬ ТОКЕНОВ ОТ КОМПАНИИ" x={140} y={490} at={94} size={66} />
     <Chip text="БОЛЬШАЯ КИТАЙСКАЯ ИНТЕРНЕТ-КОМПАНИЯ" x={140} y={700} at={112} size={48} icon="gift" color={AS.rub} />
   </>}>
-    <Footage src="as/c1_servers.mp4" scale={[1.06, 1.14]} pan={[[0, 0], [-30, 0]]} vignette={0} filter="brightness(1.7) saturate(1.2)" />
+    {/* editor pass (Dec 1 2026): the old server clip was near-black with a vendor sticker; a lit network rack instead (Pixabay 14900) */}
+    <Footage src="as/c1_servers2.mp4" scale={[1.06, 1.14]} pan={[[0, 0], [-30, 0]]} vignette={0} filter="saturate(0.85)"><Darken side="left" a={0.55} /></Footage>
   </AsGrade>
 );
 
@@ -139,7 +148,9 @@ const Desk: React.FC = () => (
     <Thread pts={[[200, 1100], [520, 860], [900, 760], [1240, 620]]} at={-40} dur={50} />
     <Caption text="…ОСТАНЕТСЯ С НЕЙ И ПОТОМ" x={140} y={850} at={2} size={84} width={1640} hl="И ПОТОМ" />
   </>}>
-    <Footage src="as/c1_desk.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0} />
+    <Footage src="as/c1_desk.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0}>
+      <BrandBlur keys={[[0, 130, 1010, 420, 220, -8], [81, 130, 1010, 420, 220, -8]]} blur={16} />{/* book-cover Latin title */}
+    </Footage>
   </AsGrade>
 );
 

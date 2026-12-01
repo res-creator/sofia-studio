@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Footage } from "../../../lib/Footage";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { OutlineText } from "../../../lib/OutlineText";
 import { AsGrade, ScreenBg } from "../../../lib/as/Grade";
 import { TokenHex, TokenMeter } from "../../../lib/as/Meter";
@@ -234,7 +235,11 @@ const Rich: React.FC = () => {
       <Kicker text="СТУДЕНТЫ В ШАНХАЕ" x={140} y={740} at={20} size={66} />
       <Caption text="БОГАЧИ" x={140} y={830} at={56} size={130} width={1200} hl="БОГАЧИ" hlColor={AS.rub} />
     </>}>
-      <Footage src="as/c3_bund2.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0} />
+      <Footage src="as/c3_bund2.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0}>
+        {/* editor pass (Dec 1 2026): neon brand signs softened */}
+        <BrandBlur keys={[[0, 686, 330, 100, 200, 0], [31, 710, 320, 100, 200, 0], [62, 736, 320, 100, 200, 0], [85, 756, 318, 100, 200, 0]]} blur={14} />
+        <BrandBlur keys={[[0, 1816, 350, 130, 90, 0], [31, 1866, 344, 130, 90, 0], [62, 1890, 340, 130, 90, 0], [85, 1905, 338, 130, 90, 0]]} blur={14} />
+      </Footage>
     </AsGrade>
   );
 };

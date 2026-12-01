@@ -188,13 +188,13 @@ const Tutor: React.FC = () => {
   return (
     <AsGrade look="screen" id="g514" top={<>
       <Kicker text="БОТ-РЕПЕТИТОР" x={960} y={100} at={-10} size={64} anchor="center" color={AS.token} />
-      <Kicker text="ТРЕНИРОВКИ" x={140} y={430} at={-10} size={56} out={w("tutor", 425.3) - 8} />
-      <Kicker text="КОНТРОЛЬНАЯ" x={140} y={430} at={w("tutor", 425.3)} size={56} color={AS.rub} />
+      <Kicker text="ТРЕНИРОВКИ" x={110} y={430} at={-10} size={56} out={w("tutor", 425.3) - 8} />
+      <Kicker text="КОНТРОЛЬНАЯ" x={110} y={430} at={w("tutor", 425.3)} size={56} color={AS.rub} />
       <Caption text="ТАК ЖЕ, КАК БЕЗ БОТА" x={960} y={900} at={w("tutor", 426.6)} size={72} width={1700} anchor="center" />
     </>}>
       <ScreenBg glow={[50, 60]} />
       <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, 234], [1, 1.04], clamp)})` }}>
-        <Bars x={640} y={300} at={-10} max={250} h={440} bw={260} gap={200} base={100}
+        <Bars x={760} y={300} at={-10} max={250} h={440} bw={260} gap={200} base={100}
           items={[{ label: "С РЕПЕТИТОРОМ", v: ctl ? v : 227, text: f > s + 12 ? "0" : "+127 %", color: AS.token, at: g },
             { label: "БЕЗ БОТА", v: 100, text: "", color: GREY, at: -10 }]} />
       </AbsoluteFill>

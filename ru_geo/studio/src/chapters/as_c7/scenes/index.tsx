@@ -1,6 +1,7 @@
 // Chapter 7 «ДЕНЬГИ ИЛИ НЕЙРОСЕТЬ» (finale) scenes. Event frames from words.json via w(shot, film_s). Ends 0.8 s after «…токены?».
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Footage } from "../../../lib/Footage";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { OutlineText } from "../../../lib/OutlineText";
 import { AsGrade, ScreenBg } from "../../../lib/as/Grade";
 import { ChatWindow, Notice } from "../../../lib/as/Chat";
@@ -62,7 +63,11 @@ const Drafts: React.FC = () => (
     <Kicker text="ЧЕГО НЕ КУПИШЬ НА СТИПЕНДИЮ" x={140} y={140} at={w("drafts", 546.6)} size={56} color={AS.rub} />
     <Caption text="ПРАВО ОШИБАТЬСЯ БЕСПЛАТНО" x={140} y={820} at={w("drafts", 548.4)} size={88} width={1700} hl="БЕСПЛАТНО" />
   </>}>
-    <Footage src="as/c7_drafts.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0}><Darken side="bottom" a={0.7} /></Footage>
+    <Footage src="as/c7_drafts.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-20, 0]]} vignette={0}>
+      {/* editor pass (Dec 1 2026): legible Latin handwriting softened (follows the hand-held camera) */}
+      <BrandBlur keys={[[0, 900, 330, 460, 320, -25], [30, 930, 360, 460, 320, -25], [60, 915, 405, 460, 320, -25], [90, 960, 390, 460, 320, -25], [120, 960, 390, 460, 320, -25], [159, 970, 395, 460, 320, -25]]} blur={10} />
+      <Darken side="bottom" a={0.7} />
+    </Footage>
   </AsGrade>
 );
 
@@ -86,7 +91,7 @@ const Balance: React.FC = () => {
   return (
     <AsGrade look="screen" id="g709" top={<>
       <Kicker text="ТАК ЧТО ЖЕ ВЫБРАТЬ?" x={960} y={90} at={-10} size={56} anchor="center" />
-      <PriceTag x={120} y={230} at={t} price="2 296 ₽" label="стипендия в месяц" w={480} size={88} gold />
+      <PriceTag x={70} y={165} at={t} price="2 296 ₽" label="стипендия в месяц" w={440} size={80} gold />{/* editor pass: clear of the beam end */}
       <Kicker text="на что угодно" x={460} y={930} at={w("balance", 558.5)} size={52} anchor="center" color={AS.rub} />
     </>}>
       <ScreenBg glow={[50, 55]} />

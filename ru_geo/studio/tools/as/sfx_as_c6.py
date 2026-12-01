@@ -18,5 +18,6 @@ add(ft(514.8), pop(1000, 0.08), 0.06); add(ft(515.6), chime(990, 0.5), 0.06); ad
 add(st("calc"), bed(5.2, 600, 0.4), 0.25)
 for k in range(9): add(st("calc") + 0.4 + k * 0.45, tick(2400, 0.015), 0.04)       # calculator keys
 add(st("blank"), bed(4.6, 400, 0.4), 0.25)
+add(st("blank") + 0.3, pop(800, 0.1), 0.08); add(st("blank") + 1.35, pop(1000, 0.1), 0.08)   # editor pass: our chat «реши за меня» → answer
 end = S["6.13"][1]; add(end - 0.8, riser(1.6), 0.10); add(end - 0.03, hit(0.9), 0.20)
 write(sys.argv[2])

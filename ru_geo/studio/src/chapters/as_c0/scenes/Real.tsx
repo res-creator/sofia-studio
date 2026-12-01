@@ -1,5 +1,6 @@
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Footage } from "../../../lib/Footage";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { OutlineText } from "../../../lib/OutlineText";
 import { AsGrade } from "../../../lib/as/Grade";
 import { Depth25 } from "../../../lib/as/Depth25";
@@ -59,7 +60,11 @@ export const Shanghai: React.FC = () => (
     <Tag text="НОРМА: ДО 100 МЛН ТОКЕНОВ В НЕДЕЛЮ" x={140} y={250} at={42} size={42} dot={AS.token} />
     <Caption text="ОДИН УНИВЕРСИТЕТ В ШАНХАЕ" x={960} y={860} at={138} size={84} width={1700} anchor="center" hl="ШАНХАЕ" />
   </>}>
-    <Footage src="as/c0_shanghai.mp4" scale={[1.02, 1.1]} pan={[[0, 10], [-20, 0]]} vignette={0} />
+    <Footage src="as/c0_shanghai.mp4" scale={[1.02, 1.1]} pan={[[0, 10], [-20, 0]]} vignette={0}>
+      {/* editor pass (Dec 1 2026): skyline brand signs softened (static timelapse) */}
+      {([[1465, 368, 150, 80], [1047, 567, 170, 60], [740, 560, 120, 100], [1305, 392, 120, 50], [1465, 485, 140, 170]] as const).map(([x, y, bw, bh], i) =>
+        <BrandBlur key={i} keys={[[0, x, y, bw, bh, 0], [198, x, y, bw, bh, 0]]} blur={12} />)}
+    </Footage>
   </AsGrade>
 );
 

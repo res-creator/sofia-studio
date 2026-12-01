@@ -154,24 +154,33 @@ const Rules: React.FC = () => {
   );
 };
 
-// 6.12 «Нейросеть похожа на калькулятор: если вы знаете математику, она вас ускоряет.» — a hand writing in a notebook (2nd trim of c7_drafts).
+// 6.12 «Нейросеть похожа на калькулятор: если вы знаете математику, она вас ускоряет.» — calculator keys macro.
+// Editor pass (Dec 1 2026): was a hand writing in a notebook (legible Latin handwriting, and no calculator on «калькулятор»);
+// now the calculator is on screen for the whole sentence (c6_keys, slowed to 0.85 so the 4.7 s clip covers 5.2 s).
 const Calc: React.FC = () => (
   <AsGrade look="night" id="g612" top={<>
-    <Kicker text="КАК КАЛЬКУЛЯТОР" x={140} y={140} at={w("calc", 520.4)} size={68} color={AS.token} />
+    <Kicker text="КАК КАЛЬКУЛЯТОР" x={140} y={140} at={w("calc", 520.9)} size={68} color={AS.token} />
     <Caption text="ЗНАЕТЕ МАТЕМАТИКУ: ОНА УСКОРЯЕТ" x={140} y={830} at={w("calc", 522.3)} size={72} width={1760} hl="УСКОРЯЕТ" hlColor={AS.good} />
   </>}>
-    <Footage src="as/c6_calc.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-24, 0]]} vignette={0}><Darken side="bottom" a={0.65} /></Footage>
+    <Footage src="as/c6_keys.mp4" rate={0.85} scale={[1.04, 1.12]} pan={[[0, 0], [-30, 0]]} vignette={0}><Darken side="bottom" a={0.5} /></Footage>
   </AsGrade>
 );
 
-// 6.13 «Если нет, она решает за вас.» — calculator keys macro → П2 flash into ch.7.
-const Blank: React.FC = () => (
-  <AsGrade look="night" id="g613" top={<>
-    <Caption text="ЕСЛИ НЕТ, ОНА РЕШАЕТ ЗА ВАС" x={960} y={450} at={w("blank", 525.1)} size={86} width={1760} anchor="center" hl="РЕШАЕТ ЗА ВАС" hlColor={AS.bad} />
-  </>}>
-    <Footage src="as/c6_keys.mp4" scale={[1.04, 1.12]} pan={[[0, 0], [-30, 0]]} vignette={0}><Darken a={0.55} /></Footage>
-  </AsGrade>
-);
+// 6.13 «Если нет, она решает за вас.» — our chat again (callback to 6.11): «реши за меня» → the bot hands over the finished answer → П2 flash.
+const Blank: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AsGrade look="screen" id="g613" top={<>
+      <Caption text="ЕСЛИ НЕТ, ОНА РЕШАЕТ ЗА ВАС" x={960} y={140} at={w("blank", 525.1)} size={80} width={1760} anchor="center" hl="РЕШАЕТ ЗА ВАС" hlColor={AS.bad} />
+    </>}>
+      <ScreenBg glow={[50, 55]} />
+      <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, 139], [1, 1.05], clamp)})` }}>
+        <ChatWindow x={560} y={330} w={800} h={440} at={-8} size={44}
+          msgs={[{ who: "me", text: "реши за меня", at: w("blank", 525.2), type: 0 }, { who: "bot", text: "Ответ: x = 12", at: w("blank", 526.2), type: 10 }]} />
+      </AbsoluteFill>
+    </AsGrade>
+  );
+};
 
 export const SCENES: Record<string, React.FC> = {
   card: Card, library: Library, harvard: Harvard, steps: Steps, x23: X23, caveat: Caveat, nigeria: Nigeria, calendar: Calendar, sum: Sum,
