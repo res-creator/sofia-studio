@@ -8,11 +8,11 @@ import { Depth25 } from "../Depth25";
 export const TopShade: React.FC = () => <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,6,8,.62) 0%, rgba(6,6,8,.25) 26%, rgba(0,0,0,0) 40%)" }} />;
 
 /** Real clip, graded, slow drift. `top` = overlays (type, plates, Darken). */
-export const Real: React.FC<{ id: string; look: NhLook; src: string; top?: React.ReactNode; scale?: [number, number]; pan?: [[number, number], [number, number]] }> = ({
-  id, look, src, top, scale = [1.04, 1.1], pan = [[0, 0], [-20, 0]],
-}) => (
+export const Real: React.FC<{ id: string; look: NhLook; src: string; top?: React.ReactNode; scale?: [number, number]; pan?: [[number, number], [number, number]];
+  children?: React.ReactNode }> = ({ id, look, src, top, scale = [1.04, 1.1], pan = [[0, 0], [-20, 0]], children }) => (
   <NhGrade look={look} id={id} top={top}>
     <Footage src={src} scale={scale} pan={pan} vignette={0} />
+    {children /* editor pass (Dec 1 2026): BrandBlur patches, under the grade */}
   </NhGrade>
 );
 

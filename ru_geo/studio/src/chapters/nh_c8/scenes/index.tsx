@@ -1,5 +1,6 @@
 // Chapter 8 «ФИНАЛ» scenes (Builder B). Event frames are shot-local, measured on words.json (see timeline.ts). NO 3D.
 import React from "react";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Footage } from "../../../lib/Footage";
 import { NhGrade, NhBg, Darken } from "../../../lib/nh/Grade";
@@ -143,7 +144,10 @@ const Phone: React.FC = () => {
         transform: "translate(-50%,-50%)", border: `4px solid ${NH.kin}`, opacity: (1 - r) * 0.6 }} />)}
       <BChip icon="phone" x={1530} y={380} at={-10} size={140} lit={54} />
       <Caption text="КТО ПОЗВОНИТ, ЕСЛИ ВЫ НЕ ОТВЕТИТЕ?" x={960} y={800} at={7} size={84} width={1760} anchor="center" hl="КТО ПОЗВОНИТ" />
-    </>} />
+    </>}>
+      {/* editor pass (Dec 1 2026): the English handwriting on the page is softened (follows the hand-held camera) */}
+      <BrandBlur keys={[[0, 1080, 480, 860, 440, -30], [60, 1090, 470, 880, 440, -30], [90, 1110, 460, 920, 460, -30], [115, 1150, 440, 960, 460, -30], [137, 1160, 400, 1000, 480, -30]]} blur={9} />
+    </Real>
   );
 };
 

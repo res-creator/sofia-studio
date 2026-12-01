@@ -2,6 +2,7 @@
 // (words.json, see timeline.ts). Russian queues (ГК РФ ст. 1142–1145) written out completely; the 7th = п. 3 ст. 1145: пасынки, падчерицы,
 // отчим и мачеха. NO 3D.
 import React from "react";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Footage } from "../../../lib/Footage";
 import { NhGrade, NhBg, Darken } from "../../../lib/nh/Grade";
@@ -53,7 +54,7 @@ const Escheat: React.FC = () => {
           { text: "ИЛИ ВСЕ ОТКАЗАЛИСЬ", at: 112, tick: 120 },
         ]} />
         <Kicker text="ИМУЩЕСТВО НАЗЫВАЮТ" x={1250} y={750} at={169} size={48} anchor="center" />
-        <Stamp text="ВЫМОРОЧНОЕ" x={1250} y={830} at={194} size={84} color={NH.kin} rot={-6} />
+        <Stamp text="ВЫМОРОЧНОЕ" x={1250} y={872} at={194} size={84} color={NH.kin} rot={-6} />
       </AbsoluteFill>
     </NhGrade>
   );
@@ -65,7 +66,12 @@ const Street: React.FC = () => (
     <Darken side="bottom" a={0.7} />
     <Caption text="КВАРТИРА, ДОМ, ЗЕМЛЯ" x={140} y={700} at={3} size={88} width={1700} hl="КВАРТИРА, ДОМ, ЗЕМЛЯ" />
     <Caption text="→ МЕСТНОЙ ВЛАСТИ" x={140} y={810} at={79} size={88} width={1700} />
-  </>} />
+  </>}>
+    {/* editor pass (Dec 1 2026): Latin shop signs softened (drugstore logo right, «BRISTOL» left, yellow signs centre-right) */}
+    <BrandBlur keys={[[0, 1833, 513, 270, 160, 0], [36, 1891, 503, 290, 170, 0], [52, 1975, 500, 290, 170, 0]]} blur={14} />
+    <BrandBlur keys={[[0, 288, 571, 220, 100, 0], [110, 221, 571, 220, 100, 0]]} blur={12} />
+    <BrandBlur keys={[[0, 1344, 513, 210, 120, 0], [110, 1382, 533, 230, 130, 0]]} blur={10} />
+  </Real>
 );
 
 // 7.06 «городу или посёлку, где они находятся. Остальное, в том числе деньги, получает государство.» — 2D fork from ВЫМОРОЧНОЕ: upper branch
@@ -132,11 +138,11 @@ const LadderScene: React.FC = () => {
 // (2.5D). Queue lines 4, 5, 6 land on their words (19, 42, 107) — «среди них» (the law lists more, see 7.10); «И ТОЛЬКО В САМОМ КОНЦЕ…» (158).
 const Album: React.FC = () => (
   <Photo id="g709" look="paper" name="img/nh/c7_album" push={0.07} slide={-30} top={<>
-    <Darken a={0.5} />
+    <Darken a={0.5} /><Darken side="left" a={0.75} />{/* editor pass: + left scrim, lighter blue — lines 4–6 were low-contrast */}
     <Kicker text="ДАЛЬШЕ, СРЕДИ ПРОЧИХ:" x={140} y={150} at={-10} size={46} color="rgba(255,255,255,.8)" />
-    <Kicker text="4 · ПРАДЕДЫ" x={140} y={250} at={17} size={60} color={NH.ru} />
-    <Kicker text="5 · ДВОЮРОДНЫЕ ДЕДУШКИ И БАБУШКИ" x={140} y={350} at={40} size={60} color={NH.ru} />
-    <Kicker text="6 · ДЕТИ ДВОЮРОДНЫХ БРАТЬЕВ" x={140} y={450} at={105} size={60} color={NH.ru} />
+    <Kicker text="4 · ПРАДЕДЫ" x={140} y={250} at={17} size={60} color="#9CC0FF" />
+    <Kicker text="5 · ДВОЮРОДНЫЕ ДЕДУШКИ И БАБУШКИ" x={140} y={350} at={40} size={60} color="#9CC0FF" />
+    <Kicker text="6 · ДЕТИ ДВОЮРОДНЫХ БРАТЬЕВ" x={140} y={450} at={105} size={60} color="#9CC0FF" />
     <Caption text="И ТОЛЬКО В САМОМ КОНЦЕ…" x={140} y={780} at={156} size={96} width={1700} hl="В САМОМ КОНЦЕ…" />
   </>} />
 );

@@ -54,7 +54,10 @@ const Tree1: React.FC = () => {
 const Branch: React.FC = () => (
   <NhGrade look="dusk" id="a204" top={<><Darken side="bottom" a={0.55} />
     <Caption text="ПОСЛЕДНЯЯ ВЕТКА" x={960} y={830} at={2} size={100} width={1700} anchor="center" hl="ВЕТКА" /></>}>
-    <Footage src="nh/c2_branch.mp4" scale={[1.05, 1.12]} vignette={0} />
+    {/* editor pass (Dec 1 2026): grey daylight sky → dusk (darker, warm low sky, cool top) to sit between the dusk shots */}
+    <AbsoluteFill style={{ filter: "brightness(0.7) contrast(1.12) saturate(0.75)" }}><Footage src="nh/c2_branch.mp4" scale={[1.05, 1.12]} vignette={0} /></AbsoluteFill>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(30,40,80,0.45) 0%, rgba(150,80,40,0.35) 70%, rgba(200,110,50,0.45) 100%)", mixBlendMode: "multiply" }} />
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255,150,70,0.28), rgba(0,0,0,0) 70%)", mixBlendMode: "screen" }} />
   </NhGrade>
 );
 // 2.05 SP2 part 2: the same tree (kids, parents as ghosts); БРАТЬЯ fade on «уже умерли», ПЛЕМЯННИКИ on «их дети»; on «обрывается» a crimson

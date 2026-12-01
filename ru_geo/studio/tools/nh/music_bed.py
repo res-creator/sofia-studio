@@ -5,7 +5,7 @@ Sources in ru_geo/no_heirs/music_src/ (gitignored), from https://assets.mixkit.c
   592 «Miss You»   Eugenio Mininni, Film Score (238 s)  film   0.0 → 181.7  (ХОЛОДНЫЙ СТАРТ, РЕКОРД КАЗНЫ, КТО ВАМ РОДНЯ)
   584 «Rest Now»   Eugenio Mininni, Ambient    (300 s)  film 176.7 → 340.6  (КОГДА НИКТО НЕ ПОЗВОНИЛ, ДОРОГА В КАЗНУ; src from 10 s, its silent intro skipped)
   551 «Home»       Eugenio Mininni, Dream Pop  (146 s)  film 335.6 → 482.9  (КОТ И МОГИЛА, ЯПОНСКИЙ ОТВЕТ; warmer, builds slowly)
-  615 «Tapis»      Eugenio Mininni, Film Score (163 s)  film 477.9 → end    (А КАК В РОССИИ, ФИНАЛ; its natural ending, src ~140 s, pinned to the film end)
+  615 «Tapis»      Eugenio Mininni, Film Score (163 s)  film 470.0 → end    (А КАК В РОССИИ, ФИНАЛ; its natural ending, src ~140 s, pinned to the film end)
 Changes sit just before the chapter cards at 181.69, 340.57 and 482.93 (5 s equal-power crossfades). Sources loudness-matched to −22.5 LUFS;
 tools/nh/mix_audio.py ducks the bed under the voice. The two MUSIC PAUSES (no voice: 230.31–236.86 after the kodokushi block, 549.7–554.7 at the
 start of ФИНАЛ) get a gentle +2.5 dB swell so the music carries those seconds (the sidechain un-ducks there anyway).
@@ -20,7 +20,7 @@ def load(n, lufs=-22.5):
     return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
 # (track, film_start, src_offset, src_end or None, fade_in, fade_out, gain_db)
 PLAN = [(592, 0.0, 0.0, 181.7, 0.3, 5.0, 0.0), (584, 176.7, 10.0, 10.0 + 163.9, 5.0, 5.0, 0.0), (551, 335.6, 0.0, 147.3, 4.0, 5.0, 0.0),
-        (615, 477.9, 140.0 - (END - 477.9), None, 5.0, 0.0, 0.0)]
+        (615, 470.0, 140.0 - (END - 470.0), None, 5.0, 0.0, 0.0)]  # editor pass Dec 1 2026: was 477.9; «Home» dies out at ~474.6 (bed −45…−70 dBFS 474–478 under the voice), so «Tapis» now fades in 470–475
 out = np.zeros((int(TOTAL * SR), 2), np.float32)
 for n, t0, off, end, fi, fo, g in PLAN:
     a = load(n) * (10 ** (g / 20))

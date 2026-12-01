@@ -10,6 +10,7 @@ import { BigNumber, Caption, CitationCard, Counter, Kicker, NhChapterCard, Tag }
 import { C, NH, clamp, ease } from "../../../lib/nh/theme";
 import { BChip, CatRow, PaperCard } from "../../../lib/nh/b/Kit";
 import { Photo, Real, TopShade } from "../../../lib/nh/b/Shots";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 
 const Card: React.FC = () => <NhChapterCard number="5" title="КОТ И МОГИЛА" size={96} bg={<Footage src="nh/c5_cat_sleep.mp4" scale={[1.1, 1.12]} vignette={0} />} />;
 
@@ -51,7 +52,7 @@ const CatSleep: React.FC = () => (
 const Seven: React.FC = () => {
   const f = useCurrentFrame();
   const [kx, ky] = geo(139.4, 35.45);
-  const dim = interpolate(f, [38, 52], [1, 0.1], clamp);
+  const dim = interpolate(f, [46, 62], [1, 0.22], clamp); // editor pass: КАНАГАВА pin readable longer (was [38, 52] → 0.1)
   return (
     <NhGrade look="tree" id="g504">
       <NhBg glow={[55, 55]} />
@@ -207,7 +208,12 @@ const Morning: React.FC = () => (
 );
 
 // 5.17 (no voice) hands writing in a notebook (real) → П2 flash into «6 ЯПОНСКИЙ ОТВЕТ».
-const Notebook: React.FC = () => <Real id="g517" look="paper" src="nh/c5_notebook.mp4" pan={[[0, 0], [-14, 0]]} />;
+// editor pass (Dec 1 2026): the English handwriting on the page is softened (BrandBlur, rendered-frame coordinates).
+const Notebook: React.FC = () => (
+  <Real id="g517" look="paper" src="nh/c5_notebook.mp4" pan={[[0, 0], [-14, 0]]}>
+    <BrandBlur keys={[[0, 1200, 470, 1200, 540, -28], [66, 1195, 470, 1200, 540, -28]]} blur={10} />
+  </Real>
+);
 
 export const SCENES: Record<string, React.FC> = {
   card: Card, row: Row, catsleep: CatSleep, seven: Seven, reason: Reason, stroke: Stroke, will: Will, grave: Grave, incense: Incense,
