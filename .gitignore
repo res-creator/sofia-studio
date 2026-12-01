@@ -79,3 +79,6 @@ ru_geo/people_now/vo_clone/c/
 ru_geo/people_now/*.wav
 ru_geo/people_now/music_src/
 ru_geo/*/vo_clone/*.wav
+ru_geo/internet_off/vo_clone/
+ru_geo/internet_off/*.wav
+ru_geo/internet_off/music_src/
