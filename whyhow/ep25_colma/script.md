@@ -141,7 +141,7 @@ Pronunciation notes for Fish takes (use the phonetic spelling in the take text i
 
 **A056** In twenty twenty-three, sales tax and card room tax together made up about nine out of every ten dollars in the town's main budget. [20]
 
-**A057** Which makes Colma nervous. In twenty twenty-five, a group of California tribes, who run their own casinos, sued the state's card rooms, Lucky Chances among them. A judge threw the case out, but the tribes said they would appeal. [29]
+**A057** Which makes Colma nervous. In twenty twenty-five, a group of California tribes, who run their own casinos, sued the state's card rooms, Lucky Chances among them. A judge threw the case out, but the tribes appealed. [29]
 
 **A058** So the future of this quiet town might be decided not in a cemetery, but in a courtroom.
 
