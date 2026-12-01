@@ -10,6 +10,7 @@ import { BigNumber, Caption, CitationCard, Kicker, NhChapterCard, Plate, Tag } f
 import { NH, clamp, FONT } from "../../../lib/nh/theme";
 import { wf, DayRing, CellGrid, TreeLines } from "../../../lib/nh/a/A";
 import { SHOTS, FILM_FROM } from "../timeline";
+import { C, FONT as F0 } from "../../../lib/theme";
 
 // Film seconds → frame local to the named shot.
 const W = (name: string) => { const s = SHOTS.find((x) => x.name === name)!; return (t: number) => wf(t, FILM_FROM, s.from); };
@@ -50,10 +51,15 @@ const BarsScene: React.FC = () => {
       <NhBg glow={[40, 60]} />
       <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: "30% 70%" }}>
         <Bars x={220} y={300} at={-10} max={140} h={500} bw={220} gap={110} items={[
-          { label: "2013", v: 33.6, text: "≈ 34", color: NH.treasuryDeep, at: w(64.55) },
+          { label: "2013", v: 33.6, text: "", color: NH.treasuryDeep, at: w(62.3) },
           { label: "2023", v: 101.6, text: "", color: NH.treasuryDeep, at: w(66.9) },
           { label: "2024", v: 129.2, text: "129", color: NH.treasury, at: w(67.9) },
         ]} />
+        {/* editor pass (Dec 1 2026): the 2013 bar grows on «начали считать» (no 3 s empty axis); its «≈ 34» still lands on «34» */}
+        <div style={{ position: "absolute", left: 220, top: 300, width: 220, height: 620, opacity: interpolate(f, [w(64.55), w(64.55) + 8], [0, 1], clamp) }}>
+          <div style={{ position: "absolute", bottom: 120 + (33.6 / 140) * 500 + 14, width: 220, textAlign: "center", fontFamily: F0.head, fontWeight: 900, fontSize: 72,
+            color: C.lime, WebkitTextStroke: `3px ${C.limeOutline}`, paintOrder: "stroke fill", whiteSpace: "nowrap" }}>≈ 34</div>
+        </div>
         <IconChip name="bank" label="КАЗНА" x={1530} y={300} at={-12} size={110} color={NH.treasury} />
         <BigNumber n="× 4" label="почти вчетверо больше" x={1360} y={500} at={w(68.1)} size={170} labelSize={48} labelWidth={500} color={NH.kin} />
       </AbsoluteFill>
