@@ -35,7 +35,7 @@ const Iata: React.FC = () => {
       <CitationCard x={140} y={130} at={l(64)} w={900} lines={["Международная ассоциация", "воздушного транспорта (ИАТА)"]} />
       <BigNumber n="799 млрд" x={1780} y={560} at={l(203)} size={160} anchor="right" label="пассажиро-километров за декабрь 2025" labelSize={44} labelWidth={900} />
     </>}>
-      <Footage src="pn/c2_waiting.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} filter="brightness(1.08)" />
+      <Footage src="pn/c2_waiting.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} filter="brightness(1.3) contrast(0.96)" />
     </PnGrade>
   );
 };
@@ -132,7 +132,7 @@ const Forecast: React.FC = () => {
       <Kicker text="2026 ГОД, ПРОГНОЗ ИАТА" x={140} y={260} at={l(1180)} size={52} color={PN.sky} />
       <BigNumber n="5,1 млрд" x={140} y={350} at={l(1242)} size={180} label="перевозок пассажиров (прогноз ИАТА от 7.06.2026)" labelSize={42} labelWidth={900} />
     </>}>
-      <Footage src="pn/c2_waiting2.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [30, 0]]} vignette={0} filter="brightness(1.08)" />
+      <Footage src="pn/c2_waiting2.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [30, 0]]} vignette={0} filter="brightness(1.3) contrast(0.96)" />
     </PnGrade>
   );
 };

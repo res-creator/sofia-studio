@@ -2,6 +2,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Footage } from "../../../lib/Footage";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { PnGrade, PnBg, Darken } from "../../../lib/pn/Grade";
 import { NightMap } from "../../../lib/pn/NightMap";
 import { CityClock } from "../../../lib/pn/Clock";
@@ -61,6 +62,8 @@ const Escalator: React.FC = () => {
       <BigNumber n="58 млрд" x={1780} y={580} at={l(371)} size={170} anchor="right" label="поездок в метро мира за 2023 год" labelSize={44} labelWidth={900} />
     </>}>
       <Footage src="pn/c3_escalator.mp4" scale={[1.08, 1.14]} pan={[[0, 0], [0, 10]]} vignette={0} />
+      {/* editor pass: ad posters (Latin text) on the near left wall */}
+      <BrandBlur keys={[[-10, 230, 110, 640, 380, -18], [262, 230, 110, 640, 380, -18]]} blur={18} />
     </PnGrade>
   );
 };
@@ -238,7 +241,7 @@ const Wake: React.FC = () => {
   );
 };
 
-// 3.13 «А во всей Антарктиде сейчас меньше людей,» — an Antarctic research station (real, aerial); the row of 5 icons (≈ 5 тыс.) on «меньше» (2202).
+// 3.13 «А во всей Антарктиде сейчас меньше людей,» — a gentoo penguin on Antarctic rocks (real, mirrored; the AI station clip 386879 was replaced, editor pass); the row of 5 icons (≈ 5 тыс.) on «меньше» (2202).
 const Station: React.FC = () => {
   const l = L("station");
   return (
@@ -247,7 +250,7 @@ const Station: React.FC = () => {
       <Kicker text="ВО ВСЕЙ АНТАРКТИДЕ СЕЙЧАС" x={140} y={150} at={l(2149)} size={56} />
       <PeopleRow x={140} y={330} at={l(2198)} n={5} color="#BFE6FF" title="АНТАРКТИДА" num="≈ 5 тыс." />
     </>}>
-      <Footage src="pn/c3_antarctic_station.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} />
+      <Footage src="pn/c3_antarctica.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} filter="brightness(0.9)" />
     </PnGrade>
   );
 };
@@ -278,6 +281,8 @@ const Sun: React.FC = () => {
   return (
     <PnGrade look="map" id="a315" top={<>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(3,6,14,.75) 0%, rgba(3,6,14,0) 35%)" }} />
+      {/* editor pass: tone down the clipped white of the ice sheet along the bottom edge */}
+      <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(14,26,52,.5) 0%, rgba(14,26,52,.3) 14%, rgba(14,26,52,0) 30%)" }} />
       <Caption text="СОЛНЦЕ ПОЧТИ НЕ ЗАХОДИТ" x={140} y={110} at={l(2356)} size={92} width={1650} hl="СОЛНЦЕ" hlColor={PN.life} />
       <Kicker text="В ДЕКАБРЕ В АНТАРКТИДЕ ЛЕТО" x={140} y={230} at={l(2382)} size={48} color={PN.life} />
       <IconChip name="sun" label="АНТАРКТИДА" x={A.x} y={A.y - 210} at={l(2360)} size={100} color={PN.life} />

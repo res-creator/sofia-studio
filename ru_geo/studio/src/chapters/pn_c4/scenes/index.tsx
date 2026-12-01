@@ -1,5 +1,6 @@
 import { AbsoluteFill, Sequence, interpolate, useCurrentFrame } from "remotion";
 import { Footage } from "../../../lib/Footage";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { PnBg, PnGrade, Darken } from "../../../lib/pn/Grade";
 import { NightMap, MapFrame, mapXY } from "../../../lib/pn/NightMap";
 import { CityClock } from "../../../lib/pn/Clock";
@@ -193,6 +194,8 @@ const Class: React.FC = () => {
       <Caption text="СКОЛЬКО ДЕТЕЙ СЕЙЧАС ЗА ПАРТОЙ?" x={960} y={800} at={t(351.8)} size={80} width={1760} anchor="center" hl="ЗА ПАРТОЙ?" hlColor={PN.work} />
       <Tag text="ТОЧНО НЕ СКАЖЕТ НИКТО" x={960} y={950} at={t(353.5)} size={46} dot={PN.care} anchor="center" /></>}>
       <Footage src="pn/c4_class.mp4" scale={[1.06, 1.12]} pan={[[0, 0], [-16, 0]]} vignette={0} />
+      {/* editor pass: state emblem + flag on the shelf (top right) */}
+      <BrandBlur keys={[[-10, 1850, 135, 250, 170, 0], [127, 1835, 138, 250, 170, 0]]} blur={16} />
     </PnGrade>
   );
 };
@@ -206,8 +209,8 @@ const Pupils: React.FC = () => {
       <PnBg glow={[30, 50]} />
       <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, 216], [1, 1.04], clamp)})` }}>
         <IconChip name="desk" label="ЗА ПАРТОЙ" x={420} y={330} at={-6} size={180} color={PN.work} />
-        <CitationCard x={150} y={600} at={t(355.6)} w={640} kicker="ДАННЫЕ" big="ЮНЕСКО" lines={["все школы мира", "учебный 2024 год"]} />
-        <BigNumber n="1,4 млрд" x={900} y={330} at={t(358.75)} size={170} label="детей и подростков учились в школах мира в 2024 году" labelSize={44} labelWidth={800} />
+        <CitationCard x={150} y={600} at={t(355.1)} w={640} kicker="ДАННЫЕ" big="ЮНЕСКО" lines={["все школы мира", "учебный 2024 год"]} />
+        <BigNumber n="1,4 млрд" x={900} y={330} at={t(358.1)} size={170} label="детей и подростков учились в школах мира в 2024 году" labelSize={44} labelWidth={800} />
       </AbsoluteFill>
     </PnGrade>
   );
@@ -220,6 +223,9 @@ const India: React.FC = () => {
     <PnGrade look="day" id="g414" top={<><Darken side="bottom" a={0.55} />
       <CityClock x={960} y={850} at={t(361.8)} city="ИНДИЯ" time="14:30" size={80} anchor="center" /></>}>
       <Footage src="pn/c4_india.mp4" scale={[1.05, 1.1]} pan={[[0, 0], [-16, 0]]} vignette={0} />
+      {/* editor pass: shop signs with Latin names / a logo billboard (left and centre) */}
+      <BrandBlur keys={[[-10, 470, 320, 600, 300, 0], [80, 450, 320, 600, 300, 0]]} blur={16} />
+      <BrandBlur keys={[[-10, 865, 300, 250, 300, 0], [80, 845, 300, 250, 300, 0]]} blur={16} />
     </PnGrade>
   );
 };

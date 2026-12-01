@@ -157,13 +157,13 @@ const Lux: React.FC = () => {
   );
 };
 
-// 7.08 «В одном и том же полдне кто-то делает первый вдох,» — tiny fingers (photo, closer crop). Small kicker on «первый вдох» (539.42).
+// 7.08 «В одном и том же полдне кто-то делает первый вдох,» — a newborn's feet in a parent's hand (photo; editor pass: was a second crop of the 7.03 baby-hand photo). Small kicker on «первый вдох» (539.42).
 const Breath: React.FC = () => {
   const t = T("7.08");
   return (
     <PnGrade look="day" id="g708" top={<><Darken side="bottom" a={0.5} />
       <Kicker text="ПЕРВЫЙ ВДОХ" x={960} y={900} at={t(539.3)} size={64} color={PN.life} anchor="center" /></>}>
-      <Photo src="img/pn/b/c7_babyhand.jpg" scale={[1.35, 1.45]} pan={[[200, -60], [230, -60]]} />
+      <Photo src="img/pn/b/c7_babyfeet.jpg" scale={[1.04, 1.1]} pan={[[0, 0], [-24, 0]]} />
     </PnGrade>
   );
 };

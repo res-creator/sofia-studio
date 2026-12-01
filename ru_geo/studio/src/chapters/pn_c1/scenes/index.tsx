@@ -83,7 +83,7 @@ const Window: React.FC = () => {
       <Tag text="СПЯТ 7–8 ЧАСОВ" x={1460} y={740} at={l(536)} size={54} dot={PN.sleep} anchor="center" />
       <Tag text="ДЕТИ — ДОЛЬШЕ" x={1460} y={840} at={l(571)} size={54} dot={PN.life} anchor="center" />
     </>}>
-      <Footage src="pn/c1_nyc_night.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} filter="brightness(1.3) contrast(1.12)" />
+      <Footage src="pn/c1_nyc_night.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} filter="brightness(1.45) contrast(1.1)" />
     </PnGrade>
   );
 };
@@ -123,7 +123,7 @@ const Billion: React.FC = () => {
       <In at={sw}>
         <PnBg />
         <Kicker text="ПРИМЕРНО КАЖДЫЙ ВОСЬМОЙ" x={960} y={150} at={sw + 2} size={64} anchor="center" />
-        <DotGrid x={300} y={280} at={sw - 20} n={100} cols={20} cell={66} lit={Array.from({ length: 12 }, (_, i) => i * 8 + 3)} litAt={l(945)} litStagger={1} litColor={PN.sleep} ring={false} />
+        <DotGrid x={300} y={280} at={sw - 20} n={100} cols={20} cell={66} lit={Array.from({ length: 12 }, (_, i) => i * 8 + 3)} litAt={l(945)} litStagger={1} litColor={PN.sleep} ring={false} dim={0.28} dimAt={l(945)} />
         <BigNumber n="1 из 8" x={960} y={660} at={l(945)} size={150} anchor="center" />
         <Src text="наш расчёт: ООН (WPP 2024) + модель сна" at={sw + 4} />
       </In>
@@ -318,7 +318,7 @@ const CityNight: React.FC = () => {
       <Kicker text="В НАШЕМ СТОП-КАДРЕ" x={140} y={330} at={l(2749)} size={56} color={PN.care} />
       <BigNumber n="≈ 1 млрд" x={140} y={420} at={l(2795)} size={170} label="человек спит" labelSize={48} labelWidth={800} />
     </>}>
-      <Footage src="pn/c1_city_night.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-24, 0]]} vignette={0} filter="brightness(1.35)" />
+      <Footage src="pn/c1_city_night.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-24, 0]]} vignette={0} filter="brightness(1.55)" />
     </PnGrade>
   );
 };

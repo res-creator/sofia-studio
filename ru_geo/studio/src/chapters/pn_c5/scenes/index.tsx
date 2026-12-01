@@ -1,5 +1,6 @@
 import { AbsoluteFill, Sequence, interpolate, useCurrentFrame } from "remotion";
 import { Footage } from "../../../lib/Footage";
+import { BrandBlur } from "../../../lib/bt/BrandBlur";
 import { PnBg, PnGrade, Darken } from "../../../lib/pn/Grade";
 import { CityClock } from "../../../lib/pn/Clock";
 import { IconChip } from "../../../lib/pn/Icons";
@@ -66,7 +67,7 @@ const Beds: React.FC = () => {
       <PnBg glow={[45, 55]} />
       <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, 266], [1, 1.04], clamp)})` }}>
         <Kicker text="КОЕК НА 1000 ЖИТЕЛЕЙ" x={140} y={110} at={-6} size={52} color={PN.care} />
-        <Caption text="ОЧЕНЬ НЕРОВНО" x={140} y={180} at={t(417.2)} size={96} width={1100} hl="НЕРОВНО" hlColor={PN.care} />
+        <Caption text="ОЧЕНЬ НЕРОВНО" x={140} y={180} at={t(416.3)} size={96} width={1100} hl="НЕРОВНО" hlColor={PN.care} />
         <Bars x={1080} y={180} at={-6} max={13} h={600} bw={260} gap={160} items={[
           { label: "ЯПОНИЯ · 2022", v: 12.6, text: "> 12", color: PN.care, at: t(419.2) },
           { label: "ЧАД, НИГЕР · 2020", v: 0.3, text: "< 1", color: PN.care, at: t(422.2) },
@@ -103,6 +104,8 @@ const Split: React.FC = () => {
           <Footage src="pn/c5_rounds.mp4" scale={[1.3, 1.34]} pan={[[180, 0], [160, 0]]} vignette={0} />
         </AbsoluteFill>
       </AbsoluteFill></Sequence>
+      {/* editor pass: the monitor maker's logo (top bezel) */}
+      <BrandBlur keys={[[238, 1005, 55, 140, 70, 0], [246, 1020, 55, 140, 70, 0], [270, 1075, 55, 140, 70, 0], [294, 1135, 55, 140, 70, 0], [305, 1160, 55, 140, 70, 0]]} blur={10} />
     </PnGrade>
   );
 };
