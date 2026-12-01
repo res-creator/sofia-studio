@@ -15,14 +15,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MOMENT = datetime(2026, 12, 9, 9, 0, tzinfo=timezone.utc)
 
 # ---------- Входные данные (источники в RESEARCH.md) ----------
-IATA_PAX_2026 = 5.1e9        # пассажиров (перевозок) в 2026, прогноз IATA 07.06.2026
+IATA_PAX_2026 = 5.1e9        # пассажиров (перевозок) в 2026, прогноз IATA 07.06.2026 (перепроверено 01.12.2026: новее нет)
 RPK_DEC_2025 = 799e9         # пасс.-км за декабрь 2025, IATA Air Passenger Market Analysis Dec 2025
 AIR_SPEED = (750, 800, 850)  # км/ч, средняя скорость в воздухе с учётом взлёта и посадки (НАШЕ ДОПУЩЕНИЕ)
 METRO_TRIPS = 58.0e9         # поездок в метро в год, UITP Global Metro Figures (данные 2023)
 METRO_RIDE_MIN = (15, 20, 25)  # минут в вагоне за поездку (НАШЕ ДОПУЩЕНИЕ)
 CRUISE_PAX_2025 = 37.3e6     # пассажиров круизов 2025, CLIA State of the Cruise Industry 2026
 CRUISE_DAYS = 7.0            # средняя длина круиза 2025, CLIA
-ISS_CREW = 7                 # МКС на 30.11.2026 (Союз МС-29: 3, Crew-13: 4), spacefacts.de
+ISS_CREW = 7                 # МКС на 01.12.2026 (Союз МС-29: 3, Crew-13: 4), spacefacts.de, перепроверено
 TIANGONG_CREW = 3            # Тяньгун: Чжу Янчжу (остался на год) + Шэньчжоу-24 (2)
 BEDS_PER_1000 = (3.04, 3.29) # коек на 1000 жителей в мире, Всемирный банк SH.MED.BEDS.ZS (2019 / 2021)
 BED_OCCUPANCY = 0.72         # заполняемость коек, среднее ОЭСР 2023 (Health at a Glance 2025)

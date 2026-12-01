@@ -106,10 +106,10 @@
 >> {"icon":"🛰️"}
 
 Выше всех в нашем стоп-кадре всего десять человек. Семеро на Международной космической станции, трое на китайской станции Тяньгун. На каждого из них приходится примерно сто тридцать тысяч человек в самолётах. И только у этих десяти никто не спорит за подлокотник.
->> {"b":["international space station orbit","astronaut floating","chinese space station"],"big":{"n":"10","l":"человек на орбите: МКС 7 + Тяньгун 3 (списки экипажей на 30.11.2026); ≈ 1 : 130 000 к пассажирам в воздухе"},"v":"real NASA/ESA footage, no 3D"}
+>> {"b":["international space station orbit","astronaut floating","chinese space station"],"big":{"n":"10","l":"человек на орбите: МКС 7 + Тяньгун 3 (на начало декабря: списки экипажей на 1.12.2026); ≈ 1 : 130 000 к пассажирам в воздухе"},"v":"real NASA/ESA footage, no 3D"}
 
 Трое из них россияне: Пётр Дубров, Анна Кикина и Сергей Тетерятников. И командует станцией сейчас Дубров. А на китайской станции космонавт Чжу Янчжу, по плану, проведёт на орбите целый год, впервые для Китая.
->> {"b":["cosmonaut inside space station","soyuz spacecraft docking","astronaut working in orbit"],"big":{"n":"3 из 10","l":"россиян на орбите (Союз МС-29: Дубров, Кикина; Crew-13: Тетерятников), spacefacts.de, 30.11.2026; Чжу Янчжу, годовой полёт (Синьхуа, 25.11.2026)"}}
+>> {"b":["cosmonaut inside space station","soyuz spacecraft docking","astronaut working in orbit"],"big":{"n":"3 из 10","l":"россиян на орбите (Союз МС-29: Дубров, Кикина; Crew-13: Тетерятников), spacefacts.de, 1.12.2026; Чжу Янчжу, годовой полёт (Синьхуа, 25.11.2026)"}}
 
 Станция облетает Землю примерно за полтора часа. За сутки экипаж видит около шестнадцати рассветов и закатов. И они видят своими глазами всю линию, которая делит наш стоп-кадр: день, где работает и учится большинство, и ночь, где спит почти миллиард, почти весь в обеих Америках.
 >> {"b":["sunrise from space station","earth night lights from orbit","terminator line earth orbit"],"big":{"n":"≈ 16","l":"рассветов в сутки на МКС (NASA)"},"v":"real ISS footage of terminator; no new 3D"}
@@ -131,6 +131,7 @@
 
 В одном и том же полдне кто-то делает первый вдох, а кто-то отмечает сто первый день рождения. Между ними целая жизнь, и все мы где-то на этой линии.
 >> {"b":["baby hand holding finger","elderly hands wrinkles","old and young hands"],"v":"PAUSE 10–15 s: music only after the line, slow push on the two hands; no text on screen"}
+>> {"pause":12}
 
 Почти миллиард спит. Десять смотрят сверху. И никто из восьми миллиардов не знает, что попал в наш стоп-кадр.
 >> {"b":["night city and day city split","astronaut looking at earth","montage people around world"],"v":"recap montage of earlier shots, fast cuts"}
