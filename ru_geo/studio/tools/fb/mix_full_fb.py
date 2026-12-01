@@ -22,6 +22,17 @@ def duck_gain(v, db, att=0.08, hold=0.25, rel=0.7):
     sm = np.zeros(m); au, ad = np.exp(-0.02 / att), np.exp(-0.02 / rel)
     for i in range(1, m): sm[i] = act[i] + (sm[i - 1] - act[i]) * (au if act[i] > sm[i - 1] else ad)
     return np.interp(np.arange(len(v)) / hop, np.arange(m), 1 - (1 - 10 ** (-db / 20)) * sm)[:, None]
+def lift_hole(m, a=505.0, b=519.0, floor_db=-30.0, max_db=18.0):
+    """Editor pass (Dec 1 2026): «We Will Get It» has a near-silent passage at film ~509–515 s (bed −44…−52 dBFS while the rest sits
+    ~−27): lift it toward `floor_db` (1 s RMS, smoothed over ~1.2 s, at most `max_db`), only inside [a, b], so the self-check bands
+    don't play over a dead bed."""
+    hop = int(0.1 * SR); i0, i1 = int(a * SR), int(b * SR); seg = m[i0:i1, 0] ** 2 + m[i0:i1, 1] ** 2
+    nb = len(seg) // hop; e = np.sqrt(np.convolve(seg[:nb * hop].reshape(nb, hop).mean(1) / 2, np.ones(10) / 10, 'same'))
+    g_db = np.clip(floor_db - 20 * np.log10(e + 1e-9), 0, max_db); g_db = np.convolve(g_db, np.hanning(13) / np.hanning(13).sum(), 'same')
+    g_db[:6] *= np.linspace(0, 1, 6); g_db[-6:] *= np.linspace(1, 0, 6)
+    g = 10 ** (np.interp(np.arange(i1 - i0) / hop, np.arange(nb), g_db) / 20); out = m.copy(); out[i0:i1] *= g[:, None]
+    print('music hole %.0f–%.0f s: lift up to %.1f dB' % (a, b, g_db.max())); return out
+M0 = lift_hole(M0)
 M = M0 * duck_gain(V, DUCK)
 S = ff(['-i', f'{W}/sfx_full.wav', '-af', 'lowpass=f=4000'], f'{W}/_s.wav')
 mix = V + M + S
@@ -41,5 +52,5 @@ print(f'voice {meter.integrated_loudness(Vg):.1f} LUFS | music under speech (med
       f'SFX integrated {meter.integrated_loudness(Sg):.1f} (voice − {meter.integrated_loudness(Vg) - meter.integrated_loudness(Sg):.1f} dB), SFX 0.4 s max {ls.max():.1f}')
 x, _ = sf.read(f'{W}/full_mix.wav'); print('sample peak %.2f dBFS, clipped samples %d' % (20 * np.log10(np.abs(x).max()), int((np.abs(x) >= 0.999).sum())))
 M0g = M0 * g
-for a, b in [(238, 252), (420, 434)]:  # un-ducked bed level around the crossfades, 1 s RMS (dBFS): must not jump
+for a, b in [(238, 252), (420, 434), (504, 520)]:  # un-ducked bed level around the crossfades, 1 s RMS (dBFS): must not jump
     print(f'bed {a}–{b} s:', ' '.join('%.1f' % (20 * np.log10(np.sqrt(np.mean(M0g[int(t * SR):int((t + 1) * SR)] ** 2)) + 1e-9)) for t in range(a, b)))

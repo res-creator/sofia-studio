@@ -38,18 +38,18 @@ const Study: React.FC = () => (
 // 3.04 SP3 «Студенты почти всегда, в девяноста четырёх случаях из ста, были уверены, что друг тоже считает их другом, а взаимной
 // оказалась примерно половина дружб.» — 100 small pairs: 94 amber one-way arrows light («уверены»), then ≈ half get the return
 // arrow (mutual) and the rest stay one-way and dim. Two numbers max: 94 % → ≈ 53 %.
-const GX = 940, GY = 170, CW = 92, CH = 78;
+const GX = 905, GY = 140, CW = 96, CH = 86, GAP = 62;   // editor pass (Dec 1 2026): bigger grid, thicker arrows (read at 1080p / phone)
 const ORDER = (() => { const R = rng(94); return Array.from({ length: 100 }, (_, i) => i).map((i) => [i, R()] as [number, number]).sort((a, b) => a[1] - b[1]).map((a) => a[0]); })();
 const LIT = new Set(ORDER.slice(0, 94)), BACK = new Set(ORDER.slice(0, 53));
 const Arrows: React.FC = () => {
   const f = useCurrentFrame();
   const SWAP = 226;
-  const nodes: NetNode[] = Array.from({ length: 100 }, (_, i) => [{ x: GX + (i % 10) * CW, y: GY + Math.floor(i / 10) * CH, r: 7, at: -20 }, { x: GX + (i % 10) * CW + 54, y: GY + Math.floor(i / 10) * CH, r: 7, at: -20 }]).flat();
+  const nodes: NetNode[] = Array.from({ length: 100 }, (_, i) => [{ x: GX + (i % 10) * CW, y: GY + Math.floor(i / 10) * CH, r: 9, at: -20 }, { x: GX + (i % 10) * CW + GAP, y: GY + Math.floor(i / 10) * CH, r: 9, at: -20 }]).flat();
   const edges: NetEdge[] = Array.from({ length: 100 }, (_, i) => {
-    if (!LIT.has(i)) return { a: 2 * i, b: 2 * i + 1, kind: "ghost" as const, at: -20, width: 3, opacity: 0.4 };
-    const at = 50 + (ORDER.indexOf(i) % 47) * 1.4;
-    if (f >= SWAP && BACK.has(i)) return { a: 2 * i, b: 2 * i + 1, kind: "both" as const, at: SWAP - 20 + (ORDER.indexOf(i) % 30) * 1.2, draw: 1, width: 3 };
-    return { a: 2 * i, b: 2 * i + 1, kind: "oneway" as const, at, draw: 8, width: 3, opacity: f >= SWAP + 30 ? 0.45 : 1 };
+    if (!LIT.has(i)) return { a: 2 * i, b: 2 * i + 1, kind: "ghost" as const, at: -20, width: 4, opacity: 0.4 };
+    const at = 4 + (ORDER.indexOf(i) % 47) * 1.4;   // arrows light from the first frames (was 50: ~2 s of bare dots)
+    if (f >= SWAP && BACK.has(i)) return { a: 2 * i, b: 2 * i + 1, kind: "both" as const, at: SWAP - 20 + (ORDER.indexOf(i) % 30) * 1.2, draw: 1, width: 5 };
+    return { a: 2 * i, b: 2 * i + 1, kind: "oneway" as const, at, draw: 8, width: 5, opacity: f >= SWAP + 30 ? 0.45 : 1 };
   });
   const s = interpolate(f, [0, 312], [1, 1.04], clamp);
   return (

@@ -58,7 +58,7 @@ const Recip: React.FC = () => {
   const nodes: NetNode[] = [...ys.map((y) => ({ x: 980, y, r: 11, color: FB.you, at: -20 })), ...ys.map((y) => ({ x: 1680, y, r: 11, at: -20 }))];
   const back = [0, 3, 4, 7, 8];
   const edges: NetEdge[] = [
-    ...ys.map((_, i) => ({ a: i, b: 10 + i, kind: "oneway" as const, at: 62 + i * 3, draw: 12, width: 4 })),
+    ...ys.map((_, i) => ({ a: i, b: 10 + i, kind: "oneway" as const, at: 2 + i * 3, draw: 12, width: 4 })),   // editor pass: arrows from frame 1 (was 62)
     ...back.map((i, k) => ({ a: 10 + i, b: i, kind: "oneway" as const, at: 186 + k * 4, draw: 10, width: 4 })),
   ];
   return (
@@ -121,7 +121,7 @@ const Invest: React.FC = () => {
       </svg>
       <Kicker text="→ СЛАБЕЛИ МЕДЛЕННЕЕ" x={1060} y={900} at={194} size={52} />
     </>}>
-      <Footage src="fb/c6_hug.mp4" scale={[1.3, 1.34]} pan={[[0, 180], [-20, 180]]} vignette={0}>
+      <Footage src="fb/c6_hug.mp4" scale={[1.36, 1.38]} pan={[[0, 180], [-20, 180]]} vignette={0}>{/* editor pass: 1.3 left an 18 px black strip at the top */}
         <BrandBlur keys={[[0, 900, 810, 460, 190, 0], [60, 1205, 810, 460, 190, 0], [120, 835, 745, 460, 190, 0], [180, 1065, 735, 460, 190, 0], [241, 1070, 705, 460, 190, 0]]} blur={24} />
       </Footage>
     </FbGrade>

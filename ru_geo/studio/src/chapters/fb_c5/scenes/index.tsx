@@ -39,12 +39,13 @@ const Card: React.FC = () => (
 const Intro: React.FC = () => (
   <FbGrade look="paper" id="g502" top={<>
     <LeftShade a={0.8} to={52} />
-    <Kicker text="САМОПРОВЕРКА," x={110} y={230} at={6} size={84} />
-    <Kicker text="НЕ ПРОГНОЗ" x={110} y={350} at={50} size={84} color={FB.broken} />
+    <Kicker text="САМОПРОВЕРКА," x={110} y={230} at={6} size={72} />
+    <Kicker text="НЕ ПРОГНОЗ" x={110} y={340} at={50} size={72} color={FB.broken} />
     <SelfCheckCard x={960} y={190} at={-10} w={840} items={ITEMS} rows={[80, 86, 92, 98]} sub="" />
     <Tag text="по мотивам исследований" x={110} y={960} at={112} size={42} dot={FB.made} />
   </>}>
     <Footage src="fb/c5_notebook.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} />
+    <BrandBlur keys={[[0, 1846, 226, 240, 180, -18], [167, 1834, 226, 240, 180, -18]]} blur={22} />{/* laptop lid logo (editor pass, Dec 1 2026) */}
   </FbGrade>
 );
 
@@ -237,6 +238,7 @@ const Scale: React.FC = () => (
     <Stamp text="ШКАЛА НАША, НЕ ПРОВЕРЕНА" x={110} y={360} at={42} size={58} />
   </>}>
     <Footage src="fb/c5_notebook_b.mp4" scale={[1.06, 1.12]} pan={[[0, 0], [-30, 0]]} vignette={0} />
+    <BrandBlur keys={[[0, 1846, 222, 240, 180, -18], [131, 1832, 222, 240, 180, -18]]} blur={22} />{/* laptop lid logo (editor pass, Dec 1 2026) */}
   </FbGrade>
 );
 
@@ -248,9 +250,9 @@ const Band01: React.FC = () => (
     {SCALE_TAG}
   </>}>
     <NetBg glow={[70, 55]} />
-    <NetGraph nodes={[{ x: 1450, y: 480, r: 14, color: FB.you, at: 60 }, { x: 1650, y: 520, r: 14, at: 62 }, { x: 1530, y: 700, at: 66 }, { x: 1330, y: 660, at: 68 }]}
-      edges={[{ a: 0, b: 1, kind: "made", at: 64, width: 6 }, { a: 0, b: 2, kind: "mutual", at: 70, width: 4 }, { a: 1, b: 2, kind: "mutual", at: 74, width: 4 },
-        { a: 0, b: 3, kind: "mutual", at: 80, width: 4 }, { a: 3, b: 2, kind: "mutual", at: 84, width: 4 }]} />
+    <NetGraph nodes={[{ x: 1450, y: 480, r: 14, color: FB.you, at: -10 }, { x: 1650, y: 520, r: 14, at: -8 }, { x: 1530, y: 700, at: -6 }, { x: 1330, y: 660, at: -4 }]}
+      edges={[{ a: 0, b: 1, kind: "made", at: 2, width: 6 }, { a: 0, b: 2, kind: "mutual", at: 6, width: 4 }, { a: 1, b: 2, kind: "mutual", at: 10, width: 4 },
+        { a: 0, b: 3, kind: "mutual", at: 14, width: 4 }, { a: 3, b: 2, kind: "mutual", at: 18, width: 4 }]} />{/* editor pass: content from frame 1 */}
   </FbGrade>
 );
 

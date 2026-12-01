@@ -23,7 +23,9 @@ export const Pair: React.FC = () => {
   const edges: NetEdge[] = [{ a: 0, b: 1, kind: "ghost", at: 100, draw: 14, width: 7, opacity: flick }];
   return (
     <FbGrade look="campus" id="g01" top={<>
-      <OutlineText text="ВЫ ОШИБЛИСЬ" size={150} x={960} y={170} width={1700} start={34} dur={10} stroke={6} glow={1} />
+      {/* editor pass (Dec 1 2026): dark sky band + filled letters from frame 2, so the title reads on the bright sky in the first second */}
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,8,14,.78) 0%, rgba(4,8,14,.5) 22%, rgba(0,0,0,0) 40%)" }} />
+      <OutlineText text="ВЫ ОШИБЛИСЬ" size={150} x={960} y={170} width={1700} start={2} dur={8} stroke={6} glow={1} fill="rgba(6,10,18,0.55)" shadow={0.9} />
       <Caption text="ЕДВА ЗДОРОВАЮТСЯ" x={960} y={850} at={144} size={84} width={1600} anchor="center" />
     </>}>
       <Footage src="fb/c0_campus_pair.mp4" scale={[1.0, 1.0]} vignette={0} />
@@ -71,13 +73,15 @@ export const CrowdNet: React.FC = () => {
 
 // 0.04 «Чужую дружбу мы, похоже, иногда видим наперёд.» — someone leans at a window grille looking down (real); over the glass on the
 // right, a small group of threads is drawn AHEAD as ghosts, then two of them turn solid.
-const WN: NetNode[] = [[1290, 330], [1480, 260], [1640, 420], [1420, 520], [1600, 640], [1300, 700]].map(([x, y], i) => ({ x, y, r: 14, at: i * 3 }));
+const WN: NetNode[] = [[1290, 330], [1480, 260], [1640, 420], [1420, 520], [1600, 640], [1300, 700]].map(([x, y], i) => ({ x: x + 120, y, r: 14, at: i * 3 }));   // +120: off the face (editor pass)
 export const Window: React.FC = () => (
   <FbGrade look="window" id="g04" top={<Caption text="ЧУЖУЮ — НАПЕРЁД" x={110} y={860} at={8} size={84} width={1200} hl="НАПЕРЁД" hlColor={FB.ghost} />}>
     <Footage src="fb/c0_window.mp4" scale={[1.04, 1.1]} pan={[[0, 0], [-30, 0]]} vignette={0} />
-    <NetGraph nodes={WN} edges={[
-      { a: 0, b: 1, kind: "mutual", at: 0, width: 6 }, { a: 2, b: 3, kind: "mutual", at: 4, width: 6 }, { a: 4, b: 5, kind: "mutual", at: 8, width: 6 },
-      { a: 1, b: 2, kind: "ghost", at: 14, solidAt: 60, width: 8 }, { a: 3, b: 5, kind: "ghost", at: 22, solidAt: 74, width: 8 }, { a: 0, b: 3, kind: "ghost", at: 30, width: 8 },
+    {/* editor pass (Dec 1 2026): the threads were thin on the bright grille → dark glass patch behind them + thicker lines, bigger nodes */}
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 430px 330px at 1585px 480px, rgba(4,8,14,.72), rgba(4,8,14,.45) 60%, rgba(0,0,0,0) 100%)" }} />
+    <NetGraph nodes={WN.map((n) => ({ ...n, r: 18 }))} edges={[
+      { a: 0, b: 1, kind: "mutual", at: 0, width: 10 }, { a: 2, b: 3, kind: "mutual", at: 4, width: 10 }, { a: 4, b: 5, kind: "mutual", at: 8, width: 10 },
+      { a: 1, b: 2, kind: "ghost", at: 14, solidAt: 60, width: 13 }, { a: 3, b: 5, kind: "ghost", at: 22, solidAt: 74, width: 13 }, { a: 0, b: 3, kind: "ghost", at: 30, width: 13 },
     ]} />
   </FbGrade>
 );
