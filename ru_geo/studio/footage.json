@@ -7729,19 +7729,6 @@
    "credit": "Pixabay / MuhammadAhmad10"
   },
   {
-   "name": "nd/c5_train",
-   "chapter": "nd_c5",
-   "local": "raw/nd/px316737.mp4",
-   "download": "https://cdn.pixabay.com/video/2025/11/18/316737_small.mp4",
-   "ss": 0.5,
-   "dur": 2.5,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-316737/",
-   "author": "Solarselle77",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Solarselle77"
-  },
-  {
    "name": "nd/c3_lens",
    "chapter": "nd_c3",
    "local": "raw/nd/px123839.mp4",
@@ -7964,19 +7951,6 @@
    "credit": "Pixabay / AndyWolares"
   },
   {
-   "name": "nd/c7_stairs",
-   "chapter": "nd_c7",
-   "local": "raw/nd/px254.mp4",
-   "download": "https://cdn.pixabay.com/video/2015/08/10/254-135872979_large.mp4",
-   "ss": 13.5,
-   "dur": 2.7,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-254/",
-   "author": "Life-Of-Vids",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Life-Of-Vids"
-  },
-  {
    "name": "nd/c7_sunrise",
    "chapter": "nd_c7",
    "local": "raw/nd/px2337.mp4",
@@ -8066,6 +8040,50 @@
    "author": "virtualMaryam",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / virtualMaryam"
+  },
+  {
+   "name": "nd/c7_stairs2",
+   "chapter": "nd_c7",
+   "local": "raw/nd/px123348.mp4",
+   "download": "https://cdn.pixabay.com/video/2022/07/06/123348-727587853_small.mp4",
+   "ss": 1.0,
+   "dur": 2.8,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-123348/",
+   "author": "TravelingOnTheGoYoutubeCh",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / TravelingOnTheGoYoutubeCh"
+  },
+  {
+   "name": "nd/c5_tram",
+   "chapter": "nd_c5",
+   "local": "raw/nd/px50452.mp4",
+   "download": "https://cdn.pixabay.com/video/2020/09/20/50452-460509255_small.mp4",
+   "ss": 7.4,
+   "dur": 2.4,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-50452/",
+   "author": "svetjekolem",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / svetjekolem"
+  },
+  {
+   "name": "pn/img/earth_day.jpg",
+   "chapter": "pn (lib/pn/NightMap.tsx, all chapters)",
+   "kind": "texture",
+   "source": "NASA Blue Marble (via three-globe example textures); hard link of public/ws/img/earth_day.jpg",
+   "page": "https://visibleearth.nasa.gov/collection/1484/blue-marble",
+   "license": "Public domain (NASA)",
+   "local": "public/pn/img/earth_day.jpg"
+  },
+  {
+   "name": "pn/img/earth_night.jpg",
+   "chapter": "pn (lib/pn/NightMap.tsx, all chapters)",
+   "kind": "texture",
+   "source": "NASA Earth at Night / Black Marble (via three-globe example textures); hard link of public/ws/img/earth_night.jpg",
+   "page": "https://earthobservatory.nasa.gov/features/NightLights",
+   "license": "Public domain (NASA)",
+   "local": "public/pn/img/earth_night.jpg"
   }
  ],
  "photos": [
