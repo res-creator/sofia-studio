@@ -8066,24 +8066,6 @@
    "author": "svetjekolem",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / svetjekolem"
-  },
-  {
-   "name": "pn/img/earth_day.jpg",
-   "chapter": "pn (lib/pn/NightMap.tsx, all chapters)",
-   "kind": "texture",
-   "source": "NASA Blue Marble (via three-globe example textures); hard link of public/ws/img/earth_day.jpg",
-   "page": "https://visibleearth.nasa.gov/collection/1484/blue-marble",
-   "license": "Public domain (NASA)",
-   "local": "public/pn/img/earth_day.jpg"
-  },
-  {
-   "name": "pn/img/earth_night.jpg",
-   "chapter": "pn (lib/pn/NightMap.tsx, all chapters)",
-   "kind": "texture",
-   "source": "NASA Earth at Night / Black Marble (via three-globe example textures); hard link of public/ws/img/earth_night.jpg",
-   "page": "https://earthobservatory.nasa.gov/features/NightLights",
-   "license": "Public domain (NASA)",
-   "local": "public/pn/img/earth_night.jpg"
   }
  ],
  "photos": [

@@ -5,7 +5,7 @@
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np, sys, subprocess, os, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, '..', 'studio', 'out', 'episodes', 'no_diploma', os.environ.get('COVER_SRC', 'nd_c0.mp4'))
+SRC = os.path.join(HERE, '..', 'studio', 'out', 'episodes', 'no_diploma', os.environ.get('COVER_SRC', 'no_diploma_1080p_yt.mp4'))  # c0 frames = film frames
 FRAME = int(os.environ.get('COVER_FRAME', 1582))   # chapter-local frame of 0.13: the padlock, before its caption lands
 W, H = 1280, 720; F = '/usr/share/fonts/opentype/inter/'; SHIFT = 330
 tmp = os.path.join(tempfile.gettempdir(), 'nd_cover_frame.png')
