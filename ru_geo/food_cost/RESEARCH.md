@@ -66,7 +66,7 @@ Lord, S. 2023. *Hidden costs of agrifood systems and recent trends from 2016 to 
 | Утверждение | Источник | Уверенность |
 |---|---|---|
 | Неделя, 9 товаров, «настоящие цены»; климат, почва, вода, здоровье | [REWE Group, итоги](https://one.rewe-group.com/en/magazin/magazine-article/item/Article/showMag/penny-project-true-costs-2023-analysed): «soil, climate, water and health factors»; Reuters (через перепечатку): «climate, health, soil and water costs» | Высокая |
-| Считали Университет Грайфсвальда и Технический университет Нюрнберга | REWE; [TH Nürnberg](https://www.th-nuernberg.de/en/research-innovation/transfer-and-cooperation/international-research-projects/wahre-kosten-true-costs/) | Высокая |
+| Считали Университет Грайфсвальда и Техническая высшая школа Нюрнберга (TH Nürnberg, не TU; поправка v3) | REWE; [TH Nürnberg](https://www.th-nuernberg.de/en/research-innovation/transfer-and-cooperation/international-research-projects/wahre-kosten-true-costs/) | Высокая |
 | Сосиски 3,19 € → 6,01 € (+88 %) | RetailDetail; The Portugal News; Business Insider (перепечатка); наш пересчёт 6,01/3,19 = +88,4 % | Средняя |
 | Сыр маасдам 2,49 € → 4,84 € (+94 %) | Food Matters Live, RetailDetail; пересчёт +94,4 % | Средняя |
 | Моцарелла +74 %, фруктовый йогурт (био) 1,19 → 1,56 € (+31 %), веганский шницель +5 % | RetailDetail; Öko-Test (йогурт); REWE («low price premium of just 5%» для веганского) | Средняя / Высокая (5 %) |
@@ -118,7 +118,7 @@ Lord, S. 2023. *Hidden costs of agrifood systems and recent trends from 2016 to 
 | ИПЦ дек/дек 2021–2024 | 8,4 %; 11,9 %; 7,4 %; 9,5 % | Росстат (по памяти, широко известные цифры; сайт недоступен, сверить) | Средняя |
 | Траты на продукты и безалк. напитки, 2025 | 10 439 ₽/мес на человека (32 % расходов) | ОБДХ Росстата, пересказ [Т—Ж](https://t-j.ru/news/food-share-2026/) | Средняя |
 
-Расчёт (`calc_out.txt`): 0,52 трлн / 143,8 млн = **3 615 $ PPP** на человека в год. В рубли двумя способами: × ППС 2024 = 104 968 ₽; × ППС 2020 × инфляция 2020→2024 (×1,427) = 119 372 ₽. С поправкой на методику SOFA 2024 (health −13 % на ≥75 % доли): 94 700 ₽ … 107 700 ₽. **Диапазон для озвучки: ≈ 95–120 тыс. ₽** (мин. = вариант А с поправкой; макс. = вариант Б без поправки). Видимые траты: 10 439 × 12 = **125 268 ₽**. Скрытый/видимый = 76–95 %. **Корзина 1 000 ₽ → ≈ 1 760–1 950 ₽** («почти вдвое»).
+Расчёт (`calc_out.txt`): 0,52 трлн / 143,8 млн = **3 615 $ PPP** на человека в год. В рубли двумя способами: × ППС 2024 = 104 968 ₽; × ППС 2020 × инфляция 2020→2024 (×1,427) = 119 372 ₽. С поправкой на методику SOFA 2024 (health −13 % на ≥75 % доли): 94 700 ₽ … 107 700 ₽. **Диапазон для озвучки (v2): ≈ 95–120 тыс. ₽; v3 с инфляцией 2025: ≈ 95–125 тыс. ₽, 90 % интервал ФАО ≈ 67–168 тыс. ₽ (см. §10, §11)** (мин. = вариант А с поправкой; макс. = вариант Б без поправки). Видимые траты: 10 439 × 12 = **125 268 ₽**. Скрытый/видимый = 76–95 %. **Корзина 1 000 ₽ → ≈ 1 760–1 950 ₽** («почти вдвое»).
 
 Честно о слабостях: (1) скрытые издержки ФАО в основном «потерянная продуктивность» (оценка лет здоровья в деньгах), это не чек и не налог; (2) годы разные (2023 издержки, 2025 траты); (3) оценка всего агросектора, включая экспорт; (4) 90 % интервал на человека от 1 853 до 4 106 $ только для рациона. Поэтому в озвучке «очень грубо», «наш расчёт с кучей допущений», «порядок понятен».
 
@@ -132,8 +132,8 @@ Lord, S. 2023. *Hidden costs of agrifood systems and recent trends from 2016 to 
 |---|---|---|---|
 | Не меньше 116 стран облагают сладкие напитки; медианный налог ≈ 2 % цены газировки | «at least 116 countries tax sugary drinks»; «the median tax accounting for only about 2% of the price of a common sugary soda» | [ВОЗ, 13.01.2026](https://who.int/news/item/13-01-2026-cheaper-drinks-will-see-a-rise-in-noncommunicable-diseases-and-injuries) (Global report on the use of SSB taxes 2025) | Высокая |
 | ВОЗ «3 by 35»: поднять реальные цены на табак, алкоголь и сладкие напитки минимум на 50 % к 2035 через налоги | ВОЗ, 02.07.2025 | [who.int](https://www.who.int/news/item/02-07-2025-who-launches-bold-push-to-raise-health-taxes-and-save-millions-of-lives) | Высокая |
-| Британия: с апреля 2018; 18 п/л (5–8 г/100 мл) и 24 п/л (> 8 г) | gov.uk: «a lower rate of 18p per litre and a higher rate of 24p per litre» | [gov.uk, итоги консультации](https://www.gov.uk/government/consultations/strengthening-the-soft-drinks-industry-levy/outcome/strengthening-the-soft-drinks-industry-levy-summary-of-responses); старт апрель 2018 (Institute for Government) | Высокая |
-| 24 п ≈ 26 ₽ | 0,24 × 107,9531 (ЦБ, 01.12.2026) = 25,9 ₽ | Расчёт | Расчёт |
+| Британия: с апреля 2018; 18 п/л (5–8 г/100 мл) и 24 п/л (8 г и больше) до 31.03.2025. **v3: с 01.04.2026 20,8 и 27,8 п/л (см. §11)** | gov.uk: «a lower rate of 18p per litre and a higher rate of 24p per litre» | [gov.uk, итоги консультации](https://www.gov.uk/government/consultations/strengthening-the-soft-drinks-industry-levy/outcome/strengthening-the-soft-drinks-industry-levy-summary-of-responses); старт апрель 2018 (Institute for Government) | Высокая |
+| 24 п ≈ 26 ₽ (устарело; v3: 27,8 п ≈ 30 ₽) | 0,24 × 107,9531 (ЦБ, 01.12.2026) = 25,9 ₽ | Расчёт | Расчёт |
 | Сахар на 100 мл −47 %, весь проданный сахар −40 %, литры +13,5 % (2015–2024, напитки под налогом) | OHID, «Sugar reduction in drinks 2015 to 2024» (03.07.2025): −47,4 %; −39,8 %; +13,5 % | [gov.uk](https://www.gov.uk/government/statistics/sugar-reduction-in-drinks-2015-to-2024) + пересказ [Action on Sugar](https://www.actiononsugar.org/news-centre/sugar-in-the-news/2025/2025-news-stories/new-statistics-reveal-significant-sugar-reduction-as-a-result-of-the-soft-drinks-industry-levy-.html) | Средняя/Высокая |
 | С 01.01.2028 порог снизят до 4,5 г, уберут льготу молочным напиткам | gov.uk | Высокая (в фильм не вошло) |
 | Россия: акциз с 01.07.2023, 7 ₽/л | ФЗ от 21.11.2022 № 443-ФЗ; [ФНС](https://www.nalog.gov.ru/rn86/news/activities_fts/13538204/) | Высокая |
@@ -148,8 +148,8 @@ Lord, S. 2023. *Hidden costs of agrifood systems and recent trends from 2016 to 
 | Утверждение | Источник | Уверенность |
 |---|---|---|
 | Беднейшие 20 %: продукты и безалк. напитки 49,9 % потребительских расходов (продукты 46,6 %); богатейшие 20 %: 25,5 % (2023) | Росстат, «Структура потребительских расходов домашних хозяйств… по 20-процентным группам, 2023» (публикация Владимирстата, [33.rosstat.gov.ru](https://33.rosstat.gov.ru/storage/mediabank/Структура%20потребительских%20расходов(дециль).pdf), открыть не удалось, цифры из выдачи) | Средняя/Низкая → «почти половина / около четверти» |
-| +45 % бюджета бедным при еде +90 % (если покупать то же) | 49,9 × 0,9 = 44,9 п.п. | Расчёт |
-| Голод 2024: 8,2 %, ≈ 673 млн; здоровый рацион недоступен 2,6 млрд | SOFI 2025 (ФАО, МФСР, ЮНИСЕФ, ВПП, ВОЗ), [ВОЗ 28.07.2025](https://www.who.int/news/item/28-07-2025-global-hunger-declines-but-rises-in-africa-and-western-asia-un-report) | Высокая |
+| +45 % бюджета бедным при еде +90 % (если покупать то же) | 49,9 × 0,9 = 44,9 п.п.; v3: 50,9 × 0,9 = 45,8 п.п. «к прежним расходам» | Расчёт |
+| Голод 2024: 8,2 %, ≈ 673 млн; здоровый рацион недоступен 2,6 млрд (устарело; v3: SOFI 2026, 645 млн и 2,69 млрд за 2025, см. §11) | SOFI 2025 (ФАО, МФСР, ЮНИСЕФ, ВПП, ВОЗ), [ВОЗ 28.07.2025](https://www.who.int/news/item/28-07-2025-global-hunger-declines-but-rises-in-africa-and-western-asia-un-report) | Высокая |
 
 ---
 
@@ -166,7 +166,7 @@ Lord, S. 2023. *Hidden costs of agrifood systems and recent trends from 2016 to 
 1. Цены Росстата (говядина, гречка) и структура расходов взяты из пересказов: перед озвучкой по возможности сверить на rosstat.gov.ru (из этой среды недоступен).
 2. Гречку считаем как пшеницу/злаки (своих данных о выбросах гречки нет).
 3. 46 % «реклама» и цены сыра/сосисок: пересказы (dpa, отраслевые СМИ, Reuters-перепечатки); первичную таблицу Penny (FAQ PDF) прочитать не удалось.
-4. ИПЦ 2021–2024 из памяти (8,39 / 11,94 / 7,42 / 9,52 %). Влияет только на верхнюю границу диапазона.
+4. ИПЦ 2021–2024 (8,39 / 11,94 / 7,42 / 9,52 %) подтверждены фактчеком v2; 2025 ≈ 5,59 % (дек/дек). Влияет только на верхнюю границу диапазона.
 5. Ставка 180 €/т: выбор (UBA 2019). При 90 €/т все климатические наценки вдвое меньше (в фильме сказано).
 
 ## 10. Источники подписей (для описания ролика), v3
