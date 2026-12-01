@@ -6,6 +6,8 @@ D = os.path.dirname(os.path.abspath(__file__)); J = os.path.abspath(sys.argv[1])
 REF = open(f'{D}/ref_todd.mp3', 'rb').read(); RT = open(f'{D}/ref_todd.txt', encoding='utf8').read().strip()
 L = open(f'{J}/SCRIPT.md', encoding='utf8').read().split('## ТАБЛИЦА ФАКТОВ')[0].splitlines()
 start = next(i for i, l in enumerate(L) if l.startswith('## ХОЛОДНЫЙ СТАРТ')); items = []
+# optional <folder>/vo_subs.json {"written": "read"}: spoken forms (e.g. «Nature» -> «Нэйчер»), applied before TTS; segments keep the read form
+SUBS = json.load(open(f'{J}/vo_subs.json', encoding='utf8')) if os.path.exists(f'{J}/vo_subs.json') else {}
 for l in L[start:]:
     t = l.strip()
     if t.startswith('## '): items.append(dict(kind='chapter', title=t[3:])); continue
@@ -15,6 +17,7 @@ for l in L[start:]:
         continue
     if not t or t.startswith(('---', '#', '|', '>>')): continue
     tags = re.findall(r'\[([a-z ]+)\]', t); txt = re.sub(r'\s+', ' ', re.sub(r'\[[a-z ]+\]', '', t)).strip()
+    for a, b in SUBS.items(): txt = txt.replace(a, b)
     if txt: items.append(dict(kind='voice', text=txt, tags=tags))
 def tts(text, out):
     body = ormsgpack.packb(dict(text=text, references=[dict(audio=REF, text=RT)], format='mp3', mp3_bitrate=192, normalize=True, temperature=0.6, top_p=0.8))
