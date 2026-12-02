@@ -255,10 +255,11 @@ right after prep (literal path). Searches that worked for c0: «server room», �
 
 ## 7. Audio
 - Voice: `internet_off/vo_clone/vo.mp3` (631.37 s, −16 LUFS, never changed).
-- Music: **NOT DONE YET** — `internet_off/music_full.wav` + `tools/io/music_bed.py` are missing. The previous films used Mixkit (Stock Music
-  Free License); fetching from Mixkit was declined in the prep session, so the music source waits for the owner's OK. Mood: calm curiosity,
-  night → day → warm evening → midnight; one bed with crossfades before cards, swells in the four music pauses (§ Chapters).
-  `tools/io/mix_audio.py` needs this file; until it exists `render_io.sh` stops after the silent picture (chunks are kept, resumable).
+- Music: `internet_off/music_full.wav` (gitignored) from `tools/io/music_bed.py` — Mixkit (Stock Music Free License, owner approved; sources in
+  `internet_off/music_src/`): «Sonor #2» 570 (ambient) 0–112.3 → «Deep Urban» 623 (house) 107.3–264.2 → «Autofahren» 770 (deep house, −2 dB)
+  259.2–405.4 → «Sonor #2» again (src 118–225) 400.4–507.2 for the quiet 18:00 part → «Deep Urban» ending 497.2–end (its natural fade pinned
+  to the film end). 5 s crossfades end on the cards 112.33 / 264.24 / 405.36 / 502.21; +3 dB swells in the four music pauses; thin spots lifted.
+  `tools/io/mix_audio.py` ducks it under the voice (cold open: bed ≈ 19.5 dB under the voice during speech).
 - SFX: `tools/io/sfx_io_cN.py` like `sfx_io_c0.py`; `mix_audio.py` keeps SFX ≥ 18 dB under the voice, −14 LUFS per chapter.
 
 ## 8. Render
