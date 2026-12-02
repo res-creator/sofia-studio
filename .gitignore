@@ -82,3 +82,6 @@ ru_geo/*/vo_clone/*.wav
 ru_geo/internet_off/vo_clone/
 ru_geo/internet_off/*.wav
 ru_geo/internet_off/music_src/
+ru_geo/cashless/vo_clone/
+ru_geo/cashless/*.wav
+ru_geo/cashless/music_src/
