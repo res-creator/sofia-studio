@@ -170,7 +170,7 @@ export const MoveBlock: React.FC<{ at: number; splitAt: number; moveAt: number; 
       <div style={{ position: "absolute", left: colX[0] + (colX[1] - colX[0]) * mv, top: y + H * green * sp, width: W, height: H * (1 - green * sp), opacity: k,
         transform: `scale(${0.85 + 0.15 * k})`, borderRadius: sp > 0.5 ? "0 0 22px 22px" : 22, background: `linear-gradient(170deg, #F6D57A, ${IO.cashDeep})`,
         boxShadow: `0 0 ${40 * (1 - mv * 0.5)}px ${IO.cash}66`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 74, color: C.lime, WebkitTextStroke: `4px ${C.limeOutline}`, paintOrder: "stroke fill", whiteSpace: "nowrap" }}>≈ 150 млрд ₽</div>
+        <div style={{ fontFamily: FONT.head, fontWeight: 900, fontSize: 60, color: C.lime, WebkitTextStroke: `3px ${C.limeOutline}`, paintOrder: "stroke fill", whiteSpace: "nowrap" }}>≈ 150 млрд ₽</div>
       </div>
       {mv > 0 && <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         <path d={`M ${colX[0] + W + 30} ${y + H * 0.62} L ${colX[1] - 40} ${y + H * 0.62}`} stroke="#fff" strokeWidth={8} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - mv} opacity={0.8} />

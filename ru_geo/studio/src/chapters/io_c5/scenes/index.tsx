@@ -22,9 +22,9 @@ const Mail: React.FC = () => {
   return (
     <IoGrade look="day" id="g501" top={<>
       <Darken side="bottom" a={0.7} />
-      <Tag text="ПОЧТА" x={140} y={160} at={-8} size={50} dot={IO.net} />
-      <Tag text="ДОКУМЕНТЫ" x={440} y={160} at={t(351.1)} size={50} dot={IO.net} />
-      <Tag text="РАБОЧИЕ ЧАТЫ" x={880} y={160} at={t(352.05)} size={50} dot={IO.net} />
+      <Tag text="ПОЧТА" x={140} y={360} at={-8} size={50} dot={IO.net} />
+      <Tag text="ДОКУМЕНТЫ" x={440} y={360} at={t(351.1)} size={50} dot={IO.net} />
+      <Tag text="РАБОЧИЕ ЧАТЫ" x={880} y={360} at={t(352.05)} size={50} dot={IO.net} />
       <Caption text="ЖИВУТ НЕ В ВАШЕМ КОМПЬЮТЕРЕ" x={140} y={820} at={t(352.85)} size={88} width={1650} hl="НЕ В ВАШЕМ" />
     </>}>
       <Footage src="io/c5_laptop.mp4" startFrom={140} scale={[1.04, 1.12]} pan={[[0, 0], [-30, 0]]} vignette={0} />

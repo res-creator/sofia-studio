@@ -50,8 +50,8 @@ const Users: React.FC = () => {
     <IoGrade look="ui" id="a103">
       <IoBg glow={[35, 50]} />
       <DotGrid x={150} y={250} at={-20} n={100} cols={10} cell={58} lit={Array.from({ length: 86 }, (_, i) => i)} litAt={w(1846)} litStagger={0.3} litColor={IO.net} ring={false} />
-      <Kicker text="ПО ДАННЫМ ОСЕНИ 2025" x={900} y={250} at={-4} size={48} color={IO.net} />
-      <BigNumber n="105 млн" x={900} y={330} at={w(1894)} size={200} label="в интернете, 86 % россиян 12+, Медиаскоп, окт. 2025" labelSize={42} labelWidth={880} />
+      <Kicker text="ПО ДАННЫМ ОСЕНИ 2025" x={900} y={350} at={-4} size={48} color={IO.net} />
+      <BigNumber n="105 млн" x={900} y={430} at={w(1894)} size={200} label="в интернете, 86 % россиян 12+, Медиаскоп, окт. 2025" labelSize={42} labelWidth={880} />
     </IoGrade>
   );
 };

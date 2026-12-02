@@ -49,7 +49,7 @@ const Pct: React.FC = () => {
     <IoGrade look="ui" id="g703">
       <IoBg glow={[50, 45]} />
       <Push len={213}>
-        <Kicker text="ПО ЭТОЙ ОЦЕНКЕ СУТКИ БЕЗ ИНТЕРНЕТА СТОЯТ" x={140} y={110} at={-12} size={50} color={IO.off} />
+        <Kicker text="ПО ЭТОЙ ОЦЕНКЕ СУТКИ СТОЯТ" x={140} y={110} at={-12} size={50} color={IO.off} />
         <BigNumber n="1–1,9 %" x={140} y={190} at={t(514.6)} size={170} label="дневного ВВП за сутки без интернета" labelSize={44} labelWidth={1200} />
         <DayBar x={160} y={560} w={1600} at={-8} sliverAt={t(514.6)} pct={1.9} label="ВСЁ, ЧТО СТРАНА ЗАРАБАТЫВАЕТ ЗА ДЕНЬ" />
         <Tag text="ОЦЕНКА КОНСАЛТИНГОВОЙ КОМПАНИИ, 2016 (ОРИЕНТИР)" x={160} y={920} at={t(516.45)} size={42} dot={IO.off} />

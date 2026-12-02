@@ -32,7 +32,7 @@ const Taxi: React.FC = () => {
     <IoGrade look="ui" id="a202">
       <IoBg glow={[35, 50]} />
       <Phone x={500} y={540} h={860} tilt={-3}><TaxiScreen fadeAt={w(3489)} failAt={w(3530)} /></Phone>
-      <Kicker text="ПРИЛОЖЕНИЕ ТАКСИ" x={900} y={120} at={-4} size={52} color={IO.net} />
+      <Kicker text="ПРИЛОЖЕНИЕ ТАКСИ" x={900} y={120} at={-4} size={44} color={IO.net} />
       <Caption text="ПУСТО" x={900} y={190} at={w(3489)} size={96} width={560} hlColor={IO.off} hl="ПУСТО" />
       <AskLink from={[1020, 600]} to={[1560, 520]} a="person" b="taxi" la="ВЫ" lb="ВОДИТЕЛЬ" at={w(3512)} size={110} curve={-90} breakAt={w(3569)} />
       <Caption text="ВОДИТЕЛЬ НЕ ВИДИТ ЗАКАЗ" x={900} y={860} at={w(3516)} size={70} width={900} />
@@ -68,7 +68,7 @@ const IdleBike: React.FC = () => {
   const w = W("idlebike");
   return <Real id="a205" look="day" src="io/c2_idlebike.mp4" top={<>
     <Darken side="bottom" a={0.6} />
-    <Caption text="СЕГОДНЯ — НИ ОДНОГО ЗАКАЗА" x={140} y={800} at={w(3843)} size={88} width={1600} hl="НИ ОДНОГО" hlColor={IO.off} />
+    <Caption text="СЕГОДНЯ — НИ ОДНОГО" x={140} y={810} at={w(3843)} size={88} width={1600} hl="НИ ОДНОГО" hlColor={IO.off} />
     <Tag text="МЫ К НЕМУ ЕЩЁ ВЕРНЁМСЯ" x={140} y={960} at={w(3908)} size={46} dot={IO.cash} />
   </>} />;
 };
@@ -149,7 +149,7 @@ const Walk: React.FC = () => {
     <Darken side="bottom" a={0.65} />
     <Caption text="500 ₽ НА ВЕСЬ ДЕНЬ" x={140} y={760} at={w(4686)} size={96} width={1400} hl="500 ₽" hlColor={IO.cash} />
     <Tag text="ЕХАТЬ?" x={140} y={950} at={w(4752)} size={50} dot={IO.cash} />
-    <Tag text="ИДТИ ПЕШКОМ?" x={430} y={950} at={w(4775)} size={50} dot={IO.works} />
+    <Tag text="ИДТИ ПЕШКОМ?" x={480} y={950} at={w(4775)} size={50} dot={IO.works} />
   </>} />;
 };
 

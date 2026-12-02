@@ -136,7 +136,7 @@ const Qr: React.FC = () => {
   return (
     <IoGrade look="ui" id="a311">
       <IoBg glow={[50, 50]} />
-      <Caption text="И ЭТО ТОЛЬКО КАРТЫ" x={960} y={80} at={-4} size={76} width={1100} anchor="center" />
+      <Caption text="И ЭТО ТОЛЬКО КАРТЫ" x={140} y={100} at={-4} size={76} width={1100} />
       <PayCard kind="qr" label="КОД ДЛЯ ОПЛАТЫ" x={640} y={560} at={-8} greyAt={w(6466)} w={400} />
       <PayCard kind="transfer" label="ПЕРЕВОД ПО НОМЕРУ" x={1280} y={560} at={w(6408)} greyAt={w(6470)} w={400} />
     </IoGrade>

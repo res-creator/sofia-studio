@@ -91,7 +91,7 @@ const Planes: React.FC = () => {
   const w = W("planes");
   return <Real id="a407" look="day" src="io/c4_planes.mp4" scale={[1.06, 1.12]} filter="blur(3px)" top={<>
     <Darken side="bottom" a={0.65} />
-    <Caption text="ОДНА АВИАКОМПАНИЯ ИЗ США" x={140} y={790} at={w(8863)} size={88} width={1600} />
+    <Caption text="ОДНА АВИАКОМПАНИЯ США" x={140} y={800} at={w(8863)} size={84} width={1640} />
     <Tag text="ЗА 5 ДНЕЙ" x={140} y={960} at={w(8932)} size={50} dot={IO.off} />
   </>} />;
 };
@@ -117,7 +117,7 @@ const Board: React.FC = () => {
 // 4.09 «Правда, другие авиакомпании поднялись за день-два.» — a plane taking off (Pixabay 166059, from 0.8 s, slowed, blurred: no livery). Tag on «другие» (9158).
 const Takeoff: React.FC = () => {
   const w = W("takeoff");
-  return <Real id="a409" look="day" src="io/c4_takeoff.mp4" scale={[1.04, 1.12]} startFrom={24} rate={0.75} filter="blur(2.5px)" top={<>
+  return <Real id="a409" look="day" src="io/c4_takeoff.mp4" scale={[1.04, 1.12]} startFrom={30} rate={0.6} filter="blur(2.5px)" top={<>
     <Darken side="bottom" a={0.6} />
     <Caption text="ДРУГИЕ ПОДНЯЛИСЬ ЗА 1–2 ДНЯ" x={140} y={820} at={w(9156)} size={88} width={1640} hl="ЗА 1–2 ДНЯ" hlColor={IO.works} />
   </>} />;
