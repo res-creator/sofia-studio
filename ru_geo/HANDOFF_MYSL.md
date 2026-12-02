@@ -47,3 +47,11 @@
 Производство фильмов на паузе. Сценарии v3 готовы (после 3 настоящих критиков): ru_geo/internet_off, ru_geo/cashless (название «Мир без наличных. Вы в минусе?»), ru_geo/car_free, ru_geo/food_cost.
 internet_off: подготовка остановлена на озвучке (vo_clone/ частично, кит src/lib/io частично). Продолжать с проверки vo_clone и make_clone_vo.py.
 Владелица не может скачать 1080p из чата (телефон без кнопки, на компьютере нет кнопки); 720p сохраняет с iPhone через «Поделиться». Releases на GitHub в облачной сессии запрещены, Google Drive через коннектор до 10 МБ. Предложен файлообменник, ждём согласия.
+
+## internet_off: подготовка (02.12.2026, продолжено по просьбе владелицы)
+Готово: озвучка vo_clone/vo.mp3 (631,37 с, 42 абзаца; «кровать грела» перезаписано, vo_check 39/42 ok, 3 флага — цифры/дефисы), words.json /
+pauses.txt / film.json / env.json, кит src/lib/io (HUD часы+кошелёк, телефон, терминал, AskLink, иконки), вход src/io, tools/io, холодный старт
+io_c0 (1594 кадра) → studio/out/episodes/internet_off/io_c0_nomusic.mp4 (голос+SFX, −14 LUFS; картинка без музыки в out/io_c0/io_c0_silent.mp4),
+internet_off/SCENE_PLAN.md + BUILDER_BRIEF.md (A: c1–c4, B: c5–c8). Сток c0 проверен на ИИ (все 6 клипов Pixabay — реальная съёмка).
+НЕ готово: музыка (internet_off/music_full.wav + tools/io/music_bed.py) — загрузку с Mixkit отклонили в сессии, ждём согласия владелицы на
+источник. Без неё render_io.sh останавливается на сведении (кадры сохраняются).

@@ -12,7 +12,7 @@ export const PayTerminal: React.FC<{ x: number; y: number; h?: number; at?: numb
   const f = useCurrentFrame();
   const k = interpolate(f, [at, at + 10], [0, 1], { ...clamp, easing: ease.back });
   const s = h / 760;
-  const tap = tapAt !== undefined ? interpolate(f, [tapAt, tapAt + 10, tapAt + 22], [0, 1, 0.75], { ...clamp, easing: ease.out }) : 0;
+  const tap = tapAt !== undefined ? interpolate(f, [tapAt, tapAt + 10, tapAt + 18, tapAt + 30], [0, 1, 1, 0], { ...clamp, easing: ease.inOut }) : 0;
   const thinking = thinkAt !== undefined && f >= thinkAt && !(failAt !== undefined && f >= failAt) && !(okAt !== undefined && f >= okAt);
   const fail = failAt !== undefined && f >= failAt; const ok = okAt !== undefined && f >= okAt;
   const pop = (a?: number) => a !== undefined ? interpolate(f, [a, a + 8], [0, 1], { ...clamp, easing: ease.back }) : 0;

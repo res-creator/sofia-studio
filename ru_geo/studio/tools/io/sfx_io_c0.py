@@ -1,27 +1,27 @@
 """SFX cue sheet for the io cold open (synthesized, soft, low-passed; level vs voice set in tools/io/mix_audio.py, ≥ 18 dB under it).
-Usage: sfx_pn_c0.py <dur_s> <out.wav>. Episode sounds (calm «stopped planet» film, nothing loud): `air` = cabin hum / wind bed,
-`chip` = soft tick when a chip/tag/pin lands, `freeze` = a soft reverse-whoosh + low thump when time stops, `clock` = clock ticks that STOP,
-`dots` = a faint shimmer when a dot grid fills, `num` = low thump under a big number, city/metro beds. The only riser/hit is under the flash."""
-import sys, numpy as np
+Usage: sfx_io_c0.py <dur_s> <out.wav>. Episode sounds (calm «the net went quiet» film, nothing loud): `chip` = soft tick when a chip/tag lands,
+`snap` = a soft twang when a NET line breaks / a ✕ is drawn, `ok` = a higher pop on a green ✓, `num` = low thump under a big number,
+`hum` = server-room hum, `bed` = night/city ambience. Template for sfx_io_cN.py. The only riser/hit is under the chapter flash."""
+import sys
 from sfx_common import *  # noqa
 S = shots("io_c0"); st = lambda n: S[[k for k, v in S.items() if v[2] == n][0]][0]
 def chip(f=700): return pop(f, 0.08)
 def num(): return thump(85, 0.3)
-w = st("wing"); add(w, bed(4.6, 500, 0.6), 0.35); add(w + 76 / 30, chip(760), 0.07)
-a = st("air"); add(a, hum(6.0, 110), 0.25); add(a, bed(6.0, 400, 0.4), 0.25); add(a + 14 / 30, num(), 0.12); add(a + 136 / 30, chip(820), 0.07)
-e = st("estonia"); add(e, whoosh(0.4, 400, 1800, 0.5), 0.06); add(e + 58 / 30, num(), 0.11)
-f = st("freeze"); add(f, bed(1.2, 600, 0.6), 0.35)
-add(f + 30 / 30, whoosh(0.35, 2500, 300, 0.5), 0.10); add(f + 34 / 30, thump(60, 0.5), 0.14)
-for i in range(4): add(f + (95 + 8 * i) / 30, tick(1800, 0.02), 0.05)
-add(f + 127 / 30, tick(1200, 0.04), 0.08); add(f + 129 / 30, chip(500), 0.09)
-g = st("earth"); add(g, bed(4.0, 220, 0.7), 0.3); add(g + 2 / 30, num(), 0.12); add(g + 68 / 30, chip(600), 0.07)
-h = st("who")
-for fr, fq in [(90, 520), (115, 700), (142, 880)]: add(h + fr / 30, chip(fq), 0.09)
-t = st("third"); add(t, bed(3.4, 300, 0.6), 0.35); add(t + 54 / 30, chip(640), 0.06)
-d = st("where")
-for i in range(10): add(d + i * 0.05, tick(3000 + 80 * i, 0.01), 0.02)
-add(d + 56 / 30, whoosh(0.4, 400, 1600, 0.5), 0.06); add(d + 128 / 30, num(), 0.11); add(d + 130 / 30, chip(760), 0.07)
-k = st("skyunder"); add(k, bed(3.7, 700, 0.5), 0.3); add(k + 56 / 30, chip(900), 0.07); add(k + 78 / 30, chip(450), 0.08)
-ag = st("ages"); add(ag + 70 / 30, chip(620), 0.08); add(ag + 78 / 30, chip(880), 0.08); add(ag + 162 / 30, chip(700), 0.07); add(ag + 230 / 30, chip(760), 0.07)
-ti = st("title"); add(ti - 0.8, riser(1.6), 0.10); add(ti + 64 / 30 - 0.03, hit(0.9), 0.2)
+def snap(): return twang(1100, 0.35)
+s = st("sleeper"); add(s, bed(5.2, 260, 0.6), 0.3); add(s + 20 / 30, chip(620), 0.06); add(s + 116 / 30, chip(760), 0.06)
+b = st("bed"); add(b, hum(8.4, 90), 0.12)
+for i in range(8): add(b + (4 + 30 * i) / 30, tick(2400, 0.015), 0.025)
+add(b + 109 / 30, chip(540), 0.08); add(b + 185 / 30, chip(500), 0.08)
+v = st("servers"); add(v, hum(4.0, 70), 0.3); add(v, bed(4.0, 500, 0.4), 0.2); add(v + 12 / 30, snap(), 0.07); add(v + 52 / 30, chip(480), 0.06)
+c = st("country"); add(c, bed(7.6, 300, 0.6), 0.3); add(c + 46 / 30, whoosh(0.4, 2200, 300, 0.5), 0.07)
+for fr in (159, 183, 206): add(c + fr / 30, chip(520), 0.07)
+d = st("day24"); add(d + 32 / 30, snap(), 0.06); add(d + 48 / 30, num(), 0.12)
+for fr in (59, 101, 122): add(d + fr / 30, chip(760), 0.07); add(d + (fr + 8) / 30, pop(1300, 0.06), 0.05)
+l = st("silent"); add(l, hum(3.0, 110), 0.25); add(l + 62 / 30, snap(), 0.08); add(l + 62 / 30, thump(55, 0.4), 0.08)
+w = st("wallet"); add(w + 38 / 30, num(), 0.12); add(w + 56 / 30, chip(820), 0.06); add(w + 134 / 30, whoosh(0.5, 500, 2000, 0.5), 0.06); add(w + 154 / 30, chip(900), 0.06)
+a = st("airport"); add(a, bed(6.4, 700, 0.5), 0.3); add(a + 72 / 30, chip(700), 0.07); add(a + 80 / 30, chip(860), 0.06)
+q = st("question")
+for i in range(6): add(q + (2 + 5 * i) / 30, tick(3000, 0.01), 0.02)
+add(q + 34 / 30, snap(), 0.08); add(q + 72 / 30, chip(640), 0.06)
+t = st("title"); add(t - 0.8, riser(1.6), 0.10); add(t + 64 / 30 - 0.03, hit(0.9), 0.2)
 write(sys.argv[2])

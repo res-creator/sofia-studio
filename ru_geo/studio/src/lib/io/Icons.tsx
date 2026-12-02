@@ -1,7 +1,7 @@
 // io: plain line icons (our own SVG, no emoji, no brands, no real app glyphs) + chips. Same mechanics as lib/pn/Icons (copied, own set).
 //   Icon     — wifi | phone | card | terminal | bank | atm | cash | taxi | car | bag | courier | satellite | map | pin | plane | ticket |
 //              hospital | pen | laptop | cloud | server | bed | school | chalk | radio | battery | tv | antenna | landline | router | cable |
-//              island | wave | clock | moon | sun | lock | bubble | qr | check | cross | person | globe | wallet | bell
+//              island | wave | clock | moon | sun | lock | bubble | qr | check | cross | person | globe | wallet | bell | bulb
 //   IconChip — icon in a dark rounded plate + label; pops in at `at`; `gone` dims it with a red ✕ (no connection); `ok` adds a green ✓.
 //   IconRow  — n chips in a row (one per narrated word).
 import React from "react";
@@ -12,7 +12,7 @@ import { IO, clamp, ease } from "./theme";
 export type IoIcon = "wifi" | "phone" | "card" | "terminal" | "bank" | "atm" | "cash" | "taxi" | "car" | "bag" | "courier" | "satellite" | "map" | "pin"
   | "plane" | "ticket" | "hospital" | "pen" | "laptop" | "cloud" | "server" | "bed" | "school" | "chalk" | "radio" | "battery" | "tv" | "antenna"
   | "landline" | "router" | "cable" | "island" | "wave" | "clock" | "moon" | "sun" | "lock" | "bubble" | "qr" | "check" | "cross" | "person" | "globe"
-  | "wallet" | "bell";
+  | "wallet" | "bell" | "bulb";
 const P: Record<IoIcon, string[]> = {
   wifi: ["M 10 40 C 34 16, 66 16, 90 40", "M 24 54 C 40 38, 60 38, 76 54", "M 38 68 C 46 60, 54 60, 62 68", "M 50 80 a 4 4 0 1 0 0.1 0"],
   phone: ["M 32 8 L 68 8 C 72 8, 74 10, 74 14 L 74 86 C 74 90, 72 92, 68 92 L 32 92 C 28 92, 26 90, 26 86 L 26 14 C 26 10, 28 8, 32 8 Z", "M 44 82 L 56 82"],
@@ -58,6 +58,7 @@ const P: Record<IoIcon, string[]> = {
   person: ["M 50 30 a 12 12 0 1 0 0.1 0", "M 26 88 C 26 60, 74 60, 74 88"],
   globe: ["M 50 10 a 40 40 0 1 0 0.1 0", "M 10 50 L 90 50", "M 50 10 C 30 30, 30 70, 50 90", "M 50 10 C 70 30, 70 70, 50 90", "M 16 30 L 84 30", "M 16 70 L 84 70"],
   wallet: ["M 12 28 L 80 28 L 80 84 L 12 84 Z", "M 12 28 L 66 14 L 70 28", "M 60 48 L 90 48 L 90 66 L 60 66 Z", "M 70 57 L 71 57"],
+  bulb: ["M 50 10 C 30 10, 20 26, 24 42 C 27 54, 38 60, 38 70 L 62 70 C 62 60, 73 54, 76 42 C 80 26, 70 10, 50 10 Z", "M 40 80 L 60 80", "M 43 90 L 57 90"],
   bell: ["M 50 14 C 30 14, 26 34, 26 50 L 26 66 L 16 76 L 84 76 L 74 66 L 74 50 C 74 34, 70 14, 50 14 Z", "M 42 84 C 44 92, 56 92, 58 84"],
 };
 export const Icon: React.FC<{ name: IoIcon; size?: number; color?: string; draw?: number; width?: number }> = ({ name, size = 120, color = "#fff", draw = 1, width = 6 }) => (
