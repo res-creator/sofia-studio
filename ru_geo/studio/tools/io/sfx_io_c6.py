@@ -1,0 +1,35 @@
+"""SFX cue sheet for io_c6 «18:00 · ЧТО РАБОТАЕТ» (builder B). Usage: sfx_io_c6.py <dur_s> <out.wav>. MUSIC PAUSE 426.97–432.53 (6.07–6.08):
+beds only. Tonga shots: quiet beds, no hits on «погибли люди». The riser/hit sits under the П2 flash at the end."""
+import sys
+from sfx_common import *  # noqa
+FROM = 12161 / 30; F = lambda t: t - FROM
+S = shots("io_c6"); sh = lambda n: S[[k for k, v in S.items() if v[2] == n][0]]; st = lambda n: sh(n)[0]; ln = lambda n: sh(n)[1] - sh(n)[0]
+def chip(f=700): return pop(f, 0.08)
+def num(): return thump(85, 0.3)
+def snap(): return twang(1100, 0.35)
+def ok(): return pop(1300, 0.06)
+add(st("evening"), bed(ln("evening"), 300, 0.5), 0.25); add(F(406.9), chip(620), 0.05)
+add(st("radio"), bed(ln("radio"), 260, 0.4), 0.2); add(F(409.9), ok(), 0.07)
+for t in (410.7, 412.1): add(F(t), chip(640), 0.05)
+add(st("shop"), bed(ln("shop"), 700, 0.5), 0.2)
+add(st("cars"), bed(ln("cars"), 350, 0.6), 0.25); add(F(417.45), chip(600), 0.05)
+add(st("crowd"), bed(ln("crowd"), 600, 0.5), 0.22); add(F(419.8), chip(660), 0.05)
+add(st("nation"), bed(ln("nation"), 260, 0.4), 0.2); add(F(424.55), chip(700), 0.05)
+add(st("candle"), bed(ln("candle") + ln("lamp"), 220, 0.5), 0.22)
+add(F(434.3), snap(), 0.06)
+for t in (435.4, 435.7): add(F(t), chip(820), 0.06)
+add(F(438.3), whoosh(0.6, 600, 1800, 0.5), 0.05); add(F(439.16), pop(500, 0.1), 0.06)
+add(st("tv"), bed(ln("tv"), 500, 0.5), 0.22); add(F(442.95), num(), 0.12); add(F(446.4), ok(), 0.06)
+for t in (448.15, 449.15): add(F(t), chip(720), 0.06); add(F(t) + 8 / 30, ok(), 0.05)
+add(F(452.0), ok(), 0.06); add(F(453.8), chip(600), 0.05); add(F(454.35), snap(), 0.07)
+add(st("ifnot"), bed(ln("ifnot"), 200, 0.6), 0.28); add(F(460.3), thump(55, 0.5), 0.08)
+add(st("tonga"), bed(ln("tonga"), 180, 0.6), 0.25); add(F(461.6), chip(560), 0.04)
+add(st("tsunami"), bed(ln("tsunami"), 300, 0.7), 0.25)
+c = st("cable"); add(c, hum(ln("cable"), 80), 0.08); add(F(471.3), snap(), 0.09); add(F(471.3), thump(55, 0.4), 0.07)
+add(st("ship"), bed(ln("ship"), 220, 0.6), 0.25); add(F(478.35), num(), 0.12)
+add(st("island"), bed(ln("island"), 400, 0.5), 0.22); add(F(482.6), chip(680), 0.05)
+add(F(486.2), whoosh(0.5, 300, 1200, 0.5), 0.05); add(F(487.1), num(), 0.1); add(F(489.65), chip(700), 0.06); add(F(492.9), snap(), 0.07)
+add(st("coped"), bed(ln("coped"), 300, 0.5), 0.2)
+th = st("thread"); add(th, hum(ln("thread"), 80), 0.08); add(F(497.9), chip(640), 0.05); add(F(499.45), snap(), 0.1); add(F(499.45), thump(50, 0.5), 0.08)
+e = sh("thread")[1]; add(e - 0.8, riser(1.6), 0.10); add(e - 0.03, hit(0.9), 0.2)
+write(sys.argv[2])
