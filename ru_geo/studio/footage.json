@@ -9771,6 +9771,45 @@
    "author": "Expatsiam",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / Expatsiam"
+  },
+  {
+   "name": "io/c4_office",
+   "chapter": "io_c4",
+   "local": "raw/io/px27091.mp4",
+   "download": "https://cdn.pixabay.com/video/2019/09/20/27091-361827476_large.mp4",
+   "ss": 3.0,
+   "dur": 3.0,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-27091/",
+   "author": "chuduyen215",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / chuduyen215"
+  },
+  {
+   "name": "io/c4_queue",
+   "chapter": "io_c4",
+   "local": "raw/io/px36510.mp4",
+   "download": "https://cdn.pixabay.com/video/2020/04/18/36510-411342239_large.mp4",
+   "ss": 3.0,
+   "dur": 2.9,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-36510/",
+   "author": "Joker911",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Joker911"
+  },
+  {
+   "name": "io/c4_handwrite",
+   "chapter": "io_c4",
+   "local": "raw/io/px8256.mp4",
+   "download": "https://cdn.pixabay.com/video/2017/03/08/8256-207598612_large.mp4",
+   "ss": 3.0,
+   "dur": 4.9,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-8256/",
+   "author": "Coverr-Free-Footage",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Coverr-Free-Footage"
   }
  ],
  "photos": [
