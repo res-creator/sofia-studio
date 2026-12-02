@@ -86,7 +86,7 @@ export const Calc: React.FC = () => {
   );
 };
 
-// 0.13 (no voice, 2.2 s) title over a faint struck-out generic banknote → П2 flash into the ch.1 card. HUD hidden here.
+// 0.13 (no voice, 2.2 s) title over a faint grey generic banknote (no strike: it crossed the text) → П2 flash into the ch.1 card. HUD hidden here.
 export const Title: React.FC = () => {
   const f = useCurrentFrame();
   return (
@@ -95,8 +95,8 @@ export const Title: React.FC = () => {
       <OutlineText text="ВЫ В МИНУСЕ?" size={120} x={960} y={580} width={1760} start={0} dur={8} stroke={5} glow={1} color={CL.off} />
     </>}>
       <ClBg glow={[50, 50]} />
-      <AbsoluteFill style={{ opacity: 0.22, transform: `scale(${kf(f, [[0, 1.5], [66, 1.6]])})` }}>
-        <Banknote x={960} y={540} w={900} at={-20} kind="neutral" value="" unit="" rot={-4} strikeAt={-12} />
+      <AbsoluteFill style={{ opacity: 0.16, transform: `scale(${kf(f, [[0, 1.5], [66, 1.6]])})` }}>
+        <Banknote x={960} y={540} w={900} at={-20} kind="neutral" value="" unit="" rot={-4} dim={0.6} />
       </AbsoluteFill>
     </ClGrade>
   );
