@@ -16,7 +16,7 @@ const Card: React.FC = () => <ChCard n="4" title="11:00 · АЭРОПОРТ И �
 // Caption on «Как» (7943 → from frame 0), kicker «ИЮЛЬ 2024» on «июле» (8066).
 const Airport: React.FC = () => {
   const w = W("airport");
-  return <Real id="a401" look="day" src="io/c4_airport.mp4" top={<>
+  return <Real id="a401" look="day" src="io/c4_airport.mp4" filter="blur(1.5px)" top={<>
     <Darken side="bottom" a={0.7} />
     <Kicker text="ИЮЛЬ 2024" x={140} y={700} at={w(8064)} size={56} color={IO.net} />
     <Caption text="КАК ВЫГЛЯДИТ ТАКОЙ ДЕНЬ В БОЛЬШИХ СИСТЕМАХ" x={140} y={790} at={-4} size={80} width={1640} hl="В БОЛЬШИХ СИСТЕМАХ" />
@@ -89,7 +89,7 @@ const Pass: React.FC = () => {
 // (8865), tag on «5» (8934).
 const Planes: React.FC = () => {
   const w = W("planes");
-  return <Real id="a407" look="day" src="io/c4_planes.mp4" scale={[1.06, 1.12]} top={<>
+  return <Real id="a407" look="day" src="io/c4_planes.mp4" scale={[1.06, 1.12]} filter="blur(3px)" top={<>
     <Darken side="bottom" a={0.65} />
     <Caption text="ОДНА АВИАКОМПАНИЯ ИЗ США" x={140} y={790} at={w(8863)} size={88} width={1600} />
     <Tag text="ЗА 5 ДНЕЙ" x={140} y={960} at={w(8932)} size={50} dot={IO.off} />
@@ -114,10 +114,10 @@ const Board: React.FC = () => {
   );
 };
 
-// 4.09 «Правда, другие авиакомпании поднялись за день-два.» — a plane taking off, far (Pixabay 166059). Tag on «другие» (9158).
+// 4.09 «Правда, другие авиакомпании поднялись за день-два.» — a plane taking off (Pixabay 166059, from 0.8 s, slowed, blurred: no livery). Tag on «другие» (9158).
 const Takeoff: React.FC = () => {
   const w = W("takeoff");
-  return <Real id="a409" look="day" src="io/c4_takeoff.mp4" scale={[1.04, 1.12]} top={<>
+  return <Real id="a409" look="day" src="io/c4_takeoff.mp4" scale={[1.04, 1.12]} startFrom={24} rate={0.75} filter="blur(2.5px)" top={<>
     <Darken side="bottom" a={0.6} />
     <Caption text="ДРУГИЕ ПОДНЯЛИСЬ ЗА 1–2 ДНЯ" x={140} y={820} at={w(9156)} size={88} width={1640} hl="ЗА 1–2 ДНЯ" hlColor={IO.works} />
   </>} />;
@@ -189,10 +189,10 @@ const PhoneS: React.FC = () => {
   </>} />;
 };
 
-// 4.16 «А днём сломается то, чего вы обычно даже не видите.» — towers from below (Pixabay 55933). Caption on «днём» (10170), gone by the pause (10263).
+// 4.16 «А днём сломается то, чего вы обычно даже не видите.» — a glass tower reflecting the sky (Pixabay 339317). Caption on «днём» (10170), gone by the pause (10263).
 const Towers: React.FC = () => {
   const w = W("towers");
-  return <Real id="a416" look="day" src="io/c4_towers.mp4" top={<>
+  return <Real id="a416" look="day" src="io/c4_skyline.mp4" top={<>
     <Darken side="bottom" a={0.6} />
     <Caption text="А ДНЁМ СЛОМАЕТСЯ ТО, ЧЕГО ВЫ НЕ ВИДИТЕ" x={140} y={790} at={w(10168)} size={88} width={1640} hl="НЕ ВИДИТЕ" out={w(10258)} />
   </>} />;

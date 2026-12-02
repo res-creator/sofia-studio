@@ -169,7 +169,7 @@ const Subscribe: React.FC = () => {
 };
 
 // 2.14 (no voice) a morning street (Pixabay 199) → П2 flash into «09:00».
-const Morning: React.FC = () => <Real id="a214" look="day" src="io/c2_morning.mp4" scale={[1.04, 1.1]} />;
+const Morning: React.FC = () => <Real id="a214" look="day" src="io/c2_morning.mp4" filter="blur(1.5px)" scale={[1.04, 1.1]} />;
 
 export const SCENES: Record<string, React.FC> = {
   card: Card, alarm: Alarm, taxi: Taxi, coffee: Coffee, courier: Courier, idlebike: IdleBike, highway: Highway, map: MapS, fog: Fog, mapfill: MapFill,

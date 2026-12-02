@@ -18,7 +18,7 @@ const Card: React.FC = () => <ChCard n="3" title="09:00 · КАРТА НЕ ПР�
 // 3.01 «Весной 25-го в Испании и Португалии так и было.» — Madrid (Pixabay 31949, no legible signs). 28.04.2025 on «25-го» (5107).
 const Madrid: React.FC = () => {
   const w = W("madrid");
-  return <Real id="a301" look="day" src="io/c3_madrid.mp4" top={<>
+  return <Real id="a301" look="day" src="io/c3_madrid.mp4" filter="blur(1.6px)" top={<>
     <Darken side="bottom" a={0.7} />
     <BigNumber n="28.04.2025" x={140} y={700} at={w(5105)} size={150} label="Испания и Португалия без света и связи" labelSize={44} labelWidth={1300} />
   </>} />;
@@ -27,7 +27,7 @@ const Madrid: React.FC = () => {
 // 3.02 «Там пропал свет, а с ним во многих местах и связь.» — a shaded Barcelona street (Pixabay 48686). Tags on «пропал» (5215), «связь» (5298).
 const Street: React.FC = () => {
   const w = W("street");
-  return <Real id="a302" look="day" src="io/c3_street.mp4" top={<>
+  return <Real id="a302" look="day" src="io/c3_street.mp4" filter="blur(1.4px)" top={<>
     <Darken side="bottom" a={0.6} />
     <Tag text="ПРОПАЛ СВЕТ" x={140} y={860} at={w(5213)} size={56} dot={IO.off} />
     <Tag text="И СВЯЗЬ" x={140} y={960} at={w(5296)} size={56} dot={IO.off} />
@@ -179,7 +179,7 @@ const Ask: React.FC = () => {
 // 3.14 «А в Испании этим пользовались в основном некоторые крупные магазины.» — a mall atrium (Pixabay 24114). Caption on «Испании» (6929).
 const BigStore: React.FC = () => {
   const w = W("bigstore");
-  return <Real id="a314" look="day" src="io/c3_bigstore.mp4" top={<>
+  return <Real id="a314" look="day" src="io/c3_bigstore.mp4" filter="blur(1.6px)" top={<>
     <Darken side="bottom" a={0.7} />
     <Kicker text="ИСПАНИЯ" x={140} y={700} at={w(6927)} size={52} color={IO.net} />
     <Caption text="ЧИПОМ ПОЛЬЗОВАЛИСЬ В ОСНОВНОМ КРУПНЫЕ МАГАЗИНЫ" x={140} y={780} at={w(6951)} size={72} width={1640} hl="КРУПНЫЕ МАГАЗИНЫ" />
@@ -207,7 +207,7 @@ const Minus55: React.FC = () => {
 // and «многие» (7253).
 const Closed: React.FC = () => {
   const w = W("closed");
-  return <Real id="a316" look="night" src="io/c3_closed.mp4" filter="brightness(1.35)" top={<>
+  return <Real id="a316" look="night" src="io/c3_closed.mp4" filter="brightness(1.1)" top={<>
     <Darken side="bottom" a={0.5} />
     <Tag text="ПРОПАЛ ЕЩЁ И СВЕТ" x={140} y={840} at={w(7196)} size={56} dot={IO.off} />
     <Tag text="МНОГИЕ МАГАЗИНЫ ЗАКРЫЛИСЬ" x={140} y={950} at={w(7251)} size={56} dot={IO.off} />
@@ -232,7 +232,7 @@ const LastLink: React.FC = () => {
 // 3.18 «Банкомат тоже выдаёт деньги, только когда связан с банком.» — hands counting cash (Pixabay 59139). Caption on «Банкомат» (7514).
 const Cash: React.FC = () => {
   const w = W("cash");
-  return <Real id="a318" look="day" src="io/c3_cash.mp4" top={<>
+  return <Real id="a318" look="day" src="io/c3_cash.mp4" filter="blur(1.2px)" top={<>
     <Darken side="bottom" a={0.65} />
     <Caption text="БАНКОМАТ ВЫДАЁТ ДЕНЬГИ, ЕСЛИ СВЯЗАН С БАНКОМ" x={140} y={780} at={w(7512)} size={76} width={1640} hl="ЕСЛИ СВЯЗАН С БАНКОМ" />
   </>} />;

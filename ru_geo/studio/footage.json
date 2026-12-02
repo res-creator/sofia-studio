@@ -9708,19 +9708,6 @@
    "credit": "Pixabay / wcw6900"
   },
   {
-   "name": "io/c3_closed",
-   "chapter": "io_c3",
-   "local": "raw/io/px1192.mp4",
-   "download": "https://cdn.pixabay.com/video/2015/10/27/1192-143842659_large.mp4",
-   "ss": 4.0,
-   "dur": 5.2,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-1192/",
-   "author": "Vimeo-Free-Videos",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / Vimeo-Free-Videos"
-  },
-  {
    "name": "io/c3_cash",
    "chapter": "io_c3",
    "local": "raw/io/px59139.mp4",
@@ -9903,19 +9890,6 @@
    "credit": "Pixabay / MabelAmber"
   },
   {
-   "name": "io/c4_towers",
-   "chapter": "io_c4",
-   "local": "raw/io/px55933.mp4",
-   "download": "https://cdn.pixabay.com/video/2020/11/09/55933-478348794_large.mp4",
-   "ss": 3.0,
-   "dur": 4.0,
-   "source": "Pixabay",
-   "page": "https://pixabay.com/videos/id-55933/",
-   "author": "ChristianBodhi",
-   "license": "Pixabay Content License (free, no attribution required)",
-   "credit": "Pixabay / ChristianBodhi"
-  },
-  {
    "name": "io/c4_glass",
    "chapter": "io_c4",
    "local": "raw/io/px287390.mp4",
@@ -9953,6 +9927,32 @@
    "author": "bellergy",
    "license": "Pixabay Content License (free, no attribution required)",
    "credit": "Pixabay / bellergy"
+  },
+  {
+   "name": "io/c3_closed",
+   "chapter": "io_c3",
+   "local": "raw/io/px1192.mp4",
+   "download": "https://cdn.pixabay.com/video/2015/10/27/1192-143842659_large.mp4",
+   "ss": 12.85,
+   "dur": 4.8,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-1192/",
+   "author": "Vimeo-Free-Videos",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Vimeo-Free-Videos"
+  },
+  {
+   "name": "io/c4_skyline",
+   "chapter": "io_c4",
+   "local": "raw/io/px339317.mp4",
+   "download": "https://cdn.pixabay.com/video/2026/03/10/339317_small.mp4",
+   "ss": 0.3,
+   "dur": 4.0,
+   "source": "Pixabay",
+   "page": "https://pixabay.com/videos/id-339317/",
+   "author": "Solarselle77",
+   "license": "Pixabay Content License (free, no attribution required)",
+   "credit": "Pixabay / Solarselle77"
   }
  ],
  "photos": [
@@ -10228,6 +10228,18 @@
    "kind": "procedural (tools/b1/make_map.py)",
    "source": "own",
    "license": "own work"
+  },
+  {
+   "name": "img/io/b/c6_tonga_iss.jpg",
+   "chapter": "io_c6",
+   "source": "NASA Image and Video Library",
+   "nasa_id": "iss066e117997",
+   "download": "https://images-assets.nasa.gov/image/iss066e117997/iss066e117997~large.jpg",
+   "page": "https://images.nasa.gov/details/iss066e117997",
+   "author": "NASA (ISS Expedition 66 crew)",
+   "license": "Public domain (NASA imagery, no copyright; no endorsement implied)",
+   "credit": "NASA",
+   "note": "Hunga Tonga-Hunga Ha'apai ash plume seen from the ISS, 16.01.2022; cropped to 16:9 (crop 115,330 1689x950 -> 1920x1080)"
   }
  ],
  "images_b4": [
