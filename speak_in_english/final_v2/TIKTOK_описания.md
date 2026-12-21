@@ -167,3 +167,14 @@ C1: Let's split the chores equally.
 Отметь соседку 👀
 
 #английский #английскийязык #learnenglish #english #соседи #разговорныйанглийский
+
+---
+
+## 16. toast.mp4 — Тост на корпоративе
+Корпоратив, тебе дали микрофон 🎤 Какой тост скажешь по-английски?
+A2: Let's drink to you!
+B1: I'd like to raise a glass to...
+C1: I couldn't have asked for a better team.
+Отправь коллеге до корпоратива 🥂
+
+#английский #английскийязык #learnenglish #english #корпоратив #разговорныйанглийский

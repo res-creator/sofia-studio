@@ -69,6 +69,7 @@ CAST = {
     "hughes": dict(voice="bm_george", speed=1.0, lang="en-gb", el="CwhRBWXzGAHq8TQ4Fs17"),
     "becky": dict(voice="af_sarah", speed=1.05, lang="en-gb", el="FGY2WhTYpPnrIDTdsKH5"),
     "zoe":   dict(voice="bf_lily", speed=1.0, lang="en-gb", el="pFZP5JQG7iQjIQuC4Bku"),
+    "bennett": dict(voice="am_michael", speed=1.0, lang="en-us", el="iP95p4xoKVk53GoZ742B"),
 }
 EP = {}
 
@@ -1340,4 +1341,37 @@ EP["dishes"] = dict(
         ('outro', 'nar', 'А у тебя были такие соседи? Пиши в комментарии! И подпишись, впереди ещё много новых серий.', ''),
     ],
     cards={'A1': {'type': 'meter', 'label': 'ЧИСТОТА', 'ok': False, 'note': 'wash ≠ wish'}, 'A2': {'type': 'swap', 'bad': 'You must to wash the dishes.', 'bad_note': 'must без to', 'good': ['Could you wash', 'the dishes, please?']}, 'B1': {'type': 'eq', 'en': 'Could you wash up after yourself?', 'ru': '= Можешь мыть за собой?', 'note': 'wash up = мыть посуду', 'stamp': ['ВЕЖЛИВО', 'НО ЯСНО']}, 'B2': {'type': 'big', 'en': 'Take turns', 'ru': 'по очереди', 'ex': ["I'd really appreciate it if we could take turns.", 'буду благодарна, если будем по очереди.'], 'icon': 'plate'}, 'C1': {'type': 'eq', 'en': 'Split the chores equally.', 'ru': '= Делить обязанности поровну.', 'ex': ["This isn't fair", '= это нечестно']}, 'C2': {'type': 'c2', 'vocab': [['untenable', '= несостоятельный'], ['an insult to', '= оскорбление для']], 'moral': ['', '', ''], 'moral_at': 99}},
+)
+
+EP["toast"] = dict(
+    title='Тост на корпоративе',
+    hook_title=[['ТЕБЕ ДАЛИ', 'd'], ['МИКРОФОН', 'p'], ['ЧТО СКАЖЕШЬ?', 'd']],
+    stamp="ПРОВЕРИМ!", stamp_word="Проверим", next=None,
+    lines=[
+        ('hook', 'nar', 'Корпоратив. Начальник просит сказать тост — и все смотрят на тебя. Как сказать тост по-английски? Проверим!', ''),
+        ('a1_her', 'her', 'Cheers! Happy New Year!', 'Будем! С Новым годом!'),
+        ('a1_x', 'bennett', "[awkward] That's it? That's the whole toast?", 'И всё? Это весь тост?'),
+        ('a1_nar', 'nar', 'Уровень А-один. Тост на три секунды. Сверчки аплодируют.', ''),
+        ('a2_her', 'her', 'I want to drink for you!', 'Я хочу выпить для тебя!'),
+        ('a2_x', 'bennett', '[cheerful] For me? Instead of me? Well... go on then!', 'Вместо меня? Ну... давай!'),
+        ('a2_nar', 'nar', 'А-два. Пьют не for, а to. Drink for you — это «выпить вместо тебя». Правильно так:', ''),
+        ('a2_tip', 'tip', "Let's drink to you!", ''),
+        ('b1_her', 'her', "I'd like to raise a glass to our amazing team!", 'Хочу поднять бокал за нашу потрясающую команду!'),
+        ('b1_x', 'bennett', '[dryly] ...Lovely.', '...Прелестно.'),
+        ('b1_nar', 'nar', 'Би-один. Raise a glass to — «поднять бокал за». Бокал подняли. Немного слишком высоко.', ''),
+        ('b2_her', 'her', "We worked so hard this year. Let's give ourselves a pat on the back!", 'Мы так много работали в этом году. Давайте похвалим себя!'),
+        ('b2_x', 'bennett', '[proudly] Great idea. Starting with me!', 'Отличная идея. Начну с себя!'),
+        ('b2_nar', 'nar', 'Би-два. Give yourself a pat on the back — «похвалить себя». Начальник похвалил. Себя. Три раза.', ''),
+        ('b2_tip', 'tip', "Let's give ourselves a pat on the back!", ''),
+        ('c1_her', 'her', "It hasn't been an easy year, but honestly, I couldn't have asked for a better team.", 'Год был непростой, но, честно, лучшей команды и пожелать нельзя.'),
+        ('c1_x', 'bennett', "[moved] Beautiful! You'll give the toast every year!", 'Прекрасно! Будешь говорить тост каждый год!'),
+        ('c1_nar', 'nar', 'Си-один. I couldn\'t have asked for a better team — «лучшей команды и пожелать нельзя». Красиво. Теперь это её работа. Навсегда.', ''),
+        ('c1_tip', 'tip', "I couldn't have asked for a better team.", ''),
+        ('c2_her', 'her', "Thank you. But I'd be remiss not to mention the man who carried us through this year, and who, I'm sure, has prepared a few words. Ladies and gentlemen... our boss!", 'Спасибо. Но было бы упущением не упомянуть человека, который вёл нас весь этот год и который, уверена, подготовил пару слов. Дамы и господа... наш босс!'),
+        ('c2_x', 'bennett', '[panicked, small voice] ...Cheers?', '...Будем?'),
+        ('c2_her2', 'her', '[whispers] Every year, right?', 'Каждый год, да?'),
+        ('c2_nar', 'nar', 'Си-два. I\'d be remiss not to mention — «было бы упущением не упомянуть». Микрофон передан. Красиво.', ''),
+        ('outro', 'nar', 'А какой тост скажешь ты? Пиши в комментарии! И подпишись, впереди ещё много новых серий.', ''),
+    ],
+    cards={'A1': {'type': 'meter', 'label': 'ТОСТ', 'ok': False, 'note': '3 секунды'}, 'A2': {'type': 'swap', 'bad': 'I want to drink for you!', 'bad_note': 'for = вместо', 'good': ["Let's drink", 'to you!']}, 'B1': {'type': 'eq', 'en': "I'd like to raise a glass to...", 'ru': '= Хочу поднять бокал за...', 'note': 'raise a glass to = поднять бокал за', 'stamp': ['КЛАССИКА', 'ТОСТА']}, 'B2': {'type': 'big', 'en': 'A pat on the back', 'ru': 'похвала', 'ex': ["Let's give ourselves a pat on the back!", 'давайте похвалим себя!'], 'icon': 'bell'}, 'C1': {'type': 'eq', 'en': "I couldn't have asked for a better team.", 'ru': '= Лучшей команды и пожелать нельзя.', 'ex': ["It hasn't been an easy year", '= год был непростой']}, 'C2': {'type': 'c2', 'vocab': [["I'd be remiss not to", '= было бы упущением не'], ['carry us through', '= провести через']], 'moral': ['', '', ''], 'moral_at': 99}},
 )
