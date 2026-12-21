@@ -1,0 +1,330 @@
+{
+ "total": 136.34199999999998,
+ "sounds": [
+  {
+   "file": "audio/hook_boss.mp3",
+   "t": 0.25,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/hook_nar.mp3",
+   "t": 2.7439999999999998,
+   "vol": 1
+  },
+  {
+   "file": "audio/a1_her.mp3",
+   "t": 11.517,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/a1_boss.mp3",
+   "t": 15.032999999999998,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/a1_nar.mp3",
+   "t": 16.561,
+   "vol": 1
+  },
+  {
+   "file": "audio/a2_her.mp3",
+   "t": 23.608,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/a2_tom.mp3",
+   "t": 28.099,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/a2_nar.mp3",
+   "t": 30.515,
+   "vol": 1
+  },
+  {
+   "file": "audio/a2_ans.mp3",
+   "t": 37.758,
+   "vol": 1
+  },
+  {
+   "file": "audio/b1_her.mp3",
+   "t": 43.368,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/b1_crowd.mp3",
+   "t": 46.394000000000005,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/b1_boss.mp3",
+   "t": 49.73800000000001,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/b1_nar.mp3",
+   "t": 51.919000000000004,
+   "vol": 1
+  },
+  {
+   "file": "audio/b2_her.mp3",
+   "t": 61.003,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/b2_tom.mp3",
+   "t": 67.636,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/b2_nar.mp3",
+   "t": 70.78299999999999,
+   "vol": 1
+  },
+  {
+   "file": "audio/c1_her.mp3",
+   "t": 77.41199999999998,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/c1_boss.mp3",
+   "t": 85.96099999999998,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/c1_nar.mp3",
+   "t": 91.78799999999997,
+   "vol": 1
+  },
+  {
+   "file": "audio/c2_her.mp3",
+   "t": 99.59199999999997,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/c2_boss.mp3",
+   "t": 113.67299999999997,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/c2_crowd.mp3",
+   "t": 115.58999999999996,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/c2_her2.mp3",
+   "t": 117.56399999999996,
+   "vol": 0.95
+  },
+  {
+   "file": "audio/c2_nar.mp3",
+   "t": 120.37199999999996,
+   "vol": 1
+  },
+  {
+   "file": "audio/outro_nar.mp3",
+   "t": 130.28499999999997,
+   "vol": 1
+  },
+  {
+   "file": "sfx/whoosh.mp3",
+   "t": 10.517,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/whoosh.mp3",
+   "t": 22.608,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/whoosh.mp3",
+   "t": 42.368,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/whoosh.mp3",
+   "t": 60.003,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/whoosh.mp3",
+   "t": 76.41199999999998,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/whoosh.mp3",
+   "t": 98.59199999999997,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 0.13,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 11.397,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 14.912999999999998,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 23.488,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 27.979,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 43.248000000000005,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 46.27400000000001,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 49.61800000000001,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 60.883,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 67.51599999999999,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 77.29199999999997,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 85.84099999999998,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 99.47199999999997,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 113.55299999999997,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 115.46999999999996,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 117.44399999999996,
+   "vol": 0.25
+  },
+  {
+   "file": "sfx/clink.mp3",
+   "t": 0.3,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/scratch.mp3",
+   "t": 2.694,
+   "vol": 0.35
+  },
+  {
+   "file": "sfx/crickets.mp3",
+   "t": 13.832999999999998,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/pour.mp3",
+   "t": 26.599,
+   "vol": 0.55
+  },
+  {
+   "file": "sfx/tick.mp3",
+   "t": 35.158,
+   "vol": 0.45
+  },
+  {
+   "file": "sfx/ding.mp3",
+   "t": 37.758,
+   "vol": 0.4
+  },
+  {
+   "file": "sfx/cheer.mp3",
+   "t": 46.394000000000005,
+   "vol": 0.45
+  },
+  {
+   "file": "sfx/splash.mp3",
+   "t": 49.038000000000004,
+   "vol": 0.6
+  },
+  {
+   "file": "sfx/slap.mp3",
+   "t": 66.28599999999999,
+   "vol": 0.7
+  },
+  {
+   "file": "sfx/spit.mp3",
+   "t": 66.386,
+   "vol": 0.6
+  },
+  {
+   "file": "sfx/aww.mp3",
+   "t": 85.06099999999998,
+   "vol": 0.45
+  },
+  {
+   "file": "sfx/flip.mp3",
+   "t": 90.18799999999997,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/drumroll.mp3",
+   "t": 110.72299999999997,
+   "vol": 0.35
+  },
+  {
+   "file": "sfx/spot.mp3",
+   "t": 112.67299999999997,
+   "vol": 0.6
+  },
+  {
+   "file": "sfx/cheer.mp3",
+   "t": 115.58999999999996,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/clink.mp3",
+   "t": 115.78999999999996,
+   "vol": 0.5
+  },
+  {
+   "file": "sfx/tada.mp3",
+   "t": 130.28499999999997,
+   "vol": 0.4
+  },
+  {
+   "file": "sfx/pop.mp3",
+   "t": 132.93499999999997,
+   "vol": 0.4
+  }
+ ]
+}
