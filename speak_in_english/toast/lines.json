@@ -1,0 +1,136 @@
+{
+ "voices": {
+  "nar": "EXAVITQu4vr4xnSDxMaL",
+  "her": "MJJm4Ll5PyJ5TEp0P0Ap",
+  "boss": "iP95p4xoKVk53GoZ742B",
+  "tom": "bIHbv24MWmeRgasZH58o",
+  "crowd": "TX3LPaxmHKxFdv7VOQHJ"
+ },
+ "lines": [
+  [
+   "hook_boss",
+   "boss",
+   "[nervous] Ahem! Who wants to say a few words?"
+  ],
+  [
+   "hook_nar",
+   "nar",
+   "Корпоратив. Босс ищет, кто скажет тост, — и все смотрят на тебя. Как сказать тост на английском? Проверим по уровням!"
+  ],
+  [
+   "a1_her",
+   "her",
+   "[mouth full] Cheers! Happy New Year!"
+  ],
+  [
+   "a1_boss",
+   "boss",
+   "[awkward] That's it?"
+  ],
+  [
+   "a1_nar",
+   "nar",
+   "Уровень А-один. «Cheers» — это «будем!». Коротко, но тишина неловкая."
+  ],
+  [
+   "a2_her",
+   "her",
+   "[excited] I want to drink for you!"
+  ],
+  [
+   "a2_tom",
+   "tom",
+   "[cheerful] For me? You got it!"
+  ],
+  [
+   "a2_nar",
+   "nar",
+   "А-два. Том понял буквально и налил. А как правильно? Пиши в комментариях!"
+  ],
+  [
+   "a2_ans",
+   "nar",
+   "Правильно: «Here's to you!» За кого-то пьют с «to», а не с «for»."
+  ],
+  [
+   "b1_her",
+   "her",
+   "[confident] I'd like to raise a glass to our amazing team!"
+  ],
+  [
+   "b1_crowd",
+   "crowd",
+   "[shouting] To the team!"
+  ],
+  [
+   "b1_boss",
+   "boss",
+   "[dryly] Lovely."
+  ],
+  [
+   "b1_nar",
+   "nar",
+   "Би-один. «Raise a glass to…» — «поднять бокал за…». Сработало! Только бокалов было четыре."
+  ],
+  [
+   "b2_her",
+   "her",
+   "We worked so hard this year. Let's give ourselves a pat on the back!"
+  ],
+  [
+   "b2_tom",
+   "tom",
+   "[laughing] Best party ever."
+  ],
+  [
+   "b2_nar",
+   "nar",
+   "Би-два. «Pat on the back» — «похвалить себя». А буквально — похлопать по спине!"
+  ],
+  [
+   "c1_her",
+   "her",
+   "[warmly] It hasn't been an easy year, but honestly, I couldn't have asked for a better team."
+  ],
+  [
+   "c1_boss",
+   "boss",
+   "[delighted] Beautiful! Let's make it a tradition. You'll give the toast every year!"
+  ],
+  [
+   "c1_nar",
+   "nar",
+   "Си-один. «I couldn't have asked for a better team» — «лучше команды не бывает». Но теперь она в ловушке."
+  ],
+  [
+   "c2_her",
+   "her",
+   "Thank you. But I'd be remiss not to mention the man who carried us through this year... and who, I'm sure, has prepared a few words. Ladies and gentlemen... our boss!"
+  ],
+  [
+   "c2_boss",
+   "boss",
+   "[panicked, small voice] ...Cheers?"
+  ],
+  [
+   "c2_crowd",
+   "crowd",
+   "[shouting] Cheers!"
+  ],
+  [
+   "c2_her2",
+   "her",
+   "[whispers] Every year, right?"
+  ],
+  [
+   "c2_nar",
+   "nar",
+   "Си-два. «I'd be remiss not to mention» — «было бы упущением не упомянуть». Вывод: не хочешь говорить тост — дай слово боссу!"
+  ],
+  [
+   "outro_nar",
+   "nar",
+   "А какой тост скажешь ты? Пиши в комментарии и подписывайся!"
+  ]
+ ]
+}

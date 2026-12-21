@@ -110,6 +110,18 @@ function head(ctx, cx, cy, R, L, f = {}) {
     ctx.beginPath(); ctx.moveTo(-R * 0.95, R * 0.1); ctx.bezierCurveTo(-R * 1.05, -R * 1.25, R * 0.9, -R * 1.3, R * 0.95, -R * 0.4);
     ctx.quadraticCurveTo(R * 0.5, -R * 0.75, R * 0.05, -R * 0.55); ctx.quadraticCurveTo(-R * 0.4, -R * 0.4, -R * 0.55, R * 0.05); ctx.closePath(); fillStroke(ctx, hair);
     ctx.strokeStyle = shade(hair, 0.25); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-R * 0.5, -R * 0.75); ctx.quadraticCurveTo(R * 0.1, -R * 1.0, R * 0.6, -R * 0.8); ctx.stroke();
+  } else if (L.hairStyle === 'bob') { // chin-length bob with bangs, covers the ear
+    ctx.beginPath(); ctx.moveTo(-R * 1.02, R * 0.78);
+    ctx.bezierCurveTo(-R * 1.2, -R * 1.32, R * 0.98, -R * 1.38, R * 1.0, -R * 0.36);
+    ctx.quadraticCurveTo(R * 0.6, -R * 0.52, R * 0.22, -R * 0.44); ctx.quadraticCurveTo(-R * 0.12, -R * 0.3, -R * 0.16, R * 0.2);
+    ctx.quadraticCurveTo(-R * 0.18, R * 0.66, -R * 0.02, R * 0.86); ctx.quadraticCurveTo(-R * 0.55, R * 0.98, -R * 1.02, R * 0.78); ctx.closePath(); fillStroke(ctx, hair);
+    ctx.strokeStyle = shade(hair, 0.28); ctx.lineWidth = R * 0.05; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-R * 0.55, -R * 0.78); ctx.quadraticCurveTo(R * 0.05, -R * 1.02, R * 0.6, -R * 0.75); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-R * 0.72, -R * 0.1); ctx.quadraticCurveTo(-R * 0.74, R * 0.4, -R * 0.6, R * 0.72); ctx.stroke();
+  } else if (L.hairStyle === 'bald') { // fringe around the back of the head only
+    ctx.beginPath(); ctx.moveTo(-R * 0.94, -R * 0.42); ctx.quadraticCurveTo(-R * 1.06, R * 0.3, -R * 0.62, R * 0.6);
+    ctx.quadraticCurveTo(-R * 0.5, R * 0.2, -R * 0.3, -R * 0.1); ctx.quadraticCurveTo(-R * 0.6, -R * 0.2, -R * 0.94, -R * 0.42); ctx.closePath(); fillStroke(ctx, hair);
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = R * 0.07; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(R * 0.05, -R * 0.55, R * 0.42, 3.7, 4.6); ctx.stroke();
   } else if (L.hairStyle === 'short') {
     ctx.beginPath(); ctx.moveTo(-R * 0.92, -R * 0.05); ctx.bezierCurveTo(-R * 1.0, -R * 1.2, R * 0.9, -R * 1.25, R * 0.92, -R * 0.45);
     ctx.quadraticCurveTo(R * 0.4, -R * 0.62, -R * 0.2, -R * 0.5); ctx.quadraticCurveTo(-R * 0.5, -R * 0.3, -R * 0.6, R * 0.0); ctx.closePath(); fillStroke(ctx, hair);
@@ -218,6 +230,8 @@ function headFront(ctx, cx, cy, R, L, f = {}) {
     ctx.quadraticCurveTo(-R * 0.62, R * 1.2, -R * 0.5, R * 0.7); ctx.lineTo(R * 0.5, R * 0.7); ctx.quadraticCurveTo(R * 0.62, R * 1.2, R * 0.82, R * 1.42);
     ctx.bezierCurveTo(R * 1.18, R * 1.1, R * 1.22, R * 0.45, R * 1.02, -R * 0.35); ctx.closePath(); fillStroke(ctx, hair);
     ctx.strokeStyle = shade(hair, 0.18); ctx.lineWidth = R * 0.035; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx * R * 0.98, R * 0.2); ctx.quadraticCurveTo(sx * R * 1.08, R * 0.8, sx * R * 0.85, R * 1.25); ctx.stroke(); } }
+  if (L.hairStyle === 'bob') { ctx.beginPath(); ctx.moveTo(-R * 1.08, R * 0.86); ctx.bezierCurveTo(-R * 1.22, -R * 1.3, R * 1.22, -R * 1.3, R * 1.08, R * 0.86);
+    ctx.quadraticCurveTo(0, R * 1.0, -R * 1.08, R * 0.86); ctx.closePath(); fillStroke(ctx, shade(hair, -0.12)); }
   for (const sx of [-1, 1]) { ell(ctx, sx * R * 0.93 + tx * 0.3, R * 0.1, R * 0.16, R * 0.23); fillStroke(ctx, sk); ell(ctx, sx * R * 0.95 + tx * 0.3, R * 0.1, R * 0.07, R * 0.12); ctx.fillStyle = shade(sk, -0.2); ctx.fill(); }
   const face = () => { ctx.beginPath(); ctx.moveTo(-R * 0.92, -R * 0.1); ctx.bezierCurveTo(-R * 0.96, -R * 1.18, R * 0.96, -R * 1.18, R * 0.92, -R * 0.1);
     ctx.bezierCurveTo(R * 0.9, R * 0.55, R * 0.48, R * 0.98, 0, R * 1.0); ctx.bezierCurveTo(-R * 0.48, R * 0.98, -R * 0.9, R * 0.55, -R * 0.92, -R * 0.1); ctx.closePath(); };
@@ -242,6 +256,17 @@ function headFront(ctx, cx, cy, R, L, f = {}) {
     ctx.lineWidth = px(ctx, 5) * 2; ctx.strokeStyle = INK; ctx.stroke(); ctx.fill();
     ell(ctx, 0, -R * 0.66, R * 0.86, R * 0.42); ctx.fill();
     ctx.strokeStyle = shade(hair, 0.25); ctx.lineWidth = R * 0.04; for (const [x, y, r] of blobs) { ctx.beginPath(); ctx.arc(x + 3, y + 2, r * 0.5, 3.6, 5.2); ctx.stroke(); }
+  } else if (L.hairStyle === 'bob') {
+    ctx.beginPath(); ctx.moveTo(-R * 1.08, R * 0.86); ctx.bezierCurveTo(-R * 1.24, -R * 1.36, R * 1.24, -R * 1.36, R * 1.08, R * 0.86);
+    ctx.lineTo(R * 0.8, R * 0.86); ctx.quadraticCurveTo(R * 0.9, R * 0.1, R * 0.82, -R * 0.28); ctx.quadraticCurveTo(R * 0.5, -R * 0.5, tx + R * 0.05, -R * 0.52);
+    ctx.quadraticCurveTo(-R * 0.5, -R * 0.47, -R * 0.82, -R * 0.28); ctx.quadraticCurveTo(-R * 0.9, R * 0.1, -R * 0.8, R * 0.86); ctx.closePath(); fillStroke(ctx, hair);
+    ctx.strokeStyle = shade(hair, 0.28); ctx.lineWidth = R * 0.05; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-R * 0.55, -R * 0.82); ctx.quadraticCurveTo(0, -R * 1.05, R * 0.55, -R * 0.82); ctx.stroke();
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx * R * 0.96, -R * 0.1); ctx.quadraticCurveTo(sx * R * 1.0, R * 0.4, sx * R * 0.92, R * 0.78); ctx.stroke(); }
+  } else if (L.hairStyle === 'bald') {
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx * R * 0.9, -R * 0.55); ctx.quadraticCurveTo(sx * R * 1.08, -R * 0.1, sx * R * 0.96, R * 0.12);
+      ctx.quadraticCurveTo(sx * R * 0.84, -R * 0.15, sx * R * 0.72, -R * 0.5); ctx.closePath(); fillStroke(ctx, hair); }
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = R * 0.07; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(-R * 0.1, -R * 0.45, R * 0.5, 3.6, 4.5); ctx.stroke();
   } else if (L.hairStyle === 'bun' || L.hairStyle === 'long' || L.hairStyle === 'short') {
     const sh = L.hairStyle === 'short' ? 0.0 : 0.25;
     ctx.beginPath(); ctx.moveTo(-R * 0.98, R * sh); ctx.bezierCurveTo(-R * 1.08, -R * 1.25, R * 1.08, -R * 1.25, R * 0.98, R * sh);
@@ -351,12 +376,17 @@ function figure(ctx, x, y, s, facing, L, P) {
   // back to front (farFront: the far arm reaches across the chest, draw it over the torso)
   if (!P.farFront) arm(armF, P.armF || {}, true);
   leg(legF, true);
+  if (L.skirt) { leg(legN, false); // a dress: both legs first, then a skirt from the waist to just above the knees
+    ctx.save(); ctx.translate(hip[0], hip[1]); ctx.rotate(lean * 0.5);
+    const sk = () => { ctx.beginPath(); ctx.moveTo(-62, -40); ctx.lineTo(64, -40); ctx.quadraticCurveTo(84, 60, 86, 150); ctx.quadraticCurveTo(10, 168, -80, 150); ctx.quadraticCurveTo(-80, 60, -62, -40); ctx.closePath(); };
+    sk(); fillStroke(ctx, L.skirt, lw); ctx.save(); sk(); ctx.clip(); ell(ctx, -96, 60, 44, 140); ctx.fillStyle = shade(L.skirt, -0.22); ctx.fill();
+    ctx.strokeStyle = shade(L.skirt, -0.3); ctx.lineWidth = 4; for (const fx of [-20, 30]) { ctx.beginPath(); ctx.moveTo(fx, 10); ctx.quadraticCurveTo(fx + 6, 90, fx + 4, 160); ctx.stroke(); } ctx.restore(); ctx.restore(); }
   // torso
   ctx.save(); ctx.translate(hip[0], hip[1]); ctx.rotate(lean);
   const tb = () => { ctx.beginPath(); ctx.moveTo(-58, 18); ctx.bezierCurveTo(-66, -60, -70, -130, -50, -TL + 4); ctx.quadraticCurveTo(0, -TL - 22, 52, -TL + 2);
     ctx.bezierCurveTo(72, -130, 70, -60, 60, 18); ctx.quadraticCurveTo(0, 30, -58, 18); ctx.closePath(); };
   // pants seat under the top
-  ell(ctx, 0, 6, 62, 30); fillStroke(ctx, pants, lw);
+  ell(ctx, 0, 6, 62, 30); fillStroke(ctx, L.skirt || pants, lw);
   tb(); fillStroke(ctx, top, lw);
   ctx.save(); tb(); ctx.clip(); ell(ctx, -78, -80, 40, 140); ctx.fillStyle = topD; ctx.fill();
   if (L.shirt) { ctx.beginPath(); ctx.moveTo(20, -TL - 10); ctx.lineTo(44, -TL + 50); ctx.lineTo(64, -TL + 40); ctx.lineTo(64, -TL - 10); ctx.closePath(); ctx.fillStyle = L.shirt; ctx.fill(); ctx.lineWidth = px(ctx, 4); ctx.strokeStyle = INK; ctx.stroke(); }
@@ -372,7 +402,7 @@ function figure(ctx, x, y, s, facing, L, P) {
   const hd = add(neck, rot([12, -92], lean + (P.headTilt || 0) * 0.4));
   tube(ctx, [add(neck, [4, 6]), add(hd, [-8, 30])], 40, shade(L.skin, -0.12), lw);
   if (L.collar) { ctx.save(); ctx.translate(neck[0], neck[1]); ctx.rotate(lean); ell(ctx, 4, 2, 46, 16); fillStroke(ctx, L.collar, lw); ctx.restore(); }
-  leg(legN, false);
+  if (!L.skirt) leg(legN, false);
   if (P.farFront) arm(armF, P.armF || {}, true);
   head(ctx, hd[0], hd[1], 78, L, { ...(P.face || {}), tilt: (P.headTilt || 0) + lean * 0.3 });
   arm(armN, P.armN || {}, false);
