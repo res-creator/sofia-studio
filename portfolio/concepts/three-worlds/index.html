@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Три мира для портфолио</title><meta name="claude:search" content="Живые наброски первого экрана: ночной дом, автомат и телевизор"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Golos;src:url(./f/golos-text-cyrillic-wght-normal.woff2) format('woff2');font-weight:400 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;src:url(./f/golos-text-latin-wght-normal.woff2) format('woff2');font-weight:400 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193}
+@font-face{font-family:Oran;src:url(./f/oranienbaum-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F}
+@font-face{font-family:Oran;src:url(./f/oranienbaum-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#050d17}
+body{font:400 17px/1.45 Golos,sans-serif;color:#f1e6d2;--bg:#050d17}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid #ffd58f;outline-offset:3px}
+.world{position:fixed;inset:0;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .7s,visibility 0s .7s}.world.on{visibility:visible;opacity:1;transition:opacity .7s}
+#house{background:linear-gradient(#050f1c,#07131f 55%,#070b10 84%,#06080b)}#machine{background:#0b0b09}#tv{background:#0d0704}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1.5s cubic-bezier(.6,.02,.16,1)}.cam.now{transition:none}
+.cam>img.base{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cam button{position:absolute}
+/* edges melt into the dark so the picture has no frame */
+#house .base{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+#machine .base{-webkit-mask:radial-gradient(ellipse 52% 56% at 50% 54%,#000 78%,transparent);mask:radial-gradient(ellipse 52% 56% at 50% 54%,#000 78%,transparent)}
+.off{position:absolute;background:#06101a;opacity:.955;transition:opacity .16s;pointer-events:none}.off.lit{opacity:0}
+.street{position:absolute;left:0;right:0;bottom:0;height:15%;background:#04080d;opacity:.8;transition:opacity 1.2s;pointer-events:none}.lit .street{opacity:0}
+.win{border-radius:2px}.win::after{content:'';position:absolute;inset:-10px;box-shadow:0 0 0 0 #ffc56b00;transition:box-shadow .3s}
+@media(hover:hover){.cam:not(.near) .win:hover::after{box-shadow:0 0 60px 14px #ffc56b88}}
+.sign{position:absolute;left:618px;top:1356px;width:264px;height:70px;display:grid;place-items:center;text-align:center;font:400 38px/1 Oran,serif;color:#08131a;-webkit-text-stroke:.5px #08131a;transition:opacity .3s;white-space:nowrap}
+.vitrine{position:absolute;left:1066px;top:1548px;width:178px;text-align:center;font:400 34px/1.08 Oran,serif;color:#5b2f16;transition:opacity .3s;pointer-events:none}
+.out{opacity:0!important}
+.txt{position:absolute;z-index:5;transition:opacity .5s,transform .6s}.txt.hide{opacity:0;pointer-events:none}
+h1{font-weight:500;font-size:clamp(25px,2.5vw,42px);line-height:1.16;letter-spacing:-.015em;text-wrap:balance}
+.sub{margin-top:.9em;opacity:.78;max-width:23em}
+.lead{left:clamp(20px,5vw,84px);bottom:clamp(110px,17vh,170px);width:min(31vw,460px)}
+.room{left:clamp(20px,5vw,84px);bottom:clamp(110px,17vh,170px);width:min(27vw,380px)}.room h2{font-weight:500;font-size:clamp(24px,2.2vw,36px);line-height:1.15}
+.room p{margin-top:.6em;opacity:.82}.acts{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap}.acts button{border-bottom:1.5px solid;padding:6px 0 3px;min-height:36px}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;gap:clamp(18px,3vw,40px);padding:18px clamp(20px,5vw,84px) calc(20px + env(safe-area-inset-bottom));font-size:16px}
+nav button{opacity:.55;padding:8px 0;border-bottom:2px solid transparent}nav button[aria-current=true]{opacity:1;border-color:#ffcf86}nav .lang{margin-left:auto;opacity:1}
+#house .cam::after{content:'';position:absolute;inset:0;pointer-events:none}
+.world::after{content:'';position:absolute;z-index:4;inset:0;pointer-events:none;background:linear-gradient(transparent 84%,#04080dcc)}
+#house::before{content:'';position:absolute;z-index:3;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;background:linear-gradient(90deg,#050d17f5 14%,#050d17d0 28%,transparent 46%)}#house:has(.room:not(.hide))::before{opacity:1}
+/* machine */
+.glass{position:absolute;left:463px;top:500px;width:748px;height:1060px;overflow:hidden}
+.item{padding:0}.item img{width:100%;height:100%;display:block;pointer-events:none}
+.item.turn{animation:turn .7s}.item.fall{animation:turn .7s,fall .62s .7s cubic-bezier(.5,0,.9,.6) forwards;z-index:3}
+@keyframes turn{20%{transform:translate(-3px,1px)}40%{transform:translate(3px,3px)}60%{transform:translate(-2px,5px)}100%{transform:translateY(7px)}}
+@keyframes fall{0%{transform:translateY(7px)}100%{transform:translateY(1150px) rotate(9deg)}}
+.code{position:absolute;left:1283px;top:850px;width:77px;height:25px;font:700 22px/25px Golos;color:#ffb35c;text-align:center;letter-spacing:.08em;text-shadow:0 0 8px #ff8a1f}
+.tag{position:absolute;width:70px;text-align:center;font:600 15px/19px Golos;color:#2a2a26;pointer-events:none}
+.flap{position:absolute;left:641px;top:1690px;width:396px;height:116px;transform-origin:50% 0}.flap.hit{animation:hit .5s}@keyframes hit{30%{background:#000;transform:scaleY(.8)}70%{transform:scaleY(1.04)}}
+.pick{position:absolute;z-index:4;left:50%;top:44%;width:min(46vh,40vw);height:min(52vh,44vw);transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;transition:transform .8s cubic-bezier(.2,.9,.25,1.12),opacity .3s}.pick.show{opacity:1;transform:translate(-50%,-50%)}
+.pick img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 50px #000c)}
+#machine .cam{transition:transform 1.5s cubic-bezier(.6,.02,.16,1),opacity .6s}#machine.open .cam{opacity:.16}
+.empty{position:absolute;left:1000px;top:1370px;width:180px;height:140px}
+/* tv */
+.scr{position:absolute;left:591px;top:257px;width:401px;height:295px;border-radius:5% 5% 5% 5%/6%;overflow:hidden;background:#000}
+.scr>*{position:absolute;inset:0;width:100%;height:100%}.scr img{object-fit:cover}.scr.one{background:none}.scr .ch{opacity:0}.scr .ch.v{opacity:1}
+.scr::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 26px 6px #0009;pointer-events:none}
+.card{display:grid;place-items:center;text-align:center;font:700 25px/1.15 Golos;color:#14202b;background:linear-gradient(90deg,#e8e3d3 0 16.6%,#d9b43a 0 33.3%,#46a5a0 0 50%,#4f9a4c 0 66.6%,#b4477f 0 83.3%,#c23b2b 0)}.card span{background:#f3ecda;padding:14px 18px;border-radius:50%;width:235px;height:205px;display:grid;place-items:center}
+.cap{position:absolute!important;inset:auto 0 16px!important;height:auto!important;text-align:center;font:600 16px/1.25 Golos;color:#fff;padding:0 22px}.cap span{background:#000c;padding:2px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.cap:empty{display:none}
+.num{inset:14px 20px auto auto!important;width:auto!important;height:auto!important;font:700 27px/1 Golos;color:#8dff8a;text-shadow:0 0 6px #1c7a1a}
+canvas{image-rendering:pixelated;opacity:0}
+.glow{position:absolute;inset:0;mix-blend-mode:color;opacity:0;transition:opacity .5s,background .5s;pointer-events:none;-webkit-mask:radial-gradient(ellipse 60% 70% at 52% 45%,#000 30%,transparent);mask:radial-gradient(ellipse 60% 70% at 52% 45%,#000 30%,transparent)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#0d0704 0,#0d070400 12%,#0d070400 90%,#0d0704),linear-gradient(#0d0704,#0d070400 9%,#0d070400 80%,#0d0704);pointer-events:none}
+.remote{left:170px;top:750px;width:180px;height:120px}
+.keys{display:flex;gap:10px;margin-top:22px}.keys button{width:46px;height:46px;border:1.5px solid #f1e6d2aa;border-radius:6px;text-align:center}.keys button[aria-pressed=true]{background:#f1e6d2;color:#1d0f07}
+#tv .lead{width:min(25vw,360px);bottom:auto;top:12vh;left:auto;right:clamp(20px,5vw,84px);text-shadow:0 1px 18px #000}
+@media(max-width:800px){
+ #house::before{display:none}.lead::before{content:'';position:absolute;z-index:-1;inset:-46px -20px -90px;background:linear-gradient(transparent,var(--bg) 40%)}#machine{--bg:#0b0b09}#tv{--bg:#0d0704}
+ .lead,.room{left:20px;right:20px;width:auto;bottom:84px}h1{font-size:23px}.sub{margin-top:.5em;font-size:15px}
+ .room{background:linear-gradient(transparent,var(--bg) 22%);padding-top:50px;left:0;right:0;padding-inline:20px;bottom:0;padding-bottom:88px}
+ #tv .lead{left:20px;right:20px;width:auto;top:auto;bottom:86px}.pick{width:74vw;height:44vh;top:33%}
+ nav{gap:18px;font-size:15px;background:linear-gradient(transparent,#05080cdd 40%)}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important}}
+</style></head><body>
+<main id="house" class="world"><div class="cam" data-w="1500" data-h="2000"><img class="base" src="./i/house.webp" alt=""><div class="street"></div></div>
+ <div class="txt lead"><h1 data-t="h1"></h1><p class="sub" data-t="hs"></p></div>
+ <div class="txt room hide" aria-live="polite"><h2></h2><p></p><div class="acts"><button data-a="next" data-t="next"></button><button data-a="out" data-t="out"></button></div></div></main>
+<main id="machine" class="world"><div class="cam" data-w="1728" data-h="2304"><img class="base" src="./i/machine.webp" alt=""><div class="flap"></div><div class="glass"></div><div class="code" aria-hidden="true"></div></div>
+ <div class="pick"><img alt=""></div>
+ <div class="txt lead"><h1 data-t="m1"></h1><p class="sub" data-t="ms"></p></div>
+ <div class="txt room hide" aria-live="polite"><h2></h2><p></p><div class="acts"><button data-a="back" data-t="back"></button></div></div></main>
+<main id="tv" class="world"><div class="cam" data-w="1536" data-h="1024"><img class="base" src="./i/tv.webp" alt=""><div class="glow"></div><div class="shade"></div>
+ <div class="scr"><div class="ch"></div><img class="ch" src="./i/house.webp" alt="" style="object-position:50% 47%"><img class="ch" src="./i/box.webp" alt="" style="object-fit:contain;padding:36px 0 62px;background:#2456c9"><div class="ch card"><span data-t="c4"></span></div><canvas width="100" height="74"></canvas><div class="cap"></div><div class="num"></div></div>
+ <button class="scrb" style="left:591px;top:257px;width:401px;height:295px" data-l="chan"></button><button class="remote" data-l="chan"></button></div>
+ <div class="txt lead"><h1 data-t="t1"></h1><p class="sub" data-t="ts"></p><div class="keys"></div></div></main>
+<nav><button data-w="house" data-t="n1"></button><button data-w="machine" data-t="n2"></button><button data-w="tv" data-t="n3"></button><button class="lang"></button></nav>
+<script>
+const T={ru:{h1:'Придумываю магазины, сайты и бренды, в которые хочется зайти',hs:'Загляните в любое окно.',n1:'Дом',n2:'Автомат',n3:'Телевизор',next:'Соседнее окно',out:'На улицу',back:'Вернуть на полку',
+sign:'Дизайн-студия',vit:'Здесь будет ваш магазин',m1:'Магазины, сайты и бренды, которые хочется взять с полки',ms:'Нажмите на любой товар.',t1:'Делаю магазины и бренды, от которых не хочется переключать',ts:'Нажмите на экран или на пульт.',c4:'Здесь будет ваш бренд',chan:'Следующий канал',
+rooms:['Зимний сад','Мастерская','Комната с книгами','Розовая ванная','Ателье','Зелёная кухня','Цветочный магазин','Свободная витрина'],proj:'Здесь будет один проект. Внутри начинается его собственный мир.',yours:'Она ждёт ваш магазин. Отсюда посетитель сразу напишет вам.',
+item:'Свёрток раскрывается, и начинается проект.',it:'Код',emp:'Свободное место',empt:'Здесь может стоять ваш бренд. Эта ячейка ведёт к форме связи.',
+caps:['Сегодня в студии: одно яйцо.','Детектив «Свет в окне». Серия первая.','Звоните сейчас! Что внутри, сами не знаем.','']},
+en:{h1:'I design shops, websites and brands you want to walk into',hs:'Look in any window.',n1:'House',n2:'Machine',n3:'TV',next:'Next window',out:'Back outside',back:'Put it back',
+sign:'Design studio',vit:'Your shop goes here',m1:'Shops, websites and brands people reach for',ms:'Press any item.',t1:'I design shops and brands nobody clicks past',ts:'Press the screen or the remote.',c4:'Your brand goes here',chan:'Next channel',
+rooms:['The winter garden','The workshop','The reading room','The pink bathroom','The tailor’s','The green kitchen','The flower shop','The empty shop'],proj:'One project will live here. Step in and its own world begins.',yours:'It is waiting for your shop. From here a visitor writes to you straight away.',
+item:'The parcel unwraps and a project begins.',it:'Code',emp:'A free slot',empt:'Your brand could sit here. This slot leads to the contact form.',
+caps:['Tonight in the studio: one egg.','“The Lit Window”. Episode one.','Call now! Even we don’t know what’s inside.','']}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=()=>innerWidth<=800;
+let L='ru',W='';const el=(c,p,t='div')=>{const e=document.createElement(t);e.className=c;p.append(e);return e},box=(e,[a,b,c,d])=>Object.assign(e.style,{left:a+'px',top:b+'px',width:c-a+'px',height:d-b+'px'});
+// camera: put a rectangle of the picture into an area of the window
+function shot(id,[x0,y0,x1,y1],[a,b,c,d],now){const m=$('#'+id+' .cam');m.style.width=m.dataset.w+'px';m.style.height=m.dataset.h+'px';const s=Math.min((c-a)/(x1-x0),(d-b)/(y1-y0));m.classList.toggle('now',!!now);m.style.transform=`translate(${(a+c)/2-s*(x0+x1)/2}px,${(b+d)/2-s*(y0+y1)/2}px) scale(${s})`;if(now)m.offsetWidth}
+/* house */
+const H=$('#house'),hc=$('.cam',H),G=[[328,332,470,564],[680,334,822,564],[680,708,822,935],[1030,708,1176,935],[328,1077,470,1302],[680,1077,822,1302],[242,1476,562,1720],[938,1474,1260,1720]],dark=[],wins=[];let room=-1;
+G.forEach((r,i)=>{dark.push(box(el('off',hc),r)&&hc.lastChild)});dark.push((box(el('off',hc),[678,1456,822,1722]),hc.lastChild));
+const sign=el('sign',hc),vit=el('vitrine',hc);
+G.forEach((r,i)=>{const b=el('win',hc,'button');box(b,r);b.onclick=()=>enter(i);wins.push(b)});
+async function lights(on){if(!on){dark.forEach(d=>d.classList.remove('lit'));hc.classList.remove('lit');vit.classList.add('out');return}
+ for(const i of [8,6,5,2,4,3,0,1,7]){await wait(i==8?250:130+Math.random()*190);const d=dark[i];d.classList.add('lit');if(i==2||i==0){await wait(60);d.classList.remove('lit');await wait(70);d.classList.add('lit')}if(i==6)hc.classList.add('lit')}vit.classList.remove('out')}
+const homeShot=now=>small()?shot('house',[140,130,1360,1830],[0,8,innerWidth,innerHeight-190],now):shot('house',[120,110,1380,1900],[innerWidth*.36,0,innerWidth,innerHeight],now);
+function enter(i){room=i;const r=G[i],p=i>5?70:46;$('.lead',H).classList.add('hide');$('.room',H).classList.remove('hide');hc.classList.add('near');say();shot('house',[r[0]-p,r[1]-p,r[2]+p,r[3]+p],small()?[0,10,innerWidth,innerHeight-230]:[innerWidth*.36,0,innerWidth*.98,innerHeight])}
+function leave(){room=-1;hc.classList.remove('near');$('.lead',H).classList.remove('hide');$('.room',H).classList.add('hide');homeShot()}
+/* machine */
+const M=$('#machine'),mg=$('.glass',M),mc=$('.cam',M),code=$('.code',M),I={red:[499,598,199,237],tin:[668,663,185,172],box:[845,668,164,167],jar:[1014,635,159,200],cloth:[497,957,206,219],foil:[674,1012,176,164],pink:[863,905,129,271],black:[1016,963,147,210],bundle:[491,1287,192,216],envelope:[668,1245,186,259],bottle:[857,1275,137,228]};let held=null,busy=false;
+Object.entries(I).forEach(([n,[x,y,w,h]],i)=>{const c='ABC'[i/4|0]+(i%4+1),b=el('item',mg,'button');b.dataset.c=c;b.dataset.n=n;box(b,[x-463,y-500,x-463+w,y-500+h]);b.innerHTML=`<img src="./i/${n}.webp" alt="">`;b.onclick=()=>buy(b)});
+[850,1194,1521].forEach((y,r)=>[582,755,928,1101].forEach((x,c)=>{const t=el('tag',mc);t.style.left=x-33+'px';t.style.top=y-8+'px';t.textContent='ABC'[r]+(c+1)}));
+const em=el('empty',mc,'button');em.onclick=()=>{if(busy||held)return;code.textContent='C4';held=em;open_()};
+function open_(){M.classList.add('open');$('.lead',M).classList.add('hide');$('.room',M).classList.remove('hide');say()}
+async function buy(b){if(busy||held)return;busy=true;code.textContent=b.dataset.c;await wait(250);b.classList.add('fall');await wait(1330);const f=$('.flap',M);f.classList.remove('hit');f.offsetWidth;f.classList.add('hit');await wait(380);$('.pick img',M).src=`./i/${b.dataset.n}.webp`;$('.pick',M).classList.add('show');held=b;open_();busy=false}
+function putBack(){if(!held)return;$('.pick',M).classList.remove('show');held.classList.remove('fall');held=null;code.textContent='';M.classList.remove('open');$('.lead',M).classList.remove('hide');$('.room',M).classList.add('hide')}
+const mShot=now=>small()?shot('machine',[335,350,1420,2110],[8,8,innerWidth-8,innerHeight-185],now):shot('machine',[330,310,1430,2130],[innerWidth*.36,0,innerWidth*.98,innerHeight],now);
+/* tv */
+const V=$('#tv'),scr=$('.scr',V),chs=$$('.ch',scr),cv=$('canvas',V),cx=cv.getContext('2d'),tint=['','#3f6fae','#3560d8','#b9c0a0'];let ch=0;
+tint.forEach((_,i)=>{const b=el('',$('.keys',V),'button');b.textContent=i+1;b.onclick=()=>tune(i)});
+function snow(){const d=cx.createImageData(100,74);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*235;d.data[i+3]=255}cx.putImageData(d,0,0)}
+async function tune(i){ch=i;if(!calm){cv.style.opacity=1;for(let k=0;k<7;k++){snow();await wait(38)}}if(ch!==i)return;show();cv.style.opacity=0}
+function show(){chs.forEach((c,k)=>c.classList.toggle('v',k==ch));scr.classList.toggle('one',ch==0);$('.cap',V).innerHTML=T[L].caps[ch]&&`<span>${T[L].caps[ch]}</span>`;$('.num',V).textContent=ch+1;const g=$('.glow',V);g.style.opacity=ch?.62:0;g.style.background=tint[ch]||'none';$$('.keys button',V).forEach((b,k)=>b.setAttribute('aria-pressed',k==ch))}
+$$('.scrb,.remote',V).forEach(b=>b.onclick=()=>tune((ch+1)%4));
+const vShot=now=>{if(small())shot('tv',[500,130,1090,860],[0,0,innerWidth,innerHeight-250],now);else{const s=Math.max(innerWidth/1536,innerHeight/1024);const w=innerWidth/s,h=innerHeight/s,x=Math.min(1536-w,Math.max(0,795-w/2)),y=Math.min(1024-h,Math.max(0,430-h/2));shot('tv',[x,y,x+w,y+h],[0,0,innerWidth,innerHeight],now)}};
+/* shared */
+function say(){const t=T[L];document.documentElement.lang=L;$$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$$('[data-l]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.l]));sign.textContent=t.sign;vit.textContent=t.vit;wins.forEach((b,i)=>b.setAttribute('aria-label',t.rooms[i]));$$('.item').forEach(b=>b.setAttribute('aria-label',t.it+' '+b.dataset.c));em.setAttribute('aria-label',t.emp);
+ if(room>=0){$('.room h2',H).textContent=t.rooms[room];$('.room p',H).textContent=room==7?t.yours:t.proj}
+ if(held){$('.room h2',M).textContent=held==em?t.emp:t.it+' '+held.dataset.c;$('.room p',M).textContent=held==em?t.empt:t.item}
+ $('.lang').textContent=L=='ru'?'English':'Русский';$('.lang').lang=L=='ru'?'en':'ru';show()}
+let sw=false;$('.lang').onclick=async()=>{if(sw)return;sw=true;const n=L=='ru'?'en':'ru';if(W=='house'){lights(false);sign.classList.add('out');$('.lead',H).style.opacity=0;await wait(750);L=n;say();$('.lead',H).style.opacity='';sign.classList.remove('out');await lights(true)}else{L=n;W=='tv'?(tune(ch),say()):say()}sw=false};
+const go=async w=>{if(W==w)return;W=w;$$('.world').forEach(e=>e.classList.toggle('on',e.id==w));$$('nav [data-w]').forEach(b=>b.setAttribute('aria-current',b.dataset.w==w));if(w=='house'){room=-1;leave();lights(false);await wait(500);lights(true)}};
+$$('nav [data-w]').forEach(b=>b.onclick=()=>go(b.dataset.w));
+document.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(a=='out')leave();if(a=='next')enter((room+1)%8);if(a=='back')putBack()};
+onkeydown=e=>{if(e.key=='Escape')W=='house'?leave():putBack();const d=/Right|Down/.test(e.key)?1:/Left|Up/.test(e.key)?-1:0;if(d&&W=='tv')tune((ch+d+4)%4);if(d&&W=='house'&&room>=0)enter((room+d+8)%8)};
+const fit=()=>{room>=0?enter(room):homeShot(1);mShot(1);vShot(1)};onresize=fit;say();fit();go('house');
+</script></body></html>
