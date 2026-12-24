@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site, contacts } from '../config/site';
+import Header from '../components/Header.astro';
+import Contact from '../components/Contact.astro';
+interface Props { title: string; description: string; image?: ImageMetadata; imageAlt?: string; ground?: string; ink?: string; home?: boolean; path?: string; noindex?: boolean }
+const { title, description, image, imageAlt, ground, ink, home = false, path = '', noindex = false } = Astro.props;
+const og = image && (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 }));
+const abs = (p: string) => (Astro.site ? new URL(p.replace(/^\.\//, '/'), Astro.site).href : undefined);
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: 'Independent digital designer',
+  description: site.description, sameAs: contacts.filter((c) => c.href.startsWith('http')).map((c) => c.href),
+  knowsAbout: ['Website design', 'E-commerce design', 'Brand identity', 'Art direction', 'Digital experiences'],
+  ...(Astro.site ? { url: Astro.site.href } : {}),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={ground ?? '#E9ECE6'} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./fonts/piazzolla.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:inline>
+      /* Inline so that the relative path works at any address the site is published at. */
+      @font-face { font-family: Piazzolla; font-weight: 100 900; font-display: swap; src: url('./fonts/piazzolla.woff2') format('woff2'); }
+    </style>
+    {Astro.site && <link rel="canonical" href={abs('/' + path)} />}
+    {Astro.site && <link rel="sitemap" href="./sitemap.xml" />}
+    <meta property="og:type" content={home ? 'website' : 'article'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {og && <meta property="og:image" content={abs(og.src) ?? og.src} />}
+    {og && <meta property="og:image:alt" content={imageAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {home && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body style={[ground && `--bg:${ground}`, ink && `--ink:${ink}`].filter(Boolean).join(';')}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header home={home} />
+    <main id="main"><slot /></main>
+    <Contact home={home} />
+    <script>
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -6% 0px' });
+      // clip-path hides a target from the observer, so watch its parent box instead of the clipped one.
+      document.querySelectorAll('[data-reveal]').forEach((el) => {
+        const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -6% 0px' });
+        o.observe(el.parentElement!);
+      });
+      document.querySelectorAll('[data-rise]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
+<style>
+  .skip { position: absolute; left: var(--pad); top: -5rem; background: var(--ink); color: var(--bg); padding: .7rem 1rem; z-index: 20; }
+  .skip:focus { top: .5rem; }
+</style>

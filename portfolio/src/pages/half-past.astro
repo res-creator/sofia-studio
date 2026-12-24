@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Line from '../components/Line.astro';
+import Facts from '../components/case/Facts.astro';
+import Next from '../components/case/Next.astro';
+import { bySlug } from '../content/projects';
+import cover from '../assets/halfpast/cover.jpg';
+import homepage from '../assets/halfpast/homepage.jpg';
+import storefront from '../assets/halfpast/storefront.jpg';
+import product from '../assets/halfpast/product.jpg';
+import phones from '../assets/halfpast/phones.jpg';
+import night from '../assets/halfpast/night.jpg';
+const p = bySlug('half-past');
+const reel = [
+  { src: cover, alt: p.cover.alt, t: 'The campaign comes first. Two women, one red scarf, and a logo with a clock in the middle of it.' },
+  { src: homepage, alt: 'Half Past homepage on a desktop screen: “Friday at five”, with numbered markers on the clothes', t: 'The homepage is the campaign. Numbered markers sit on the clothes, so the picture is also the shelf.' },
+  { src: storefront, alt: 'Long storefront page on desktop and phone: products, “Half a plan, all evening.” and “The last train home”', t: 'Scrolling moves the evening on. Products, then a plan, then the platform.' },
+  { src: product, alt: 'Product page on desktop and phone with piece notes and a “Wear it with” row', t: 'The product page keeps the look together: what the piece is, then what to wear it with.' },
+  { src: phones, alt: 'Three phone screens: shop the look, bag and checkout', t: 'On a phone the look, the bag and the checkout are three short sheets.' },
+  { src: night, alt: 'A woman in a navy trench and red scarf walks past a lit train: “The last train home.”', t: 'It ends where the evening does.' },
+];
+---
+<Base title="Half Past: fashion e-commerce and art direction" description={`${p.idea} ${p.summary}`} image={cover} imageAlt={p.cover.alt} ground={p.ground} ink={p.ink} path="half-past.html">
+  <article>
+    <div class="grid open">
+      <h1 class="huge">A wardrobe for Friday at&nbsp;five</h1>
+      <p class="lead">Half Past is an online shop for one evening. It opens at 17:00 and closes with the last train home.</p>
+    </div>
+
+    <section class="reel" aria-label="The evening, frame by frame">
+      <div class="wrap"><Line id="reel-line" label="Move through the evening" min={0} max={100} step={0.1} value={0} text="17:00" intro={false} class="red" /></div>
+      <ol id="reel" data-scroll tabindex="0" aria-label="Six frames, scroll sideways">
+        {reel.map((r, i) => (
+          <li><figure><div class="im"><Image src={r.src} alt={r.alt} format="webp" quality={88} loading={i < 2 ? 'eager' : 'lazy'} style={i === 0 ? 'view-transition-name:cover-half-past' : undefined} /></div><figcaption>{r.t}</figcaption></figure></li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="grid say">
+      <h2 class="big" data-rise>Fashion campaigns look great and are hard to shop. Shops are easy and look like shops.</h2>
+      <div class="f"><Facts p={p} /></div>
+      <div class="t">
+        <p>The idea was to stop separating them. Every campaign image is also a way to buy what is in it, and every shopping screen keeps the pace of the campaign.</p>
+        <p>Time does the organising. Instead of categories there is an evening: Friday at five, half a plan, the last train home.</p>
+      </div>
+    </div>
+
+    <div class="ground red2">
+      <div class="grid sys">
+        <h2 class="mid">Tight capitals for the clock, loose italics for the mood</h2>
+        <p>The logo compresses HALF and PAST around a half-filled circle, which returns as the marker for the current look. Headlines pair one short line of condensed capitals with one of italics: “The last” and “train home.” Colour stays with the clothes: tomato for the scarf, ink navy for the trench, and everything else steps back.</p>
+        <Pic src={product} class="a" alt="Detail of the product page: the half circle marker, “Piece notes” and “Wear it with”" sizes="(max-width:768px) 100vw, 41vw" />
+        <Pic src={phones} class="b" alt="Shop the look, bag and checkout on three phones" sizes="(max-width:768px) 100vw, 50vw" caption="Three pieces, £635. Each piece opens from the look, and the bag and checkout stay one step away." />
+      </div>
+    </div>
+    <Next p={p} />
+  </article>
+</Base>
+<style>
+  .open { padding-block: 1rem clamp(1rem, 3vw, 3rem); align-items: end; row-gap: 1rem; }
+  .open h1 { grid-column: 1 / 10; } .open .lead { grid-column: 10 / -1; font-size: clamp(1.1rem, 1.4vw, 1.6rem); }
+  .reel :global(.red) { --tab: #C9201A; --tab-ink: #fff; }
+  #reel { display: flex; gap: clamp(.75rem, 1.4vw, 1.4rem); overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--pad) 1rem; scroll-padding-inline: var(--pad); scrollbar-width: none; outline-offset: -4px; }
+  #reel li { flex: none; scroll-snap-align: start; } figure { margin: 0; }
+  .im { height: min(64vh, 60vw, 40rem); } .im :global(img) { height: 100%; width: auto; display: block; }
+  figcaption { padding-top: .8rem; max-width: 26em; width: 0; min-width: 100%; }
+  .say { padding-block: clamp(4rem, 9vw, 10rem); row-gap: clamp(2rem, 4vw, 4rem); }
+  .say h2 { grid-column: 1 / 12; } .f { grid-column: 1 / 4; } .t { grid-column: 7 / -1; display: grid; gap: 1rem; font-size: 1.1em; }
+  .red2 { --bg: #C9201A; --ink: #FFFFFF; } .sys { padding-block: clamp(3rem, 8vw, 9rem); row-gap: 1.5rem; }
+  .sys h2 { grid-column: 1 / 7; } .sys p { grid-column: 8 / -1; }
+  .sys :global(.a) { grid-column: 1 / 6; margin-top: 2rem; } .sys :global(.b) { grid-column: 7 / -1; margin-top: clamp(2rem, 12vw, 14rem); }
+  .sys :global(.a .frame) { max-height: 46vw; }
+  @media (max-width: 768px) {
+    .open h1, .open .lead, .say h2, .f, .t, .sys h2, .sys p, .sys :global(.a), .sys :global(.b) { grid-column: 1 / -1; margin-top: 0; }
+    .im { height: 76vw; max-height: 70vh; } figcaption { max-width: 82vw; } .sys :global(.a .frame) { max-height: 110vw; }
+  }
+</style>
+<script>
+  import { onLine } from '../scripts/line';
+  const reel = document.getElementById('reel')!, line = document.getElementById('reel-line')!, input = line.querySelector('input')!;
+  let set = (_: string) => {}, driving = false, t = 0;
+  const time = (p: number) => { const m = 17 * 60 + Math.round((p * 390) / 15) * 15; return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+  const max = () => reel.scrollWidth - reel.clientWidth;
+  onLine('reel-line', ({ p }, s) => {
+    set = s; s(time(p));
+    if (document.activeElement === input || driving) { reel.style.scrollSnapType = 'none'; reel.scrollLeft = p * max(); clearTimeout(t); t = window.setTimeout(() => { reel.style.scrollSnapType = ''; }, 400); }
+  });
+  input.addEventListener('pointerdown', () => { driving = true; });
+  addEventListener('pointerup', () => { driving = false; });
+  // Scrolling the frames moves the clock, too.
+  reel.addEventListener('scroll', () => {
+    if (driving) return;
+    const p = max() > 0 ? reel.scrollLeft / max() : 0;
+    input.value = String(p * 100); line.style.setProperty('--p', String(p)); set(time(p));
+  }, { passive: true });
+</script>

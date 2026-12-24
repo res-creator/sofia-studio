@@ -1,0 +1,24 @@
+---
+/** One image, served as WebP in the sizes the layout needs. Opens like a blind when it arrives. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  src: ImageMetadata; alt: string; sizes?: string; eager?: boolean; reveal?: boolean;
+  class?: string; style?: string; caption?: string; vt?: string;
+}
+const { src, alt, sizes = '100vw', eager = false, reveal = !eager, class: cls, style, caption, vt } = Astro.props;
+const widths = [480, 800, 1200, 1600, 1920, 2400].filter((w) => w < src.width).concat(src.width);
+---
+<figure class:list={['pic', cls]} style={style}>
+  <div class="frame" data-reveal={reveal ? '' : undefined} style={vt ? `view-transition-name:${vt}` : undefined}>
+    <Image src={src} alt={alt} widths={widths} sizes={sizes} format="webp" quality={84}
+      loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .pic { margin: 0; }
+  .frame { overflow: hidden; }
+  .frame :global(img) { display: block; width: 100%; height: auto; }
+  figcaption { font-size: var(--small); line-height: 1.4; padding-top: .7rem; max-width: 34em; }
+</style>

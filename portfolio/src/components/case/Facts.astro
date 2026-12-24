@@ -1,0 +1,11 @@
+---
+const { p } = Astro.props;
+---
+<dl class="small">
+  <div><dt>Discipline</dt><dd>{p.discipline}</dd></div>
+  <div><dt>What I did</dt><dd>{p.role.join(', ')}</dd></div>
+  <div><dt>Status</dt><dd>Independent concept, {p.year}</dd></div>
+</dl>
+<style>
+  dl { display: grid; gap: .8rem; line-height: 1.35; } dt { font-weight: 700; }
+</style>

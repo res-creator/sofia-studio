@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import Line from '../Line.astro';
+import SceneHead from './SceneHead.astro';
+import { bySlug } from '../../content/projects';
+import day from '../../assets/halfpast/five.jpg';
+import night from '../../assets/halfpast/train.jpg';
+const p = bySlug('half-past');
+---
+<article class="scene ground">
+  <div class="split" id="hp-split">
+    <a href="./half-past.html" tabindex="-1" aria-hidden="true">
+      <span class="day"><Image src={day} alt="" format="webp" quality={88} loading="lazy" /></span>
+      <span class="night"><Image src={night} alt="" format="webp" quality={88} loading="lazy" /></span>
+    </a>
+    <div class="ctl"><Line id="hp-line" label="Time of the evening, from 17:00 to 23:30" min={0} max={13} value={6} text="20:00" /></div>
+  </div>
+  <div class="grid txt">
+    <SceneHead p={p} cls="h" />
+    <div class="b">
+      <p>{p.summary}</p>
+      <a class="more" href="./half-past.html">See Half Past</a>
+    </div>
+  </div>
+</article>
+<style>
+  .scene { --bg: #111216; --ink: #F1EFEC; padding-bottom: clamp(3.5rem, 7vw, 8rem); }
+  .split { --s: .5; position: relative; height: clamp(20rem, 48vw, min(52rem, 86vh)); }
+  .split a { display: flex; height: 100%; }
+  /* Two windows onto two moments. Moving the line opens one and closes the other; neither picture is stretched. */
+  .day, .night { position: relative; overflow: hidden; height: 100%; flex: 0 0 calc(14% + var(--s) * 72%); }
+  .night { flex: 1; }
+  .split :global(img) { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 86vw; max-width: none; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  .night :global(img) { left: 0; transform: none; object-position: 0 0; }
+  .ctl { position: absolute; inset: auto 0 0; pointer-events: none; }
+  .ctl :global(.line) { --tab: #C9201A; --tab-ink: #fff; pointer-events: auto; }
+  .ctl :global(.track) { border-bottom-width: 6px; }
+  .txt { padding-top: clamp(1.5rem, 3vw, 3rem); row-gap: 1.5rem; align-items: end; }
+  .txt :global(.h) { grid-column: 1 / 9; } .b { grid-column: 9 / -1; padding-bottom: .4rem; } .b .more { margin-top: .8rem; }
+  @media (max-width: 768px) { .split { height: 104vw; } .split :global(img) { width: 139vw; } .txt :global(.h), .b { grid-column: 1 / -1; } }
+</style>
+<script>
+  import { onLine } from '../../scripts/line';
+  const split = document.getElementById('hp-split')!;
+  onLine('hp-line', ({ value, p }, set) => {
+    const m = 17 * 60 + Math.round(value) * 30;
+    split.style.setProperty('--s', String(1 - p));
+    set(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`);
+  });
+</script>

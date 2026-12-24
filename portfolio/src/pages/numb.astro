@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Facts from '../components/case/Facts.astro';
+import Temperature from '../components/case/Temperature.astro';
+import Swatches from '../components/case/Swatches.astro';
+import Next from '../components/case/Next.astro';
+import { bySlug } from '../content/projects';
+import cover from '../assets/numb/cover.jpg';
+import opener from '../assets/numb/opener.jpg';
+import home from '../assets/numb/home.jpg';
+import shop from '../assets/numb/shop.jpg';
+import bundle from '../assets/numb/bundle.jpg';
+import checkout from '../assets/numb/checkout.jpg';
+import mobile from '../assets/numb/mobile.jpg';
+import screens from '../assets/numb/screens.jpg';
+import beach from '../assets/numb/beach.jpg';
+const p = bySlug('numb');
+---
+<Base title="NUMB.: e-commerce design for cold water swimmers" description={`${p.idea} ${p.summary}`} image={cover} imageAlt={p.cover.alt} ground={p.ground} ink={p.ink} path="numb.html">
+  <article>
+    <Pic src={cover} alt={p.cover.alt} eager vt="cover-numb" class="cv" sizes="100vw" />
+    <div class="grid intro">
+      <h1 class="big">{p.idea}</h1>
+      <div class="t"><p>Swimwear shops ask for a size, then a colour. Cold water swimmers have a different first question: what do I need in there today? NUMB. is built in that order.</p><p>The photographs are grey and wet, the interface is quiet, and one warm colour marks the temperature everywhere it appears.</p></div>
+      <div class="f"><Facts p={p} /></div>
+    </div>
+
+    <Temperature id="nt">
+      <h2 class="big" slot="head">Set the sea. The shop follows.</h2>
+      <p>The page changes colour with the water and rewrites the packing list. At 4° it says “Everything.” At 16° it says “Just a hat.” It is a suggestion and never a safety rating, and the page says so.</p>
+    </Temperature>
+
+    <ol class="deep">
+      <li style="--bg:#3B444B;--ink:#E8E8E6"><Pic src={home} alt="NUMB. home page on desktop: swimmers in a grey sea, the line “Warm is overrated.” and the temperature slider below" sizes="100vw" />
+        <div class="grid c"><h2 class="mid">Feeling first, then straight to work</h2><p>The photograph sells the swim. One scroll later the shop asks about the water and has a kit ready.</p></div></li>
+      <li style="--bg:#CACBCD;--ink:#202328" class="flip"><Pic src={shop} alt="NUMB. catalogue filtered by water temperature, beside the product page for the Changing Robe" sizes="100vw" />
+        <div class="grid c"><h2 class="mid">The catalogue remembers the water</h2><p>The temperature stays on as a filter, and each product is marked if it was picked for it. The product page repeats the slider, so nobody has to go back.</p></div></li>
+      <li style="--bg:#202328;--ink:#E8E8E6"><Pic src={bundle} alt="Bundle builder for a 6 degree kit: pieces can be left out, and the price recalculates" sizes="100vw" />
+        <div class="grid c"><h2 class="mid">Leave out what is already in your bag</h2><p>Nothing is forced into the kit. Untick a piece and the discount steps down in plain sight, with the next saving shown before you choose.</p></div></li>
+      <li style="--bg:#CACBCD;--ink:#202328" class="flip"><Pic src={checkout} alt="One-page guest checkout on desktop with the order confirmation and live delivery tracking on two phones" sizes="100vw" />
+        <div class="grid c"><h2 class="mid">Checkout talks about Saturday’s swim</h2><p>Delivery options are named by when you will be in the water, not by courier. The confirmation says “Done. See you in the water.”, and tracking keeps the same voice.</p></div></li>
+      <li style="--bg:#5A656B;--ink:#F2F2F0"><Pic src={mobile} alt="Five phone screens: home, shop, product, size guide and checkout" sizes="100vw" />
+        <div class="grid c"><h2 class="mid">Every screen was drawn twice</h2><p>The phone version is its own layout. The size table becomes a sheet you can reach with a thumb, and the button inside it already carries the price.</p></div></li>
+    </ol>
+
+    <div class="ground sys">
+      <div class="grid c2"><h2 class="big">Cold greys, one warm number.</h2><p>Each temperature has its own grey: the colder the water, the darker the page. Coral is kept for the number and for anything that needs an answer.</p></div>
+      <Swatches items={[
+        { name: '4°', hex: '#293037', share: 3, ink: '#E8E8E6' }, { name: '6°', hex: '#3B444B', share: 3, ink: '#E8E8E6' }, { name: '12°', hex: '#59656B', share: 3, ink: '#FFFFFF' },
+        { name: '16°', hex: '#CACBCD', share: 3, ink: '#202328' }, { name: 'Coral', hex: '#D27D69', share: 1.2, ink: '#202328' },
+      ]} />
+      <Pic src={screens} alt="NUMB. screens laid out at an angle: shop, size guide, bag, kit builder" sizes="100vw" />
+    </div>
+    <Pic src={beach} alt="Two swimmers in robes on a shingle beach at dusk, with the closing text of the NUMB. presentation" sizes="100vw" />
+    <Next p={p} />
+  </article>
+</Base>
+<style>
+  .cv { height: min(66vw, calc(100svh - 7rem)); overflow: hidden; } .cv :global(.frame) { height: 100%; } .cv :global(img) { height: 100% !important; object-fit: contain; object-position: 50% 0; }
+  .intro { padding-block: clamp(2rem, 5vw, 5rem) clamp(3rem, 7vw, 7rem); row-gap: 2rem; }
+  .intro h1 { grid-column: 1 / -1; max-width: 13em; padding-bottom: clamp(1rem, 3vw, 3rem); } .t { grid-column: 1 / 8; display: grid; gap: 1rem; font-size: 1.12em; max-width: 36em; } .f { grid-column: 10 / -1; }
+  .deep li { background: var(--bg); color: var(--ink); }
+  .c { padding-block: clamp(1.5rem, 2.6vw, 2.6rem) clamp(3rem, 7vw, 7rem); row-gap: .8rem; }
+  .c h2 { grid-column: 1 / 8; } .c p { grid-column: 9 / -1; }
+  .flip .c h2 { grid-column: 6 / -1; grid-row: 1; } .flip .c p { grid-column: 1 / 5; grid-row: 1; }
+  .sys { --bg: #E8E8E6; --ink: #202328; } .c2 { padding-block: clamp(3rem, 8vw, 9rem) clamp(2rem, 4vw, 4rem); align-items: end; row-gap: 1rem; } .c2 h2 { grid-column: 1 / 9; } .c2 p { grid-column: 9 / -1; }
+  @media (max-width: 768px) {
+    .t, .f, .c h2, .c p, .flip .c h2, .flip .c p, .c2 h2, .c2 p { grid-column: 1 / -1; grid-row: auto; }
+    .c { padding-top: 1.4rem; }
+    /* The boards are wide. On a phone they become a strip you can push sideways, so the screens stay readable. */
+    .deep :global(.frame) { overflow-x: auto; scrollbar-width: none; clip-path: none !important; } .deep :global(img) { width: 190vw; max-width: none; transform: none !important; }
+  }
+</style>

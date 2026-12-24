@@ -1,0 +1,12 @@
+---
+/** Colour as it is used: each block is as wide as the share the colour has in the work. */
+const { items } = Astro.props as { items: { name: string; hex: string; share: number; ink: string }[] };
+---
+<ul class="sw">
+  {items.map((c) => <li style={`background:${c.hex};color:${c.ink};--n:${c.share}`}><span>{c.name}</span><span class="small">{c.hex}</span></li>)}
+</ul>
+<style>
+  .sw { display: flex; min-height: clamp(12rem, 24vw, 24rem); }
+  li { flex: var(--n) 1 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(.8rem, 1.4vw, 1.4rem); line-height: 1.2; min-width: 6.5rem; }
+  @media (max-width: 768px) { .sw { flex-direction: column; min-height: 0; } li { flex: none; min-height: calc(3.6rem + var(--n) * 1.4rem); } }
+</style>

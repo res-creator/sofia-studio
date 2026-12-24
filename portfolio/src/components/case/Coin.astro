@@ -1,0 +1,40 @@
+---
+/**
+ * AVERN's own idea, working. A euro coin is 23.25 mm across. When the circle
+ * matches the coin, --mm is the true length of a millimetre on this screen,
+ * and the earring (46 mm long) is drawn at its real size.
+ */
+import { Image } from 'astro:assets';
+import Line from '../Line.astro';
+import fold from '../../assets/avern/fold.jpg';
+const { id } = Astro.props;
+---
+<div class="coin" data-coin={id}>
+  <div class="ledge">
+    <div class="piece"><Image src={fold} alt="The Fold, a silver earring made of two loops, 46 mm long" format="webp" quality={92} loading="lazy" /><span class="rule" aria-hidden="true"></span><span class="mm" aria-hidden="true">46 mm</span></div>
+    <div class="circle" aria-hidden="true"><span>€1</span></div>
+  </div>
+  <Line id={`${id}-line`} label="Size of the coin on this screen" min={56} max={150} step={0.5} value={88} text="Drag until your coin fits" from="Smaller" to="Larger" />
+</div>
+<style>
+  .coin { --mm: 3.78px; }
+  .ledge { display: flex; align-items: flex-end; justify-content: flex-start; gap: calc(22 * var(--mm)); min-height: 19.5rem; }
+  /* The crop is 206 px square and the earring covers 71.5 % of its height. */
+  .piece { position: relative; width: calc(46 * var(--mm) / .715); flex: none; }
+  .piece :global(img) { display: block; width: 100%; height: auto; }
+  .rule { position: absolute; right: -.9rem; top: 18%; height: calc(46 * var(--mm)); width: .6rem; border: solid var(--ink); border-width: 1.5px 0; }
+  .rule::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px solid var(--ink); }
+  .mm { position: absolute; left: calc(100% + 1.4rem); top: 50%; font-size: var(--small); white-space: nowrap; }
+  @media (max-width: 520px) { .ledge { flex-direction: column-reverse; align-items: flex-start; justify-content: flex-start; gap: 1.2rem; }
+    /* On a phone the crop is narrower, so the measure still fits at true size. */
+    .piece { width: calc(43 * var(--mm)); } .piece :global(img) { height: calc(46 * var(--mm) / .715); object-fit: cover; } }
+  .circle { width: calc(23.25 * var(--mm)); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; flex: none; margin-bottom: .9rem; }
+</style>
+<script>
+  import { onLine } from '../../scripts/line';
+  document.querySelectorAll<HTMLElement>('[data-coin]').forEach((el) => {
+    onLine(`${el.dataset.coin}-line`, ({ value }) => {
+      el.style.setProperty('--mm', `${value / 23.25}px`);
+    });
+  });
+</script>

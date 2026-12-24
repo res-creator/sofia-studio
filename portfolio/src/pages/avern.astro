@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Facts from '../components/case/Facts.astro';
+import Coin from '../components/case/Coin.astro';
+import Next from '../components/case/Next.astro';
+import { bySlug } from '../content/projects';
+import ledge from '../assets/avern/ledge.jpg';
+import opener from '../assets/avern/opener.jpg';
+import ear from '../assets/avern/ear.jpg';
+import home from '../assets/avern/home.jpg';
+import mHome from '../assets/avern/m-home.jpg';
+import wall from '../assets/avern/wall.jpg';
+import product from '../assets/avern/product.jpg';
+import ring from '../assets/avern/ring.jpg';
+import bag from '../assets/avern/bag.jpg';
+import mBag from '../assets/avern/m-bag.jpg';
+import checkout from '../assets/avern/checkout.jpg';
+import mCheckout from '../assets/avern/m-checkout.jpg';
+const p = bySlug('avern');
+const pieces = [['Contour', 64, 'wide'], ['The Fold', 46, 'long'], ['The Drop', 34, 'long'], ['Twin Form', 20, 'each'], ['Obsidian', 15, 'face'], ['Ripple', 9, 'band']] as const;
+---
+<Base title="AVERN: jewellery e-commerce concept" description={`${p.idea} ${p.summary}`} image={ledge} imageAlt={p.cover.alt} ground={p.ground} ink={p.ink} path="avern.html">
+  <article>
+    <div class="grid open">
+      <h1 class="big">{p.idea}</h1>
+      <Pic src={opener} alt="AVERN title board: six pieces of silver jewellery stand on one ledge at one scale" eager class="o" sizes="(max-width:768px) 100vw, 60vw" vt="cover-avern" />
+      <div class="s"><p>People buying jewellery online guess. A ring fills the screen, then turns up small. AVERN is a shop where size is the first thing you can trust.</p><Facts p={p} /></div>
+    </div>
+
+    <section class="ground wine" id="coin">
+      <div class="grid coin">
+        <h2 class="big">A one-euro coin sets the scale.</h2>
+        <div class="t"><p>A browser can’t tell how big a screen is. A coin can: every €1 is 23.25 mm across. Hold one against the circle and drag until the edges meet.</p><p>From then on the shop may say “actual size”. Before that it only promises “in proportion”, and the two labels are never mixed.</p></div>
+        <div class="k"><Coin id="c" /></div>
+        <div class="sizes">
+        <h3>The same scale now applies to the whole collection</h3>
+        <ul>{pieces.map(([n, mm, d]) => <li><span class="bar" style={`--l:${mm}`}></span><span>{n}, {mm} mm {d}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid rows">
+      <div class="r1 t"><h2 class="mid">The home page is a shop window</h2><p>Three pieces stand on one stone ledge at one scale, with the name cut into the front. A phone has room for two, so the ledge gets shorter and the pendant’s niche runs off the edge.</p></div>
+      <Pic src={home} class="h" alt="AVERN home page: “Sculpture at the scale of a hand.” above a cuff, an earring and a pendant" sizes="(max-width:768px) 100vw, 50vw" />
+      <Pic src={mHome} class="mh" alt="AVERN home page on a phone" sizes="(max-width:768px) 45vw, 16vw" />
+
+      <Pic src={wall} class="w" alt="AVERN catalogue: six openings in one plaster wall, each as large as the piece needs" sizes="(max-width:768px) 100vw, 41vw" />
+      <div class="r2 t"><h2 class="mid">Six pieces share one wall</h2><p>The catalogue is a wall with six openings. A cuff gets a wider one than a ring because it is wider. Nothing is scaled up to fill a grid.</p></div>
+
+      <Pic src={ear} class="e" alt="The Fold worn on an ear in a portrait, and on a graphite block beside it, both at one scale" sizes="(max-width:768px) 100vw, 58vw" caption="The Fold on and off the ear. Portrait and earring share one scale, so you judge it against a face first." />
+
+      <div class="r3 t"><h2 class="mid">A ring you own finds your size</h2><p>On a calibrated screen the circles are true. Put your ring on them, and the one that fills it is your size.</p></div>
+      <Pic src={ring} class="g" alt="Ripple ring page with five true-size circles for measuring a ring; size 54 fits" sizes="(max-width:768px) 100vw, 33vw" />
+      <Pic src={product} class="p" alt="Product page for The Fold with a section showing it worn and unworn at actual size" sizes="(max-width:768px) 100vw, 33vw" />
+
+      <Pic src={bag} class="b" alt="The bag: two pieces on a shelf, with the total on a wine-red block beside them" sizes="(max-width:768px) 100vw, 50vw" />
+      <Pic src={mBag} class="mb" alt="The bag on a phone" sizes="(max-width:768px) 45vw, 16vw" />
+      <Pic src={mCheckout} class="mc" alt="Checkout on a phone" sizes="(max-width:768px) 45vw, 16vw" />
+      <div class="r4 t"><h2 class="mid">The pieces stay in sight until you pay</h2><p>The bag is a shelf with the total on a wine block. At checkout the same two pieces stand next to the form, so the last screen still shows silver and not only a card number.</p></div>
+      <Pic src={checkout} class="k2" alt="Checkout form with the two pieces standing beside it" sizes="(max-width:768px) 100vw, 50vw" />
+    </div>
+
+    <div class="grid type"><h2 class="mid">Stone, graphite, wine</h2><p>Set in Faculty Glyphic, which has the cut of a chisel in it, and Bespoke Sans for everything small. Mineral white and graphite come from the stone. Wine is kept for the niche, the price and the button.</p></div>
+    <Next p={p} />
+  </article>
+</Base>
+<style>
+  .open { padding-block: clamp(1.5rem, 4vw, 4rem) clamp(3rem, 7vw, 7rem); row-gap: 2rem; align-items: end; }
+  .open h1 { grid-column: 1 / 9; } .open :global(.o) { grid-column: 1 / 9; } .s { grid-column: 9 / -1; display: grid; gap: 2rem; }
+  .wine { --bg: #4A0D1B; --ink: #F1E9E6; padding-block: clamp(3rem, 8vw, 9rem); }
+  .coin { row-gap: 2rem; } .coin h2 { grid-column: 1 / -1; } .t { display: grid; gap: .9rem; align-content: start; } .coin .t { grid-column: 1 / 5; grid-row: 2 / 4; } .k { grid-column: 6 / -1; }
+  .sizes { grid-column: 6 / -1; padding-top: 1.5rem; } .sizes h3 { font-size: 1em; font-weight: 700; padding-bottom: 1rem; }
+  .sizes li { display: flex; align-items: center; gap: 1rem; padding-block: .3rem; }
+  .bar { height: .9rem; background: currentColor; width: calc(var(--l) * var(--mm, 3.78px)); flex: none; }
+  .rows { padding-block: clamp(3rem, 9vw, 10rem); row-gap: clamp(1rem, 2vw, 2rem); }
+  .r1 { grid-column: 1 / 4; align-self: end; } .rows :global(.h) { grid-column: 4 / 10; } .rows :global(.mh) { grid-column: 10 / 12; align-self: end; }
+  .rows :global(.w) { grid-column: 1 / 6; margin-top: clamp(2rem, 10vw, 11rem); } .r2 { grid-column: 7 / 11; align-self: end; }
+  .rows :global(.e) { grid-column: 5 / -1; margin: clamp(2rem, 10vw, 11rem) calc(var(--pad) * -1) 0 0; }
+  .r3 { grid-column: 1 / 4; margin-top: clamp(2rem, 10vw, 11rem); } .rows :global(.g) { grid-column: 4 / 8; margin-top: clamp(2rem, 10vw, 11rem); } .rows :global(.p) { grid-column: 8 / 12; margin-top: clamp(4rem, 18vw, 20rem); }
+  .rows :global(.b) { grid-column: 1 / 7; margin-top: clamp(2rem, 10vw, 11rem); } .rows :global(.mb) { grid-column: 7 / 9; margin-top: clamp(2rem, 10vw, 11rem); } .rows :global(.mc) { grid-column: 9 / 11; margin-top: clamp(2rem, 10vw, 11rem); }
+  .r4 { grid-column: 1 / 5; align-self: end; } .rows :global(.k2) { grid-column: 6 / 12; }
+  .type h2 { grid-column: 1 / 6; } .type p { grid-column: 7 / -1; } .type { padding-bottom: 4rem; row-gap: 1rem; }
+  @media (max-width: 768px) {
+    .open h1, .open :global(.o), .s, .coin h2, .coin .t, .k, .sizes, .type h2, .type p, .rows .t, .rows :global(.h), .rows :global(.w), .rows :global(.e), .rows :global(.g), .rows :global(.b), .rows :global(.k2) { grid-column: 1 / -1; grid-row: auto; margin: 0; }
+    .rows :global(.frame) { max-width: 560px; }
+    .rows .t { margin-top: 3rem; } .rows :global(.e) { margin: 3rem calc(var(--pad) * -1) 0; } .rows :global(.b) { margin-top: 3rem; }
+    .rows :global(.mh) { grid-column: 8 / -1; } .rows :global(.p) { grid-column: 3 / -1; margin: 0; } .rows :global(.mb) { grid-column: 1 / 7; margin: 0; } .rows :global(.mc) { grid-column: 7 / -1; margin: 0; }
+  }
+</style>
+<script>
+  // The bars below follow the same coin.
+  const sec = document.getElementById('coin')!, coin = sec.querySelector<HTMLElement>('[data-coin]')!;
+  const sync = () => sec.style.setProperty('--mm', coin.style.getPropertyValue('--mm') || '3.78px');
+  new MutationObserver(sync).observe(coin, { attributes: true, attributeFilter: ['style'] }); sync();
+</script>

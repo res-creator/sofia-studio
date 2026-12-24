@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Formerly from '../components/home/Formerly.astro';
+import Numb from '../components/home/Numb.astro';
+import HalfPast from '../components/home/HalfPast.astro';
+import Avern from '../components/home/Avern.astro';
+import Services from '../components/home/Services.astro';
+import About from '../components/home/About.astro';
+import { site } from '../config/site';
+import { projects } from '../content/projects';
+---
+<Base title={site.title} description={site.description} image={projects[0].cover.src} imageAlt={projects[0].cover.alt} home>
+  <Hero />
+  <section id="work" aria-label="Selected work">
+    <h2 class="sr">Selected work</h2>
+    <Formerly />
+    <Numb />
+    <HalfPast />
+    <Avern />
+  </section>
+  <Services />
+  <About />
+</Base>

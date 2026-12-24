@@ -1,0 +1,11 @@
+---
+import SceneHead from './SceneHead.astro';
+import Temperature from '../case/Temperature.astro';
+import { bySlug } from '../../content/projects';
+const p = bySlug('numb');
+---
+<Temperature id="n">
+  <SceneHead p={p} slot="head" />
+  <p>{p.summary}</p>
+  <a class="more" href="./numb.html">See NUMB.</a>
+</Temperature>

@@ -1,0 +1,51 @@
+---
+/** Formerly's own idea, working: Stanley walks along the line from September to now, and dries out on the way. */
+import { Image } from 'astro:assets';
+import Line from '../Line.astro';
+import w1 from '../../assets/formerly/word-1.png';
+import w2 from '../../assets/formerly/word-2.png';
+import w3 from '../../assets/formerly/word-3.png';
+import w4 from '../../assets/formerly/word-4.png';
+import s1 from '../../assets/formerly/stanley-1.png';
+import s2 from '../../assets/formerly/stanley-2.png';
+import s3 from '../../assets/formerly/stanley-3.png';
+import s4 from '../../assets/formerly/stanley-4.png';
+const { id } = Astro.props;
+const words = [w1, w2, w3, w4], men = [s1, s2, s3, s4];
+/* All artwork is drawn at one scale, so the logo and Stanley shrink exactly as they do in the identity. */
+const w = (src: ImageMetadata) => `width:calc(${src.width} * var(--u))`;
+---
+<div class="dry ground" data-dry={id} data-s="1">
+  <div class="wrap hd"><slot name="head" /></div>
+  <div class="art wrap" aria-hidden="true">
+    <div class="word">{words.map((s, i) => <Image src={s} alt="" format="webp" lossless class={`f f${i + 1}`} style={w(s)} loading="lazy" />)}</div>
+    <div class="man">{men.map((s, i) => <Image src={s} alt="" format="webp" lossless class={`f f${i + 1}`} style={w(s)} loading="lazy" />)}</div>
+  </div>
+  <div class="wrap"><Line id={`${id}-line`} class="under" label="Dry the plum, from September to now" value={12} text="Still a plum" from="September" to="Now" /></div>
+  <div class="grid foot"><slot /></div>
+</div>
+<style>
+  .dry { --u: clamp(.2px, .026vw, .5px); --bg: #FFF1DC; --ink: #3B1029; --p: 0; padding-block: clamp(2rem, 4vw, 4rem); }
+  .dry[data-s='2'] { --bg: #BAB3F9; } .dry[data-s='3'] { --bg: #8B72E5; }
+  .art { position: relative; height: calc(440 * var(--u) + 2vw); }
+  .f { position: absolute; bottom: 0; height: auto; visibility: hidden; }
+  .dry[data-s='1'] .f1, .dry[data-s='2'] .f2, .dry[data-s='3'] .f3, .dry[data-s='4'] .f4 { visibility: visible; }
+  .word { position: absolute; right: var(--pad); bottom: 100%; --u: clamp(.24px, .028vw, .56px); height: calc(210 * var(--u)); width: calc(1180 * var(--u)); }
+  .word .f { right: 0; }
+  .man { position: absolute; left: var(--pad); right: var(--pad); bottom: -2px; }
+  .man .f { left: calc(var(--p) * 100%); transform: translateX(calc(var(--p) * -100%)); }
+  .foot { padding-top: 1.5rem; row-gap: .8rem; }
+  .foot :global(p) { grid-column: 1 / 7; max-width: 32em; } .foot :global(.more) { grid-column: 10 / -1; justify-self: start; }
+  @media (max-width: 768px) { .dry { --u: .066vw; } .foot :global(p), .foot :global(.more) { grid-column: 1 / -1; } .art { height: 52vw; } .word { left: var(--pad); right: auto; bottom: auto; top: 6vw; } .word .f { left: 0; right: auto; } }
+</style>
+<script>
+  import { onLine } from '../../scripts/line';
+  const names = ['Still a plum', 'Getting there', 'Nearly', 'Yes, prunes'];
+  document.querySelectorAll<HTMLElement>('[data-dry]').forEach((el) =>
+    onLine(`${el.dataset.dry}-line`, ({ p }, set) => {
+      const s = Math.min(3, Math.floor(p * 4));
+      el.dataset.s = String(s + 1);
+      el.style.setProperty('--p', String(p));
+      set(names[s]);
+    }));
+</script>

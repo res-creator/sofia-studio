@@ -1,0 +1,22 @@
+---
+/** End of a case: what is real and what isn't, then a strip of the next project that opens when you reach for it. */
+import { Image } from 'astro:assets';
+import { nextOf } from '../../content/projects';
+const { p } = Astro.props;
+const n = nextOf(p.slug);
+---
+<div class="ground note-w"><p class="grid small"><span>{p.disclosure}</span></p></div>
+<a class="next" href={`./${n.slug}.html`} style={`--bg:${n.ground};--ink:${n.ink}`}>
+  <span class="t"><span class="small">Next project</span><span class="big n">{n.name}</span><span class="i">{n.idea}</span></span>
+  <span class="im" style={`view-transition-name:cover-${n.slug}`}><Image src={n.cover.src} alt="" widths={[690, 1200].filter((w) => w <= n.cover.src.width)} sizes="60vw" format="webp" quality={84} loading="lazy" style={`object-position:${n.cover.focus}`} /></span>
+</a>
+<style>
+  .note-w { padding-block: clamp(2rem, 4vw, 4rem); } .note-w span { grid-column: 1 / 7; }
+  .next { display: flex; background: var(--bg); color: var(--ink); text-decoration: none; min-height: clamp(18rem, 36vw, 36rem); outline-offset: -6px; }
+  .t { flex: 1; display: flex; flex-direction: column; padding: clamp(1rem, 2vw, 2rem) var(--pad); }
+  .n { font-weight: var(--display); margin-top: auto; } .i { padding-top: .8rem; max-width: 24em; }
+  .im { position: relative; overflow: hidden; flex: 0 0 26%; transition: flex-basis .8s var(--ease); }
+  .im :global(img) { position: absolute; top: 0; right: 0; height: 100%; width: 58vw; max-width: none; object-fit: cover; }
+  @media (hover: hover) { .next:hover .im, .next:focus-visible .im { flex-basis: 56%; } }
+  @media (max-width: 768px) { .note-w span { grid-column: 1 / -1; } .im { flex-basis: 38%; } .im :global(img) { width: 90vw; right: -20vw; } }
+</style>

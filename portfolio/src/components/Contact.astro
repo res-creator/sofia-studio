@@ -1,0 +1,32 @@
+---
+import { contacts, site } from '../config/site';
+const { home } = Astro.props;
+---
+<footer id="contact" class="ground">
+  <h2 class="huge" data-rise>What are you selling?</h2>
+  <div class="grid body">
+    <p class="lead">Tell me about the product, who buys it and what gets in their way. A few plain sentences are enough to start.</p>
+    <ul>
+      {contacts.map((c) => (
+        <li><a href={c.href} rel="me noopener"><span class="big">{c.label}</span>{c.note && <span class="note">{c.note}</span>}</a></li>
+      ))}
+    </ul>
+  </div>
+  <div class="end small wrap">
+    <span>{site.name}, independent designer</span>
+    <a href={home ? '#main' : './index.html'}>{home ? 'Back to top' : 'Back to the homepage'}</a>
+  </div>
+</footer>
+<style>
+  footer { --bg: var(--green); --ink: #E9ECE6; padding-top: clamp(4rem, 9vw, 10rem); }
+  h2 { padding-inline: var(--pad); }
+  .body { padding-block: clamp(2.5rem, 6vw, 6rem) clamp(3rem, 7vw, 7rem); align-items: end; row-gap: 3rem; }
+  .lead { grid-column: 1 / 6; max-width: 24em; }
+  ul { grid-column: 7 / -1; }
+  li a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-top: 3px solid currentColor; padding: .55rem 0 1rem; text-decoration: none; transition: padding .45s var(--ease); }
+  li a:hover { padding-left: 1.5rem; }
+  .note { font-size: var(--small); }
+  .end { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1.2rem; }
+  .end a { white-space: nowrap; }
+  @media (max-width: 768px) { .lead, ul { grid-column: 1 / -1; } .end { flex-wrap: wrap; } }
+</style>

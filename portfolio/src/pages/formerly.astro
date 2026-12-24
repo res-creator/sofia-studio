@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Facts from '../components/case/Facts.astro';
+import Drying from '../components/case/Drying.astro';
+import Swatches from '../components/case/Swatches.astro';
+import Next from '../components/case/Next.astro';
+import { bySlug } from '../content/projects';
+import boxes from '../assets/formerly/boxes.jpg';
+import sticker from '../assets/formerly/sticker.jpg';
+import slider from '../assets/formerly/slider.jpg';
+import bag from '../assets/formerly/bag.jpg';
+import street from '../assets/formerly/street.jpg';
+import giftbox from '../assets/formerly/giftbox.jpg';
+import stickers from '../assets/formerly/stickers.jpg';
+import posters from '../assets/formerly/posters.jpg';
+import stanley from '../assets/formerly/stanley.jpg';
+const p = bySlug('formerly');
+---
+<Base title="Formerly: brand identity and packaging for a prune brand" description={`${p.idea} ${p.summary}`} image={boxes} imageAlt={p.cover.alt} ground={p.ground} ink={p.ink} path="formerly.html">
+  <article>
+    <div class="grid open">
+      <h1 class="huge">Formerly</h1>
+      <Pic src={boxes} alt={p.cover.alt} eager class="hero" sizes="(max-width:768px) 100vw, 66vw" vt="cover-formerly" />
+      <div class="side">
+        <p class="lead">{p.idea}</p>
+        <Facts p={p} />
+      </div>
+    </div>
+
+    <div class="ground cream">
+      <div class="grid say">
+        <h2 class="big" data-rise>How do you give a prune a personality?</h2>
+        <div class="t">
+          <p>Prunes are usually sold with an apology. The word is avoided, the fruit is called a dried plum, and the pack talks about digestion.</p>
+          <p>Formerly says it out loud. A prune is a plum with some history. So the brand got a character with a before and an after: Stanley, a plum on the back of the box and a prune on the front.</p>
+        </div>
+      </div>
+    </div>
+
+    <Drying id="fd">
+      <h2 class="mid stages" slot="head">The identity has four stages, and the wordmark ages with the fruit.</h2>
+      <p>The logo loses water at the same rate as Stanley. It gets smaller and its edges wrinkle, but it stays the same word, so it can be used at any stage without explaining itself.</p>
+    </Drying>
+
+    <div class="ground plum">
+      <div class="grid pack">
+        <Pic src={bag} class="a" alt="Lilac carrier bag with Stanley’s face, a box of pitted prunes and a cream snack sachet on a steel counter" sizes="(max-width:768px) 100vw, 58vw" />
+        <div class="t"><h2 class="mid">The face does the selling</h2><p>On the bag the character is reduced to eyes, a smile and a few wrinkles. That is enough to recognise him from across a street.</p></div>
+        <Pic src={giftbox} class="b" alt="Open gift box holding both sides of the Formerly pack, with the line “Keep somewhere dry. They already are.” in the lid" sizes="(max-width:768px) 100vw, 41vw" caption="Inside the lid of the gift box: “Keep somewhere dry. They already are.”" />
+        <Pic src={sticker} class="c" alt="Oval lilac sticker reading “Yes, prunes.” on a pile of glossy prunes" sizes="(max-width:768px) 100vw, 50vw" />
+      </div>
+    </div>
+
+    <div class="ground lilac">
+      <div class="grid shop">
+        <h2 class="big">In the shop, you do the drying.</h2>
+        <Pic src={slider} alt="Storefront design: a slider from September to Now turns the plum side of the box into the prune side" sizes="(max-width:768px) 100vw, 66vw" class="a" />
+        <div class="t">
+          <p>The product page keeps the one thing a box does well: it has a front and a back. A slider runs from September to now. Drag it and Stanley dries, the wordmark changes and the box turns.</p>
+          <p>Nobody has to read how prunes are made. The same control works with a thumb on a phone.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ground ochre">
+      <div class="grid out">
+        <Pic src={posters} class="a" alt="Three street posters: “Still a plum.”, “Getting there.” and “Yes, prunes.”" sizes="(max-width:768px) 100vw, 66vw" />
+        <p class="t">Three posters, one after another, need no product shot. You walk past the whole story.</p>
+        <Pic src={street} class="b" alt="A person carrying a box of Formerly beside the line “Good plums, minus the water.”" sizes="(max-width:768px) 100vw, 41vw" />
+        <Pic src={stickers} class="c" alt="Die-cut stickers of Stanley and a pattern of prunes, leaves, eyes and shoes" sizes="(max-width:768px) 100vw, 50vw" />
+      </div>
+    </div>
+
+    <Swatches items={[
+      { name: 'Lilac', hex: '#B9B4F6', share: 5, ink: '#3B1029' }, { name: 'Prune', hex: '#3B1029', share: 3, ink: '#FFF1DC' },
+      { name: 'Ochre', hex: '#E5A452', share: 2.4, ink: '#3B1029' }, { name: 'Cream', hex: '#FFF1DC', share: 1.8, ink: '#3B1029' }, { name: 'Plum', hex: '#8B72E5', share: 1.2, ink: '#3B1029' },
+    ]} />
+    <Next p={p} />
+  </article>
+</Base>
+<style>
+  .open { padding-top: 1rem; padding-bottom: clamp(2.5rem, 5vw, 5rem); row-gap: 1.2rem; align-items: end; }
+  .open h1 { grid-column: 1 / -1; font-size: clamp(4.6rem, 21vw, 25rem); line-height: .78; position: relative; z-index: 1; pointer-events: none; }
+  .open :global(.hero) { grid-column: 5 / -1; margin-right: calc(var(--pad) * -1); }
+  .side { grid-column: 1 / 5; grid-row: 2; display: grid; gap: 2rem; padding-right: 1rem; }
+  .stages { max-width: 14em; }
+  .cream { --bg: #FFF1DC; } .lilac { --bg: #B9B4F6; } .ochre { --bg: #E5A452; } .plum { --bg: #3B1029; --ink: #FFF1DC; }
+  .say { padding-block: clamp(3rem, 8vw, 9rem) clamp(2rem, 4vw, 4rem); row-gap: 1.5rem; align-items: end; }
+  .say h2 { grid-column: 1 / 8; } .t { display: grid; gap: 1rem; }
+  .say .t { grid-column: 8 / -1; }
+  .pack, .shop, .out { padding-block: clamp(3rem, 8vw, 9rem); row-gap: clamp(1.5rem, 5vw, 6rem); }
+  .pack :global(.a) { grid-column: 1 / 8; margin-left: calc(var(--pad) * -1); } .pack .t { grid-column: 9 / -1; align-self: end; }
+  .pack :global(.b) { grid-column: 8 / -1; margin-top: clamp(0rem, 8vw, 9rem); } .pack :global(.c) { grid-column: 2 / 8; grid-row: 2; }
+  .shop h2 { grid-column: 1 / 10; } .shop :global(.a) { grid-column: 1 / 9; } .shop .t { grid-column: 9 / -1; align-self: end; }
+  .out :global(.a) { grid-column: 4 / -1; margin-right: calc(var(--pad) * -1); } .out .t { grid-column: 1 / 4; grid-row: 1; align-self: start; }
+  .out :global(.b) { grid-column: 1 / 6; } .out :global(.c) { grid-column: 7 / 12; margin-top: clamp(0rem, 10vw, 11rem); }
+  @media (max-width: 768px) {
+    .open :global(.hero), .side, .say h2, .say .t, .pack .t, .shop h2, .shop :global(.a), .shop .t, .out .t { grid-column: 1 / -1; grid-row: auto; margin-inline: 0; }
+    .open :global(.hero), .shop :global(.a) { margin-inline: calc(var(--pad) * -1); }
+    .pack :global(.a), .pack :global(.c), .out :global(.a) { grid-column: 1 / -1; grid-row: auto; margin-inline: calc(var(--pad) * -1); }
+    .pack :global(.b) { grid-column: 3 / -1; margin-top: 0; } .out :global(.b) { grid-column: 1 / 11; } .out :global(.c) { grid-column: 3 / -1; margin: 0; }
+  }
+</style>

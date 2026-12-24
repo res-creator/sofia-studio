@@ -1,0 +1,14 @@
+---
+import SceneHead from './SceneHead.astro';
+import Drying from '../case/Drying.astro';
+import { bySlug } from '../../content/projects';
+const p = bySlug('formerly');
+---
+<Drying id="f">
+  <SceneHead p={p} slot="head" cls="fh" />
+  <p>{p.summary}</p>
+  <a class="more" href="./formerly.html">See Formerly</a>
+</Drying>
+<style is:global>
+  .fh h3 { max-width: 9.2em; font-size: clamp(2.6rem, 7.6vw, 9rem); }
+</style>

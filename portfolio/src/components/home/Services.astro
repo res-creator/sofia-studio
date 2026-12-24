@@ -1,0 +1,29 @@
+---
+const rows = [
+  ['Website Design', 'Sites that explain what you do in one screen, designed for desktop and phone together.', 'AVERN', './avern.html', 'a home page built like a shop window'],
+  ['E-commerce Design', 'Home, catalogue, product, bag, checkout, order tracking. The whole route, not only the first screen.', 'NUMB.', './numb.html', 'every screen from home to delivery'],
+  ['Brand Identity', 'Name, mark, colour, type and packaging that all say the same thing.', 'Formerly', './formerly.html', 'a wordmark that dries with the fruit'],
+  ['Art Direction', 'The look of the photographs, the order they come in and how the page behaves around them.', 'Half Past', './half-past.html', 'a campaign you can shop'],
+  ['Digital Experiences', 'The one interaction that makes a product easy to understand, designed and prototyped.', 'AVERN', './avern.html#coin', 'a coin that sets the scale'],
+];
+---
+<section id="services" class="ground">
+  <h2 class="sr">Services</h2>
+  <ul>
+    {rows.map(([name, text, proof, href, why]) => (
+      <li class="grid">
+        <h3 class="big">{name}</h3>
+        <p class="t">{text}</p>
+        <p class="s">See <a href={href}>{proof}</a>, {why}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  section { padding-block: clamp(4rem, 9vw, 10rem) clamp(2rem, 4vw, 4rem); }
+  li { padding-block: clamp(.7rem, 1vw, 1rem); align-items: baseline; row-gap: .5rem; }
+  h3 { grid-column: 1 / 8; }
+  .t { grid-column: 8 / 11; } .s { grid-column: 11 / -1; font-size: var(--small); }
+  @media (max-width: 1100px) { h3 { grid-column: 1 / 7; font-size: clamp(2.2rem, 5vw, 3.4rem); } .t { grid-column: 7 / -1; } .s { grid-column: 7 / -1; } }
+  @media (max-width: 768px) { h3, .t, .s { grid-column: 1 / -1; } h3 { font-size: 11.6vw; } }
+</style>

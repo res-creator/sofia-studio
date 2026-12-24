@@ -1,0 +1,19 @@
+<section id="about" class="ground">
+  <div class="grid">
+    <h2 class="mid">About</h2>
+    <div class="txt">
+      <p class="mid">I’m Tatiana, an independent designer in Moldova. I look for the one thing a brand can say that nobody else would, then design everything around it: the box, the first screen, the last button before payment.</p>
+      <div class="cols">
+        <p>I have been designing websites since 2022. I work in Figma and can carry a design into Webflow, Framer, Shopify or WordPress. You deal with me directly, in English, Romanian, Russian or Ukrainian.</p>
+        <p>The four projects here are self-initiated and the brands are invented, which is why you won’t find sales figures or client quotes beside them. What you can judge is the thinking and the finish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  section { padding-block: clamp(3rem, 7vw, 8rem) clamp(4rem, 9vw, 10rem); }
+  h2 { grid-column: 1 / 4; } .txt { grid-column: 4 / -1; }
+  .txt .mid { font-weight: 480; line-height: 1.08; max-width: 24em; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3vw, 3rem); padding-top: clamp(1.8rem, 3vw, 3rem); max-width: 60rem; }
+  @media (max-width: 768px) { h2, .txt { grid-column: 1 / -1; } h2 { padding-bottom: 1rem; } .cols { grid-template-columns: 1fr; } }
+</style>

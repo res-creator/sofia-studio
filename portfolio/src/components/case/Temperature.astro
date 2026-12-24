@@ -1,0 +1,53 @@
+---
+/** NUMB.'s own idea, working: set the sea temperature, the ground and the phone change. */
+import { Image } from 'astro:assets';
+import Line from '../Line.astro';
+import p4 from '../../assets/numb/phone-4.jpg';
+import p6 from '../../assets/numb/phone-6.jpg';
+import p12 from '../../assets/numb/phone-12.jpg';
+import p16 from '../../assets/numb/phone-16.jpg';
+const { id } = Astro.props;
+const phones = [[4, p4], [6, p6], [12, p12], [16, p16]] as const;
+---
+<div class="temp ground" data-temp={id} data-t="6">
+  <div class="stage">
+    <p class="deg" aria-hidden="true"><span data-deg>6</span><sup>°</sup></p>
+    <div class="phone">
+      {phones.map(([t, src]) => <Image src={src} alt={t === 6 ? 'NUMB. on a phone: “Dress for the water”, with a kit suggested for the temperature that is set' : ''} format="webp" quality={92} class={`p p${t}`} loading="lazy" />)}
+    </div>
+    <div class="hd"><slot name="head" /></div>
+    <div class="txt"><slot /></div>
+  </div>
+  <div class="wrap ln"><Line id={`${id}-line`} label="Water temperature in degrees Celsius" min={4} max={16} value={6} text="6 °C" from="4°" to="16°" /></div>
+</div>
+<style>
+  .temp { --bg: #3B444B; --ink: #E8E8E6; --hot: #D27D69; padding-block: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 3vw, 3rem); transition: background-color .6s, color .6s; position: relative; overflow: hidden; }
+  .temp[data-t='4'] { --bg: #293037; --hot: #E38C78; } .temp[data-t='12'] { --bg: #59656B; --hot: #F3BAA9; }
+  .temp[data-t='16'] { --bg: #CACBCD; --ink: #202328; --hot: #A3422A; }
+  .hd { grid-column: 1 / 9; grid-row: 2; padding-top: clamp(1.5rem, 3vw, 3rem); }
+  .stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 1.7vw, 1.75rem); padding-inline: var(--pad); align-items: end; }
+  .deg { grid-column: 1 / 9; grid-row: 1; font-size: clamp(13rem, 55vw, 62rem); line-height: .72; letter-spacing: -.07em; font-weight: 760; color: var(--hot); transition: color .6s; margin-left: -.06em; padding-bottom: .09em; font-variant-numeric: lining-nums; white-space: nowrap; }
+  sup { font-size: .5em; vertical-align: baseline; position: relative; top: -.62em; letter-spacing: 0; }
+  .phone { grid-column: 9 / -1; grid-row: 1; position: relative; z-index: 1; width: min(100%, 300px); aspect-ratio: 274 / 572; justify-self: start; border-radius: 15.5% / 7.4%; overflow: hidden; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .45);  }
+  .phone :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
+  .temp[data-t='4'] :global(.p4), .temp[data-t='6'] :global(.p6), .temp[data-t='12'] :global(.p12), .temp[data-t='16'] :global(.p16) { opacity: 1; }
+  .txt { grid-column: 9 / -1; grid-row: 2; padding-bottom: .3rem; }
+  .ln { padding-top: clamp(1rem, 2vw, 2rem); }
+  @media (max-width: 768px) {
+    .deg { grid-column: 1 / -1; font-size: 92vw; } .deg sup { display: none; }
+    .phone { grid-column: 6 / -1; grid-row: 1; width: 46vw; justify-self: end; }
+    .hd, .txt { grid-column: 1 / -1; } .txt { grid-row: 3; padding-top: 1.2rem; }
+  }
+</style>
+<script>
+  import { onLine } from '../../scripts/line';
+  document.querySelectorAll<HTMLElement>('[data-temp]').forEach((el) => {
+    const deg = el.querySelector('[data-deg]')!;
+    onLine(`${el.dataset.temp}-line`, ({ value }, set) => {
+      const v = Math.round(value);
+      deg.textContent = String(v);
+      el.dataset.t = v < 5 ? '4' : v < 10 ? '6' : v < 15 ? '12' : '16';
+      set(`${v} °C`);
+    });
+  });
+</script>
