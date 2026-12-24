@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Ночной дом: первая комната</title><meta name="claude:search" content="Набросок сайта-портфолио: дом, в окно которого можно войти"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Golos;src:url(./f/golos-text-cyrillic-wght-normal.woff2) format('woff2');font-weight:400 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;src:url(./f/golos-text-latin-wght-normal.woff2) format('woff2');font-weight:400 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193}
+@font-face{font-family:Oran;src:url(./f/oranienbaum-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F}
+@font-face{font-family:Oran;src:url(./f/oranienbaum-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#050d17}
+body{font:400 17px/1.45 Golos,sans-serif;color:#f4e9d6}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}:focus-visible{outline:2px solid #ffd58f;outline-offset:3px}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.hot{position:fixed;z-index:3}.hot[hidden]{display:none}
+.veil{position:fixed;z-index:2;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;background:linear-gradient(75deg,#080402e8 4%,#08040299 26%,transparent 48%)}.in .veil{opacity:1}
+.txt{position:fixed;z-index:4;left:clamp(20px,5vw,84px);bottom:clamp(90px,14vh,140px);width:min(31vw,460px);transition:opacity .45s;pointer-events:none}.txt button{pointer-events:auto}.txt.hide{opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+h1,h2{font-weight:500;letter-spacing:-.015em;line-height:1.16;text-wrap:balance}h1{font-size:clamp(25px,2.5vw,42px)}h2{font-size:clamp(25px,2.3vw,38px)}
+.txt p{margin-top:.8em;opacity:.86;max-width:23em}.acts{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.b{border:1.5px solid #f4e9d6;border-radius:6px;padding:11px 18px;min-height:46px}.txt a{pointer-events:auto;color:inherit;text-decoration:none}.b.full{background:#f4e9d6;color:#1b0e06}
+.lang{position:fixed;z-index:6;right:clamp(20px,5vw,84px);top:22px;padding:10px 0;text-shadow:0 1px 8px #000}
+.page{position:fixed;z-index:10;inset:0;background:#f7f7f5;color:#131313;overflow:auto;transform:translateY(102%);visibility:hidden;transition:transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s}.page.on{transform:none;visibility:visible;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.page>div{padding:clamp(20px,3vw,44px);max-width:1500px;margin:auto}.page .top{display:flex;justify-content:space-between;align-items:center}.page .b{border-color:#131313}.page h2{font-size:clamp(34px,5.4vw,84px);line-height:1.03;letter-spacing:-.035em;margin:clamp(50px,9vw,130px) 0 clamp(26px,3vw,44px);max-width:12em}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:clamp(30px,4vw,60px)}.facts b{display:block;font-weight:500;color:#6b6b68}
+.slot{background:#e4e3df;border-radius:14px;display:grid;place-items:center;color:#62625d;text-align:center;padding:20px}.big{aspect-ratio:16/9}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 50px}.two .slot{aspect-ratio:4/5}
+@media(max-width:800px){.txt{left:20px;right:20px;width:auto;bottom:max(26px,env(safe-area-inset-bottom))}.txt p{margin-top:.5em;font-size:16px}.acts{margin-top:16px}h1,h2{font-size:24px}.lang{top:8px;right:20px}
+.veil{background:linear-gradient(transparent 52%,#080402e0 78%)}.facts{grid-template-columns:1fr;gap:14px}.two{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style></head><body>
+<canvas id="c"></canvas><div class="veil"></div><div id="hots"></div>
+<div class="txt" id="lead"><h1 data-t="h1"></h1><p id="note" aria-live="polite"></p><div class="acts"><button class="b full" id="go" data-t="go"></button></div></div>
+<div class="txt hide" id="room"><h2 data-t="rt"></h2><p data-t="rp"></p><div class="acts"><button class="b full" id="open" data-t="open"></button><button class="b" id="out" data-t="out"></button></div></div>
+<button class="lang" id="lang"></button>
+<section class="page" id="page" inert><div><div class="top"><span data-t="ph"></span><button class="b" id="close" data-t="close"></button></div><h2 data-t="pn"></h2><div class="facts"><p><b data-t="f1"></b><span data-t="v1"></span></p><p><b data-t="f2"></b><span data-t="v2"></span></p><p><b data-t="f3"></b><span data-t="v3"></span></p></div><div class="slot big" data-t="s1"></div><div class="two"><div class="slot" data-t="s2"></div><div class="slot" data-t="s3"></div></div></div></section>
+<script>
+const T={ru:{h1:'Придумываю магазины, сайты и бренды, в\u00a0которые хочется зайти',note:'Нажмите на окно с лампой: в эту комнату уже можно войти.',go:'Войти',calm:'Без прогулки: все работы',busy:'Эту комнату ещё обставляют. Лампа горит этажом с\u00a0книгами.',shop:'Эта витрина ждёт ваш магазин.',rt:'Комната с книгами',rp:'Здесь поселится один проект. Нажмите на картину, чтобы открыть его. А\u00a0лампу можно выключить.',open:'Открыть проект',out:'На улицу',sign:'Дизайн-студия',vit:['Здесь будет','ваш','магазин'],ph:'Проект',close:'Назад в комнату',pn:'Здесь будет название проекта',f1:'Что это',v1:'Одно предложение о бренде',f2:'Что сделано',v2:'Сайт, фирменный стиль, упаковка',f3:'Посмотреть',v3:'Ссылка на живой сайт',s1:'Большая картинка или видео проекта',s2:'Сайт на телефоне',s3:'Деталь',pic:'Картина: открыть проект',lamp:'Лампа',door:'Дверь: выйти на улицу',win:'Окно',ltip:'Окно с лампой: войти'},
+en:{h1:'I design shops, websites and brands you want to walk into',note:'Press the window with the lamp. That room is open.',go:'Come in',calm:'Skip the walk: all work',busy:'This room is still being furnished. Try the one with the lamp.',shop:'This one is waiting for your shop.',rt:'The reading room',rp:'One project will live here. Press the painting to open it. The lamp works too.',open:'Open the project',out:'Back outside',sign:'Design studio',vit:['Your shop','goes','here'],ph:'Project',close:'Back to the room',pn:'The project’s name goes here',f1:'What it is',v1:'One sentence about the brand',f2:'What I made',v2:'Website, identity, packaging',f3:'See it',v3:'Link to the live site',s1:'Large picture or film of the project',s2:'The site on a phone',s3:'A detail',pic:'Painting: open the project',lamp:'Lamp',door:'Door: go back outside',win:'Window',ltip:'The window with the lamp: come in'}};
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('#c'),X=cv.getContext('2d'),img=s=>{const i=new Image;i.src=s;i.ok=i.decode().then(()=>i.r=1,()=>{});return i},wait=t=>new Promise(r=>setTimeout(r,calm?0:t)),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),st=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
+const DS=/*DS*/[3.4, 3.2141, 3.0299, 2.8475, 2.667, 2.4884, 2.3119, 2.1374, 1.9651, 1.7951, 1.6274, 1.4623, 1.2998, 1.14, 0.9832, 0.8296, 0.6793, 0.5327, 0.3901, 0.2519, 0.1187, -0.0087, -0.1295, -0.2417, -0.3424, -0.42],F=.64,OW=1.1,OH=1.642,WX=863.7,WY=943.3,WP=184,WPH=274.7,BACK=2.9,END=-.42;
+const house=img('./i/house.webp'),end=img('./i/end.webp'),fr=DS.map(()=>null);let dark,pic;
+let L='ru',d=99,home,mode='street',lamp=1,lampTo=1,zoom=0,mx=0,my=0,px=0,py=0,W,H,V,R,txt=1;
+const G=[[328,332,470,564],[680,334,822,564],[680,708,822,935],[1030,708,1176,935],[328,1077,470,1302],[680,1077,822,1302],[242,1476,562,1720],[938,1474,1260,1720],[678,1456,822,1722]],N=1.152,on=G.map(()=>0);
+function size(){R=Math.min(devicePixelRatio||1,1.75);W=innerWidth;H=innerHeight;cv.width=W*R;cv.height=H*R;V=Math.max(W,H);const sm=W<=800,a=sm?[140,130,1360,1830]:[120,110,1380,1900],b=sm?[0,8,W,H-262]:[W*.36,0,W,H],s=Math.min((b[2]-b[0])/(a[2]-a[0]),(b[3]-b[1])/(a[3]-a[1]))/N;
+ home={s,x:(b[0]+b[2])/2+s*(WX-N*(a[0]+a[2])/2),y:(b[1]+b[3])/2+s*(WY-N*(a[1]+a[3])/2)};home.d=V*F*OW/(WP*s);if(mode=='street')d=home.d;hots();draw()}
+// where the window sits on screen for a camera distance d, and how big the photo is
+function cam(){const s=V*F*OW/Math.max(d,.02)/WP,k=st(1.2,home.d,d);return{s,x:W/2+(home.x-W/2)*k,y:H/2+(home.y-H/2)*k}}
+function sash(side,s,x,y,ang){const w=WP/2,n=ang>.01?110:1,sx0=side<0?WX-w:WX,c=Math.cos(ang),q=Math.sin(ang)*OW/2,D=Math.max(d,.05);
+ for(let i=0;i<n;i++){const u0=i/n,u1=(i+1)/n,p=u=>{const z=D/(D+u*q);return[(side*(w-u*w*c))*s*z,z]},[a,z0]=p(u0),[b,z1]=p(u1),z=(z0+z1)/2,l=Math.min(a,b),r=Math.max(a,b);const src=side<0?u0*w:w-u1*w;
+ X.drawImage(frame,sx0-(WX-w)+src,0,w/n,WPH,x+l,y-WPH/2*s*z,r-l+.7,WPH*s*z)}}
+let frame;function mkFrame(){frame=document.createElement('canvas');frame.width=WP;frame.height=WPH|0;const f=frame.getContext('2d');f.drawImage(house,WX-WP/2,WY-WPH/2,WP,WPH,0,0,WP,WPH);for(const x of[10.4,98.4])for(const[y,h]of[[12.4,75],[98,167.6]])f.clearRect(x,y,75.4,h)}
+function glow(){const g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'#050f1c');g.addColorStop(.55,'#07131f');g.addColorStop(.86,'#070b10');g.addColorStop(1,'#05080c');X.fillStyle=g;X.fillRect(0,0,W,H)}
+let edge;function mkEdge(){edge=document.createElement('canvas');edge.width=1728;edge.height=2304;const e=edge.getContext('2d');e.drawImage(house,0,0);e.globalCompositeOperation='destination-in';const g=e.createLinearGradient(0,0,1728,0);g.addColorStop(0,'#0000');g.addColorStop(.09,'#000');g.addColorStop(.91,'#000');g.addColorStop(1,'#0000');e.fillStyle=g;e.fillRect(0,0,1728,2304);e.globalCompositeOperation='destination-out';const b=e.createLinearGradient(0,2110,0,2304);b.addColorStop(0,'#0000');b.addColorStop(1,'#000');e.fillStyle=b;e.fillRect(0,2110,1728,194)}
+function put(i,x,y,k,a){if(!i||!i.r||a<=0)return;X.globalAlpha=a;const v=V*k;X.drawImage(i,x-v/2,y-v/2,v,v);X.globalAlpha=1}
+function inside(x,y){const D=d+.12+BACK;if(d<=END+.001){const k=1+zoom*1.85,ox=.0265*V*zoom*k,oy=.125*V*zoom*k,q=1.03,X0=x+ox-px*(1-zoom),Y0=y+oy-py*(1-zoom);put(end,X0,Y0,k*q,1);if(lamp<1)put(dark,X0,Y0,k*q,1-lamp);if(pic&&zoom>.6&&lamp>.5)put(pic,x,y,(1/2.85)*k*1.0,st(.6,1,zoom));return}
+ let i=DS.findIndex(v=>v<=d);if(i<0)i=DS.length-1;i=Math.max(1,i);const a=i-1,b=i,t=cl((DS[a]-d)/(DS[a]-DS[b])),f=(j,al)=>{let q=j;while(q<DS.length-1&&!(fr[q]&&fr[q].r))q++;const I=fr[q]&&fr[q].r?fr[q]:end,E=I==end?END:DS[q];put(I,x,y,(E+.12+BACK)/D*(1+.03*st(.5,END,d)),al)};f(a,1);f(b,st(0,1,t))}
+function draw(){if(!house.r)return;X.setTransform(R,0,0,R,0,0);X.imageSmoothingQuality='high';const{s,x,y}=cam(),ox=x-WX*s,oy=y-WY*s,q=(v,o)=>o+v*N*s;
+ if(d>.62){glow();const sx=cl(-ox/s,0,1728),sy=cl(-oy/s,0,2304),ex=cl((W-ox)/s,0,1728),ey=cl((H-oy)/s,0,2304);if(ex>sx&&ey>sy)X.drawImage(edge,sx,sy,ex-sx,ey-sy,ox+sx*s,oy+sy*s,(ex-sx)*s,(ey-sy)*s);
+  G.forEach((g,i)=>{if(on[i]<1&&!(i==2&&mode!='street')){X.fillStyle=`rgba(6,16,26,${.955*(1-on[i])})`;X.fillRect(q(g[0],ox),q(g[1],oy),(g[2]-g[0])*N*s,(g[3]-g[1])*N*s)}});
+  if(on[6]<1){X.fillStyle=`rgba(4,8,13,${.8*(1-on[6])})`;X.fillRect(ox,q(1745,oy),1728*s,255*N*s)}
+  X.textAlign='center';X.textBaseline='middle';X.globalAlpha=txt;X.fillStyle='#08131a';X.font=`${36*N*s}px Oran`;X.fillText(T[L].sign,q(750,ox),q(1392,oy));X.globalAlpha=txt*on[7];X.fillStyle='#5b2f16';X.font=`${34*N*s}px Oran`;T[L].vit.forEach((w,i)=>X.fillText(w,q(1155,ox),q(1568+i*37,oy)));X.globalAlpha=1}
+ const vis=st(3.1,2.5,d);if(vis>0){X.save();X.beginPath();const w=WP*s,h=WPH*s;if(d>0)X.rect(x-w/2,y-h/2,w,h);else X.rect(0,0,W,H);X.clip();
+  X.globalAlpha=1;if(d>.3){X.save();X.beginPath();X.rect(x-w/2,y-h/2,w,h);X.clip()}
+  inside(x,y);if(d>.3)X.restore();
+  if(vis<1){X.globalAlpha=1-vis;X.drawImage(house,WX-WP/2,WY-WPH/2,WP,WPH,x-w/2,y-h/2,w,h);X.globalAlpha=1}
+  if(d>.35){const an=st(2.3,1.05,d)*1.45;sash(-1,s,x,y,an);sash(1,s,x,y,an)}X.restore()}}
+let raf;function anim(ms,fn){return new Promise(r=>{if(calm){fn(1);draw();return r()}const t0=performance.now();const f=t=>{const k=cl((t-t0)/ms);fn(k);draw();k<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}
+const io=k=>k<.5?4*k*k*k:1-(-2*k+2)**3/2;
+let loaded;function load(){return loaded||(loaded=(async()=>{await end.ok;dark=img('./i/dark.webp');pic=img('./i/pic.webp');const o=[];for(const s of[4,2,1])for(let i=0;i<DS.length;i+=s)o.includes(i)||o.push(i);for(let i=0;i<o.length;i+=6){await Promise.all(o.slice(i,i+6).map(j=>(fr[j]=img(`./i/${String(j).padStart(2,'0')}.webp`)).ok))}})())}
+const state=()=>{document.body.classList.toggle('in',mode=='room');$('#lead').classList.toggle('hide',mode!='street');$('#room').classList.toggle('hide',mode!='room');hots()};
+let ZA=8;async function fly(to){if(mode=='fly')return;const go=to=='room';if(go&&mode!='street'||!go&&mode!='room')return;mode='fly';state();lampTo=1;if(lamp<1)await anim(300,k=>lamp=k);if(go){on[2]=1;await Promise.race([load(),wait(2500)])}
+ // log-like travel far away, linear close to the window
+ const A=home.d,map=k=>{const c=.42;return k<c?A*Math.pow(1.9/A,k/c):1.9+(END-1.9)*((k-c)/(1-c))},px0=px,py0=py;await anim(3400,k=>{const e=io(k),z=1-cl(k*4);if(!go){px=px0*z;py=py0*z}d=map(go?e:1-e)});d=go?END:home.d;mode=to;$('#note').textContent=T[L].note;state();draw()}
+async function light(){lampTo=1-lampTo;const a=lamp,b=lampTo;await anim(260,k=>lamp=a+(b-a)*k)}
+async function project(){if(mode!='room')return;mode='project';state();if(lamp<1){lampTo=1;await anim(250,k=>lamp=k)}await anim(1100,k=>zoom=io(k));$('#page').inert=false;$('#page').classList.add('on');$('#close').focus({preventScroll:true})}
+async function back(){if(mode!='project')return;$('#page').classList.remove('on');$('#page').inert=true;await wait(350);await anim(900,k=>zoom=1-io(k));mode='room';state();$('#open').focus({preventScroll:true})}
+async function blink(i){$('#note').textContent=i==7?T[L].shop:T[L].busy;for(const v of[0,1,.2,1]){on[i]=v;draw();await wait(110)}on[i]=1;draw()}
+function hots(){if(!home)return;const h=$('#hots');h.innerHTML='';const add=(x,y,w,hh,l,f)=>{const b=document.createElement('button');b.className='hot';b.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${hh}px`;b.setAttribute('aria-label',l);b.onclick=f;h.append(b)};
+ if(mode=='street'){const{s,x,y}=cam(),ox=x-WX*s,oy=y-WY*s;G.slice(0,8).forEach((g,i)=>add(ox+g[0]*N*s,oy+g[1]*N*s,(g[2]-g[0])*N*s,(g[3]-g[1])*N*s,i==2?T[L].ltip:i==7?T[L].shop:T[L].win,()=>i==2?fly('room'):blink(i)))}
+ if(mode=='room'){const v=V*1.03,x=W/2-v/2,y=H/2-v/2;[[.4,.285,.15,.18,'pic',project],[.325,.44,.115,.15,'lamp',light],[.66,.345,.265,.51,'door',()=>fly('street')]].forEach(a=>add(x+a[0]*v,y+a[1]*v,a[2]*v,a[3]*v,T[L][a[4]],a[5]))}}
+function say(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[L][e.dataset.t]);$('#note').textContent=T[L].note;$('#lang').textContent=L=='ru'?'English':'Русский';$('#lang').lang=L=='ru'?'en':'ru';hots()}
+async function lights(){for(const i of[8,6,5,2,4,3,0,1,7]){await wait(i==8?200:130+Math.random()*170);on[i]=1;draw();if(i==2||i==0){await wait(60);on[i]=0;draw();await wait(70);on[i]=1;draw()}}}
+let sw=false;$('#lang').onclick=async()=>{if(sw||mode=='fly')return;sw=true;const n=L=='ru'?'en':'ru';if(mode=='street'){on.fill(0);txt=0;draw();$('#lead').style.opacity=0;await wait(650);L=n;say();txt=1;$('#lead').style.opacity='';await lights()}else if(mode=='room'){await light();await wait(260);L=n;say();if(!lampTo)await light()}else{L=n;say()}sw=false};
+$('#go').onclick=()=>fly('room');$('#out').onclick=()=>fly('street');$('#open').onclick=project;$('#close').onclick=back;
+onkeydown=e=>{if(e.key=='Escape')mode=='project'?back():fly('street')};onresize=size;
+let q=0;if(!calm&&matchMedia('(hover:hover)').matches)onpointermove=e=>{mx=(e.clientX/W-.5);my=(e.clientY/H-.5);if(!q&&mode=='room')q=requestAnimationFrame(function f(){const tx=mx*V*.022,ty=my*V*.018;px+=(tx-px)*.08;py+=(ty-py)*.08;draw();q=mode=='room'&&Math.abs(tx-px)+Math.abs(ty-py)>.3?requestAnimationFrame(f):0})};
+(async()=>{say();await Promise.all([house.ok,document.fonts.load('30px Oran','Дa'),document.fonts.load('30px Oran','a')]);mkFrame();mkEdge();size();await wait(300);await lights();load()})();
+</script></body></html>
