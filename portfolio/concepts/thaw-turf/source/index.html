@@ -2,25 +2,25 @@
 <meta name="claude:search" content="Concept website for Thaw &amp; Turf, a fictional Canadian landscaping company. One block of garden cut from the ground changes through four seasons, and visitors build a yard and see a demo price in Canadian dollars.">
 <link rel="preload" href="f/boldonse.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"></head><body>
-<header class="top"><a class="logo" href="#top">Thaw &amp; Turf</a><nav aria-label="Main"><a href="#estimate">Estimate</a><a href="#services">Services</a><a href="#before">Before and after</a><a href="#care">Year of care</a></nav><a class="btn" href="#request">Book a visit</a></header>
+<header class="top"><a class="logo" href="#top">Thaw &amp; Turf</a><nav aria-label="Main"><a href="#estimate">Estimate</a><a href="#services">Services</a><a href="#before">Before and after</a><a href="#care">Year of care</a></nav><a class="btn" href="#request">Request a visit</a></header>
 <main id="top">
 <section class="hero" data-season="summer" aria-label="One garden, four seasons">
  <div class="stage" id="stage"></div>
  <canvas class="snow" aria-hidden="true"></canvas>
- <div class="lead"><h1>Landscaping and year-round yard care for Canadian homes</h1><a class="btn big" href="#estimate">Build your estimate</a></div>
+ <div class="lead"><h1>Landscaping and year-round yard care for Canadian homes</h1><a class="btn big" href="#estimate">See my estimated cost</a></div>
  <div class="year" role="group" aria-label="Choose a season" id="year"></div>
 </section>
 
 <section class="est" id="estimate">
- <div class="plot"><p class="price" aria-hidden="true"><span id="huge"></span></p>
-  <div class="size-wrap" id="plot"><img src="i/shadow.webp" class="shade" alt=""><div class="stack" role="img" aria-label="Your yard"></div></div>
+ <div class="plot"><p class="price"><span id="who">Example project</span> · <b id="huge"></b><span id="peryear"></span></p>
+  <div class="size-wrap" id="plot"><img src="i/shadow.webp" class="shade" alt=""><div class="stack" role="img" aria-label="Your yard with the selected work"></div></div>
   <p class="dim"><span id="dim"></span></p></div>
- <div class="panel"><h2>Build your estimate</h2>
+ <div class="panel"><h2>Estimate your yard</h2>
   <fieldset class="sizes"><legend>Yard size</legend><div id="sizes"></div></fieldset>
-  <fieldset class="opts"><legend>What does it need?</legend><div id="opts"></div></fieldset>
-  <div class="sum" aria-live="polite"><p><span>To build it</span><b id="once"></b></p><p><span>To look after it, per year</span><b id="yearly"></b></p></div>
-  <a class="btn big" href="#request">Send this yard to us</a>
-  <p class="fine">Demo prices in Canadian dollars. Thaw &amp; Turf is a fictional company, so this is not a market quote.</p></div>
+  <fieldset class="opts"><legend class="vh">One-time work</legend><p class="gh" aria-hidden="true">One-time work</p><div id="opts1"></div><p class="tot" aria-live="polite"><span>Pay once</span><b id="once"></b></p></fieldset>
+  <fieldset class="opts"><legend class="vh">Yearly care</legend><p class="gh" aria-hidden="true">Yearly care</p><div id="opts2"></div><p class="tot" aria-live="polite"><span>Pay every year</span><b id="yearly"></b></p></fieldset>
+  <a class="btn big" href="#request">Request a visit</a>
+  <p class="fine">Demo prices. Thaw &amp; Turf is a fictional company, so this is not a market quote.</p></div>
 </section>
 
 <section class="ground" id="services"><h2>We work from the top down</h2><div id="strata"></div></section>
@@ -33,9 +33,11 @@
 <section class="care" id="care"><h2>One crew, twelve months</h2><div class="slices" id="slices"></div></section>
 
 <section class="req" id="request"><form id="form" novalidate><h2 class="vh">Request a visit</h2>
- <p class="letter">Hi, I’m <label><span class="vh">Your name</span><input id="name" autocomplete="name" placeholder="your name" required></label>. My yard is in <label><span class="vh">Town or postal code</span><input id="town" placeholder="town or postal code" required></label> and I’d like <span id="wants"></span>. Come and see it in <label><span class="vh">Season for the visit</span><select id="when"><option>spring</option><option>summer</option><option>fall</option><option>winter</option></select></label>. You can reach me at <label><span class="vh">Email</span><input id="mail" type="email" autocomplete="email" placeholder="email" required></label></p>
- <div class="send"><button class="btn big">Request a visit</button><p id="msg" role="status"></p></div></form>
+ <div class="lt"><div><p class="letter">Hi, I’m <label><span class="vh">Your name</span><input id="name" autocomplete="name" placeholder="your name" required></label>. My yard is in <label><span class="vh">Town or postal code</span><input id="town" placeholder="town or postal code" required></label>. Please visit in <label><span class="vh">Season for the visit</span><select id="when"><option>spring</option><option>summer</option><option>fall</option><option>winter</option></select></label> and write to me at <label><span class="vh">Email</span><input id="mail" type="email" autocomplete="email" placeholder="email" required></label></p>
+ <div class="send"><button class="btn big">Request a visit</button><p id="msg" role="status"></p></div></div>
+ <div class="picked"><p class="ph1"><b id="psize"></b><a href="#estimate">Change</a></p><ul id="wants"></ul><p class="pt"><span>One-time work</span><b id="p1"></b></p><p class="pt"><span>Yearly care</span><b id="p2"></b></p></div></div></form>
  <div class="foot-blk" aria-hidden="true"><img src="i/winter.webp" alt=""></div>
 </section></main>
 <footer><p class="mark" aria-hidden="true">THAW &amp; TURF</p><div><p>Independent concept. Thaw &amp; Turf is a fictional company.</p><a href="#top">Back to the garden</a></div></footer>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
