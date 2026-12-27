@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Floof dog grooming</title>
+<meta name="claude:search" content="Concept website for Floof, a fictional dog grooming salon. One muddy sheepdog gets washed as you scroll, then you pick a dog size, a service and a time.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="#top">Floof</a><nav aria-label="Main"><a href="#wash">The wash</a><a href="#book">Prices</a><a href="#know">First visit</a></nav><a class="btn" href="#book">Book a wash</a></header>
+<main id="top">
+<section id="wash" class="wash" aria-label="One dog, washed step by step"><div class="stage">
+ <div class="st" data-s="0"><img class="w" src="i/w-muddy.webp" alt="Muddy"><img class="sh" src="i/muddy-sh.webp" alt=""><img class="dog" src="i/muddy.webp" alt="A big sheepdog with muddy paws and leaves in the coat"></div>
+ <div class="st" data-s="1"><img class="w" src="i/w-soapy.webp" alt="Soapy"><img class="sh" src="i/soapy-sh.webp" alt=""><img class="dog" src="i/soapy.webp" alt="The same dog covered in foam"><div class="bubs" aria-hidden="true"></div></div>
+ <div class="st" data-s="2"><img class="w" src="i/w-soggy.webp" alt="Soggy"><img class="sh" src="i/soggy-sh.webp" alt=""><img class="dog" src="i/soggy.webp" alt="The same dog soaking wet and much thinner"></div>
+ <div class="st" data-s="3"><img class="w" src="i/w-floof.webp" alt="Floof"><img class="sh" src="i/clean-sh.webp" alt=""><img class="dog" src="i/clean.webp" alt="The same dog clean, dry and very fluffy"></div>
+ <div class="foam" aria-hidden="true"></div>
+ <div class="say" id="say">
+  <div class="on"><h1>Dog grooming for the ones who roll in it</h1><a class="btn big" href="#book">Book a wash</a></div>
+  <div><p class="h">Two shampoos. The first one is for the mud.</p></div>
+  <div><p class="h">Rinsed until the water runs clear.</p></div>
+  <div><p class="h">Dried by hand, brushed and trimmed.</p><a class="btn big" href="#book">Book a wash</a></div></div>
+ <p class="min" id="min"><b>0</b><span>minutes in</span></p>
+</div></section>
+
+<section id="book" class="book"><h2>Who are we washing?</h2>
+ <form id="form" novalidate>
+ <fieldset class="dogs"><legend class="vh">Dog size</legend>
+  <label class="d s"><input type="radio" name="size" value="0"><span class="pic"><img src="i/dog-s.webp" alt=""></span><span class="cap"><b>Small</b>up to 10 kg</span></label>
+  <label class="d m"><input type="radio" name="size" value="1"><span class="pic"><img src="i/dog-m.webp" alt=""></span><span class="cap"><b>Medium</b>10 to 25 kg</span></label>
+  <label class="d l"><input type="radio" name="size" value="2" checked><span class="pic"><img src="i/dog-l.webp" alt=""></span><span class="cap"><b>Large</b>over 25 kg</span></label></fieldset>
+ <div class="desk">
+  <fieldset class="serv"><legend>What does your dog need?</legend><div id="serv"></div></fieldset>
+  <fieldset class="time"><legend>When can you come?</legend><div id="days" class="days"></div><div id="slots" class="slots"></div><p class="ready" id="ready"></p></fieldset>
+  <div class="tagcol"><div class="tag"><i></i><label><span class="vh">Dog’s name</span><input id="dog" maxlength="12" placeholder="Name" autocomplete="off"></label><p id="sum"></p></div>
+   <button class="btn big">Book this visit</button><p id="msg" role="status"></p></div>
+ </div><p class="fine">Demo prices. Floof is a fictional salon.</p></form></section>
+
+<section id="know" class="know"><h2 class="vh">Your first visit</h2>
+ <p>Muddy paws <i class="c paw"></i> are fine on our floor.</p>
+ <p>Nervous dogs <i class="c eye"></i> get the first slot of the day.</p>
+ <p>We text you when the drying <i class="c fur"></i> starts.</p></section>
+
+<section class="bye"><img class="w" src="i/w-bye.webp" alt="Bye!"><img class="sh" src="i/back-sh.webp" alt=""><img class="dog" src="i/back.webp" alt="The clean dog walking away">
+ <a class="btn big" href="#book">Book a wash</a><footer><p>Independent concept. Floof is a fictional salon.</p><a href="#top">Get muddy again</a></footer></section>
+</main><script src="app.js"></script></body></html>
