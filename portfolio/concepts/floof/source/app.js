@@ -8,7 +8,7 @@ function frame(){const h=innerHeight,p=cl(-wash.getBoundingClientRect().top/(was
  foam.style.transform=f>-999?`translateY(${f+200-foam.offsetHeight*.42}px)`:'none';
  const n=Math.round(cl(p-.11,0,3));if(n!==cur){cur=n;says.forEach((e,i)=>e.classList.toggle('on',i==n))}
  const q=cl(p-.3,0,3),k=Math.floor(q),r=cl((q-k)/.62);const m=k>2?150:Math.round((MIN[k]+(MIN[k+1]-MIN[k])*r)/5)*5;if(m!==shown){shown=m;min.textContent=m}
- const b=$('#book').getBoundingClientRect();$('header').classList.toggle('lt',b.top<40&&b.bottom>40);$('header').classList.toggle('off',b.top<-60&&b.bottom>40)}
+ const b=$('#book').getBoundingClientRect();$('header').classList.toggle('in',b.top<h*.7);$('header').classList.toggle('off',b.top<-6&&$('.bye').getBoundingClientRect().top>40)}
 addEventListener('scroll',frame,{passive:true});addEventListener('resize',frame);frame();
 /* booking */
 const V=[{n:'Wash and dry',d:'Two shampoos, hand dry, brush',p:[45,60,85],m:[50,70,90]},{n:'Full groom',d:'Wash and dry, plus a full trim',p:[75,95,140],m:[90,110,150]},{n:'Nails and ears',d:'Clip, file, clean',p:[20,20,25],m:[15,15,20]}],DAY=['Tue','Wed','Thu','Fri','Sat'],LONG=['Tuesday','Wednesday','Thursday','Friday','Saturday'],SL=[[8,0],[10,30],[13,0],[15,30]],FULL=['0-1','1-0','1-2','2-0','3-1','3-3','4-0','4-1','4-2'],SZ=['Small','Medium','Large'];
