@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Аренда до 300 €</title>
+<meta name="claude:search" content="Список квартир в Молдове в долгосрочную аренду до 300 евро, собранный с 999.md. Можно выбрать город, район, цену и число комнат, отметить понравившееся и скрыть лишнее. Жёлтая шапка с фильтрами и карточки с фото. Каталог объявлений, поиск жилья.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181c);--ink:light-dark(#16181d,#f3f1ea);--soft:light-dark(#5b5f68,#a9acb5);--line:light-dark(#dcdcd6,#373a42);--top:light-dark(#ffd02e,#3a3000);--field:light-dark(#fff,#1e1f24);--link:light-dark(#1546d1,#8fb0ff);--warn:light-dark(#a32c00,#ff9d75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+header,main{padding:24px max(4vw,16px)}header{background:var(--top)}header>*,main>*{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 auto 6px}header p{margin:0 auto 18px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{font-size:14px;font-weight:500}form>label>*{display:block;margin-top:4px}
+input:not([type=checkbox]),select{width:100%;height:44px;font:16px "Golos Text",sans-serif;padding:0 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--field);color:var(--ink)}
+.checks{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}.checks label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink);margin:0}
+button{font:500 15px "Golos Text",sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:6px;background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+#n{font-size:20px;font-weight:700;margin:0 auto 14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:28px 20px}
+article{display:flex;flex-direction:column}
+.pic{aspect-ratio:4/3;border-radius:8px;background:var(--line) no-repeat;display:grid;place-items:center;color:var(--soft);font-size:14px;text-decoration:none}
+.price{font-size:26px;font-weight:800;line-height:1.1;margin:12px 0 4px}.price small{font-size:14px;font-weight:400;color:var(--soft)}
+article a.t{color:var(--link);font-weight:700}article p{margin:4px 0 0}.m{font-size:14px;color:var(--soft)}.d{font-size:15px;overflow-wrap:anywhere}.w{font-size:14px;color:var(--warn);font-weight:500}
+.b{display:flex;gap:8px;margin-top:auto;padding-top:12px}#more{display:block;margin:32px auto 0}
+</style></head><body>
+<header><h1>Аренда до 300 €</h1><p id="sub">Загружаю объявления…</p>
+<form id="f">
+<label>Город<select id="city"></select></label>
+<label>Район<select id="dist"></select></label>
+<label>Комнат<select id="rooms"><option value="">Любое</option><option value="1">1</option><option value="2">2</option><option value="3">3 и больше</option></select></label>
+<label>Цена от, €<input id="min" type="number" inputmode="numeric" min="0" max="300" placeholder="0"></label>
+<label>Цена до, €<input id="max" type="number" inputmode="numeric" min="0" max="300" placeholder="300"></label>
+<label>Сортировка<select id="sort"><option value="">Сначала новые</option><option value="p">Сначала дешёвые</option><option value="a">Больше площадь</option></select></label>
+<label>Слово в объявлении<input id="q" type="search" placeholder="улица, ремонт…"></label>
+</form>
+<div class="checks"><label><input type="checkbox" id="own">Только от хозяев</label><label><input type="checkbox" id="fav">Только избранное</label><label><input type="checkbox" id="room">Показать комнаты и подселение</label><label><input type="checkbox" id="bad">Показать сомнительные</label><label><input type="checkbox" id="hid">Показать скрытые мной</label></div>
+</header>
+<main><p id="n" aria-live="polite"></p><div id="list"></div><button id="more" hidden>Показать ещё</button></main>
+<script>
+{
+const $=i=>document.getElementById(i),F=['city','dist','rooms','min','max','sort','q','own','fav','room','bad','hid'];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fav=new Set(load('fav',[])),hid=new Set(load('hid',[]));let A=[],shown=30;
+const get=i=>$(i).type==='checkbox'?$(i).checked:$(i).value,set=(i,v)=>$(i).type==='checkbox'?$(i).checked=v:$(i).value=v;
+const opts=(el,all,key,rows)=>{const c={};rows.forEach(a=>a[key]&&(c[a[key]]=(c[a[key]]||0)+1));const old=el.value;el.innerHTML=`<option value="">${all}</option>`+Object.entries(c).sort((x,y)=>y[1]-x[1]).map(([k])=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');el.value=c[old]?old:''};
+const card=a=>{const u='https://999.md/ru/'+encodeURIComponent(a.id),bg=a.pic?`style="background-image:url(p${+a.pic[0]}.jpg);background-size:400% 600%;background-position:${a.pic[1]/3*100}% ${a.pic[2]/5*100}%"`:'';
+const t=[a.room?(a.rooms?'Комната в квартире':'Комната'):a.rooms?a.rooms+'-комнатная':'Квартира',a.area&&a.area+' м²',a.floor&&(/^\d+$/.test(a.floor)?a.floor+' этаж':a.floor)].filter(Boolean).join(', ');
+return `<article><a class="pic" ${bg} href="${u}" target="_blank" rel="noopener" aria-label="Открыть на 999.md">${a.pic?'':'Без фото'}</a><p class="price">${+a.eur} € ${a.orig?`<small>${esc(a.orig)}</small>`:''}</p><a class="t" href="${u}" target="_blank" rel="noopener">${esc(t)}</a><p>${esc([a.city,a.dist,a.street].filter(Boolean).join(', '))}</p><p class="m">${esc([a.who,'обновлено '+a.date].filter(Boolean).join(', '))}</p>${a.why.length?`<p class="w">Осторожно: ${esc(a.why.join('; '))}</p>`:''}${a.text?`<p class="d">${esc(a.text)}</p>`:''}<div class="b"><button data-k="fav" data-id="${esc(a.id)}" aria-pressed="${fav.has(a.id)}">В избранное</button><button data-k="hid" data-id="${esc(a.id)}">${hid.has(a.id)?'Вернуть':'Скрыть'}</button></div></article>`};
+const draw=()=>{const v=Object.fromEntries(F.map(i=>[i,get(i)])),q=v.q.trim().toLowerCase();save('flt',v);
+let r=A.filter(a=>(!v.city||a.city===v.city)&&(!v.dist||a.dist===v.dist)&&(!v.rooms||(v.rooms==='3'?a.rooms>2:a.rooms==v.rooms))&&(!v.min||a.eur>=+v.min)&&(!v.max||a.eur<=+v.max)&&(!q||[a.text,a.street,a.dist,a.city].join(' ').toLowerCase().includes(q))&&(!v.own||a.who==='Частное лицо')&&(v.fav?fav.has(a.id):(v.room||!a.room)&&(v.bad||!a.why.length))&&(v.hid?hid.has(a.id):!hid.has(a.id)));
+if(v.sort==='p')r=[...r].sort((x,y)=>x.eur-y.eur);if(v.sort==='a')r=[...r].sort((x,y)=>(y.area||0)-(x.area||0));
+$('n').textContent=r.length?'Найдено: '+r.length:'Ничего не нашлось. Уберите часть фильтров.';$('list').innerHTML=r.slice(0,shown).map(card).join('');$('more').hidden=r.length<=shown};
+const dists=()=>opts($('dist'),'Любой','dist',A.filter(a=>!$('city').value||a.city===$('city').value));
+document.querySelector('header').addEventListener('input',e=>{if(e.target.id==='city')dists();shown=30;draw()});
+$('f').addEventListener('submit',e=>e.preventDefault());$('more').addEventListener('click',()=>{shown+=30;draw()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.k==='fav'?fav:hid,i=b.dataset.id;s.has(i)?s.delete(i):s.add(i);save(b.dataset.k,[...s]);draw()});
+Promise.all(['ads.json','meta.json'].map(u=>fetch(u).then(r=>r.json()))).then(([ads,[m]])=>{A=ads;const ok=A.filter(a=>!a.room&&!a.why.length).length;
+$('sub').textContent=`Долгосрок с 999.md на ${m.updated}. Из ${m.raw} объявлений осталось ${ok}: без комнат, повторов и сомнительных.`;
+opts($('city'),'Вся Молдова','city',A);const v=load('flt',{});set('city',v.city||'');dists();F.slice(1).forEach(i=>i in v&&set(i,v[i]));draw()}).catch(()=>{$('sub').textContent='Не удалось загрузить список. Обновите страницу.'});
+}
+</script></body></html>
